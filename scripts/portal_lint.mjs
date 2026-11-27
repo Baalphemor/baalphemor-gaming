@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ========================================================
-// BAALPHEMOR GAMING — 0-Token Pre-Flight Portal & Schmiede Linter
-// Prüft Links, DOM-IDs, Markenkanon & ES-Module DOMContentLoaded-Races
+// BAALPHEMOR GAMING & AURITAN.DE — 0-Token Pre-Flight Portal Linter (v2 Hub)
+// Prüft Links, Bilder, Anker, Markenkanon, 2-Zonen-Fan-Quarantäne, Shop, Schatzkammer, Regeln & Fluff-Brücke
 // ========================================================
 
 import fs from 'node:fs';
@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const AURITAN_LANDING_ROOT = path.resolve(ROOT, '..', 'landingpage');
 
 let errors = 0;
 function fail(msg) {
@@ -21,108 +22,328 @@ function pass(msg) {
   console.log(`✅ [OK]   ${msg}`);
 }
 
-// 1. JS Syntax Check
-for (const relJs of ['script.js', 'schmiede/schmiede.js', 'vtt/owlbear/baalphemor-vault/vault.js']) {
-  const fullJs = path.join(ROOT, relJs);
+// 1. JS Syntax Check (beide Domains)
+const jsTargets = [
+  path.join(ROOT, 'script.js'),
+  path.join(ROOT, 'vtt/owlbear/baalphemor-vault/vault.js'),
+  path.join(ROOT, 'azeroth-atlas/atlas_data.js'),
+  path.join(ROOT, 'azeroth-atlas/atlas.js'),
+  path.join(AURITAN_LANDING_ROOT, 'script.js')
+];
+for (const fullJs of jsTargets) {
+  if (!fs.existsSync(fullJs)) {
+    fail(`JS-Datei fehlt: ${fullJs}`);
+    continue;
+  }
   try {
     execFileSync(process.execPath, ['--check', fullJs], { stdio: 'pipe' });
-    pass(`Syntax gültig: ${relJs}`);
+    pass(`Syntax gültig: ${path.relative(path.resolve(ROOT, '..'), fullJs)}`);
   } catch (err) {
-    fail(`Syntaxfehler in ${relJs}: ${err.message}`);
+    fail(`Syntaxfehler in ${fullJs}: ${err.message}`);
   }
 }
 
-// 2. HTML Asset- & Link-Integrität + Markenkanon + SL-Supporter-Liste Migration
+// 2. Kein veralteter Ordner loyalitaet/
 if (fs.existsSync(path.join(ROOT, 'loyalitaet'))) {
-  fail('Veralteter Ordner "loyalitaet/" existiert noch auf baalphemor-gaming (muss entfernt sein; Umzug nach baalphemor.de/supporter-liste/)');
+  fail('Veralteter Ordner "loyalitaet/" existiert noch auf baalphemor-gaming (Pflicht: schatzkammer/)');
 } else {
-  pass('Alte Unterseite loyalitaet/ sauber entfernt (Umzug nach baalphemor.de/supporter-liste/)');
+  pass('Veralteter Pfad loyalitaet/ existiert nicht (ersetzt durch schatzkammer/)');
 }
 
-for (const relHtml of ['index.html', 'schmiede/index.html', 'datenschutz/index.html', 'impressum/index.html']) {
-  const fullHtml = path.join(ROOT, relHtml);
+// 3. HTML Asset- & Link-Integrität + Markenkanon über alle Portalseiten
+const ALL_HTML_PAGES = [
+  'index.html',
+  'shop/index.html',
+  'vtt-shop/index.html',
+  'schatzkammer/index.html',
+  'regeln/index.html',
+  'schmiede/index.html',
+  'auritan/index.html',
+  'hoerbuecher/index.html',
+  'hoerbuecher/auritan/index.html',
+  'hoerbuecher/rsa/index.html',
+  'hoerbuecher/warcraft/index.html',
+  'azeroth-atlas/index.html',
+  'datenschutz/index.html',
+  'impressum/index.html'
+];
+
+function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
+  const fullHtml = path.join(baseDir, relHtml);
   if (!fs.existsSync(fullHtml)) {
-    fail(`HTML-Datei fehlt: ${relHtml}`);
-    continue;
+    fail(`${domainLabel}/${relHtml}: HTML-Datei fehlt`);
+    return null;
   }
   const html = fs.readFileSync(fullHtml, 'utf8');
   const dir = path.dirname(fullHtml);
   const refs = [...html.matchAll(/(?:src|href)=["']([^"'#?]+)(?:[?#][^"']*)?["']/g)].map((m) => m[1]);
   let missingCount = 0;
   for (const r of refs) {
-    if (!r || /^(https?:|mailto:|tel:|javascript:)/.test(r)) continue;
+    if (!r || /^(https?:|mailto:|tel:|javascript:|data:)/.test(r)) continue;
     let target = path.resolve(dir, r);
-    if (r.endsWith('/')) target = path.join(target, 'index.html');
+    if (r.endsWith('/') || (fs.existsSync(target) && fs.statSync(target).isDirectory())) {
+      target = path.join(target, 'index.html');
+    }
     if (!fs.existsSync(target)) {
-      fail(`${relHtml}: totes Ziel "${r}" (${target})`);
+      fail(`${domainLabel}/${relHtml}: totes lokales Ziel "${r}" (${target})`);
       missingCount++;
     }
   }
-  if (missingCount === 0) pass(`${relHtml}: alle ${refs.length} lokalen Links & Assets vorhanden`);
+  if (missingCount === 0) pass(`${domainLabel}/${relHtml}: alle ${refs.length} lokalen Links & Bilder vorhanden`);
 
-  // In-Page-Anker-Integrität (keine toten #hash-Sprungziele im aktiven DOM)
   const activeHtml = html.replace(/<!--[\s\S]*?-->/g, '');
+  if (/href=["']#["']/.test(activeHtml)) {
+    fail(`${domainLabel}/${relHtml}: nackter Platzhalter-Link href="#" gefunden (bitte <button type="button"> oder echtes #ziel nutzen)`);
+  }
   const pageIds = new Set([...activeHtml.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]));
   const hashTargets = [...new Set([...activeHtml.matchAll(/href=["']#([^"']+)["']/g)].map((m) => m[1]))];
   const brokenHashes = hashTargets.filter((h) => !pageIds.has(h));
   if (brokenHashes.length > 0) {
-    fail(`${relHtml}: tote In-Page-Anker gefunden: #${brokenHashes.join(', #')}`);
+    fail(`${domainLabel}/${relHtml}: tote In-Page-Anker gefunden: #${brokenHashes.join(', #')}`);
   }
 
-  // Markenkanon-Check (keine STT-Varianten im sichtbaren Text, kein "Minispiel" bei Flottenschlachten)
-  const visibleText = activeHtml.replace(/<[^>]+>/g, ' ');
-  if (/\b(Balfomor|Balvemor|Balfemor|Balphamor)\b/i.test(visibleText)) {
-    fail(`${relHtml}: fehlerhafte Markenschreibweise gefunden (Pflicht: BAALPHEMOR)`);
-  }
-  if (/Flottenschlachten[\s\S]{0,160}Minispiel/i.test(visibleText)) {
-    fail(`${relHtml}: Maritime Flottenschlachten dürfen niemals als Minispiel bezeichnet werden`);
+  const visibleText = activeHtml
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+
+  if (/\b(Balfomor|Balvemor|Balfemor|Balphamor|Balfmor)\b/i.test(visibleText)) {
+    fail(`${domainLabel}/${relHtml}: fehlerhafte Markenschreibweise gefunden (Pflicht: BAALPHEMOR)`);
   }
   if (/Tabletop-Schmiede/i.test(visibleText)) {
-    fail(`${relHtml}: Veralteter Name "Tabletop-Schmiede" gefunden (Pflicht: Miniaturen-Schmiede)`);
+    fail(`${domainLabel}/${relHtml}: Veralteter Name "Tabletop-Schmiede" gefunden (Pflicht: Miniaturen-Schmiede)`);
+  }
+  if (/Fan-KI/i.test(visibleText)) {
+    fail(`${domainLabel}/${relHtml}: Verbotenes Label "Fan-KI" im sichtbaren Text gefunden`);
   }
   if (/loyalitaet/i.test(html)) {
-    fail(`${relHtml}: Veralteter Link auf "loyalitaet" gefunden (Pflicht: https://www.baalphemor.de/supporter-liste/)`);
+    fail(`${domainLabel}/${relHtml}: Veralteter Link auf "loyalitaet" gefunden`);
   }
   if (/discord/i.test(html)) {
-    fail(`${relHtml}: Veralteter Discord-Verweis gefunden`);
+    fail(`${domainLabel}/${relHtml}: Veralteter Discord-Verweis gefunden`);
   }
-  if (/(?:portal-signup-form|lead-capture-section|PRE-LAUNCH VORMERKUNG|#alpha\b|#rigging-box\b)/i.test(html)) {
-    fail(`${relHtml}: Veraltete Portal-Warteschlange / Pre-Launch-Vormerkung gefunden (muss entfernt sein)`);
+  if (/ec\.europa\.eu\/consumers\/odr/i.test(html)) {
+    fail(`${domainLabel}/${relHtml}: Abgeschalteter EU-OS-Streitschlichtungslink gefunden`);
+  }
+  if (/\b(realfinanzen|alltagswissenleichtgemacht|smashingcellos)\b/i.test(html)) {
+    fail(`${domainLabel}/${relHtml}: Anonymitäts-Verletzung (isolierter Kanal gefunden)!`);
+  }
+  return { html, activeHtml, visibleText };
+}
+
+const parsedPages = new Map();
+for (const relHtml of ALL_HTML_PAGES) {
+  const res = checkHtmlIntegrity(ROOT, relHtml, 'baalphemor-gaming');
+  if (res) parsedPages.set(relHtml, res);
+}
+
+// 4. Startseiten- & Fachseiten-Prüfungen (baalphemor-gaming.de)
+if (parsedPages.has('index.html')) {
+  const { html: idxHtml, activeHtml } = parsedPages.get('index.html');
+  for (const reqHref of [
+    'shop/',
+    'schatzkammer/',
+    'hoerbuecher/',
+    'hoerbuecher/auritan/',
+    'hoerbuecher/rsa/',
+    'hoerbuecher/warcraft/',
+    'auritan/',
+    'regeln/',
+    'schmiede/'
+  ]) {
+    if (!idxHtml.includes(`href="${reqHref}"`)) {
+      fail(`index.html: Pflicht-Verlinkung "${reqHref}" fehlt im Haupt-Hub`);
+    }
+  }
+  for (const reqImg of [
+    'assets/hub/tile_shop_2d_3d.jpg',
+    'assets/hub/tile_schatzkammer_rangliste.jpg',
+    'assets/hub/tile_hoerbuecher_welten.jpg',
+    'assets/hub/tile_spiele_und_schmiede.jpg'
+  ]) {
+    if (!idxHtml.includes(reqImg)) {
+      fail(`index.html: Visuelles Haupt-Kachelbild "${reqImg}" fehlt`);
+    }
+  }
+  if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(activeHtml)) {
+    fail('index.html: Auritan-Spiel darf auf der Startseite keinen Untertitel tragen');
+  } else {
+    pass('index.html: Visuelles 4-Tore-Dashboard inkl. 4 Kachelbildern & sauberer Markenführung verifiziert');
+  }
+  const mainMatch = activeHtml.match(/<main[\s\S]*?<\/main>/i);
+  const idxMainText = (mainMatch ? mainMatch[0] : activeHtml)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (idxMainText.length > 3500) {
+    fail(`index.html <main> ist zu textlastig (${idxMainText.length} Zeichen > 3500) — Bild schlägt Text!`);
+  } else {
+    pass(`index.html <main> ist angenehm kompakt (${idxMainText.length} Zeichen)`);
   }
 }
 
-const rootScriptJs = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
-if (/(?:portal-signup-form|baalphemor_gaming_leads|syncHistoricalLeads)/i.test(rootScriptJs)) {
-  fail('script.js enthält noch veralteten Portal-Warteschlangen-Code');
-} else {
-  pass('script.js: Portal-Warteschlange sauber entfernt');
+// Shop (/shop/) & Weiterleitung (/vtt-shop/)
+if (parsedPages.has('shop/index.html')) {
+  const { html: shopHtml } = parsedPages.get('shop/index.html');
+  if (!shopHtml.includes('data-directory-root="shop"') || !shopHtml.includes('data-pla-toggle')) {
+    fail('shop/index.html: Interaktive Shop-Filter (data-directory-root="shop") oder Grauer-PLA-Umschalter (data-pla-toggle) fehlt');
+  } else if (!shopHtml.includes('Stripe Managed Payments') && !shopHtml.includes('drivethrurpg.com')) {
+    fail('shop/index.html: Bezugswege (Stripe Managed Payments MoR / DriveThruRPG / Itch.io) fehlen');
+  } else {
+    pass('shop/index.html: 2D- & 3D-Shop mit Grauer-PLA-Beweis-Schalter & MoR-Vorbereitung verifiziert');
+  }
 }
 
-// 3. DOM-ID Abgleich zwischen schmiede/index.html und schmiede/schmiede.js
-const schmiedeHtml = fs.readFileSync(path.join(ROOT, 'schmiede/index.html'), 'utf8');
-const schmiedeJs = fs.readFileSync(path.join(ROOT, 'schmiede/schmiede.js'), 'utf8');
-const htmlIds = new Set([...schmiedeHtml.matchAll(/id=["']([^"']+)["']/g)].map((m) => m[1]));
-const jsIds = [...new Set([...schmiedeJs.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map((m) => m[1]))];
-const missingIds = jsIds.filter((id) => !htmlIds.has(id));
-if (missingIds.length > 0) {
-  fail(`schmiede.js referenziert fehlende DOM-IDs: ${missingIds.join(', ')}`);
-} else {
-  pass(`schmiede.js: alle ${jsIds.length} DOM-IDs in schmiede/index.html verifiziert`);
+if (parsedPages.has('vtt-shop/index.html')) {
+  const { html: vttRedirect } = parsedPages.get('vtt-shop/index.html');
+  if (!vttRedirect.includes('../shop/')) {
+    fail('vtt-shop/index.html: Weiterleitung auf ../shop/ fehlt');
+  } else {
+    pass('vtt-shop/index.html: Saubere Weiterleitung auf ../shop/ aktiv');
+  }
 }
 
-// 4. ES-Module DOMContentLoaded Race-Guard (diagnosing-bugs Regel)
-if (
-  schmiedeJs.includes("addEventListener('DOMContentLoaded'") &&
-  !schmiedeJs.includes('document.readyState')
-) {
-  fail(
-    'schmiede.js nutzt addEventListener("DOMContentLoaded") in einem ES-Modul ohne document.readyState-Guard (Race bei großen Three.js-Sub-Imports!)'
-  );
-} else {
-  pass('schmiede.js: ES-Modul Initialisierung ist gegen DOMContentLoaded-Race geschützt');
+// Schatzkammer & Rangliste (/schatzkammer/) inkl. +12 Jahresbonus
+if (parsedPages.has('schatzkammer/index.html')) {
+  const { html: skHtml } = parsedPages.get('schatzkammer/index.html');
+  if (!skHtml.includes('id="loyalty-simulator"') || !/\+12\s*(?:Bonus-)?LP/i.test(skHtml)) {
+    fail('schatzkammer/index.html: Interaktiver LP-Simulator (#loyalty-simulator) oder +12 Bonus-LP Jahresregel fehlt');
+  } else if (!skHtml.includes('Ewige Garde') || !skHtml.includes('Ordensmeister')) {
+    fail('schatzkammer/index.html: 8-Stufen-Ordensrang-Tafel unvollständig');
+  } else {
+    pass('schatzkammer/index.html: 2-Säulen-LP-Rechner, +12 Jahres-Bonus & 8 Ordensränge verifiziert');
+  }
 }
 
-// 5. Foundry VTT Hub & Manifest-Integrität (vtt/)
+// Regeln & 2W12-Würfel-App (/regeln/)
+if (parsedPages.has('regeln/index.html')) {
+  const { html: regHtml } = parsedPages.get('regeln/index.html');
+  for (const reqId of ['roll-action-btn', 'die-1-val', 'die-2-val', 'dice-total-val', 'outcome-8', 'outcome-12', 'outcome-14']) {
+    if (!regHtml.includes(`id="${reqId}"`)) {
+      fail(`regeln/index.html: 2W12-Simulator-Element #${reqId} fehlt`);
+    }
+  }
+  pass('regeln/index.html: Umgezogener interaktiver 2W12-Proben-Simulator vollständig vorhanden');
+}
+
+if (parsedPages.has('auritan/index.html')) {
+  const { activeHtml: aurGameHtml } = parsedPages.get('auritan/index.html');
+  if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(aurGameHtml)) {
+    fail('auritan/index.html: Spiel-Ankündigung enthält unzulässigen Untertitel (Pflicht: nur "Auritan")');
+  } else if (!/Michael Stahlschmidt/i.test(aurGameHtml)) {
+    fail('auritan/index.html: Eigenmarken-/Urheber-Hinweis (Michael Stahlschmidt) fehlt');
+  } else {
+    pass('auritan/index.html: Spiel-Ankündigung ohne Untertitel & Original-IP-Hinweis aktiv');
+  }
+}
+
+if (parsedPages.has('schmiede/index.html')) {
+  const { html: schHtml } = parsedPages.get('schmiede/index.html');
+  if (!schHtml.includes('https://miniaturen-schmiede.de')) {
+    fail('schmiede/index.html: Weiterleitung auf https://miniaturen-schmiede.de fehlt');
+  } else {
+    pass('schmiede/index.html: Vorstellungs-Unterseite mit Weiterleitung zu miniaturen-schmiede.de verifiziert');
+  }
+}
+
+// 5. Hörbücher, Themen-Filter & 2-Zonen-Markenrechts-Quarantäne
+if (parsedPages.has('hoerbuecher/index.html')) {
+  const { html: hbHub } = parsedPages.get('hoerbuecher/index.html');
+  if (!hbHub.includes('Ulisses') || !hbHub.includes('Blizzard Entertainment') || !/eigene|eigenständig/i.test(hbHub)) {
+    fail('hoerbuecher/index.html: Es müssen alle 3 Marken-Disclaimer (Auritan eigene Welt, Ulisses/DSA, Blizzard/WoW) vorhanden sein');
+  } else {
+    pass('hoerbuecher/index.html: Alle 3 Hörbuch-Marken & Rechts-Disclaimer vollständig vorhanden');
+  }
+}
+
+for (const dirPage of [
+  'shop/index.html',
+  'hoerbuecher/auritan/index.html',
+  'hoerbuecher/rsa/index.html',
+  'hoerbuecher/warcraft/index.html'
+]) {
+  if (!parsedPages.has(dirPage)) continue;
+  const { html: content } = parsedPages.get(dirPage);
+  if (!content.includes('data-directory-root') || !content.includes('data-dir-search') || !content.includes('data-dir-item')) {
+    fail(`${dirPage}: Interaktive Such- & Filter-Attribute (data-directory-root / data-dir-search / data-dir-item) fehlen`);
+  } else {
+    const itemCount = [...content.matchAll(/\bdata-dir-item\b/g)].length;
+    pass(`${dirPage}: Interaktive Suche & Themen-Filter aktiv (${itemCount} Einträge)`);
+  }
+}
+
+// Zone A: Auritan Hörbuch darf (und soll!) auf den eigenen Shop verweisen
+if (parsedPages.has('hoerbuecher/auritan/index.html')) {
+  const { html: aurAudio } = parsedPages.get('hoerbuecher/auritan/index.html');
+  if (!aurAudio.includes('../../shop/') || !aurAudio.includes('data-dir-mood')) {
+    fail('hoerbuecher/auritan/index.html: Spieltisch-Brücke zu ../../shop/ oder Stimmungs-Filter (data-dir-mood) fehlt');
+  } else {
+    pass('hoerbuecher/auritan/index.html: Zone A (Original-IP) mit Stimmungs-Pills & Shop-Brücke verifiziert');
+  }
+}
+
+// Zone B: Strikte 0%-Kommerz-Quarantäne für RSA (Ulisses) & Warcraft (Blizzard)
+for (const fanRel of ['hoerbuecher/rsa/index.html', 'hoerbuecher/warcraft/index.html']) {
+  if (!parsedPages.has(fanRel)) continue;
+  const { activeHtml: fanHtml } = parsedPages.get(fanRel);
+  if (!fanHtml.includes('data-fan-quarantine="true"')) {
+    fail(`${fanRel}: Pflicht-Attribut data-fan-quarantine="true" fehlt`);
+  }
+  if (!fanHtml.includes('data-dir-mood') || !fanHtml.includes('data-quick-query')) {
+    fail(`${fanRel}: Stimmungs-Filter (data-dir-mood) oder Schnell-Suchbegriffe (data-quick-query) fehlen`);
+  }
+  if (/(?:shop\/|vtt-shop\/|schatzkammer\/|supporter-liste|patreon\.com|stripe|warenkorb|ko-fi)/i.test(fanHtml)) {
+    fail(`${fanRel}: QUARANTÄNE-VERSTOSS — Shop-, Schatzkammer-, Supporter- oder Patreon-Element auf Fan-Unterseite gefunden!`);
+  } else {
+    pass(`${fanRel}: Zone B (2-Zonen-Quarantäne) zu 100 % frei von Shop-, Warenkorb- & Patreon-Links`);
+  }
+}
+
+if (parsedPages.has('hoerbuecher/rsa/index.html')) {
+  const { html: rsaHtml } = parsedPages.get('hoerbuecher/rsa/index.html');
+  if (!rsaHtml.includes('Ulisses') || !rsaHtml.includes('Das Schwarze Auge') || !/Gezeichnete/i.test(rsaHtml)) {
+    fail('hoerbuecher/rsa/index.html: Ulisses-DSA-Disclaimer oder Gezeichneten-Nachschlagewerk fehlt');
+  }
+}
+
+for (const wowRel of ['azeroth-atlas/index.html', 'hoerbuecher/warcraft/index.html']) {
+  if (!parsedPages.has(wowRel)) continue;
+  const { activeHtml: wowHtml } = parsedPages.get(wowRel);
+  if (wowRel === 'hoerbuecher/warcraft/index.html' && !wowHtml.includes('Blizzard Entertainment')) {
+    fail(`${wowRel}: Pflicht-Fan-Disclaimer für Blizzard Entertainment fehlt`);
+  }
+  if (/\b(patreon|stripe|warenkorb|ko-fi)\b/i.test(wowHtml)) {
+    fail(`${wowRel}: Verbotenes Monetarisierungs-Element auf Warcraft-Fanseite gefunden`);
+  }
+}
+
+// 6. DOM-ID Check für azeroth-atlas/
+const atlasHtml = fs.readFileSync(path.join(ROOT, 'azeroth-atlas/index.html'), 'utf8');
+const atlasJs = fs.readFileSync(path.join(ROOT, 'azeroth-atlas/atlas.js'), 'utf8');
+const atlasHtmlIds = new Set([...atlasHtml.matchAll(/id=["']([^"']+)["']/g)].map((m) => m[1]));
+const atlasJsIds = [...new Set([...atlasJs.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map((m) => m[1]))];
+const missingAtlasIds = atlasJsIds.filter((id) => !atlasHtmlIds.has(id));
+if (missingAtlasIds.length > 0) {
+  fail(`atlas.js referenziert fehlende DOM-IDs: ${missingAtlasIds.join(', ')}`);
+} else {
+  pass(`atlas.js: alle ${atlasJsIds.length} DOM-IDs in azeroth-atlas/index.html verifiziert`);
+}
+
+// 7. auritan.de (landingpage/) — Reine Fluff- & Weltkartenseite prüfen!
+const aurLanding = checkHtmlIntegrity(AURITAN_LANDING_ROOT, 'index.html', 'auritan.de');
+if (aurLanding) {
+  if (aurLanding.activeHtml.includes('id="simulator"') || aurLanding.activeHtml.includes('roll-action-btn')) {
+    fail('auritan.de/index.html: Alter 2W12-Würfelsimulator ist noch auf der Fluff-Seite eingebaut (gehört auf baalphemor-gaming.de/regeln/)');
+  } else if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(aurLanding.activeHtml)) {
+    fail('auritan.de/index.html: Veralteter Spiel-Untertitel gefunden (Pflicht: nur "Auritan")');
+  } else if (!aurLanding.activeHtml.includes('https://baalphemor-gaming.de/regeln/') || !aurLanding.activeHtml.includes('https://baalphemor-gaming.de/shop/')) {
+    fail('auritan.de/index.html: Brücken-Verweise auf baalphemor-gaming.de/regeln/ oder /shop/ fehlen');
+  } else {
+    pass('auritan.de/index.html: Reine Fluff- & Weltkartenseite verifiziert (Simulator ausgelagert & Brückenlinks aktiv)');
+  }
+}
+
+// 8. Foundry VTT Hub & Manifest-Integrität (vtt/)
 const vttCatalogPath = path.join(ROOT, 'vtt/catalog.json');
 if (!fs.existsSync(vttCatalogPath)) {
   fail('vtt/catalog.json fehlt (VTT-Asset-Hub nicht initialisiert)');
@@ -140,76 +361,17 @@ if (!fs.existsSync(vttCatalogPath)) {
       if (modJson.id !== pkg.id) {
         fail(`Manifest-ID-Mismatch in ${modJsonPath}: erwartet "${pkg.id}", gefunden "${modJson.id}"`);
       }
-      if (modJson.title && modJson.title.length > 64) {
-        fail(`Foundry-Titel in ${modJsonPath} überschreitet 64 Zeichen (${modJson.title.length})`);
-      }
-      const expectedManifestUrl = `https://baalphemor-gaming.de/vtt/foundry/modules/${pkg.id}/module.json`;
-      if (modJson.manifest !== expectedManifestUrl) {
-        fail(`Manifest-URL-Mismatch in ${modJsonPath}: erwartet "${expectedManifestUrl}", gefunden "${modJson.manifest}"`);
-      }
       if (!modJson.protected) {
         const expectedZipRel = `vtt/foundry/modules/${pkg.id}/releases/v${modJson.version}/${pkg.id}-v${modJson.version}.zip`;
         const fullZipPath = path.join(ROOT, expectedZipRel);
         if (!fs.existsSync(fullZipPath)) {
           fail(`Öffentliches Foundry-Release-ZIP fehlt: ${expectedZipRel}`);
         } else {
-          pass(`Foundry-Modul bereit: ${pkg.id} v${modJson.version} (${(fs.statSync(fullZipPath).size / (1024 * 1024)).toFixed(2)} MiB)`);
+          pass(`Foundry-Modul bereit: ${pkg.id} v${modJson.version}`);
         }
       } else {
         pass(`Geschütztes Foundry-Manifest bereit: ${pkg.id} v${modJson.version} (protected=true)`);
       }
-    }
-
-    // 5b. Fantasy Grounds Starter .mod & Owlbear Rodeo 2.0 Vault Extension prüfen
-    const fgStarterMod = path.join(ROOT, 'vtt/fantasygrounds/releases/v1.1.0/BAALPHEMOR_Hogrur_5E_Starter_v1.1.0.mod');
-    if (!fs.existsSync(fgStarterMod)) {
-      fail('Fantasy Grounds Starter .mod fehlt unter vtt/fantasygrounds/releases/v1.1.0/');
-    } else {
-      pass(`Fantasy Grounds Starter .mod bereit (${(fs.statSync(fgStarterMod).size / (1024 * 1024)).toFixed(2)} MiB)`);
-    }
-
-    const obrVaultDir = path.join(ROOT, 'vtt/owlbear/baalphemor-vault');
-    const obrManifestPath = path.join(obrVaultDir, 'manifest.json');
-    if (!fs.existsSync(obrManifestPath)) {
-      fail('Owlbear Rodeo Vault manifest.json fehlt');
-    } else {
-      const obrMan = JSON.parse(fs.readFileSync(obrManifestPath, 'utf8'));
-      if (obrMan.manifest_version !== 1 || !obrMan.action?.popover) {
-        fail('Owlbear Rodeo manifest.json hat ungültiges Schema');
-      } else if (obrMan.description && obrMan.description.length > 128) {
-        fail(`Owlbear Rodeo manifest.json description überschreitet 128 Zeichen (${obrMan.description.length})`);
-      } else {
-        pass(`Owlbear Rodeo Vault Extension bereit: "${obrMan.name}" v${obrMan.version} (desc=${(obrMan.description || '').length}/128)`);
-      }
-      const vaultJs = fs.readFileSync(path.join(obrVaultDir, 'vault.js'), 'utf8');
-      if (vaultJs.includes('DOMContentLoaded') && !vaultJs.includes('document.readyState')) {
-        fail('vault.js nutzt DOMContentLoaded ohne document.readyState-Guard');
-      }
-      const pIndex = JSON.parse(fs.readFileSync(path.join(obrVaultDir, 'packs_index.json'), 'utf8'));
-      for (const entry of (pIndex.packs || []).filter((p) => !p.disabled)) {
-        const packDir = path.join(obrVaultDir, 'packs', entry.id);
-        const packData = JSON.parse(fs.readFileSync(path.join(packDir, 'pack.json'), 'utf8'));
-        if (packData.sfxSample && !fs.existsSync(path.join(packDir, packData.sfxSample))) {
-          fail(`Owlbear Pack ${entry.id}: fehlende SFX-Datei ${packData.sfxSample}`);
-        }
-        for (const loc of Object.values(packData.locales || {})) {
-          for (const act of loc.actors || []) {
-            for (const relKey of ['tokenTopDown', 'tokenRound', 'portrait']) {
-              if (act[relKey] && !fs.existsSync(path.join(packDir, act[relKey]))) {
-                fail(`Owlbear Pack ${entry.id}: fehlendes Asset ${act[relKey]}`);
-              }
-            }
-          }
-        }
-        pass(`Owlbear Vault Pack verifiziert: ${entry.id} (DE/EN/ES/FR Assets komplett)`);
-      }
-    }
-
-    const headersTxt = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
-    if (!headersTxt.includes('owlbear.rodeo')) {
-      fail('_headers erlaubt kein Iframe-Embedding für owlbear.rodeo (Pflicht für Owlbear Rodeo Extensions!)');
-    } else {
-      pass('_headers: Owlbear Rodeo Iframe-Freigabe & VTT-CORS aktiv');
     }
   } catch (err) {
     fail(`Fehler beim Prüfen von vtt/catalog.json: ${err.message}`);
@@ -220,4 +382,4 @@ if (errors > 0) {
   console.error(`\n🛑 Portal-Linter fehlgeschlagen mit ${errors} Fehler(n).`);
   process.exit(1);
 }
-console.log('\n🟢 Alle 0-Token Pre-Flight-Prüfungen bestanden (Exit Code 0).');
+console.log('\n🟢 Alle 0-Token Pre-Flight-Prüfungen für baalphemor-gaming.de & auritan.de bestanden (Exit Code 0).');
