@@ -184,13 +184,18 @@ if (parsedPages.has('index.html')) {
 
 // Shop (/shop/) & Weiterleitung (/vtt-shop/)
 if (parsedPages.has('shop/index.html')) {
-  const { html: shopHtml } = parsedPages.get('shop/index.html');
-  if (!shopHtml.includes('data-directory-root="shop"') || !shopHtml.includes('data-pla-toggle')) {
-    fail('shop/index.html: Interaktive Shop-Filter (data-directory-root="shop") oder Grauer-PLA-Umschalter (data-pla-toggle) fehlt');
-  } else if (!shopHtml.includes('Stripe Managed Payments') && !shopHtml.includes('drivethrurpg.com')) {
-    fail('shop/index.html: Bezugswege (Stripe Managed Payments MoR / DriveThruRPG / Itch.io) fehlen');
+  const { html: shopHtml, activeHtml: shopActiveHtml } = parsedPages.get('shop/index.html');
+  const shopMain = (shopActiveHtml.match(/<main[\s\S]*?<\/main>/i) || [shopActiveHtml])[0];
+  if (!shopHtml.includes('data-directory-root="shop"')) {
+    fail('shop/index.html: Interaktive Shop-Filter (data-directory-root="shop") fehlen');
+  } else if (/Gebrochene[ns]?\s+Joch/i.test(shopMain)) {
+    fail('shop/index.html: Unveröffentlichtes Kickstarter-Projekt "Zum Gebrochenen Joch" darf noch nicht im Live-Shop gelistet sein!');
+  } else if (/drivethrurpg\.com/i.test(shopActiveHtml)) {
+    fail('shop/index.html: Entfernter Shop "DriveThruRPG" noch verlinkt');
+  } else if (!shopHtml.includes('Stripe Managed Payments') || !shopHtml.includes('baalphemor.itch.io')) {
+    fail('shop/index.html: Bezugswege (Stripe Managed Payments MoR / Itch.io) fehlen');
   } else {
-    pass('shop/index.html: 2D- & 3D-Shop mit Grauer-PLA-Beweis-Schalter & MoR-Vorbereitung verifiziert');
+    pass('shop/index.html: 2D- & 3D-Shop (ohne Vorab-Kickstarter-Releases & ohne DriveThruRPG) verifiziert');
   }
 }
 
