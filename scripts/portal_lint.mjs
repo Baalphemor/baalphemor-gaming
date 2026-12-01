@@ -110,6 +110,9 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   if (/\b(Balfomor|Balvemor|Balfemor|Balphamor|Balfmor)\b/i.test(visibleText)) {
     fail(`${domainLabel}/${relHtml}: fehlerhafte Markenschreibweise gefunden (Pflicht: BAALPHEMOR)`);
   }
+  if (/Michael\s+[„"“]Baal[”"“]\s+Stahlschmidt/.test(visibleText)) {
+    fail(`${domainLabel}/${relHtml}: Kurzform "Baal" gefunden (Pflicht: Michael „Baalphemor“ Stahlschmidt)`);
+  }
   if (/Tabletop-Schmiede/i.test(visibleText)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Name "Tabletop-Schmiede" gefunden (Pflicht: Miniaturen-Schmiede)`);
   }
