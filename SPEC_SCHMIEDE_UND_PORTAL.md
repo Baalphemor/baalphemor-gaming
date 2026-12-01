@@ -32,6 +32,14 @@
 
 ## Handoff
 
+- **Umgesetzt am 01.12.2026 (`?v=20261201_hub3`):**
+  1. **~30 % kompakteres 5-Panel-Hub-Layout (`index.html` & `style.css`, 3 + 2 Raster):**
+     - `2D- & 3D-Shop & Heldenschmiede` (`/shop/` + `/schmiede/`)
+     - `Hörspiele` (mit kompakter Direktliste: `DSA` -> RSA, `WoW` -> AGC, `Auritan`)
+     - `Gilden-Schatzkammer` (`/schatzkammer/` — Hausrabatte bis `-20 %` & LP-Vorteile gelten für Shop **und** Heldenschmiede)
+     - `YT Baalphemor-Gaming & Twitch` (`@Baalphemorgaming`, Gaming-Streams `Bald`, neues 16:9-Motiv `assets/hub/tile_streams_yt_twitch.jpg`)
+     - `PC-Spiel in Planung` (`/auritan/` + `/regeln/`)
+  2. **Markenführung `Heldenschmiede` & `baalphemor.de`-Brücke:** Umbenennung im Portal auf `Heldenschmiede` (`miniaturen-schmiede.de`), Verankerung der gemeinsamen Schatzkammer-Rabatte sowie Entfernung des Hauptmenü-Buttons `RSA-Chroniken` auf `baalphemor.de` zugunsten der Bündelung unter `baalphemor.de/baalphemor-gaming/` und `baalphemor-gaming.de`.
 - **Umgesetzt in Etappe 1 (27.11.2026 — `?v=20261127_hub2`):**
   1. **Visueller 4-Tore-Hub (`index.html`)** mit optimierten `16:9`-Kachelbildern (`assets/hub/`), `/shop/` (2D-VTT + 3D-LockGrid-STLs mit Grauer-PLA-Umschalter & Etagen-Wähler; `/vtt-shop/` leitet sauber weiter), `/schatzkammer/` (2-Säulen-LP-System inkl. **`+12 Bonus-LP` pro vollem Unterstützungsjahr**, Live-Rechner & 8 Ordensränge) und `/regeln/` (umgezogener `2W12`-Proben-Simulator + `5E SRD`-Überblick).
   2. **Hörbuch-Upgrade & 2-Zonen-Quarantäne (`/hoerbuecher/*`):** Stimmungs-/Themen-Pills, klickbare Suchbegriffe, Spieltisch-Brücke auf `/hoerbuecher/auritan/` und vollständige Shop-/Patreon-Quarantäne (`data-fan-quarantine="true"`) auf `/hoerbuecher/rsa/` & `/hoerbuecher/warcraft/`.

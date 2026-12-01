@@ -2148,14 +2148,14 @@ a:hover {
   }
 }
 
-/* 2. Haupt-Panel-Raster auf der Startseite (2x2) */
+/* 2. Haupt-Panel-Raster auf der Startseite (~30 % kompaktere 3+2 Karten) */
 .portal-panels-section {
-  padding: 36px 24px 48px;
+  padding: 24px 20px 34px;
   background: var(--bg-deep);
 }
 
 .portal-panels-container {
-  max-width: 1200px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -2164,32 +2164,47 @@ a:hover {
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .portal-panels-heading {
   font-family: var(--font-oswald);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
 }
 
 .portal-panels-subnote {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: var(--text-dim);
 }
 
 .portal-panels-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
 }
 
-@media (max-width: 860px) {
-  .portal-panels-grid {
-    grid-template-columns: 1fr;
+.portal-panels-grid > .portal-panel-card {
+  flex: 0 1 calc((100% - 32px) / 3);
+  max-width: calc((100% - 32px) / 3);
+  min-width: 280px;
+}
+
+@media (max-width: 980px) {
+  .portal-panels-grid > .portal-panel-card {
+    flex: 0 1 calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-panels-grid > .portal-panel-card {
+    flex: 1 1 100%;
+    max-width: 100%;
   }
 }
 
@@ -2198,14 +2213,18 @@ a:hover {
   background: linear-gradient(165deg, #1b1712 0%, #110e0b 100%);
   border: 1px solid var(--border-iron);
   border-top: 3px solid var(--gold-dim);
-  border-radius: 14px;
-  padding: 28px 26px 24px;
+  border-radius: 12px;
+  padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 12px;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.portal-panel-card.accent-stream {
+  border-top-color: #9333ea;
 }
 
 .portal-panel-card:hover {
@@ -2284,10 +2303,10 @@ a:hover {
 
 .panel-title {
   font-family: var(--font-cinzel);
-  font-size: clamp(1.3rem, 2vw, 1.58rem);
+  font-size: clamp(1.04rem, 1.35vw, 1.2rem);
   color: #fff;
-  line-height: 1.24;
-  margin-bottom: 10px;
+  line-height: 1.25;
+  margin-bottom: 6px;
 }
 
 .panel-title a {
@@ -2300,27 +2319,71 @@ a:hover {
 
 .panel-summary {
   color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.62;
+  font-size: 0.84rem;
+  line-height: 1.5;
 }
 
 .panel-summary strong {
   color: var(--text-primary);
 }
 
+/* Kompakte Liste & Chips in den Startseiten-Panels */
+.panel-mini-list {
+  list-style: none;
+  margin: 9px 0 0 0;
+  padding: 8px 0 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.panel-mini-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(9, 8, 7, 0.78);
+  border: 1px solid var(--border-iron);
+  color: var(--text-primary);
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.panel-mini-list li a:hover {
+  border-color: var(--gold);
+  background: rgba(216, 176, 101, 0.12);
+  color: var(--gold-bright);
+}
+
+.panel-mini-tag {
+  font-family: var(--font-oswald);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(216, 176, 101, 0.14);
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
 /* 3 Marken-Chips im Hörbuch-Panel (und für Unterkategorien) */
 .panel-subbrands {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  margin-top: 14px;
-  padding-top: 12px;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .panel-subbrands-label {
   font-family: var(--font-oswald);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold);
@@ -2329,16 +2392,16 @@ a:hover {
 .panel-brand-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .panel-brand-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 7px;
-  font-size: 0.81rem;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 0.76rem;
   font-weight: 600;
   background: rgba(9, 8, 7, 0.85);
   border: 1px solid var(--border-iron);
@@ -2353,7 +2416,7 @@ a:hover {
 }
 
 .panel-brand-chip .chip-sub {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 400;
   color: var(--text-dim);
 }
@@ -2362,22 +2425,22 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
-  padding-top: 14px;
+  padding-top: 10px;
   border-top: 1px solid var(--border-iron);
 }
 
 .panel-cta-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-family: var(--font-oswald);
-  font-size: 0.88rem;
-  letter-spacing: 0.07em;
+  font-size: 0.79rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 9px 16px;
-  border-radius: 8px;
+  padding: 6px 12px;
+  border-radius: 7px;
   background: linear-gradient(135deg, rgba(216, 176, 101, 0.2), rgba(216, 176, 101, 0.08));
   border: 1px solid var(--border-gold);
   color: var(--gold-bright);
@@ -2390,7 +2453,7 @@ a:hover {
 }
 
 .panel-secondary-link {
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
@@ -3146,11 +3209,11 @@ a:hover {
 
 .hud-pill {
   font-family: var(--font-oswald);
-  font-size: 0.72rem;
-  letter-spacing: 0.07em;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 3px 8px;
+  border-radius: 5px;
   background: rgba(12, 10, 8, 0.88);
   border: 1px solid var(--border-iron);
   color: var(--text-primary);
@@ -3167,12 +3230,17 @@ a:hover {
   color: #86efac;
 }
 
+.hud-pill.is-purple {
+  border-color: rgba(168, 85, 247, 0.55);
+  color: #e9d5ff;
+}
+
 .panel-body-padded {
-  padding: 18px 22px 20px;
+  padding: 13px 16px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   flex: 1;
 }
 

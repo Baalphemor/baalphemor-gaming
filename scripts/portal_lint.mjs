@@ -159,16 +159,20 @@ if (parsedPages.has('index.html')) {
     'assets/hub/tile_shop_2d_3d.jpg',
     'assets/hub/tile_schatzkammer_rangliste.jpg',
     'assets/hub/tile_hoerbuecher_welten.jpg',
+    'assets/hub/tile_streams_yt_twitch.jpg',
     'assets/hub/tile_spiele_und_schmiede.jpg'
   ]) {
     if (!idxHtml.includes(reqImg)) {
       fail(`index.html: Visuelles Haupt-Kachelbild "${reqImg}" fehlt`);
     }
   }
+  if (!idxHtml.includes('Heldenschmiede')) {
+    fail('index.html: Kanonischer Name "Heldenschmiede" fehlt im Haupt-Hub');
+  }
   if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(activeHtml)) {
     fail('index.html: Auritan-Spiel darf auf der Startseite keinen Untertitel tragen');
   } else {
-    pass('index.html: Visuelles 4-Tore-Dashboard inkl. 4 Kachelbildern & sauberer Markenführung verifiziert');
+    pass('index.html: Kompaktes 5-Panel-Dashboard inkl. 5 Kachelbildern, Heldenschmiede & sauberer Markenführung verifiziert');
   }
   const mainMatch = activeHtml.match(/<main[\s\S]*?<\/main>/i);
   const idxMainText = (mainMatch ? mainMatch[0] : activeHtml)

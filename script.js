@@ -387,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (yearBonusEl) yearBonusEl.textContent = `+${yearBonusLp} Bonus-LP (${fullYears}× +12 LP)`;
       if (totalLpEl) totalLpEl.textContent = `${totalLp} LP ${rank.stars}`.trim();
       if (rankNameEl) rankNameEl.textContent = rank.name;
-      if (permDiscEl) permDiscEl.textContent = `-${permDiscPct} % Dauer-Hausrabatt`;
+      if (permDiscEl) permDiscEl.textContent = `-${permDiscPct} % Dauer-Hausrabatt (Shop & Heldenschmiede)`;
 
       if (exPriceEl) {
         const raw = 24.90;
