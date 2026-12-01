@@ -552,20 +552,20 @@ PAGE_CONTENT = r"""<!-- wp:html -->
 <div class="baal-bg">
   <div class="baal-bg-hero">
     <div class="baal-bg-tags">
-      <span class="baal-bg-tag">2D- &amp; 3D-Shop &amp; Heldenschmiede</span>
+      <span class="baal-bg-tag">2D- &amp; 3D-Shop &amp; VTT-Schmiede</span>
       <span class="baal-bg-tag">Hörspiele &amp; RSA-Chroniken</span>
       <span class="baal-bg-tag">PC-Spiel Auritan (in Planung)</span>
       <span class="baal-bg-tag">D&amp;D-5E &amp; VTT-Assets</span>
     </div>
-    <h1>BAALPHEMOR GAMING – Tabletop-Shop, Heldenschmiede, Hörspiele &amp; Spiele</h1>
+    <h1>BAALPHEMOR GAMING – Tabletop-Shop, VTT-Schmiede, Hörspiele &amp; Spiele</h1>
     <p class="baal-bg-lead">
       Neben Konzert-, Festival- und Videoproduktion entsteht unter <strong>BAALPHEMOR GAMING</strong> (<strong>baalphemor-gaming.de</strong>) meine unabhängige Spiele-, Tabletop- und Hörspiel-Schmiede.
-      Hier findest du gebündelt unseren <strong>2D- &amp; 3D-Shop samt Heldenschmiede</strong>, alle drei kostenfreien <strong>Hörspiel-Welten inklusive der RSA-Chroniken</strong>, unsere <strong>Gilden-Schatzkammer</strong> sowie das <strong>PC-Spiel in Planung (Auritan)</strong>.
+      Hier findest du gebündelt unseren <strong>2D- &amp; 3D-Shop samt VTT-Schmiede</strong>, alle drei kostenfreien <strong>Hörspiel-Welten inklusive der RSA-Chroniken</strong>, unsere <strong>Gilden-Schatzkammer</strong> sowie das <strong>PC-Spiel in Planung (Auritan)</strong>.
     </p>
     <div class="baal-bg-btns">
       <a class="baal-bg-btn baal-bg-btn-red" href="https://baalphemor-gaming.de" target="_blank" rel="noopener noreferrer">Zum Spiele-Portal (baalphemor-gaming.de) ➔</a>
       <a class="baal-bg-btn baal-bg-btn-dark" href="https://baalphemor-gaming.de/hoerbuecher/rsa/" target="_blank" rel="noopener noreferrer">RSA-Chroniken &amp; Hörspiele ➔</a>
-      <a class="baal-bg-btn baal-bg-btn-dark" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">2D- &amp; 3D-Shop &amp; Heldenschmiede ➔</a>
+      <a class="baal-bg-btn baal-bg-btn-dark" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">2D- &amp; 3D-Shop &amp; VTT-Schmiede ➔</a>
     </div>
   </div>
 
@@ -610,13 +610,13 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     <article class="baal-bg-card">
       <div>
         <span class="baal-bg-card-kicker">Digitaler 3D-Umbau · Shop-Rabatte gültig</span>
-        <h3>Heldenschmiede (3D-Druck ⇄ Virtueller Spieltisch)</h3>
+        <h3>VTT-Schmiede (3D-Druck ⇄ Virtueller Spieltisch)</h3>
         <p>
-          In unserer <strong>Heldenschmiede</strong> (auf <strong>miniaturen-schmiede.de</strong>) schmieden wir 3D-Modelle digital in beide Richtungen um: von der Druckdatei (<code>.STL</code>/<code>.OBJ</code>) zum fertigen Paket für <strong>Tabletop Simulator</strong> und <strong>Foundry VTT</strong> – oder zurück zur wasserdichten Druckdatei. <strong>Deine Rabatte aus der Gilden-Schatzkammer gelten sowohl im 2D-/3D-Shop als auch in der Heldenschmiede.</strong>
+          In unserer <strong>VTT-Schmiede</strong> (auf <strong>miniaturen-schmiede.de</strong>) schmieden wir 3D-Modelle digital in beide Richtungen um: von der Druckdatei (<code>.STL</code>/<code>.OBJ</code>) zum fertigen Paket für <strong>Tabletop Simulator</strong> und <strong>Foundry VTT</strong> – oder zurück zur wasserdichten Druckdatei. <strong>Deine Rabatte aus der Gilden-Schatzkammer gelten sowohl im 2D-/3D-Shop als auch in der VTT-Schmiede.</strong>
         </p>
       </div>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/schmiede/" target="_blank" rel="noopener noreferrer">Heldenschmiede im Portal ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/schmiede/" target="_blank" rel="noopener noreferrer">VTT-Schmiede im Portal ➔</a>
         <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://miniaturen-schmiede.de" target="_blank" rel="noopener noreferrer">Direkt zu miniaturen-schmiede.de ➔</a>
       </div>
     </article>
