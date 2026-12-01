@@ -34,6 +34,15 @@ document.addEventListener('DOMContentLoaded', () => {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
       const targetId = trigger.getAttribute('data-modal');
+      const lbSrc = trigger.getAttribute('data-lightbox-src');
+      const lbTitle = trigger.getAttribute('data-lightbox-title');
+      if (lbSrc && targetId) {
+        const modalEl = document.getElementById(targetId);
+        const imgEl = modalEl ? modalEl.querySelector('[data-lightbox-target-img]') : null;
+        const titleEl = modalEl ? modalEl.querySelector('[data-lightbox-target-title]') : null;
+        if (imgEl) imgEl.setAttribute('src', lbSrc);
+        if (titleEl && lbTitle) titleEl.textContent = lbTitle;
+      }
       if (targetId) openModal(targetId);
     });
   });
