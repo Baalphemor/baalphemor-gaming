@@ -113,8 +113,8 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   if (/Michael\s+[„"“]Baal[”"“]\s+Stahlschmidt/.test(visibleText)) {
     fail(`${domainLabel}/${relHtml}: Kurzform "Baal" gefunden (Pflicht: Michael „Baalphemor“ Stahlschmidt)`);
   }
-  if (/Tabletop-Schmiede/i.test(visibleText)) {
-    fail(`${domainLabel}/${relHtml}: Veralteter Name "Tabletop-Schmiede" gefunden (Pflicht: Miniaturen-Schmiede)`);
+  if (/Tabletop-Schmiede|Heldenschmiede/i.test(visibleText)) {
+    fail(`${domainLabel}/${relHtml}: Veralteter Name ("Tabletop-Schmiede" / "Heldenschmiede") gefunden (Pflicht: VTT-Schmiede)`);
   }
   if (/Fan-KI/i.test(visibleText)) {
     fail(`${domainLabel}/${relHtml}: Verbotenes Label "Fan-KI" im sichtbaren Text gefunden`);
@@ -169,13 +169,13 @@ if (parsedPages.has('index.html')) {
       fail(`index.html: Visuelles Haupt-Kachelbild "${reqImg}" fehlt`);
     }
   }
-  if (!idxHtml.includes('Heldenschmiede')) {
-    fail('index.html: Kanonischer Name "Heldenschmiede" fehlt im Haupt-Hub');
+  if (!idxHtml.includes('VTT-Schmiede')) {
+    fail('index.html: Kanonischer Name "VTT-Schmiede" fehlt im Haupt-Hub');
   }
   if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(activeHtml)) {
     fail('index.html: Auritan-Spiel darf auf der Startseite keinen Untertitel tragen');
   } else {
-    pass('index.html: Kompaktes 5-Panel-Dashboard inkl. 5 Kachelbildern, Heldenschmiede & sauberer Markenführung verifiziert');
+    pass('index.html: Kompaktes 5-Panel-Dashboard inkl. 5 Kachelbildern, VTT-Schmiede & sauberer Markenführung verifiziert');
   }
   const mainMatch = activeHtml.match(/<main[\s\S]*?<\/main>/i);
   const idxMainText = (mainMatch ? mainMatch[0] : activeHtml)
