@@ -12,7 +12,7 @@
      1. **Tor 1 — 2D- & 3D-Tabletop-Shop (`/shop/`):** 90°-Battlemaps, animierte `.webm`-Props/Tiere, stützfreie `28mm` LockGrid-Gebäude-STLs (`<= 180×180 mm`, `0 % Supports`, Grauer-PLA-Beweis-Umschalter) & mehrsprachige 5E-Quellenhefte (`DE/EN/FR/ES`). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
      2. **Tor 2 — Gilden-Schatzkammer & Unterstützer-Rangliste (`/schatzkammer/`):** Patreon-Treuesystem (`1 € = 1 LP` + **`+12 Bonus-LP` je vollem Unterstützungsjahr**), 2-Säulen-Shop-Rabatt (*bis `20 %` dauerhafter Hausrabatt + bis `25 %` LP-Booster*), `0 €`-Einzelprop-Freischaltung & 8 Ordensränge (`⭐` je `100 LP`, DSGVO-Opt-In).
      3. **Tor 3 — Hörbücher & Hörspiele (`/hoerbuecher/`):** 3 klar getrennte Reihen (*Auritan*, *RSA – Rohals Schwarzes Auge*, *World of Warcraft – AGC*) mit Charakter-Kompass, Stimmungs-/Themen-Pills, klickbaren Suchbegriffen & strenger **2-Zonen-Markenrechts-Quarantäne**.
-     4. **Tor 4 — Spiele, 2W12-Regeln & VTT-Schmiede (`/auritan/`, `/regeln/`, `/schmiede/`):** Offizielle Vorstellung von **Auritan** (ohne Untertitel), umgezogener interaktiver **`2W12`-Proben-Simulator** unter `/regeln/`, vollständig ins Portal integrierte **VTT-Schmiede** unter `/schmiede/` (3D-Werkbank mit 3er-VTT-Split für Figuren & 4er-Split für Gegenstände/Gelände, Münzrechner `/schmiede/rechner.html` & Auftragsformular; alte Domain `miniaturen-schmiede.de` geschlossen und weitergeleitet) sowie kompakter Ausblick in die Ideenschmiede.
+     4. **Tor 4 — Spiele, 2W12-Regeln & VTT-Schmiede (`/auritan/`, `/regeln/`, `/vtt-schmiede/`):** Offizielle Vorstellung von **Auritan** (ohne Untertitel), umgezogener interaktiver **`2W12`-Proben-Simulator** unter `/regeln/`, vollständig ins Portal integrierte **VTT-Schmiede** unter `/vtt-schmiede/` (3D-Werkbank mit 3er-VTT-Split für Figuren & 4er-Split für Gegenstände/Gelände, Münzrechner `/vtt-schmiede/rechner.html` & Auftragsformular; alte Domain `miniaturen-schmiede.de` geschlossen und weitergeleitet) sowie kompakter Ausblick in die Ideenschmiede.
 2. **Klare Zwei-Domains-Rollenverteilung (`auritan.de` ➔ `baalphemor-gaming.de`):**
    - **`auritan.de` = 100 % Fluff, Lore & Interaktiver Weltatlas von Balurea:** Werbe- und warenkorbfrei (Avesmaps-Reliefkarten von *Balurea* & *Kappland*, Regionen, Völker & Schauplätze ohne geheimes Meisterwissen). Der frühere `#simulator` ist entfernt; dezente **`location_slug`-Brückenboxen** verweisen für `2W12`/`5E`-Regeln und 2D/3D-Tisch-Assets gezielt auf `baalphemor-gaming.de/regeln/` und `baalphemor-gaming.de/shop/`.
 3. **Shop-Zahlungsarchitektur (Vorbereitung Etappe 2/3):**
@@ -33,11 +33,11 @@
 ## Handoff
 
 - **Umgesetzt am 02.12.2026 (`?v=20261202_vtts3` — Konsolidierung `VTT-Schmiede` ins Hauptportal):**
-  1. **Vollständige Einbettung der `VTT-Schmiede` unter `baalphemor-gaming.de/schmiede/`:**
-     - Übernahme der kompletten interaktiven 3D-WebGL-Werkbank (`schmiede/index.html`, `schmiede/schmiede.js`, `schmiede/schmiede.css`, `schmiede/site-shell.js`) sowie des Münz- & Beispielrechners (`schmiede/rechner.html`, `schmiede/rechner.js`) inkl. Alias `/vtt-schmiede/`.
+  1. **Vollständige Einbettung der `VTT-Schmiede` unter `baalphemor-gaming.de/vtt-schmiede/`:**
+     - Übernahme der kompletten interaktiven 3D-WebGL-Werkbank (`vtt-schmiede/index.html`, `vtt-schmiede/schmiede.js`, `vtt-schmiede/schmiede.css`, `vtt-schmiede/site-shell.js`) sowie des Münz- & Beispielrechners (`vtt-schmiede/rechner.html`, `vtt-schmiede/rechner.js`) inkl. Alias-Weiterleitung `/schmiede/` & `/VTT-Schmiede`.
      - **3er-VTT-Split** auf Tab 01 (Figuren & Kreaturen rein für VTT ohne 3D-Druck) + automatischer **4er-Split** mit `.STL`-Export auf Tabs 02–04 (Gegenstände, Marker, Banner & Gelände), Studio-HDR-IBL-Ausleuchtung, Live-2D-Token-Vorschau, `?asset=`-Übergabe aus `/shop/` und JSON-Auftragsmanifest (`vtt_schmiede_manifest_v1`).
   2. **Schließung von `miniaturen-schmiede.de`:**
-     - Alle internen Links auf `baalphemor-gaming.de` und `baalphemor.de/baalphemor-gaming/` zeigen direkt auf `/schmiede/`. `H:\MiniaturenSchmiede` leitet verbleibende Aufrufe inkl. Query- und Hash-Parametern sofort auf `https://baalphemor-gaming.de/schmiede/` weiter; Domain-Kündigung steht auf der Kündigungsliste neben der DB BahnCard 25.
+     - Alle internen Links auf `baalphemor-gaming.de` und `baalphemor.de/baalphemor-gaming/` zeigen direkt auf `/vtt-schmiede/`. `H:\MiniaturenSchmiede` leitet verbleibende Aufrufe inkl. Query- und Hash-Parametern sofort auf `https://baalphemor-gaming.de/vtt-schmiede/` weiter; Domain-Kündigung steht auf der Kündigungsliste neben der DB BahnCard 25.
 
 - **Umgesetzt am 02.12.2026 (`?v=20261202_hub7`):**
   1. **RSA-Unterseite (`/hoerbuecher/rsa/`) — Alle 7 Gezeichneten, getrennter Rohal-Mentorblock, Episoden-Bilder & Seitenmenü-Disclaimer:**
@@ -47,7 +47,7 @@
      - Proportionale, textfreie `16:9`-Kupferstich-Szenenbilder auf allen **7 veröffentlichten Episoden-Karten** inkl. Folge #08 *Elfenblut — Das Klagelied von Thunata (1006 BF)* (*Folge #03 Ilsur bleibt bis zur Ausarbeitung & Veröffentlichung ausgeblendet, Asset `ep03_ilsur.jpg` liegt bereit*).
 - **Umgesetzt am 01.12.2026 (`?v=20261201_hub3`):**
   1. **~30 % kompakteres 5-Panel-Hub-Layout (`index.html` & `style.css`, 3 + 2 Raster):**
-     - `2D- & 3D-Shop & Heldenschmiede` (`/shop/` + `/schmiede/`)
+     - `2D- & 3D-Shop & Heldenschmiede` (`/shop/` + `/vtt-schmiede/`)
      - `Hörspiele` (mit kompakter Direktliste: `DSA` -> RSA, `WoW` -> AGC, `Auritan`)
      - `Gilden-Schatzkammer` (`/schatzkammer/` — Hausrabatte bis `-20 %` & LP-Vorteile gelten für Shop **und** Heldenschmiede)
      - `YT Baalphemor-Gaming & Twitch` (`@Baalphemorgaming`, Gaming-Streams `Bald`, neues 16:9-Motiv `assets/hub/tile_streams_yt_twitch.jpg`)

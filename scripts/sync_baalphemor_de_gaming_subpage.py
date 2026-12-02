@@ -612,12 +612,12 @@ PAGE_CONTENT = r"""<!-- wp:html -->
         <span class="baal-bg-card-kicker">Digitaler 3D-Umbau · Shop-Rabatte gültig</span>
         <h3>VTT-Schmiede (Virtueller Spieltisch &amp; 3D-Druck-Items)</h3>
         <p>
-          In unserer <strong>VTT-Schmiede</strong> direkt auf <strong>baalphemor-gaming.de/schmiede/</strong> bereiten wir Helden und Kreaturen gezielt für <strong>Tabletop Simulator</strong> und <strong>Foundry VTT</strong> auf (inkl. Wunschfarben, Waffen-/Posen-Umbau &amp; Living-Miniatures) und liefern individuelle Tisch-Items, Marker und Gelände zusätzlich druckfertig als <code>.STL</code>. <strong>Deine Rabatte aus der Gilden-Schatzkammer gelten sowohl im 2D-/3D-Shop als auch in der VTT-Schmiede.</strong>
+          In unserer <strong>VTT-Schmiede</strong> direkt auf <strong>baalphemor-gaming.de/vtt-schmiede/</strong> bereiten wir Helden und Kreaturen gezielt für <strong>Tabletop Simulator</strong> und <strong>Foundry VTT</strong> auf (inkl. Wunschfarben, Waffen-/Posen-Umbau &amp; Living-Miniatures) und liefern individuelle Tisch-Items, Marker und Gelände zusätzlich druckfertig als <code>.STL</code>. <strong>Deine Rabatte aus der Gilden-Schatzkammer gelten sowohl im 2D-/3D-Shop als auch in der VTT-Schmiede.</strong>
         </p>
       </div>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/schmiede/" target="_blank" rel="noopener noreferrer">3D-Werkbank öffnen ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/schmiede/rechner.html" target="_blank" rel="noopener noreferrer">Münzrechner ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/" target="_blank" rel="noopener noreferrer">3D-Werkbank öffnen ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/rechner.html" target="_blank" rel="noopener noreferrer">Münzrechner ➔</a>
       </div>
     </article>
   </div>
