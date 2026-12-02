@@ -32,6 +32,12 @@
 
 ## Handoff
 
+- **Umgesetzt am 02.12.2026 (`?v=20261202_hub7`):**
+  1. **RSA-Unterseite (`/hoerbuecher/rsa/`) — Alle 7 Gezeichneten, getrennter Rohal-Mentorblock, Episoden-Bilder & Seitenmenü-Disclaimer:**
+     - Kompakter Hero-Kopfbereich, damit **Die Sieben Gezeichneten** sofort oben im Sichtbereich präsent stehen, flankiert vom rechten Sticky-**Seitenmenü** (`.rsa-side-menu`) mit sichtbarem **Ulisses-DSA-Fan-Werk-Disclaimer** (`#fan-hinweis`).
+     - Proportionale `1:1`-Kupferstich-Porträts für **Falko**, **Lariel**, **Brogosch** und **Tarek** (jeweils mit `Gezeichnet` / `Vor dem Zeichen`-Umschalter) plus drei gesichtslose, spoilerfreie Kupferstich-Platzhalter für das **5., 6. und 7. Zeichen** (`char_g7_sign5_placeholder.jpg` bis `char_g7_sign7_placeholder.jpg`).
+     - **Rohal der Weise** klar getrennt aus dem Gezeichneten-Raster als eigener Querformat-Namensgeber- & Alveraniar-Block (`#rohal-der-weise`, `.rohal-mentor-card`).
+     - Proportionale, textfreie `16:9`-Kupferstich-Szenenbilder (`assets/rsa/ep01_*.jpg` bis `ep08_*.jpg`) auf allen **8 Episoden-Karten** inkl. Folge #08 *Elfenblut — Das Klagelied von Thunata (1006 BF)*.
 - **Umgesetzt am 01.12.2026 (`?v=20261201_hub3`):**
   1. **~30 % kompakteres 5-Panel-Hub-Layout (`index.html` & `style.css`, 3 + 2 Raster):**
      - `2D- & 3D-Shop & Heldenschmiede` (`/shop/` + `/schmiede/`)

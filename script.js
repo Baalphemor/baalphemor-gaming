@@ -313,6 +313,34 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================
+  // 5b. RSA CHARAKTER-PORTRÄTS: GEZEICHNET / VOR DEM ZEICHEN UMSCHALTER
+  // ========================================================
+  document.querySelectorAll('[data-portrait-wrap]').forEach(wrap => {
+    const imgEl = wrap.querySelector('[data-codex-portrait]');
+    const zoomTrigger = wrap.querySelector('.modal-trigger');
+    const phaseBtns = Array.from(wrap.querySelectorAll('[data-portrait-src]'));
+    if (!imgEl || phaseBtns.length === 0) return;
+
+    phaseBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const nextSrc = btn.getAttribute('data-portrait-src') || '';
+        const nextAlt = btn.getAttribute('data-portrait-alt') || '';
+        const nextTitle = btn.getAttribute('data-portrait-title') || nextAlt;
+        if (!nextSrc) return;
+        imgEl.setAttribute('src', nextSrc);
+        if (nextAlt) imgEl.setAttribute('alt', nextAlt);
+        if (zoomTrigger) {
+          zoomTrigger.setAttribute('data-lightbox-src', nextSrc);
+          if (nextTitle) zoomTrigger.setAttribute('data-lightbox-title', nextTitle);
+        }
+        phaseBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      });
+    });
+  });
+
+  // ========================================================
   // 6. SHOP: GRAUER-PLA-BEWEIS & ETAGEN-UMSCHALTER
   // ========================================================
   document.querySelectorAll('[data-pla-card]').forEach(card => {

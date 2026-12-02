@@ -3717,3 +3717,451 @@ a:hover {
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--text-muted);
 }
+
+/* ========================================================
+   7. RSA KUPFERSTICH-CHRONIK: KOMPAKT-HERO, SEITENMENÜ,
+      CHARAKTER-PORTRÄTS & EPISODEN-ILLUSTRATIONEN (?v=20261202_hub6)
+   ======================================================== */
+.rsa-wide-container {
+  max-width: 1460px;
+  margin: 0 auto;
+}
+
+.subpage-hero.is-rsa-compact {
+  padding: 18px 24px 16px;
+}
+
+.rsa-hero-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.rsa-hero-toprow .breadcrumb-nav {
+  margin-bottom: 0;
+}
+
+.rsa-hero-mainrow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.rsa-hero-copy {
+  flex: 1 1 540px;
+  max-width: 860px;
+}
+
+.subpage-hero.is-rsa-compact .subpage-title {
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  margin: 2px 0 6px;
+}
+
+.subpage-hero.is-rsa-compact .subpage-lead {
+  font-size: 0.93rem;
+  line-height: 1.52;
+  margin: 0;
+}
+
+.subpage-hero.is-rsa-compact .subpage-hero-actions {
+  margin-top: 0;
+  gap: 8px;
+}
+
+/* 2-Spalten-Arbeitsbühne: Links Gezeichnete & Episoden oben präsent, rechts sichtbares Seitenmenü + Ulisses-Disclaimer */
+.rsa-workspace-section {
+  padding: 18px 24px 48px;
+  border-bottom: 1px solid var(--border-iron);
+}
+
+.rsa-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  gap: 24px;
+  align-items: start;
+}
+
+.rsa-main-stage {
+  min-width: 0;
+}
+
+.rsa-main-stage .subpage-section-head {
+  margin-bottom: 14px;
+}
+
+.rsa-side-menu {
+  position: sticky;
+  top: 86px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rsa-sidemenu-card {
+  background: linear-gradient(165deg, #191512 0%, #110f0d 100%);
+  border: 1px solid var(--border-iron);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+
+.rsa-sidemenu-kicker {
+  display: block;
+  font-family: var(--font-oswald);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.rsa-sidemenu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rsa-sidemenu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(9, 8, 7, 0.65);
+  border: 1px solid var(--border-iron);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.16s ease;
+}
+
+.rsa-sidemenu-link:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(216, 176, 101, 0.1);
+}
+
+.rsa-sidemenu-count {
+  font-family: var(--font-oswald);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(216, 176, 101, 0.14);
+  color: var(--gold-bright);
+}
+
+.rsa-sidemenu-disclaimer {
+  background: linear-gradient(165deg, rgba(220, 38, 38, 0.11) 0%, rgba(18, 15, 16, 0.96) 42%, rgba(13, 12, 11, 0.98) 100%);
+  border: 1px solid rgba(220, 38, 38, 0.34);
+  border-left: 3px solid #dc2626;
+  border-radius: 12px;
+  padding: 15px 16px;
+  font-size: 0.8rem;
+  line-height: 1.54;
+  color: var(--text-muted);
+}
+
+.rsa-sidemenu-disclaimer .rsa-sidemenu-kicker {
+  color: #fca5a5;
+  margin-bottom: 8px;
+}
+
+.rsa-sidemenu-disclaimer p {
+  margin: 0 0 9px 0;
+}
+
+.rsa-sidemenu-disclaimer p:last-child {
+  margin-bottom: 0;
+}
+
+.rsa-sidemenu-disclaimer strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 1180px) {
+  .rsa-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+  .rsa-side-menu {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .rsa-side-menu {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Charakter-Karten mit 1:1 Kupferstich-Porträts & Phasen-Umschalter */
+.codex-card.has-portrait {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.codex-portrait-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #0c0a08;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-iron);
+}
+
+.codex-portrait-zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.codex-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.codex-card.has-portrait:hover .codex-portrait-img {
+  transform: scale(1.028);
+}
+
+.portrait-phase-switch {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(10, 9, 8, 0.86);
+  border: 1px solid rgba(216, 176, 101, 0.36);
+  backdrop-filter: blur(6px);
+}
+
+.portrait-phase-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-family: var(--font-oswald);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--text-muted);
+  transition: all 0.16s ease;
+}
+
+.portrait-phase-btn:hover {
+  color: #fff;
+}
+
+.portrait-phase-btn.is-active {
+  background: rgba(216, 176, 101, 0.24);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1px rgba(216, 176, 101, 0.5);
+}
+
+.codex-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  flex: 1;
+}
+
+/* Geheimnisvolle Platzhalter-Karten für den 5., 6. & 7. Gezeichneten */
+.codex-card.is-placeholder {
+  background: linear-gradient(165deg, #151311 0%, #0e0d0b 100%);
+  border: 1px dashed rgba(216, 176, 101, 0.28);
+}
+
+.codex-card.is-placeholder .codex-portrait-img {
+  filter: saturate(0.72) brightness(0.84) contrast(1.04);
+  cursor: default;
+}
+
+.codex-card.is-placeholder:hover .codex-portrait-img {
+  transform: scale(1.018);
+  filter: saturate(0.86) brightness(0.92);
+}
+
+.codex-placeholder-seal {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  font-family: var(--font-oswald);
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(10, 9, 8, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-muted);
+  backdrop-filter: blur(6px);
+}
+
+.codex-card.is-placeholder .codex-name {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.codex-placeholder-note {
+  width: 100%;
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-family: var(--font-oswald);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-iron);
+  color: var(--text-dim);
+}
+
+/* Eigener Querformat-Block für Rohal den Weisen (Namensgeber & Reichsbehüter — kein Gezeichneter) */
+.rohal-mentor-card {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  background: linear-gradient(155deg, rgba(16, 26, 38, 0.62) 0%, #141210 52%, #100e0c 100%);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 42px;
+}
+
+.rohal-mentor-card.is-selected {
+  border-color: #7dd3fc;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+}
+
+.rohal-mentor-portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 236px;
+  aspect-ratio: 1 / 1;
+  background: #0b0d11;
+  border-right: 1px solid rgba(56, 189, 248, 0.24);
+  overflow: hidden;
+}
+
+.rohal-mentor-body {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rohal-mentor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rohal-mentor-footer .codex-filter-btn {
+  width: auto;
+  padding: 7px 16px;
+}
+
+@media (max-width: 720px) {
+  .rohal-mentor-card {
+    grid-template-columns: 1fr;
+  }
+  .rohal-mentor-portrait {
+    max-width: 280px;
+    margin: 14px auto 0;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+}
+
+/* Episoden-Karten mit 16:9 Kupferstich-Szenenbildern */
+.episode-card.has-visual {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.episode-visual-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b0908;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-iron);
+}
+
+.episode-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.episode-card.has-visual:hover .episode-visual-img {
+  transform: scale(1.032);
+}
+
+.episode-visual-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  font-family: var(--font-oswald);
+  font-size: 0.69rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(10, 9, 8, 0.88);
+  border: 1px solid rgba(216, 176, 101, 0.38);
+  color: var(--gold-bright);
+  backdrop-filter: blur(6px);
+}
+
+.episode-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+}
+
+/* Lightbox-Vorschau für Kupferstich-Porträts & Szenen */
+.rsa-lightbox-card {
+  max-width: 720px;
+}
+
+.rsa-lightbox-img {
+  width: 100%;
+  height: auto;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--border-iron);
+  background: #090807;
+  display: block;
+}
