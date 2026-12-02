@@ -10,6 +10,7 @@
       var knownPrefixes = [
         '/vtt-schmiede',
         '/schmiede',
+        '/heldenschmiede',
         '/shop',
         '/vtt-shop',
         '/schatzkammer',
@@ -20,12 +21,18 @@
         '/datenschutz',
         '/impressum'
       ];
+      if (lower === '/heldenschmiede' || lower.indexOf('/heldenschmiede/') === 0) {
+        window.location.replace('/vtt-schmiede/' + (window.location.search || '') + (window.location.hash || ''));
+        return;
+      }
       if (p !== lower) {
         for (var i = 0; i < knownPrefixes.length; i++) {
           if (lower === knownPrefixes[i] || lower.indexOf(knownPrefixes[i] + '/') === 0) {
             var target = lower;
             if (target === '/schmiede' || target.indexOf('/schmiede/') === 0) {
               target = '/vtt-schmiede' + target.slice('/schmiede'.length);
+            } else if (target === '/heldenschmiede' || target.indexOf('/heldenschmiede/') === 0) {
+              target = '/vtt-schmiede' + target.slice('/heldenschmiede'.length);
             }
             if (target.indexOf('.') === -1 && target.charAt(target.length - 1) !== '/') {
               target += '/';
