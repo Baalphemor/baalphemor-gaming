@@ -25,6 +25,9 @@ function pass(msg) {
 // 1. JS Syntax Check (beide Domains)
 const jsTargets = [
   path.join(ROOT, 'script.js'),
+  path.join(ROOT, 'schmiede/schmiede.js'),
+  path.join(ROOT, 'schmiede/site-shell.js'),
+  path.join(ROOT, 'schmiede/rechner.js'),
   path.join(ROOT, 'vtt/owlbear/baalphemor-vault/vault.js'),
   path.join(ROOT, 'azeroth-atlas/atlas_data.js'),
   path.join(ROOT, 'azeroth-atlas/atlas.js'),
@@ -58,6 +61,8 @@ const ALL_HTML_PAGES = [
   'schatzkammer/index.html',
   'regeln/index.html',
   'schmiede/index.html',
+  'schmiede/rechner.html',
+  'vtt-schmiede/index.html',
   'auritan/index.html',
   'hoerbuecher/index.html',
   'hoerbuecher/auritan/index.html',
@@ -121,6 +126,9 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   }
   if (/loyalitaet/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Link auf "loyalitaet" gefunden`);
+  }
+  if (/miniaturen-schmiede\.de/i.test(html)) {
+    fail(`${domainLabel}/${relHtml}: Verweis auf die geschlossene Alt-Domain "miniaturen-schmiede.de" gefunden (Pflicht: /schmiede/)`);
   }
   if (/discord/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Discord-Verweis gefunden`);
@@ -251,10 +259,20 @@ if (parsedPages.has('auritan/index.html')) {
 
 if (parsedPages.has('schmiede/index.html')) {
   const { html: schHtml } = parsedPages.get('schmiede/index.html');
-  if (!schHtml.includes('https://miniaturen-schmiede.de')) {
-    fail('schmiede/index.html: Weiterleitung auf https://miniaturen-schmiede.de fehlt');
+  for (const reqToken of ['id="forge-3d-canvas"', 'is-tri-split', 'id="work-orders-builder"', 'id="customer-file-handoff-box"', 'rechner.html']) {
+    if (!schHtml.includes(reqToken)) {
+      fail(`schmiede/index.html: Integriertes VTT-Schmiede-Element "${reqToken}" fehlt`);
+    }
+  }
+  pass('schmiede/index.html: Vollständig integrierte 3D-VTT-Schmiede (3er-Split, Werkbank & Auftragsformular) verifiziert');
+}
+
+if (parsedPages.has('schmiede/rechner.html')) {
+  const { html: rechHtml } = parsedPages.get('schmiede/rechner.html');
+  if (!rechHtml.includes('id="rechner-rows-list"') || !rechHtml.includes('rechner.js')) {
+    fail('schmiede/rechner.html: Interaktiver Münz- & Beispielrechner unvollständig');
   } else {
-    pass('schmiede/index.html: Vorstellungs-Unterseite mit Weiterleitung zu miniaturen-schmiede.de verifiziert');
+    pass('schmiede/rechner.html: Integrierter Münz- & Beispielrechner verifiziert');
   }
 }
 

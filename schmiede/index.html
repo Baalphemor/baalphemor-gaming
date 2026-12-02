@@ -3,50 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VTT-Schmiede (Beta) — Wunsch-Umbauten, Items &amp; Konvertierung | BAALPHEMOR GAMING</title>
-  <meta name="description" content="Die VTT-Schmiede (miniaturen-schmiede.de) von BAALPHEMOR GAMING: Wunsch-Umbauten, Auftragsarbeiten, individuelle Tisch-Items und Konvertierung für VTT &amp; 3D-Druck. Schatzkammer-Rabatte aus dem Shop gelten auch hier.">
-  <meta name="keywords" content="BAALPHEMOR GAMING, BAALPHEMOR, VTT-Schmiede, Miniaturen-Schmiede, miniaturen-schmiede.de, STL zu Tabletop Simulator, Foundry VTT 3D GLB, VTT Items und Props, Living Miniature, 3D Druck Auto Baumstützen">
+  <title>VTT-Schmiede (Alpha) | BAALPHEMOR GAMING — Wunsch-Umbauten, Items &amp; Konvertierung für VTT &amp; 3D-Druck</title>
+  <meta name="description" content="VTT-Schmiede auf baalphemor-gaming.de/schmiede/ (BAALPHEMOR GAMING) — Öffentliche Alpha-Testversion: Wunsch-Umbauten, individuelle Tisch-Items und Konvertierung deiner 3D-Dateien für Tabletop Simulator, Foundry VTT und als druckfertige .STL-Vorlagen (kein physischer 3D-Druck).">
+  <meta name="keywords" content="VTT-Schmiede, VTT-Schmiede, STL zu Tabletop Simulator, Foundry VTT 3D Token, 3D Datei Umbau, VTT Items und Props, Resin Supports erstellen lassen, Living Miniature, Digitaler Malkasten, BAALPHEMOR GAMING">
 
-  <!-- Open Graph / Meta -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://baalphemor-gaming.de/schmiede/">
-  <meta property="og:title" content="VTT-Schmiede (Beta) — Wunsch-Umbauten, Items &amp; Konvertierung | BAALPHEMOR GAMING">
-  <meta property="og:description" content="Individuelle Auftragsarbeiten, Tisch-Items, Farb-/Waffen-Umbau und Konvertierung für Tabletop Simulator, Foundry VTT und wasserdichte 3D-Druck-STLs.">
-  <meta property="og:image" content="https://baalphemor-gaming.de/assets/schmiede/heldenschmiede_hero_key_visual.jpg">
   <link rel="canonical" href="https://baalphemor-gaming.de/schmiede/">
 
-  <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
+  <!-- Open Graph / Social Preview (Großes Breitbild-Banner) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VTT-Schmiede · BAALPHEMOR GAMING">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://baalphemor-gaming.de/schmiede/">
+  <meta property="og:title" content="VTT-Schmiede (Alpha) — Wunsch-Umbauten, Items &amp; Konvertierung von BAALPHEMOR GAMING">
+  <meta property="og:description" content="Individuelle Wunsch-Umbauten, Tisch-Items und Konvertierung deiner STL-, OBJ- &amp; GLB-Dateien für Tabletop Simulator, Foundry VTT und deinen eigenen 3D-Drucker — kein physischer Druckversand.">
+  <meta property="og:image" content="https://baalphemor-gaming.de/assets/schmiede/heldenschmiede_hero_key_visual.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VTT-Schmiede (Alpha) — Wunsch-Umbauten, Items &amp; Konvertierung von BAALPHEMOR GAMING">
+  <meta name="twitter:description" content="Rein digitaler Umbau deiner STL-, OBJ- &amp; GLB-Dateien für Tabletop Simulator, Foundry VTT und deinen eigenen 3D-Drucker — kein physischer Druckversand.">
+  <meta name="twitter:image" content="https://baalphemor-gaming.de/assets/schmiede/heldenschmiede_hero_key_visual.jpg">
+
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261202_hub7">
+  <link rel="stylesheet" href="schmiede.css?v=20261202_vtts3">
+
+  <!-- 100 % Lokale Three.js ES-Module (DSGVO-konform ohne Drittanbieter-CDNs) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../assets/vendor/three/three.module.min.js",
+        "three/addons/": "../assets/vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
-<body>
+<body class="has-side-nav">
 
   <!-- ========================================================
-       EINHEITLICHER STICKY HEADER
+       STICKY HEADER
        ======================================================== -->
   <header class="site-header">
     <div class="nav-container">
-      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Startseite">
-        <img src="../assets/balphemor_shield.png" alt="BAALPHEMOR Schild" class="brand-shield-nav">
+      <a href="#start" class="brand-logo" title="VTT-Schmiede · BAALPHEMOR GAMING Startseite">
+        <img src="../assets/brand/emblem_512.webp" alt="Wappen der VTT-Schmiede" class="brand-crest-nav">
         <div class="brand-text-wrap">
-          <span class="brand-title-main">BAALPHEMOR</span>
-          <span class="brand-title-sub">GAMING · OFFIZIELLES PORTAL</span>
+          <span class="brand-title-main">VTT-SCHMIEDE <span class="badge-alpha">ALPHA</span></span>
+          <span class="brand-title-sub">Wunsch-Umbauten, Items &amp; Konvertierung für VTT &amp; 3D-Druck &middot; BAALPHEMOR GAMING</span>
         </div>
       </a>
 
-      <nav class="nav-links" id="desktop-nav" aria-label="Hauptnavigation">
+      <nav class="nav-links" id="desktop-nav">
+        <a href="../" class="nav-gaming-pill" title="Zum Hauptportal BAALPHEMOR GAMING">&larr; Portal</a>
         <a href="../shop/">2D &amp; 3D Shop</a>
-        <a href="../schmiede/" class="nav-forge-pill" aria-current="page">VTT-Schmiede <span class="badge-beta-live">BETA</span></a>
-        <a href="../hoerbuecher/">Hörspiele</a>
-        <a href="../schatzkammer/">Schatzkammer</a>
-        <a href="../auritan/">PC-Spiel</a>
-        <a href="../regeln/">2W12 &amp; Regeln</a>
-        <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="nav-balphemor-pill" title="Zur Dachmarke www.baalphemor.de">
-          <span>BAALPHEMOR.DE</span>
-        </a>
+        <a href="#erschaffung">3D-Werkbank</a>
+        <a href="#komplettbeispiel">Referenzen</a>
+        <a href="#preisrechner">Kostentabelle</a>
+        <a href="rechner.html">Münzrechner</a>
+        <a href="#special-inquiry-box">Großaufträge</a>
+        <span class="oven-status-badge" title="Persönliche 360°-Qualitätsprüfung jeder Datei">
+          <span class="oven-dot"></span>
+          <span>Kapazität frei &middot; bis 72 Std.</span>
+        </span>
+        <button type="button" class="nav-btn-login modal-trigger" data-modal="modal-account-panel" id="header-login-btn" title="Kundenkonto, Auftragsstatus &amp; Download-Tresor öffnen">
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="header-login-label">Kunden-Login</span>
+        </button>
+        <a href="#alpha-test" class="nav-btn-highlight">Auftrag anlegen</a>
       </nav>
 
-      <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Menü öffnen">
+      <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -54,510 +81,1826 @@
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer">
-    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
-      <a href="../" class="mobile-link">← Startseite (BAALPHEMOR GAMING)</a>
-      <a href="../shop/" class="mobile-link">2D &amp; 3D Shop ➔</a>
-      <a href="../schmiede/" class="mobile-link balphemor-special" aria-current="page">VTT-Schmiede (3D-Umbau) [BETA] ➔</a>
-      <a href="../hoerbuecher/" class="mobile-link">Hörspiele (DSA · WoW · Auritan) ➔</a>
-      <a href="../hoerbuecher/rsa/" class="mobile-link">↳ DSA: RSA – Rohals Schwarzes Auge</a>
-      <a href="../hoerbuecher/warcraft/" class="mobile-link">↳ WoW: World of Warcraft (AGC)</a>
-      <a href="../hoerbuecher/auritan/" class="mobile-link">↳ Auritan: Chroniken aus Balurea</a>
-      <a href="../schatzkammer/" class="mobile-link">Gilden-Schatzkammer &amp; Rabatte ➔</a>
-      <a href="../auritan/" class="mobile-link">PC-Spiel in Planung (Auritan) ➔</a>
-      <a href="../regeln/" class="mobile-link">2W12 &amp; Regeln ➔</a>
-      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">BAALPHEMOR.DE ➔</a>
+    <nav class="mobile-nav-links">
+      <a href="../" class="mobile-link" style="color:var(--theme-accent-bright); font-weight:700;">&larr; BAALPHEMOR GAMING Hauptportal</a>
+      <a href="../shop/" class="mobile-link">2D &amp; 3D Tabletop-Shop &rarr;</a>
+      <a href="../schatzkammer/" class="mobile-link">Gilden-Schatzkammer &amp; Ränge &rarr;</a>
+      <a href="#start" class="mobile-link">01 &middot; Übersicht &amp; Ablauf</a>
+      <a href="#erschaffung" class="mobile-link">02 &middot; 3D-Werkbank</a>
+      <a href="#komplettbeispiel" class="mobile-link">03 &middot; Referenzen &amp; Muster</a>
+      <a href="#preisrechner" class="mobile-link">04 &middot; Kostentabelle</a>
+      <a href="rechner.html" class="mobile-link">05 &middot; Münzrechner (Beispielrechner)</a>
+      <a href="#alpha-test" class="mobile-link">06 &middot; Auftrag anlegen</a>
+      <a href="#special-inquiry-box" class="mobile-link">07 &middot; Großaufträge</a>
+      <a href="#modal-account-panel" class="btn-secondary mobile-link modal-trigger" data-modal="modal-account-panel" id="mobile-login-link" style="justify-content:center;">Kunden-Login &amp; Konto (Alpha)</a>
     </nav>
   </div>
 
+  <!-- ========================================================
+       LINKES SEITENMENÜ (ULTRAWIDE-DIREKTZUGRIFF 01..07)
+       ======================================================== -->
+  <aside class="forge-side-nav" id="forge-side-nav" aria-label="Schnellnavigation">
+    <div>
+      <div class="side-nav-group-title">Schnellzugriff</div>
+      <ul class="side-nav-list">
+        <li><a href="#start" class="side-nav-link is-active" data-spy-target="start"><span class="side-nav-num">01</span><span class="side-nav-label">Übersicht</span></a></li>
+        <li><a href="#erschaffung" class="side-nav-link" data-spy-target="erschaffung"><span class="side-nav-num">02</span><span class="side-nav-label">3D-Werkbank</span></a></li>
+        <li><a href="#komplettbeispiel" class="side-nav-link" data-spy-target="komplettbeispiel"><span class="side-nav-num">03</span><span class="side-nav-label">Referenzen</span></a></li>
+        <li><a href="#preisrechner" class="side-nav-link" data-spy-target="preisrechner"><span class="side-nav-num">04</span><span class="side-nav-label">Kostentabelle</span></a></li>
+        <li><a href="rechner.html" class="side-nav-link" id="sidenav-link-rechner"><span class="side-nav-num">05</span><span class="side-nav-label">Münzrechner</span></a></li>
+        <li><a href="#alpha-test" class="side-nav-link" data-spy-target="alpha-test"><span class="side-nav-num">06</span><span class="side-nav-label">Auftrag anlegen</span></a></li>
+        <li><a href="#special-inquiry-box" class="side-nav-link" data-spy-target="special-inquiry-box"><span class="side-nav-num">07</span><span class="side-nav-label">Großaufträge</span></a></li>
+      </ul>
+    </div>
+    <div class="side-nav-foot">
+      <button type="button" class="btn-tool-action modal-trigger" data-modal="modal-account-panel" style="width:100%; justify-content:center;">
+        Kunden-Login
+      </button>
+      <div class="side-nav-foot-note">100 % digital &middot; Kein physischer 3D-Druck</div>
+    </div>
+  </aside>
+
   <main>
     <!-- ========================================================
-         1. VISUELLER 2-SPALTEN-HERO IM BAALPHEMOR-GAMING-LOOK
+         1. HERO: KLARE POSITIONIERUNG & REIN DIGITALE BEARBEITUNG
          ======================================================== -->
-    <section class="subpage-hero">
-      <div class="subpage-container">
-        <nav class="breadcrumb-nav" aria-label="Brotkrumen-Navigation">
-          <a href="../">← Startseite</a>
-          <span class="breadcrumb-sep">/</span>
-          <span>VTT-Schmiede (Beta)</span>
-        </nav>
+    <section class="forge-hero" id="start">
+      <div class="forge-hero-grid">
+        <div>
+          <div class="section-kicker-row">
+            <span class="section-kicker">BAALPHEMOR GAMING &middot; VTT-Schmiede für Wunsch-Umbauten, Items &amp; 3D-Druck</span>
+            <span class="badge-alpha">Öffentliche Alpha-Testversion</span>
+          </div>
 
-        <div class="subpage-grid-2" style="align-items: center;">
+          <h1>
+            Wunsch-Umbauten &amp; Items.<br>
+            <span class="text-gold">Auftragsarbeit für VTT &amp; 3D-Druck.</span>
+          </h1>
+
+          <p class="forge-hero-lead">
+            Ob eigene Figuren-Datei (<code>.STL</code>/<code>.OBJ</code>/<code>.GLB</code>), ein Paket aus unserem <a href="../shop/"><strong>2D- &amp; 3D-Shop</strong></a> oder individuelle Gegenstände &amp; Gelände: Wir machen deine Helden und Monster spielfertig für <strong>Foundry VTT</strong> und <strong>Tabletop Simulator</strong> — und liefern Tisch-Items, Marker sowie Gelände zusätzlich druckfertig als <code>.STL</code>.
+          </p>
+
+          <div class="digital-only-callout" role="note">
+            <strong>Rein digitale Dateibearbeitung (kein physischer 3D-Druck):</strong> Figuren &amp; Kreaturen bereiten wir gezielt für virtuelle Spieltische (VTT) auf; druckfertige <code>.STL</code>-Vorlagen erstellen wir ausschließlich für Gegenstände, Marker, Banner und Gelände (kein Warenversand).
+          </div>
+
+          <div class="treasury-discount-strip" role="note">
+            <span><strong>Gilden-Schatzkammer &amp; Patreon-Rabatte (bis -20 % Hausrabatt)</strong> gelten im Shop und hier in der VTT-Schmiede.</span>
+            <a href="../schatzkammer/">Zur Schatzkammer &rarr;</a>
+          </div>
+
+          <div class="hero-specs-grid" aria-label="Kernleistungen in der Alpha">
+            <div class="hero-spec-item">
+              <strong>Figuren &rarr; Alle VTTs</strong>
+              <span>Polygon-Reduktion, &lt;255-Tri Collider, 3D-<code>.GLB</code>, Living-Mini &amp; 2D-Tokens.</span>
+            </div>
+            <div class="hero-spec-item">
+              <strong>Wunsch-Umbau &amp; Farben</strong>
+              <span>Waffentausch, Wappen, Knochen-Sundrop, Wunschfarben &amp; Spielbases nach Vorgabe.</span>
+            </div>
+            <div class="hero-spec-item">
+              <strong>Items &amp; Gelände (.STL + VTT)</strong>
+              <span>Marker, Flaggen, Möbel &amp; Gelände für VTT sowie druckfertig für deinen 3D-Drucker.</span>
+            </div>
+          </div>
+
+          <div class="forge-home-actions">
+            <a href="#alpha-test" class="btn-primary btn-create-lead">
+              <span>Wunsch-Auftrag zusammenstellen</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="#erschaffung" class="btn-secondary">
+              <span>360°-Dateiprüfer starten</span>
+            </a>
+            <a href="#komplettbeispiel" class="btn-secondary">
+              <span>Referenzen &amp; Gratis-ZIP</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Rechte visuelle VTT-Schmiede- & Alpha-Statuskarte -->
+        <aside class="hero-brand-card" aria-label="VTT-Schmiede Vorschau und Alpha-Umfang">
+          <a href="#modal-showcase-4stufen" class="hero-visual-frame modal-trigger" data-modal="modal-showcase-4stufen" data-showcase-src="../assets/schmiede/heldenschmiede_hero_key_visual.jpg?v=20261202_vtts3" data-showcase-title="VTT-Schmiede von BAALPHEMOR GAMING — Wunsch-Umbauten, Items &amp; Konvertierung" title="Werkbank-Ansicht vergrößern">
+            <img src="../assets/schmiede/heldenschmiede_hero_key_visual.jpg?v=20261202_vtts3" alt="VTT-Schmiede 3D-Werkbank: Rohdateien und Assets nach Wunsch für VTT und 3D-Druck umbauen" class="hero-visual-banner">
+            <div class="hero-visual-caption">
+              <span><strong>360°-Drehteller-Prüfung</strong> jedes Auftrags vor Freigabe</span>
+              <span>Vollbild &rarr;</span>
+            </div>
+          </a>
+
+          <div class="hero-brand-top">
+            <img src="../assets/brand/emblem_512.webp" alt="Wappen der VTT-Schmiede" class="hero-crest-compact">
+            <div>
+              <div class="hero-brand-kicker">Gezielte Auftragsarbeit statt Massen-Bot</div>
+              <div class="hero-brand-title">Persönlich in 360° geprüft</div>
+            </div>
+          </div>
+
+          <ul class="hero-Alpha-scope" aria-label="Aktiver Leistungsumfang">
+            <li>
+              <span>Wunsch-Umbauten &amp; Datei-Konvertierung</span>
+              <span class="badge-alpha">Alpha</span>
+            </li>
+            <li>
+              <span>Shop-Assets anpassen &amp; Wunsch-Items</span>
+              <span class="badge-alpha">Alpha</span>
+            </li>
+            <li>
+              <span>Marker-, Flaggen- &amp; Möbel-Werkzeuge</span>
+              <span class="badge-alpha">Alpha</span>
+            </li>
+            <li>
+              <span>Münzrechner, Tresor &amp; 5-Dateien-Testplatz</span>
+              <span class="badge-alpha">Alpha</span>
+            </li>
+          </ul>
+
+          <button type="button" class="btn-tool-action modal-trigger" data-modal="modal-founder-story" id="btn-open-video-preview">
+            Hintergrund: Warum es die VTT-Schmiede gibt
+          </button>
+        </aside>
+      </div>
+
+      <!-- Kompakter 3-Schritte-Ablaufstreifen für sofortige Orientierung -->
+      <div class="forge-process-strip" aria-label="Ablauf eines Auftrags in drei Schritten">
+        <div class="forge-process-step">
+          <span class="process-step-num">01</span>
           <div>
-            <div class="section-kicker-row">
-              <span class="panel-status-badge is-beta">BETA · WUNSCH-UMBAUTEN &amp; ITEMS</span>
-              <span class="section-kicker">VERZAHNT MIT DEM 2D- &amp; 3D-SHOP</span>
-            </div>
-
-            <h1 class="subpage-title">VTT-Schmiede <span class="badge-beta-section">BETA</span></h1>
-
-            <p class="subpage-lead">
-              Unsere digitale Auftrags- und Umbau-Werkstatt auf <a href="https://miniaturen-schmiede.de" target="_blank" rel="noopener"><strong>miniaturen-schmiede.de</strong></a> setzt deine konkreten Wünsche für <strong>VTT &amp; 3D-Druck</strong> um: eigene Dateien konvertieren, <a href="../shop/"><strong>Shop-Assets</strong></a> in Wunschfarben oder mit anderen Waffen anpassen und individuelle Tisch-Items fertigen lassen.
-            </p>
-
-            <div class="disclaimer-banner is-own-ip" role="note" style="margin-bottom: 14px;">
-              <strong>Direkt mit Shop &amp; Schatzkammer verbunden:</strong> Dein dauerhafter Hausrabatt (bis <strong>-20 %</strong>) aus der <a href="../schatzkammer/"><strong>Gilden-Schatzkammer</strong></a> gilt im <a href="../shop/">2D- &amp; 3D-Shop</a> ebenso wie für Aufträge in der VTT-Schmiede. <em>Rein digitale Dateibearbeitung — kein physischer 3D-Druck oder Warenversand.</em>
-            </div>
-
-            <div class="subpage-hero-actions">
-              <a href="https://miniaturen-schmiede.de/#alpha-test" target="_blank" rel="noopener" class="btn-primary btn-sm">
-                <span>Wunsch-Auftrag anfragen ➔</span>
-              </a>
-              <a href="../shop/" class="btn-secondary btn-sm">
-                <span>Fertige 2D-/3D-Assets im Shop ➔</span>
-              </a>
-              <a href="https://miniaturen-schmiede.de/rechner.html" target="_blank" rel="noopener" class="btn-secondary btn-sm">
-                <span>Münzrechner ↗</span>
-              </a>
-              <a href="../assets/schmiede/BAALPHEMOR_Muster_Ritter_All_VTT.zip" download class="btn-outline-gold btn-sm">
-                <span>Gratis-Muster (.ZIP)</span>
-              </a>
-            </div>
+            <strong>Lokal im 3er-VTT-Split testen</strong>
+            <span>Eigene Figuren ohne Server-Upload für <strong>Tabletop Simulator</strong> &amp; <strong>Foundry VTT</strong> prüfen — oder Gegenstände &amp; Gelände gestalten.</span>
           </div>
-
-          <div class="portal-panel-card has-visual accent-forge">
-            <div class="panel-visual-wrap">
-              <img src="../assets/schmiede/heldenschmiede_hero_key_visual.jpg" alt="VTT-Schmiede: Wunsch-Umbauten, Tisch-Items und Konvertierung für VTT und 3D-Druck" class="panel-visual-img">
-              <div class="hud-overlay-top">
-                <span class="hud-pill is-gold">Wunsch-Umbau &amp; Items</span>
-                <span class="hud-pill is-emerald">Bis -20 % Hausrabatt</span>
-              </div>
-              <div class="hud-overlay-bottom">
-                <span class="hud-pill">VTT &amp; 3D-Druck · Persönlich in 360° geprüft</span>
-              </div>
-            </div>
+        </div>
+        <div class="forge-process-step">
+          <span class="process-step-num">02</span>
+          <div>
+            <strong>Unverbindlich einreichen (inkl. Alpha-Plätze)</strong>
+            <span>Arbeitsaufträge mit klarem <em>Was &middot; Leistung &middot; Wofür</em> senden — Vorprüfung &amp; Festpreis vorab (oder bis zu 5 Dateien gratis gegen Feedback).</span>
+          </div>
+        </div>
+        <div class="forge-process-step">
+          <span class="process-step-num">03</span>
+          <div>
+            <strong>360°-Endkontrolle &amp; Download-Tresor</strong>
+            <span>Jedes Modell wird in bis zu 72 Std. persönlich per 360°-Kontrollvideo geprüft und 30 Tage im EU-Download-Tresor bereitgestellt.</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================
-         2. BILDSTARKE 6ER-GALERIE IM KOMPAKTEN GAMING-KACHEL-LOOK
+         2. INTERAKTIVE 360°-WERKBANK (DIREKT NACH DEM HERO)
          ======================================================== -->
-    <section class="portal-panels-section" id="beispiele" aria-label="Visuelle Beispiele der VTT-Schmiede">
-      <div class="portal-panels-container">
-        <div class="portal-panels-header">
-          <span class="portal-panels-heading">Echte Umbau- &amp; 4-Stufen-Referenzen</span>
-          <span class="portal-panels-subnote">Jede Kachel anklicken für die hochauflösende Detailansicht</span>
+    <section class="creator-section" id="erschaffung">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-kicker-row">
+            <span class="section-kicker">100 % lokal im Browser &middot; Figuren rein für VTT &middot; Gegenstände &amp; Gelände für VTT &amp; 3D-Druck</span>
+            <span class="badge-alpha">Alpha-Werkbank</span>
+          </div>
+          <h2>360°-Dateiprüfer &amp; Tisch-Werkzeuge</h2>
+          <p class="section-lead">
+            Prüfe eigene Figuren-Dateien (<code>.STL</code>, <code>.OBJ</code>, <code>.GLB</code>) lokal im <strong>3er-VTT-Split</strong> für <strong>Tabletop Simulator</strong> und <strong>Foundry VTT</strong> — oder gestalte in den Modulen <code>02&ndash;04</code> Marker, Banner sowie Möbel &amp; Gelände für VTT <strong>und</strong> deinen 3D-Drucker.
+          </p>
         </div>
 
-        <div class="portal-panels-grid">
+        <!-- 4 aktive Modul-Reiter -->
+        <div class="creator-tabs-bar" role="tablist" aria-label="Module der 3D-Werkbank">
+          <button type="button" class="creator-tab-btn is-active" role="tab" aria-selected="true" data-tab="kundendatei">
+            <span class="creator-tab-title">
+              <span class="tab-index">01</span>
+              <span>Datei prüfen</span>
+            </span>
+            <span class="badge-alpha">Alpha</span>
+          </button>
 
-          <!-- KACHEL 1: KOMPLETT-UMBAU (WAFFE, SCHILD & RÜSTUNG) -->
-          <article class="portal-panel-card has-visual accent-forge">
-            <a href="#modal-showcase-4stufen" class="panel-visual-wrap modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/umbau_komplett_vorher_nachher.webp" data-lightbox-title="Komplett-Umbau: Bartaxt statt Schwert, Karmesin-Schild &amp; Steppwams">
-              <img src="../assets/schmiede/garde_umbau_vorher_nachher.webp" alt="Vorher-Nachher Komplett-Umbau am Garde-Hauptmann" class="panel-visual-img" loading="lazy">
-              <div class="hud-overlay-top">
-                <span class="hud-pill is-gold">Vorher ⇄ Nachher</span>
-                <span class="hud-pill">Umbau &amp; Pose</span>
+          <button type="button" class="creator-tab-btn" role="tab" aria-selected="false" data-tab="marker">
+            <span class="creator-tab-title">
+              <span class="tab-index">02</span>
+              <span>Marker &amp; Tokens</span>
+            </span>
+            <span class="badge-alpha">Alpha</span>
+          </button>
+
+          <button type="button" class="creator-tab-btn" role="tab" aria-selected="false" data-tab="flagge">
+            <span class="creator-tab-title">
+              <span class="tab-index">03</span>
+              <span>Banner &amp; Flaggen</span>
+            </span>
+            <span class="badge-alpha">Alpha</span>
+          </button>
+
+          <button type="button" class="creator-tab-btn" role="tab" aria-selected="false" data-tab="moebel">
+            <span class="creator-tab-title">
+              <span class="tab-index">04</span>
+              <span>Möbel &amp; Gelände</span>
+            </span>
+            <span class="badge-alpha">Alpha</span>
+          </button>
+        </div>
+
+        <!-- 3D-Werkbank -->
+        <div class="creator-workbench">
+          <!-- Linke Seite: 360° 3D-Viewport (ohne verdeckende Overlay-Buttons) -->
+          <div class="creator-viewport-wrap">
+            <div class="viewport-hud-top" id="viewport-hud-top">
+              <div class="hud-pill">
+                Modus: <strong id="hud-active-mode">Eigene Datei prüfen (Alpha)</strong>
               </div>
-              <div class="hud-overlay-bottom">
-                <span class="hud-pill is-emerald">Waffe · Schild · Steppwams</span>
-              </div>
-            </a>
-            <div class="panel-body-padded">
-              <div>
-                <h2 class="panel-title">Waffen- &amp; Rüstungs-Umbau</h2>
-                <p class="panel-summary">
-                  Schwert gegen geschmiedete Bartaxt tauschen, Schildwappen umfärben und auf einheitlichen Naturstein-Sockel setzen.
-                </p>
-              </div>
-              <div class="panel-footer">
-                <a href="#modal-showcase-4stufen" class="panel-cta-link modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/umbau_komplett_vorher_nachher.webp" data-lightbox-title="Komplett-Umbau: Bartaxt statt Schwert, Karmesin-Schild &amp; Steppwams">
-                  <span>Vorher / Nachher groß ➔</span>
-                </a>
+              <div class="hud-pill">
+                Geometrie: <strong id="hud-tri-count">&mdash;</strong> Tris &middot; <span style="color:var(--emerald);">100 % lokal im Browser</span>
               </div>
             </div>
-          </article>
 
-          <!-- KACHEL 2: STADTWÄCHTER IN ALLEN 4 ZIELFORMATEN -->
-          <article class="portal-panel-card has-visual accent-vtt">
-            <a href="#modal-showcase-4stufen" class="panel-visual-wrap modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/beispiel_4fach_stadtwache.webp" data-lightbox-title="Stadtwächter — Reinweißer STL · 4-Farb-AMS · Tabletop Simulator · Foundry VTT">
-              <img src="../assets/schmiede/beispiel_4fach_stadtwache.webp" alt="Stadtwächter in allen vier digitalen Zielformaten" class="panel-visual-img" loading="lazy">
-              <div class="hud-overlay-top">
-                <span class="hud-pill is-emerald">4 Zielformate</span>
-                <span class="hud-pill">25–32 mm Helden</span>
+            <div class="viewport-canvas-stage">
+              <!-- Live Splitscreen-Overlay (Tab 01: 3er-VTT-Split | Tabs 02–04: 4er-Split inkl. 3D-Druck) -->
+              <div class="quad-view-overlay is-tri-split" id="quad-view-overlay" aria-hidden="true">
+                <div class="quad-line-h"></div>
+                <div class="quad-line-v"></div>
+                <div class="quad-badge quad-tl" id="quad-badge-1">
+                  <span class="quad-step-num">1</span> <span id="quad-label-1">Roh-Geometrie <small>(Mesh-Check)</small></span>
+                </div>
+                <div class="quad-badge quad-tr" id="quad-badge-2">
+                  <span class="quad-step-num">2</span> <span id="quad-label-2">Tabletop Simulator <small>(TTS)</small></span>
+                  <span class="quad-spools-dots" id="quad-spools-dots" style="display:none;"></span>
+                </div>
+                <div class="quad-badge quad-bl" id="quad-badge-3">
+                  <span class="quad-step-num">3</span> <span id="quad-label-3">Foundry VTT <small>(3D-Battlemap &amp; 2D-Token)</small></span>
+                </div>
+                <div class="quad-badge quad-br" id="quad-badge-4" style="display:none;">
+                  <span class="quad-step-num">4</span> Foundry VTT <small>(3D-Grid &amp; Token)</small>
+                </div>
+                <div class="quad-subnote quad-subnote-tts" id="quad-subnote-tts">&lt;255-Tri Physik-Hülle</div>
+                <div class="quad-vtt-token-badge" id="quad-vtt-token-badge" title="Automatischer Top-Down 2D-Token inklusive">
+                  <canvas id="quad-token-mini-canvas" width="96" height="96"></canvas>
+                  <span>2D-Token inkl.</span>
+                </div>
               </div>
-              <div class="hud-overlay-bottom">
-                <span class="hud-pill is-gold">STL · 4-Farb · TTS · Foundry VTT</span>
+
+              <canvas id="forge-3d-canvas" aria-label="Interaktive 3D-Vorschau der VTT-Schmiede"></canvas>
+            </div>
+
+            <div class="viewport-toolbar-bottom">
+              <div class="export-btn-group">
+                <button type="button" class="btn-tool-action is-quad-active" id="btn-toggle-quad" title="Zwischen geteilter Vergleichsansicht und Einzelansicht umschalten">3er-Split: <strong>An</strong></button>
+                <button type="button" class="btn-tool-action" id="btn-cam-reset" title="Kamera zurücksetzen">Zentrieren</button>
+                <button type="button" class="btn-tool-action" id="btn-toggle-spin" title="Automatische Drehung umschalten">Drehteller: An</button>
+                <button type="button" class="btn-tool-action" id="btn-toggle-wire" title="Polygon-Gitternetz prüfen">Gitternetz</button>
               </div>
-            </a>
-            <div class="panel-body-padded">
-              <div>
-                <h2 class="panel-title">1 Datei ➔ 4 Zielsysteme</h2>
-                <p class="panel-summary">
-                  Reinweiße Druck-STL, saubere 4-Farb-Druckzonen, absturzsicheres TTS-Paket (<code>&lt; 255 Tris</code> Collider) und 3D-<code>.GLB</code> samt 2D-Token.
-                </p>
-              </div>
-              <div class="panel-footer">
-                <a href="#modal-showcase-4stufen" class="panel-cta-link modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/beispiel_4fach_stadtwache.webp" data-lightbox-title="Stadtwächter — Reinweißer STL · 4-Farb-AMS · Tabletop Simulator · Foundry VTT">
-                  <span>4-Fach-Ansicht ➔</span>
-                </a>
+              <div class="export-btn-group" id="viewport-export-group">
+                <span class="studio-ref-export-lock" id="studio-ref-export-lock" title="Studio-Referenzmodelle dienen der Vorschau; eigene Dateien und die Werkzeuge 02–04 sind frei exportierbar.">Studio-Referenz</span>
+                <button type="button" class="btn-tool-action" id="btn-export-stl" title="Aktuelles Modell als .STL im Millimeter-Maßstab laden">
+                  .STL Export
+                </button>
+                <button type="button" class="btn-tool-action" id="btn-export-glb" title="Aktuelles Modell als .GLB für Foundry VTT &amp; Blender laden">
+                  .GLB Export
+                </button>
+                <button type="button" class="btn-tool-action" id="btn-export-png" title="Aktuelle Ansicht als PNG-Bild speichern">
+                  .PNG Bild
+                </button>
               </div>
             </div>
-          </article>
+          </div>
 
-          <!-- KACHEL 3: DIGITALER MALKASTEN (WUNSCHFARBEN) -->
-          <article class="portal-panel-card has-visual accent-auritan">
-            <a href="#modal-showcase-4stufen" class="panel-visual-wrap modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/ritter_vorher_nachher.png" data-lightbox-title="Digitaler Malkasten: Graue Rohdatei zu Königsblau, Karmesinrot &amp; Gold">
-              <img src="../assets/schmiede/ritter_vorher_nachher.png" alt="Ritter Vorher grau, Nachher in Wunschfarben" class="panel-visual-img" loading="lazy">
-              <div class="hud-overlay-top">
-                <span class="hud-pill is-gold">Digitaler Malkasten</span>
-                <span class="hud-pill">Wunschfarben</span>
+          <!-- Rechte Seite: Parameter-Steuerung -->
+          <div class="creator-controls-panel">
+            <div class="controls-panel-header">
+              <h3 id="controls-panel-heading">Modell &amp; Optionen</h3>
+              <span class="badge-alpha" id="controls-status-badge">Alpha</span>
+            </div>
+
+            <div class="control-group" id="global-color-group">
+              <label for="ctrl-color-scheme">
+                <span>Farb- &amp; Oberflächen-Stil</span>
+                <span class="control-hint">Live-Vorschau</span>
+              </label>
+              <select id="ctrl-color-scheme">
+                <option value="original_tex" selected>Original Studio-Lackierung / PBR-Textur (Standard)</option>
+                <option value="glutrot">Glutrot, Schmiedeeisen &amp; Messing</option>
+                <option value="sundrop">Edles Knochen-Sundrop (Brettspiel-Stil)</option>
+                <option value="blau_rot">Königsblau, Karmesinrot &amp; Gold</option>
+                <option value="eiche_eisen">Dunkle Eiche, Leder &amp; Eisenbeschlag</option>
+                <option value="arkan_cyan">Sci-Fi Titanstahl &amp; Holo-Cyan</option>
+                <option value="giftgruen">Seuchen-/Giftgrün &amp; Dunkelbronze</option>
+                <option value="roh_grau">Unbemaltes Rein-Clay / Harz-Grau (Qualitäts-Check)</option>
+              </select>
+            </div>
+
+            <!-- PANEL 01: KUNDENDATEI PRÜFEN & UMBAUEN (ALPHA) -->
+            <div id="panel-kundendatei" class="tab-control-stack">
+              <div class="control-group">
+                <label for="cust-preset-model">
+                  <span>Studio-Referenzmodell testen</span>
+                  <span class="control-hint">Echtzeit-3D</span>
+                </label>
+                <select id="cust-preset-model">
+                  <option value="stadtwache" selected>Gepanzerter Stadtwächter (Fantasy-Held &middot; 34.205 Tris)</option>
+                  <option value="scifi_panzer">Aegis-IV Sturmläufer-Mech (Sci-Fi &middot; 21.188 Tris)</option>
+                  <option value="skelett">Untoter Skelett-Krieger (Rundschild &amp; Klinge &middot; 35.155 Tris)</option>
+                  <option value="warrok">Gehörnter Kriegs-Unhold (Boss-Monster &middot; 12.626 Tris)</option>
+                </select>
               </div>
-              <div class="hud-overlay-bottom">
-                <span class="hud-pill">Sundrop inklusive · Farbzonen nach Wunsch</span>
+
+              <div class="control-group">
+                <label for="cust-file-input">
+                  <span>Eigene 3D-Datei laden (.STL / .OBJ / .GLB)</span>
+                  <span class="control-hint">Lokal im Browser</span>
+                </label>
+                <input type="file" id="cust-file-input" accept=".stl,.obj,.glb,.gltf">
               </div>
-            </a>
-            <div class="panel-body-padded">
+
               <div>
-                <h2 class="panel-title">Sundrop &amp; Wunschfarben</h2>
-                <p class="panel-summary">
-                  Knochen-Sundrop ist bei jeder VTT-Umwandlung inklusive — auf Wunsch legen wir deine exakten Ordens- und Rüstungsfarben von Hand an.
-                </p>
+                <button type="button" class="btn-tool-action" id="btn-cust-reset-demo" style="width:100%; justify-content:center;">
+                  Gewähltes Referenzmodell neu laden
+                </button>
               </div>
-              <div class="panel-footer">
-                <a href="#modal-showcase-4stufen" class="panel-cta-link modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/ritter_vorher_nachher.png" data-lightbox-title="Digitaler Malkasten: Graue Rohdatei zu Königsblau, Karmesinrot &amp; Gold">
-                  <span>Farbbeispiel groß ➔</span>
-                </a>
+
+              <div class="cust-analysis-card">
+                <div class="cust-analysis-title">Erkannte Geometrie &amp; Einstufung</div>
+                <div class="cust-analysis-row">
+                  <span>Dreiecke:</span>
+                  <strong id="cust-tri-count">15.694 Tris (VTT-ideal)</strong>
+                </div>
+                <div class="cust-analysis-row">
+                  <span>Proportion (B&times;T&times;H):</span>
+                  <strong id="cust-dimensions">1,0 : 0,9 : 1,4</strong>
+                </div>
+                <div class="cust-analysis-row">
+                  <span>Größenklasse:</span>
+                  <strong id="cust-size-class" class="text-gold">Standard (25&ndash;32 mm)</strong>
+                </div>
+                <div class="cust-analysis-row">
+                  <span>Prüfstatus:</span>
+                  <strong id="cust-vtt-verdict" style="color:var(--emerald);">Bereit für TTS &amp; Foundry VTT</strong>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label for="cust-target-transform">Gewünschte VTT-Aufbereitung (Figuren &amp; Kreaturen)</label>
+                <select id="cust-target-transform">
+                  <option value="stl_to_vtt">Rohdatei (.STL/.OBJ/.GLB) &rarr; TTS &amp; Foundry VTT (.GLB + 2D-Token)</option>
+                  <option value="recolor_sundrop">VTT-Veredelung inkl. Knochen-Sundrop Shading</option>
+                  <option value="living_mini">Living-Miniature Mikro-Animation (Atem &amp; Waffenruhe für 3D-VTT)</option>
+                  <option value="custom_paint">Digitaler Malkasten: Gezielte Wunschfarben (+48 Std.)</option>
+                  <option value="full_package">VTT-Komplettpaket (Wunschfarben + Living-Mini + TTS + Foundry VTT)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="cust-base-plate">Virtueller Sockel (Base)</label>
+                <select id="cust-base-plate">
+                  <option value="round_stone">Rund-Base (Klassischer Tabletop-Steinsockel)</option>
+                  <option value="hex_slate">Hex-Base (Taktik-Schieferplatte)</option>
+                  <option value="none">Kein zusätzlicher Sockel (Original beibehalten)</option>
+                </select>
               </div>
             </div>
-          </article>
 
-          <!-- KACHEL 4: BOSS-MODELLE & POLYGON-REDUKTION -->
-          <article class="portal-panel-card has-visual accent-vtt">
-            <a href="#modal-showcase-4stufen" class="panel-visual-wrap modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/drache_vorher_nachher.png" data-lightbox-title="Boss-Drache: 250.000 Polygone auf flüssige 15.694 Spiel-Tris mit 2K-Normalmap">
-              <img src="../assets/schmiede/drache_vorher_nachher.png" alt="Boss-Drache Polygon-Optimierung von 250k auf 15.694 Tris" class="panel-visual-img" loading="lazy">
-              <div class="hud-overlay-top">
-                <span class="hud-pill is-emerald">250k ➔ 15.694 Tris</span>
-                <span class="hud-pill">Großmodelle</span>
+            <!-- PANEL 02: TABLETOP-MARKER & TOKENS (ALPHA) -->
+            <div id="panel-marker" class="tab-control-stack" style="display:none;">
+              <div class="control-group">
+                <label for="marker-symbol">Marker-Aufsatz / Effekt-Symbol</label>
+                <select id="marker-symbol">
+                  <option value="fire">Feuer-Symbol / Brandherd (3D-Flamme)</option>
+                  <option value="label_sign">Freier Beschriftungs-Aufsteller (Spielleiter-Schild)</option>
+                  <option value="skull">Totenkopf / Fluch- &amp; Verwundungs-Marker</option>
+                  <option value="obelisk">Arkaner Missionsziel-Obelisk</option>
+                  <option value="shield">Wappenschild- &amp; Verteidigungs-Marker</option>
+                  <option value="scifi_beacon">Sci-Fi Energie- &amp; Sektor-Bake</option>
+                </select>
               </div>
-              <div class="hud-overlay-bottom">
-                <span class="hud-pill is-gold">Flüssige FPS in Foundry VTT &amp; TTS</span>
+              <div class="control-group">
+                <label for="marker-base-shape">Sockel-Form (Base)</label>
+                <select id="marker-base-shape">
+                  <option value="round">Rund-Base (25&ndash;50 mm)</option>
+                  <option value="hex">Hex-Base (Taktik-Raster)</option>
+                  <option value="octagon">Schwerer Achteck-Steinsockel</option>
+                </select>
               </div>
-            </a>
-            <div class="panel-body-padded">
-              <div>
-                <h2 class="panel-title">Drachen, Monster &amp; Armeen</h2>
-                <p class="panel-summary">
-                  Schwere 250k-Druckdateien werden mit gebackener 2K-Detailmap verschlankt, damit auch große Gefechte ruckelfrei laufen.
-                </p>
+              <div class="control-group">
+                <label for="marker-label-text">
+                  <span>Freie Beschriftung auf Plakette</span>
+                  <span class="control-hint">max. 18 Zeichen</span>
+                </label>
+                <input type="text" id="marker-label-text" maxlength="18" value="BRENNT" placeholder="z. B. BRENNT, ZIEL A, WACHE">
               </div>
-              <div class="panel-footer">
-                <a href="#modal-showcase-4stufen" class="panel-cta-link modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/drache_vorher_nachher.png" data-lightbox-title="Boss-Drache: 250.000 Polygone auf flüssige 15.694 Spiel-Tris mit 2K-Normalmap">
-                  <span>Detailvergleich ➔</span>
-                </a>
+              <div class="control-group">
+                <label for="marker-size-mm">
+                  <span>Sockel-Durchmesser</span>
+                  <span id="val-marker-size" class="tabular-nums">32 mm</span>
+                </label>
+                <input type="range" id="marker-size-mm" min="25" max="50" step="1" value="32">
               </div>
             </div>
-          </article>
 
-          <!-- KACHEL 5: SKELETT, SPINNEN & SCI-FI-MECHS -->
-          <article class="portal-panel-card has-visual accent-audio">
-            <a href="#modal-showcase-4stufen" class="panel-visual-wrap modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/beispiel_4fach_scifi_panzer.webp" data-lightbox-title="Fantasy &amp; Sci-Fi: Aegis-IV Sturmläufer-Mech in allen 4 Zielformaten">
-              <img src="../assets/schmiede/beispiel_4fach_scifi_panzer.webp" alt="Aegis-IV Sci-Fi-Mech in allen 4 Zielformaten" class="panel-visual-img" loading="lazy">
-              <div class="hud-overlay-top">
-                <span class="hud-pill">Fantasy &amp; Sci-Fi</span>
-                <span class="hud-pill is-gold">Möbel &amp; Banner</span>
+            <!-- PANEL 03: LANDMARKEN & WAPPEN-FLAGGEN (ALPHA) -->
+            <div id="panel-flagge" class="tab-control-stack" style="display:none;">
+              <div class="control-group">
+                <label for="flag-style">Standarten- &amp; Flaggen-Bauform</label>
+                <select id="flag-style">
+                  <option value="cross_banner">Hängendes Kreuzbanner (Ritter &amp; Orden)</option>
+                  <option value="war_standard">Wehende Kriegsflagge am Speerschaft</option>
+                  <option value="scifi_holo">Sci-Fi Sektor- &amp; Laser-Holoflagge</option>
+                </select>
               </div>
-              <div class="hud-overlay-bottom">
-                <span class="hud-pill">Untote · Kreaturen · Mechs · Props</span>
+              <div class="control-group">
+                <label for="flag-emblem">Wappen-Symbol im Zentrum</label>
+                <select id="flag-emblem">
+                  <option value="swords">Gekreuzte Klingen &amp; Lorbeer</option>
+                  <option value="lion">Gekröntes Löwenwappen</option>
+                  <option value="skull_crown">Inquisitions-Schädelkrone</option>
+                  <option value="flame_chalice">Ewige Schmiedeflamme</option>
+                  <option value="star_wing">Sci-Fi Flotten-Sternenemblem</option>
+                  <option value="rune_shield">Zwergische Schutzrune</option>
+                </select>
               </div>
-            </a>
-            <div class="panel-body-padded">
-              <div>
-                <h2 class="panel-title">Fantasy, Sci-Fi &amp; Tisch-Props</h2>
-                <p class="panel-summary">
-                  Vom filigranen Skelett-Krieger über Gruftspinnen und Kampf-Mechs bis zu Alchemisten-Tischen, Truhen und Status-Markern.
-                </p>
+              <div class="control-group">
+                <label for="flag-motto">
+                  <span>Spruchband / Regimentsname</span>
+                  <span class="control-hint">max. 16 Zeichen</span>
+                </label>
+                <input type="text" id="flag-motto" maxlength="16" value="VORHUT I" placeholder="z. B. NORDWACHT, SEKTOR 7">
               </div>
-              <div class="panel-footer">
-                <a href="#modal-showcase-4stufen" class="panel-cta-link modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/beispiel_4fach_skelett.webp" data-lightbox-title="Untoter Skelett-Krieger — Feine Knochengeometrie in allen 4 Zielformaten">
-                  <span>Skelett-Tafel ➔</span>
-                </a>
-                <a href="#modal-showcase-4stufen" class="panel-secondary-link modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/beispiel_4fach_dungeon_moebel.webp" data-lightbox-title="Dungeon-Möbel &amp; Schatztruhe in allen 4 Zielformaten">
-                  Möbel ➔
-                </a>
+              <div class="control-group">
+                <label for="flag-wind">
+                  <span>Windbewegung im Fahnentuch</span>
+                  <span id="val-flag-wind" class="tabular-nums">45 %</span>
+                </label>
+                <input type="range" id="flag-wind" min="0" max="100" step="5" value="45">
               </div>
             </div>
-          </article>
 
-          <!-- KACHEL 6: DRUCK-REPARATUR, BAUMSTÜTZEN & LIVING MINI -->
-          <article class="portal-panel-card has-visual accent-forge">
-            <a href="#modal-showcase-4stufen" class="panel-visual-wrap modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/miniaturen_schmiede_4_stufen_showcase.webp" data-lightbox-title="4-Stufen-Prüfung: Wasserdichte Druck-STL, frontfreie 0,34-mm-Baumstützen &amp; Living-Miniature">
-              <img src="../assets/schmiede/miniaturen_schmiede_4_stufen_showcase.webp" alt="Wasserdichte 3D-Druck-STL mit Auto-Baumstützen und Living-Miniature" class="panel-visual-img" loading="lazy">
-              <div class="hud-overlay-top">
-                <span class="hud-pill is-emerald">0 Non-Manifold</span>
-                <span class="hud-pill is-gold">Living-Mini</span>
+            <!-- PANEL 04: MÖBEL & GELÄNDE (ALPHA) -->
+            <div id="panel-moebel" class="tab-control-stack" style="display:none;">
+              <div class="control-group">
+                <label for="furn-type">Möbelstück / Raum-Objekt</label>
+                <select id="furn-type">
+                  <option value="scholar_desk">Gelehrten- &amp; Alchemisten-Schreibtisch</option>
+                  <option value="scifi_desk">Sci-Fi Holo-Kommandotisch &amp; Brücke</option>
+                  <option value="bookcase">Großer Folianten- &amp; Bücherschrank</option>
+                  <option value="wardrobe">Massiver Rüstungs- &amp; Doppelschrank</option>
+                  <option value="scifi_locker">Sci-Fi Waffen- &amp; Stase-Spind</option>
+                </select>
               </div>
-              <div class="hud-overlay-bottom">
-                <span class="hud-pill">Frontfreie 0,34-mm-Baumstützen</span>
+              <div class="control-group">
+                <label for="furn-width">
+                  <span>Individuelle Breite</span>
+                  <span id="val-furn-width" class="tabular-nums">100 %</span>
+                </label>
+                <input type="range" id="furn-width" min="70" max="160" step="5" value="100">
               </div>
-            </a>
-            <div class="panel-body-padded">
-              <div>
-                <h2 class="panel-title">Druck-STL &amp; Living-Mini</h2>
-                <p class="panel-summary">
-                  VTT-Modelle zurück in wasserdichte Druck-<code>.STL</code>s mit narbenfreier Front überführen — oder mit ruhiger Atem-Animation beleben.
-                </p>
+              <div class="control-group">
+                <label for="furn-height">
+                  <span>Aufbau / Fachböden-Stufe</span>
+                  <span id="val-furn-height" class="tabular-nums">3 Ebenen</span>
+                </label>
+                <input type="range" id="furn-height" min="2" max="5" step="1" value="3">
               </div>
-              <div class="panel-footer">
-                <a href="#modal-showcase-4stufen" class="panel-cta-link modal-trigger" data-modal="modal-showcase-4stufen" data-lightbox-src="../assets/schmiede/miniaturen_schmiede_4_stufen_showcase.webp" data-lightbox-title="4-Stufen-Prüfung: Wasserdichte Druck-STL, frontfreie 0,34-mm-Baumstützen &amp; Living-Miniature">
-                  <span>4-Stufen-Poster ➔</span>
-                </a>
+              <div class="control-group">
+                <label for="furn-clutter">
+                  <span>Tisch- &amp; Schrank-Ausstattung</span>
+                  <span id="val-furn-clutter" class="tabular-nums">75 %</span>
+                </label>
+                <input type="range" id="furn-clutter" min="0" max="100" step="25" value="75">
               </div>
             </div>
-          </article>
 
+            <div class="creator-price-tag-box" id="creator-order-box">
+              <div class="creator-price-row">
+                <span id="creator-item-summary" style="color:#fff; font-weight:600;">Muster-Miniatur (360°-Prüfung)</span>
+                <span class="creator-coin-val" id="creator-coin-cost">100 Münzen</span>
+              </div>
+              <p id="creator-export-hint" style="font-size: 0.78rem; color: var(--text-muted); margin: 0;">
+                Fügt das aktuell geprüfte Modell samt gewählter Leistung und Zielsystem (<strong>Wofür</strong>) als eigene Position (<strong>Arbeitsauftrag</strong>) deiner Auftragsliste unten hinzu.
+              </p>
+              <button type="button" class="btn-primary btn-sm" id="btn-add-to-order" style="width:100%; justify-content:center; margin-top:4px;">
+                <span>Als Arbeitsauftrag zum Auftrag hinzufügen</span>
+              </button>
+              <p id="creator-added-feedback" class="creator-added-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================
-         3. KOMPAKTE 3-KARTEN-LEISTE: WERKZEUGE, RABATT & EINSTIEG
+         3. GEBÜNDELTE REFERENZ-VITRINE, VORHER/NACHHER & GRATIS-MUSTER
          ======================================================== -->
-    <section class="subpage-section alt-bg" id="direkteinstieg">
-      <div class="subpage-container">
-        <div class="subpage-grid-3">
-          <article class="info-card">
-            <div>
-              <div class="panel-top-row">
-                <span class="panel-kicker">IM BROWSER TESTEN</span>
-                <span class="codex-badge">0,00 € Vorschau</span>
-              </div>
-              <h3>360°-Dateiprüfer &amp; Muster</h3>
-              <p>
-                Prüfe eigene <code>.STL</code>-, <code>.OBJ</code>- und <code>.GLB</code>-Dateien lokal im 360°-Drehteller auf <a href="https://miniaturen-schmiede.de" target="_blank" rel="noopener">miniaturen-schmiede.de</a> oder lade unser fertiges Ritter-Musterpaket direkt herunter.
-              </p>
-            </div>
-            <div class="subpage-hero-actions" style="margin-top: 10px;">
-              <a href="https://miniaturen-schmiede.de/#erschaffung" target="_blank" rel="noopener" class="btn-primary btn-sm">360°-Werkbank ↗</a>
-              <a href="../assets/schmiede/BAALPHEMOR_Muster_Ritter_All_VTT.zip" download class="btn-secondary btn-sm">Muster-ZIP</a>
-            </div>
-          </article>
+    <section class="showcase-section" id="komplettbeispiel">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-kicker-row">
+            <span class="section-kicker">VTT-Umbauten für Figuren &middot; VTT &amp; 3D-Druck für Gegenstände &amp; Gelände</span>
+            <span class="badge-alpha">Alpha-Referenz</span>
+          </div>
+          <h2>Graue Rohdatei rein &mdash; spielfertig auf deinen Spieltisch</h2>
+          <p class="section-lead">
+            Charakterfiguren und Monster veredeln wir gezielt für <strong>Foundry VTT</strong>, <strong>Tabletop Simulator</strong> und <strong>2D-Tokens</strong> (Waffentausch, Wunschfarben, Polygon-Reduktion &amp; Living-Animation). Gegenstände, Marker, Banner und Dungeon-Möbel bereiten wir zusätzlich für deinen 3D-Drucker auf.
+          </p>
+        </div>
 
-          <article class="info-card">
-            <div>
-              <div class="panel-top-row">
-                <span class="panel-kicker">SCHATZKAMMER-VORTEIL</span>
-                <span class="codex-badge">Bis -20 % Rabatt</span>
-              </div>
-              <h3>Faire Münzen &amp; Hausrabatt</h3>
-              <p>
-                Standard-Helden starten ab <strong>1,00 €</strong> (<code>100 Münzen</code> inkl. Sundrop, kein Abo). Dein fester Hausrabatt aus unserer <a href="../schatzkammer/">Gilden-Schatzkammer</a> gilt auch in der VTT-Schmiede.
-              </p>
-            </div>
-            <div class="subpage-hero-actions" style="margin-top: 10px;">
-              <a href="https://miniaturen-schmiede.de/rechner.html" target="_blank" rel="noopener" class="btn-secondary btn-sm">Preisrechner ↗</a>
-              <a href="../schatzkammer/" class="btn-outline-gold btn-sm">Schatzkammer ➔</a>
-            </div>
-          </article>
+        <div class="pipeline-showcase-shell">
+          <div class="pipeline-showcase-poster">
+            <a href="#modal-showcase-4stufen" class="forge-4stage-trigger modal-trigger" data-modal="modal-showcase-4stufen" id="showcase-main-trigger" title="Klicken für volle Originalauflösung">
+              <img id="showcase-main-img" src="../assets/schmiede/umbau_komplett_vorher_nachher.webp?v=20261202_vtts3" alt="Garde-Hauptmann Komplett-Umbau für VTT: Waffentausch auf Bartaxt, Wappenschild, Wunschfarben und Steinsockel">
+              <span class="forge-zoom-pill">
+                <span id="showcase-main-caption">Komplett-Umbau: Bartaxt, Wappenschild &amp; Wunschfarben (VTT)</span>
+                <span class="text-gold">Vollbild öffnen &rarr;</span>
+              </span>
+            </a>
 
-          <article class="info-card">
-            <div>
-              <div class="panel-top-row">
-                <span class="panel-kicker">PERSÖNLICHE KONTROLLE</span>
-                <span class="codex-badge">~72 Std. Richtzeit</span>
+            <!-- 8 kuratierte Referenzen: 6 reine VTT-Figuren-Umbauten + 2 Gegenstands-/Gelände-Tafeln (VTT + 3D-Druck) -->
+            <div class="showcase-thumb-strip" role="tablist" aria-label="Qualitätsbeispiele auswählen">
+              <button type="button" class="showcase-thumb-item is-active" role="tab" aria-selected="true" data-index="0"
+                data-src="../assets/schmiede/umbau_komplett_vorher_nachher.webp?v=20261202_vtts3"
+                data-title="Garde-Hauptmann VTT-Komplett-Umbau — Bartaxt statt Schwert, roter Schild, Steppwams &amp; Naturstein-Base"
+                data-caption="Komplett-Umbau: Bartaxt, Wappenschild &amp; Wunschfarben (VTT)">
+                <img src="../assets/schmiede/umbau_komplett_vorher_nachher.webp?v=20261202_vtts3" alt="Vorschau Komplett-Umbau" loading="lazy">
+                <span>Waffen-Umbau</span>
+              </button>
+              <button type="button" class="showcase-thumb-item" role="tab" aria-selected="false" data-index="1"
+                data-src="../assets/schmiede/shop_002_stadtwache_hauptmann_vollstandard.webp?v=20261202_vtts3"
+                data-title="Stadtwache-Hauptmann — Modulare Waffenkammer, Garnisons-Rüstung &amp; Fraktionsfarben für Foundry VTT &amp; TTS"
+                data-caption="Stadtwache: Waffenkammer &amp; Fraktionsfarben (VTT)">
+                <img src="../assets/schmiede/shop_002_stadtwache_hauptmann_vollstandard.webp?v=20261202_vtts3" alt="Vorschau Stadtwache Garnison" loading="lazy">
+                <span>Stadtwache VTT</span>
+              </button>
+              <button type="button" class="showcase-thumb-item" role="tab" aria-selected="false" data-index="2"
+                data-src="../assets/schmiede/shop_001_skelett_krieger_vollstandard.webp?v=20261202_vtts3"
+                data-title="Untoter Skelett-Krieger — Filigrane Knochengeometrie, 3 Waffenoptionen &amp; VTT-Shading"
+                data-caption="Skelett-Krieger: Feingeometrie &amp; Arsenal (VTT)">
+                <img src="../assets/schmiede/shop_001_skelett_krieger_vollstandard.webp?v=20261202_vtts3" alt="Vorschau Skelett-Krieger" loading="lazy">
+                <span>Skelett VTT</span>
+              </button>
+              <button type="button" class="showcase-thumb-item" role="tab" aria-selected="false" data-index="3"
+                data-src="../assets/schmiede/drache_vorher_nachher.png?v=20261202_vtts3"
+                data-title="Boss-Drache Vorher / Nachher — 250.000 Tris Rohdatei reduziert auf flüssige 15.694 Tris für Foundry VTT &amp; TTS"
+                data-caption="Boss-Drache: 250.000 &rarr; 15.694 Tris + Sundrop (VTT)">
+                <img src="../assets/schmiede/drache_vorher_nachher.png?v=20261202_vtts3" alt="Vorschau Boss-Drache" loading="lazy">
+                <span>Drache (15k VTT)</span>
+              </button>
+              <button type="button" class="showcase-thumb-item" role="tab" aria-selected="false" data-index="4"
+                data-src="../assets/schmiede/ritter_vorher_nachher.png?v=20261202_vtts3"
+                data-title="Digitaler Malkasten — Graue Rohfigur zu Königsblau, Karmesinrot, Stahl &amp; Gold für VTT"
+                data-caption="Digitaler Malkasten: Ritter in Wunschfarben (VTT)">
+                <img src="../assets/schmiede/ritter_vorher_nachher.png?v=20261202_vtts3" alt="Vorschau Ritter Wunschfarben" loading="lazy">
+                <span>Wunschfarben</span>
+              </button>
+              <button type="button" class="showcase-thumb-item" role="tab" aria-selected="false" data-index="5"
+                data-src="../assets/schmiede/garde_umbau_vorher_nachher.webp?v=20261202_vtts3"
+                data-title="Direktvergleich Garde-Umbau — Schwert zu Bartaxt, Schildwappen &amp; dunkler Spielsockel"
+                data-caption="Vorher / Nachher: Schild, Axt &amp; Base (VTT)">
+                <img src="../assets/schmiede/garde_umbau_vorher_nachher.webp?v=20261202_vtts3" alt="Vorschau Garde Vorher Nachher" loading="lazy">
+                <span>Vorher / Nachher</span>
+              </button>
+              <button type="button" class="showcase-thumb-item" role="tab" aria-selected="false" data-index="6"
+                data-src="../assets/schmiede/beispiel_4fach_banner_marker.webp?v=20261202_vtts3"
+                data-title="Gegenstände &amp; Tisch-Marker — Schwalbenschwanz-Banner &amp; BRENNT-Marker für VTT und 3D-Druck"
+                data-caption="Banner &amp; Marker: VTT + 3D-Druck (.STL / 4-Farb)">
+                <img src="../assets/schmiede/beispiel_4fach_banner_marker.webp?v=20261202_vtts3" alt="Vorschau Banner und Marker" loading="lazy">
+                <span>Banner (Druck+VTT)</span>
+              </button>
+              <button type="button" class="showcase-thumb-item" role="tab" aria-selected="false" data-index="7"
+                data-src="../assets/schmiede/beispiel_4fach_dungeon_moebel.webp?v=20261202_vtts3"
+                data-title="Dungeon-Möbel &amp; Gelände — Alchemisten-Tisch, Folianten &amp; Schatztruhe für VTT und 3D-Druck"
+                data-caption="Möbel &amp; Truhe: VTT + 3D-Druck (.STL / 4-Farb)">
+                <img src="../assets/schmiede/beispiel_4fach_dungeon_moebel.webp?v=20261202_vtts3" alt="Vorschau Möbel und Truhe" loading="lazy">
+                <span>Möbel (Druck+VTT)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pipeline-showcase-side">
+            <div class="pipeline-video-card">
+              <div class="pipeline-video-tag">3D-VTT Highlight &middot; Living-Miniature Mikro-Animation (360°)</div>
+              <video src="../assets/schmiede/warrok_living_360_hp.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+              <p>Ruhige Atem- und Waffenpräsenz für 3D-Spieltische wie <strong>Foundry VTT</strong> — 0,00 mm Sockel-Versatz und formstabile Rüstungsteile.</p>
+            </div>
+
+            <div class="pipeline-video-card" id="gratis-muster">
+              <div class="pipeline-video-tag">All-VTT Komplettpaket &middot; Kostenlos am eigenen Tisch testen</div>
+              <div style="display:flex; align-items:center; gap:16px; padding:6px 0;">
+                <img src="../assets/schmiede/ritter_token_2d.webp?v=20261202_vtts3" alt="Freigestellter 1024x1024 Top-Down VTT Token des Ritters" loading="lazy" style="width:92px; height:92px; object-fit:contain; flex-shrink:0; border-radius:50%; background:var(--bg-output); padding:6px; border:1px solid var(--border-gold);">
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <strong style="color:#fff; font-size:0.96rem;">12,5-MB-Musterpaket direkt herunterladen</strong>
+                  <p style="margin:0;">Enthält den fertigen Helden-Ritter für <strong>Tabletop Simulator</strong> (&lt;255-Tri Collider), die 3D-<code>.glb</code>-Datei für <strong>Foundry VTT</strong> sowie den freigestellten <code>1024px</code> 2D-Token.</p>
+                </div>
               </div>
-              <h3>Handgeprüft &amp; Testplätze</h3>
-              <p>
-                Kein blinder Massen-Bot: Jedes Paket wird vor Freigabe auf saubere Sockel, Griffe und Texturkanten geprüft. Zum Start vergeben wir kostenlose Testplätze für bis zu 5 eigene Figuren.
-              </p>
+              <a href="../assets/schmiede/BAALPHEMOR_Muster_Ritter_All_VTT.zip" download class="btn-secondary btn-sm" style="justify-content:center; text-align:center;">
+                <span>Muster-ZIP herunterladen (12,5 MB)</span>
+              </a>
             </div>
-            <div class="subpage-hero-actions" style="margin-top: 10px;">
-              <a href="https://miniaturen-schmiede.de/#alpha-test" target="_blank" rel="noopener" class="btn-primary btn-sm">Auftrag / Testplatz ↗</a>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================
-         SCHMALE BAALPHEMOR-NETZWERKLEISTE
+         5. LEISTUNGS- & PREISTABELLE + KOMPAKTER AUSWAHL-RECHNER (ALPHA)
          ======================================================== -->
-    <section class="network-strip-compact" aria-label="Weitere Plattformen im BAALPHEMOR-Netzwerk">
-      <div class="network-strip-inner">
-        <span class="network-strip-label">Weiteres im BAALPHEMOR Netzwerk</span>
-        <div class="network-strip-links">
-          <a href="https://miniaturen-schmiede.de" target="_blank" rel="noopener" class="network-pill">
-            <img src="../assets/balphemor_shield.png" alt="">
-            <span>miniaturen-schmiede.de</span>
-          </a>
-          <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="network-pill">
-            <img src="../assets/balphemor_shield.png" alt="">
-            <span>Dachmarke www.baalphemor.de</span>
-          </a>
-          <a href="https://www.baalphemor.de/supporter-liste/" target="_blank" rel="noopener" class="network-pill">
-            <span>SL – Supporter-Liste</span>
-          </a>
+    <section class="calculator-section" id="preisrechner">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-kicker-row">
+            <span class="section-kicker">100 Schmiedemünzen = 1,00 &euro; &middot; Bis 25,5 % Mengenrabatt &middot; Schatzkammer-Rabatte gültig</span>
+            <span class="badge-alpha">Alpha-Preisübersicht</span>
+          </div>
+          <h2>Leistungs- &amp; Preistabelle auf einen Blick</h2>
+          <p class="section-lead">
+            Vom Grundpreis über <strong>Knochen-Sundrop</strong> und <strong>Wunschfarben</strong> bis zum <strong>Posen-, Waffen- &amp; Item-Umbau</strong>: Wähle deine Zeilen direkt an oder nutze den <a href="rechner.html" style="color:var(--theme-accent-bright); text-decoration:underline; font-weight:600;">ausführlichen Münzrechner</a>. Hausrabatte aus der <a href="../schatzkammer/" style="color:var(--theme-accent-bright); text-decoration:underline; font-weight:600;">Gilden-Schatzkammer</a> gelten im Shop und hier in der VTT-Schmiede.
+          </p>
+        </div>
+
+        <div class="pricing-overview-layout">
+          <!-- LINKS: ÜBERSICHTLICHE LEISTUNGS- & PREISTABELLE -->
+          <div class="pricing-matrix-card" id="service-price-table-card">
+            <div class="pricing-matrix-head">
+              <div>
+                <h3>1. Leistung &amp; Ausführungsstufe wählen (Endpreis je Modell / Set)</h3>
+                <p>Haken setzen oder direkt auf eine Preis-Kachel klicken, um die Stufe im kompakten Auswahl-Rechner rechts vorzumerken.</p>
+              </div>
+              <span class="badge-neutral">100 M. = 1,00 &euro;</span>
+            </div>
+
+            <div class="pricing-table-scroll">
+              <table class="service-price-table" id="service-price-table" aria-label="Übersicht der Leistungen und Preise je Ausführungsstufe">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-check" title="Zeile auswählen">Wahl</th>
+                    <th scope="col">
+                      Leistung / Datei-Umwandlung
+                      <small>Eingabeformat &rarr; Zielsystem</small>
+                    </th>
+                    <th scope="col" class="col-tier">
+                      Grundpreis
+                      <small>Basis / Rein-Clay</small>
+                    </th>
+                    <th scope="col" class="col-tier">
+                      Mit Sundrop
+                      <small>Kontrast-Shading</small>
+                    </th>
+                    <th scope="col" class="col-tier">
+                      + Zusatzfarben
+                      <small>2&ndash;4 Farbzonen</small>
+                    </th>
+                    <th scope="col" class="col-tier">
+                      Farbumgestaltung
+                      <small>Komplett nach Wunsch</small>
+                    </th>
+                    <th scope="col" class="col-tier">
+                      Umbau / Pose
+                      <small>Armhaltung, Waffe, Base</small>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="service-price-tbody">
+                  <!-- Zeile 1: Standard-Figur STL -> Foundry VTT / TTS -->
+                  <tr data-service-id="std_vtt" class="is-row-selected">
+                    <td class="cell-check">
+                      <input type="checkbox" class="price-row-checkbox" data-row-check="std_vtt" checked aria-label="Druck-STL in Foundry VTT oder Tabletop Simulator umwandeln (Standard 25 bis 32 mm) auswählen">
+                    </td>
+                    <td class="service-title-cell">
+                      <strong>Druck-.STL / .OBJ &rarr; Foundry VTT &amp; Tabletop Simulator (25&ndash;32 mm)</strong>
+                      <span>Standard-Helden &amp; Infanterie inkl. Polygon-Reduktion, Collider, .GLB &amp; 2D-Token</span>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="std_vtt" data-tier="base" data-coins="100">
+                        <span class="price-tier-eur">1,00 &euro;</span>
+                        <span class="price-tier-coins">100 M.</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell is-tier-active" data-service="std_vtt" data-tier="sundrop" data-coins="100">
+                        <span class="price-tier-eur">1,00 &euro;</span>
+                        <span class="price-tier-coins is-included">Inkl. (100 M.)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="std_vtt" data-tier="extra_colors" data-coins="200">
+                        <span class="price-tier-eur">2,00 &euro;</span>
+                        <span class="price-tier-coins">200 M. (+100)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="std_vtt" data-tier="full_recolor" data-coins="350">
+                        <span class="price-tier-eur">3,50 &euro;</span>
+                        <span class="price-tier-coins">350 M. (+250)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="std_vtt" data-tier="remodel_pose" data-coins="500">
+                        <span class="price-tier-eur">ab 5,00 &euro;</span>
+                        <span class="price-tier-coins">ab 500 M.</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Zeile 2: Große Kreaturen / Kavallerie -->
+                  <tr data-service-id="large_vtt">
+                    <td class="cell-check">
+                      <input type="checkbox" class="price-row-checkbox" data-row-check="large_vtt" aria-label="Große Kreaturen und Kavallerie (40 bis 50 mm) in Foundry VTT oder TTS umwandeln auswählen">
+                    </td>
+                    <td class="service-title-cell">
+                      <strong>Druck-.STL / .OBJ &rarr; Foundry VTT &amp; TTS: Große Kreaturen (40&ndash;50 mm)</strong>
+                      <span>Oger, Kavallerie &amp; Monster inkl. Groß-Base &amp; erhöhtem Textur-Volumen</span>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="large_vtt" data-tier="base" data-coins="150">
+                        <span class="price-tier-eur">1,50 &euro;</span>
+                        <span class="price-tier-coins">150 M.</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell is-tier-active" data-service="large_vtt" data-tier="sundrop" data-coins="150">
+                        <span class="price-tier-eur">1,50 &euro;</span>
+                        <span class="price-tier-coins is-included">Inkl. (150 M.)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="large_vtt" data-tier="extra_colors" data-coins="250">
+                        <span class="price-tier-eur">2,50 &euro;</span>
+                        <span class="price-tier-coins">250 M. (+100)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="large_vtt" data-tier="full_recolor" data-coins="400">
+                        <span class="price-tier-eur">4,00 &euro;</span>
+                        <span class="price-tier-coins">400 M. (+250)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="large_vtt" data-tier="remodel_pose" data-coins="600">
+                        <span class="price-tier-eur">ab 6,00 &euro;</span>
+                        <span class="price-tier-coins">ab 600 M.</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Zeile 3: Riesen, Drachen & Großmodelle -->
+                  <tr data-service-id="colossus_vtt">
+                    <td class="cell-check">
+                      <input type="checkbox" class="price-row-checkbox" data-row-check="colossus_vtt" aria-label="Riesen, Drachen und Großmodelle über 60 mm auswählen">
+                    </td>
+                    <td class="service-title-cell">
+                      <strong>Druck-.STL / .OBJ &rarr; Foundry VTT &amp; TTS: Riesen &amp; Drachen (&gt;60 mm)</strong>
+                      <span>Boss-Modelle inkl. mehrteiliger Hüllen-Prüfung &amp; 2K-Boss-Aufbereitung</span>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="colossus_vtt" data-tier="base" data-coins="250">
+                        <span class="price-tier-eur">2,50 &euro;</span>
+                        <span class="price-tier-coins">250 M.</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell is-tier-active" data-service="colossus_vtt" data-tier="sundrop" data-coins="250">
+                        <span class="price-tier-eur">2,50 &euro;</span>
+                        <span class="price-tier-coins is-included">Inkl. (250 M.)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="colossus_vtt" data-tier="extra_colors" data-coins="400">
+                        <span class="price-tier-eur">4,00 &euro;</span>
+                        <span class="price-tier-coins">400 M. (+150)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="colossus_vtt" data-tier="full_recolor" data-coins="550">
+                        <span class="price-tier-eur">5,50 &euro;</span>
+                        <span class="price-tier-coins">550 M. (+300)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="colossus_vtt" data-tier="remodel_pose" data-coins="850">
+                        <span class="price-tier-eur">ab 8,50 &euro;</span>
+                        <span class="price-tier-coins">ab 850 M.</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Zeile 4: Living-Miniature Mikro-Animation (Figuren VTT) -->
+                  <tr data-service-id="living_mini">
+                    <td class="cell-check">
+                      <input type="checkbox" class="price-row-checkbox" data-row-check="living_mini" aria-label="Living-Miniature Mikro-Animation für Foundry VTT auswählen">
+                    </td>
+                    <td class="service-title-cell">
+                      <strong>Living-Miniature Mikro-Animation (Foundry VTT 3D)</strong>
+                      <span>Dezenter Atem &amp; ruhige Waffenpräsenz bei fest verankertem Sockel</span>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="living_mini" data-tier="base" data-coins="150">
+                        <span class="price-tier-eur">1,50 &euro;</span>
+                        <span class="price-tier-coins">+150 M. (Add-on)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell is-tier-active" data-service="living_mini" data-tier="sundrop" data-coins="250">
+                        <span class="price-tier-eur">2,50 &euro;</span>
+                        <span class="price-tier-coins">250 M. (inkl. VTT)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="living_mini" data-tier="extra_colors" data-coins="350">
+                        <span class="price-tier-eur">3,50 &euro;</span>
+                        <span class="price-tier-coins">350 M. (Kombi)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="living_mini" data-tier="full_recolor" data-coins="500">
+                        <span class="price-tier-eur">5,00 &euro;</span>
+                        <span class="price-tier-coins">500 M. (Kombi)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="living_mini" data-tier="remodel_pose" data-coins="650">
+                        <span class="price-tier-eur">ab 6,50 &euro;</span>
+                        <span class="price-tier-coins">ab 650 M.</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Zeile 5: Tisch-Zubehör-Set (VTT + 3D-Druck) -->
+                  <tr data-service-id="tisch_set">
+                    <td class="cell-check">
+                      <input type="checkbox" class="price-row-checkbox" data-row-check="tisch_set" aria-label="Tisch-Zubehör-Set für Marker, Flaggen oder Möbel auswählen">
+                    </td>
+                    <td class="service-title-cell">
+                      <strong>Tisch-Zubehör-Set: Marker, Flaggen oder Dungeon-Möbel (VTT &amp; 3D-Druck)</strong>
+                      <span>Paket aus den Werkzeugen 02&ndash;04 für Foundry VTT, TTS sowie als <code>.STL</code>-Druckvorlage</span>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="tisch_set" data-tier="base" data-coins="100">
+                        <span class="price-tier-eur">1,00 &euro;</span>
+                        <span class="price-tier-coins">100 M. / Set</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell is-tier-active" data-service="tisch_set" data-tier="sundrop" data-coins="150">
+                        <span class="price-tier-eur">1,50 &euro;</span>
+                        <span class="price-tier-coins">150 M. / Set</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="tisch_set" data-tier="extra_colors" data-coins="200">
+                        <span class="price-tier-eur">2,00 &euro;</span>
+                        <span class="price-tier-coins">200 M. / Set</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="tisch_set" data-tier="full_recolor" data-coins="300">
+                        <span class="price-tier-eur">3,00 &euro;</span>
+                        <span class="price-tier-coins">300 M. / Set</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="tisch_set" data-tier="remodel_pose" data-coins="450">
+                        <span class="price-tier-eur">ab 4,50 &euro;</span>
+                        <span class="price-tier-coins">ab 450 M.</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Zeile 6: Individuelle Gegenstände & Gelände -> VTT & 3D-Druck-.STL (keine Figuren) -->
+                  <tr data-service-id="prop_stl">
+                    <td class="cell-check">
+                      <input type="checkbox" class="price-row-checkbox" data-row-check="prop_stl" aria-label="Individuelle Gegenstände und Gelände für VTT und 3D-Druck auswählen">
+                    </td>
+                    <td class="service-title-cell">
+                      <strong>Individuelle Gegenstände &amp; Gelände-Props (VTT + 3D-Druck-.STL)</strong>
+                      <span>Nur für Gegenstände, Truhen, Türen &amp; Gelände (keine Figuren): Wasserdichte <code>.STL</code> + VTT-Gegenstück</span>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell is-tier-active" data-service="prop_stl" data-tier="base" data-coins="150">
+                        <span class="price-tier-eur">1,50 &euro;</span>
+                        <span class="price-tier-coins">150 M.</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="prop_stl" data-tier="sundrop" data-coins="200">
+                        <span class="price-tier-eur">2,00 &euro;</span>
+                        <span class="price-tier-coins">200 M. (+VTT)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="prop_stl" data-tier="extra_colors" data-coins="250">
+                        <span class="price-tier-eur">2,50 &euro;</span>
+                        <span class="price-tier-coins">250 M. (4-Farb)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="prop_stl" data-tier="full_recolor" data-coins="400">
+                        <span class="price-tier-eur">4,00 &euro;</span>
+                        <span class="price-tier-coins">400 M. (+250)</span>
+                      </button>
+                    </td>
+                    <td>
+                      <button type="button" class="price-tier-cell" data-service="prop_stl" data-tier="remodel_pose" data-coins="550">
+                        <span class="price-tier-eur">ab 5,50 &euro;</span>
+                        <span class="price-tier-coins">ab 550 M.</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pricing-matrix-footer">
+              <div class="pricing-matrix-footer-text">
+                <strong>Eigenes Projekt mit Stückzahlen, Münz-Rabattpaketen (bis -25,5 %) &amp; Aktionscode durchspielen?</strong>
+                <span>Öffnet den ausführlichen Beispielrechner auf einer eigenen Seite — deine angekreuzte Tabellen-Auswahl wird direkt übernommen.</span>
+              </div>
+              <a href="rechner.html" class="btn-secondary btn-sm" id="btn-footer-open-rechner">
+                <span>Zum ausführlichen Beispielrechner</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- RECHTS: KLEINERER, KOMPAKTER AUSWAHL-RECHNER -->
+          <aside class="compact-calc-card" id="compact-calc-panel" aria-label="Kompakter Schnell-Rechner zur Tabellen-Auswahl">
+            <div class="compact-calc-head">
+              <h3>2. Auswahl-Rechner</h3>
+              <span class="badge-alpha tabular-nums" id="calc-total-models">1 Modell</span>
+            </div>
+
+            <div class="compact-selected-list" id="compact-selected-list" aria-live="polite"></div>
+
+            <div class="compact-totals-box">
+              <div class="compact-total-row">
+                <span>Benötigte Münzen</span>
+                <strong id="calc-total-coins">100 Münzen</strong>
+              </div>
+              <div class="compact-total-row is-highlight">
+                <span>Direktzahlung</span>
+                <strong id="calc-direct-eur">2,99 &euro;</strong>
+              </div>
+              <div style="font-size:0.68rem; color:var(--text-dim); margin-top:2px;">
+                100 Münzen = 1,00 &euro; (Kleinstaufträge ab 2,99 &euro; Einmalzahlung)
+              </div>
+            </div>
+
+            <div class="compact-pack-hint">
+              <div id="calc-pack-name" style="font-weight:600; color:#fff; margin-bottom:2px;">
+                Spar-Paket: Schnupper-Beutel (600 M.)
+              </div>
+              <div>
+                Paketpreis <strong id="calc-pack-eur">5,49 &euro;</strong> &mdash;
+                <span id="calc-pack-savings">effektiv 0,92 &euro; je 100 M. (<span id="calc-leftover-coins">500 M.</span> Restguthaben)</span>
+              </div>
+            </div>
+
+            <div class="compact-turnaround-note">
+              <strong style="color:var(--text-primary);">Richtzeit:</strong> <span id="calc-turnaround-text">bis zu 72 Std. Regelzeit</span>
+            </div>
+
+            <div class="bulk-delay-warning" id="calc-bulk-warning" role="status" style="margin-bottom:10px; margin-top:0;">
+              <strong>Großauftrag ab 16 Figuren:</strong> Gestaffelte Wellen-Bereitstellung. <a href="#special-inquiry-box" id="btn-jump-bulk-warning" style="color:var(--theme-accent-bright); font-weight:700; text-decoration:underline;">Direkt anfragen &rarr;</a>
+            </div>
+
+            <div class="compact-actions-stack">
+              <a href="rechner.html" class="btn-primary btn-sm" id="btn-open-example-calc" style="width:100%; justify-content:center;">
+                <span>Im Beispielrechner durchrechnen</span>
+                <span>&rarr;</span>
+              </a>
+              <button type="button" class="btn-secondary btn-sm" id="btn-transfer-calc-to-beta" style="width:100%; justify-content:center;">
+                <span>Auswahl in Auftrag unten übernehmen &darr;</span>
+              </button>
+              <button type="button" class="calc-special-link" id="btn-jump-special-inquiry" style="margin-top:0; padding:7px 9px; font-size:0.74rem;">
+                Großauftrag oder Spezialumbau? Direkt anfragen &rarr;
+              </button>
+            </div>
+
+            <div class="compact-legal-micro">
+              Endpreise gem. § 19 UStG (kein USt-Ausweis) &middot; <strong>100 % digitale Dateilieferung (kein physischer 3D-Druck)</strong> &middot; <a href="#modal-agb" class="modal-trigger" data-modal="modal-agb">AGB &amp; Widerruf</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. ALPHA-TESTPLATZ, GROSSAUFTRÄGE & SPEZIALANFRAGEN
+         ======================================================== -->
+    <section class="beta-section" id="alpha-test">
+      <div id="beta-test" aria-hidden="true"></div>
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-kicker-row">
+            <span class="section-kicker">Offene Alpha-Testphase &middot; Klare Zuordnung aus Hauptauftrag &amp; Arbeitsaufträgen</span>
+            <span class="badge-alpha">Alpha-Auftrag</span>
+          </div>
+          <h2>Auftrag zusammenstellen &amp; Arbeitsaufträge zuordnen</h2>
+          <p class="section-lead">
+            Zum Start vergeben wir <strong>15 kostenlose Alpha-Testplätze (bis zu 5 eigene vorhandene Dateien gratis gegen ehrliches Praxis-Feedback)</strong> und nehmen reguläre digitale Aufträge sowie <strong>Großaufträge und Spezialanfragen</strong> direkt über <code>info@baalphemor.de</code> entgegen. Jeder Auftrag erhält einen eindeutigen <strong>Auftragsnamen samt Kennung (<code>#MS-2026-...</code>)</strong> und schlüsselt seine enthaltenen <strong>Arbeitsaufträge</strong> nach <em>Was</em>, <em>Leistung</em> und <em>Wofür</em> auf. <em>Hinweis: Wir bieten keinen physischen 3D-Druck an, sondern liefern ausschließlich aufbereitete 3D-Dateien zum Download.</em>
+          </p>
+        </div>
+
+        <div class="beta-form-card">
+          <div class="order-hierarchy-explainer" aria-label="Unterschied zwischen Hauptauftrag und Arbeitsauftrag">
+            <div class="order-hierarchy-step">
+              <span class="badge-alpha">1 &middot; Hauptauftrag</span>
+              <strong>Dein Gesamtprojekt (<code>#MS-2026-...</code>)</strong>
+              <span>Trägt deinen Projektnamen (z. B. <em>„Heldengruppe Dunkelwald“</em>) und bündelt Status, Rückmeldung sowie Bereitstellung im Download-Tresor.</span>
+            </div>
+            <div class="order-hierarchy-step">
+              <span class="badge-neutral">2 &middot; Arbeitsaufträge (Pos. 1..N)</span>
+              <strong>Einzelne Positionen mit klarem „Wofür“</strong>
+              <span>Jeder Arbeitsauftrag legt genau fest: <strong>Was</strong> (Modell/Menge), <strong>Leistung</strong> (Umbau/Farbe/Stützen) und <strong>Wofür</strong> (z. B. Tabletop Simulator, Foundry VTT oder eigener 3D-Drucker).</span>
+            </div>
+          </div>
+
+          <form id="schmiede-order-form">
+            <input type="text" name="website" id="beta-hp-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; opacity:0; pointer-events:none;">
+
+            <div class="beta-grid-2">
+              <div class="beta-field">
+                <label for="beta-name">Dein Name / Spielleiter-Alias *</label>
+                <input type="text" id="beta-name" required maxlength="100" placeholder="z. B. Markus / DM_Schattenwald">
+              </div>
+              <div class="beta-field">
+                <label for="beta-email">E-Mail-Adresse für Rückmeldung &amp; Download-Link *</label>
+                <input type="email" id="beta-email" required maxlength="160" placeholder="deine@mail.de">
+              </div>
+            </div>
+
+            <div class="beta-grid-2">
+              <div class="beta-field">
+                <label for="beta-project-title">Projekt- / Auftragsname (wird im Kundenkonto angezeigt) *</label>
+                <input type="text" id="beta-project-title" required maxlength="110" placeholder="z. B. Heldengruppe Dunkelwald / Boss-Drache Akt 2">
+              </div>
+              <div class="beta-field">
+                <label for="beta-order-mode">Auftragsrahmen / Art deines Auftrags</label>
+                <select id="beta-order-mode">
+                  <option value="Kostenloser Alpha-Test (bis zu 5 Figuren gegen Feedback)">Kostenloser Alpha-Test: Bis zu 5 vorhandene Dateien gegen Feedback</option>
+                  <option value="Reguläre Auftrags-Anfrage / Münzpaket">Regulärer digitaler Auftrag / Münzpaket</option>
+                  <option value="Shop-Asset individuell anpassen (Farbe / Waffe / VTT-Format)">BAALPHEMOR Shop-Asset individuell anpassen lassen</option>
+                  <option value="Großauftrag / Spezialanfrage (Individuelles Angebot)">Großauftrag ab 16 Modellen / Spezialanfrage (Individuelles Angebot)</option>
+                  <option value="Tisch-Zubehör Wunsch (Marker / Flaggen / Möbel)">Wunsch-Auftrag für Items, Marker, Flaggen oder Möbel</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="beta-field" style="margin-bottom:16px;">
+              <label for="beta-vtt-target">Standard-Zielformat („Wofür“) dieses Auftrags (Vorgabe für neue Arbeitsaufträge)</label>
+              <select id="beta-vtt-target">
+                <option value="Beides: Tabletop Simulator + Foundry VTT" selected>Beides (Tabletop Simulator + Foundry VTT)</option>
+                <option value="Foundry VTT (3D &amp; 2D)">Foundry VTT (3D-Canvas .GLB &amp; 2D-Token)</option>
+                <option value="Tabletop Simulator">Tabletop Simulator (Steam)</option>
+                <option value="Roll20 / Owlbear Rodeo (2D Top-Down)">Roll20 / Owlbear Rodeo (2D Top-Down-Tokens)</option>
+                <option value="VTT-Komplettpaket: Alle VTTs + Living Miniature + Wunschfarben">VTT-Komplettpaket (Figuren): Alle VTTs + Living Miniature + Wunschfarben</option>
+                <option value="Gegenstände &amp; Gelände: 3D-Druckvorlage (.STL) + VTT-Gegenstück">Nur Gegenstände, Marker &amp; Gelände: 3D-Druckvorlage (.STL) + VTT-Gegenstück</option>
+              </select>
+            </div>
+
+            <!-- STRUKTURIERTE ARBEITSAUFTRAGS-LISTE (POS. 1..N MIT KLAREM WOFÜR) -->
+            <div class="work-orders-box" id="work-orders-builder">
+              <div class="work-orders-head">
+                <div>
+                  <strong>Enthaltene Arbeitsaufträge in diesem Auftrag</strong>
+                  <span>Übernahme per Klick aus der 3D-Werkbank, dem Münz-Rechner oder direkt unten je Position ergänzen</span>
+                </div>
+                <div class="work-orders-head-actions">
+                  <span class="badge-neutral tabular-nums" id="work-orders-summary-badge">0 Arbeitsaufträge</span>
+                  <button type="button" class="btn-tool-action" id="btn-clear-work-orders" style="display:none;">Liste leeren</button>
+                </div>
+              </div>
+
+              <div class="work-orders-list" id="work-orders-list" aria-live="polite"></div>
+
+              <div class="work-order-adder" aria-label="Weiteren Arbeitsauftrag manuell hinzufügen">
+                <div class="work-order-adder-title">Einzelnen Arbeitsauftrag direkt hinzufügen (auch verschiedene Zielformate in einem Auftrag kombinierbar):</div>
+                <div class="work-order-adder-grid">
+                  <div class="beta-field">
+                    <label for="wo-item-name">Was (Modell / Menge)</label>
+                    <input type="text" id="wo-item-name" maxlength="90" placeholder="z. B. 4x Helden oder Boss-Drache.stl">
+                  </div>
+                  <div class="beta-field">
+                    <label for="wo-task-type">Arbeitsauftrag (Leistung)</label>
+                    <select id="wo-task-type">
+                      <option value="VTT-Aufbereitung inkl. Knochen-Sundrop" data-coins="100" data-default-target="Beides: Tabletop Simulator + Foundry VTT">VTT-Aufbereitung inkl. Knochen-Sundrop (100 M.)</option>
+                      <option value="Große Kreatur / Kavallerie VTT-Aufbereitung" data-coins="150" data-default-target="Beides: Tabletop Simulator + Foundry VTT">Große Kreatur / Kavallerie VTT-Aufbereitung (150 M.)</option>
+                      <option value="Großmodell / Boss-Drache 2K-Aufbereitung" data-coins="250" data-default-target="Beides: Tabletop Simulator + Foundry VTT">Großmodell / Boss-Drache 2K-Aufbereitung (250 M.)</option>
+                      <option value="Zusätzliche Farbzonen (2–4 Farben / Mehrfarbdruck)" data-coins="200" data-default-target="Beides: Tabletop Simulator + Foundry VTT">VTT / Druckvorlage inkl. Zusatzfarben 2&ndash;4 Zonen (200 M.)</option>
+                      <option value="Komplette Farbumgestaltung (Digitaler Malkasten · +48 Std.)" data-coins="350" data-default-target="Beides: Tabletop Simulator + Foundry VTT">Komplette Farbumgestaltung nach Wunsch (350 M.)</option>
+                      <option value="Quasi-Neumodellierung: Armhaltung, Waffe, Pose &amp; Base" data-coins="500" data-default-target="Beides: Tabletop Simulator + Foundry VTT">Umbau / Neumodellierung: Armhaltung, Waffe &amp; Pose (ab 500 M.)</option>
+                      <option value="Living-Miniature Mikro-Animation (Atem &amp; Waffenruhe)" data-coins="150" data-default-target="Foundry VTT (3D &amp; 2D)">Living-Miniature Mikro-Animation (+150 M.)</option>
+                      <option value="VTT-Komplettpaket (Wunschfarben + Living-Mini + TTS &amp; Foundry VTT)" data-coins="400" data-default-target="VTT-Komplettpaket: Alle VTTs + Living Miniature + Wunschfarben">VTT-Komplettpaket für Figuren: Wunschfarben + Living-Mini + Alle VTTs (400 M.)</option>
+                      <option value="Tisch-Zubehör-Set (Marker / Flaggen / Möbel — VTT + .STL)" data-coins="150" data-default-target="Gegenstände &amp; Gelände: 3D-Druckvorlage (.STL) + VTT-Gegenstück">Tisch-Zubehör-Set: Marker / Flaggen / Möbel inkl. .STL (150 M.)</option>
+                      <option value="Individueller Gegenstand / Gelände-Prop (VTT + druckfertige .STL)" data-coins="200" data-default-target="Gegenstände &amp; Gelände: 3D-Druckvorlage (.STL) + VTT-Gegenstück">Gegenstand / Gelände-Prop inkl. druckfertiger .STL (ab 200 M.)</option>
+                    </select>
+                  </div>
+                  <div class="beta-field">
+                    <label for="wo-target-for">Wofür (Zielsystem / Einsatz)</label>
+                    <select id="wo-target-for">
+                      <option value="Tabletop Simulator">Tabletop Simulator (Steam)</option>
+                      <option value="Foundry VTT (3D &amp; 2D)">Foundry VTT (3D-Canvas .GLB &amp; 2D-Token)</option>
+                      <option value="Beides: Tabletop Simulator + Foundry VTT" selected>Beides (Tabletop Simulator + Foundry VTT)</option>
+                      <option value="Roll20 / Owlbear Rodeo (2D Top-Down)">Roll20 / Owlbear Rodeo (2D Top-Down-Tokens)</option>
+                      <option value="VTT-Komplettpaket: Alle VTTs + Living Miniature + Wunschfarben">Alle VTTs + Living Miniature + Wunschfarben (Figuren)</option>
+                      <option value="Gegenstände &amp; Gelände: 3D-Druckvorlage (.STL) + VTT-Gegenstück">Gegenstände &amp; Gelände: Eigener 3D-Drucker (.STL) + VTT</option>
+                    </select>
+                  </div>
+                  <div class="beta-field">
+                    <label for="wo-coins-est">Richtwert (Münzen)</label>
+                    <input type="number" id="wo-coins-est" class="tabular-nums" min="0" max="50000" step="50" value="100">
+                  </div>
+                </div>
+                <div class="work-order-adder-actions">
+                  <button type="button" class="btn-secondary btn-sm" id="btn-add-work-order">+ Position als Arbeitsauftrag hinzufügen</button>
+                  <span style="font-size:0.76rem; color:var(--text-muted);">Hinweis: Wenn du oben keine Einzelposition anlegst, erstellen wir aus deinem Projektnamen und Zielformat automatisch <strong>Pos. 1</strong>.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- KLARE ROHDATEI-ÜBERGABE (VERKNÜPFT MIT DEM 360°-DATEIPRÜFER OBEN) -->
+            <div class="file-handoff-box" id="customer-file-handoff-box">
+              <div class="file-handoff-head">
+                <div>
+                  <strong>Rohdatei-Übergabe für deinen Auftrag</strong>
+                  <span>Die 3D-Vorschau oben bleibt 100 % lokal im Browser — wähle hier klar, wie deine 3D-Dateien zu uns gelangen</span>
+                </div>
+                <span class="badge-neutral" id="handoff-inspected-badge">Noch keine lokale Datei geprüft</span>
+              </div>
+
+              <div class="beta-grid-2" style="margin-bottom:0;">
+                <div class="beta-field">
+                  <label for="beta-file-delivery-mode">Übermittlungsweg deiner 3D-Dateien</label>
+                  <select id="beta-file-delivery-mode">
+                    <option value="Cloud-Freigabelink direkt im Formular (empfohlen ab 20 MB)">Cloud-Freigabelink rechts einfügen (Drive / WeTransfer / Dropbox — kein Größenlimit)</option>
+                    <option value="Nach Vorprüfung per Upload-Link / E-Mail nachsenden">Erst unverbindliche Vorprüfung — Datei danach per Upload-Link / E-Mail senden</option>
+                    <option value="Kein eigener Datei-Upload nötig (BAALPHEMOR Shop-Asset / Tisch-Item)">Kein Datei-Upload nötig (Anpassung eines BAALPHEMOR Shop-Assets / Wunsch-Items)</option>
+                  </select>
+                </div>
+                <div class="beta-field" id="beta-cloud-url-wrap">
+                  <label for="beta-cloud-file-url">Cloud-Link zu deinen <code>.STL</code> / <code>.ZIP</code> / <code>.GLB</code>-Dateien (optional)</label>
+                  <input type="url" id="beta-cloud-file-url" maxlength="500" placeholder="https://drive.google.com/... oder https://we.tl/...">
+                </div>
+              </div>
+            </div>
+
+            <div class="beta-field">
+              <label for="beta-model-notes">Ergänzende Hinweise, Farbwünsche oder Wappen-Details (optional)</label>
+              <textarea id="beta-model-notes" rows="3" maxlength="2000" placeholder="Optional: konkrete Rüstungs-/Umhangfarben, Maßstabswunsch (z. B. 32 mm Sockel), gewünschte Waffenänderung oder Hinweise zur Aufstellung."></textarea>
+            </div>
+
+            <details class="special-inquiry-box" id="special-inquiry-box">
+              <summary class="special-inquiry-summary">
+                <div>
+                  <strong>Großaufträge ab 16 Figuren, Armeen &amp; Spezialanfragen (optional aufklappen)</strong>
+                  <span>Für ganze Kampagnen-Boxen, Serien-Anfragen, komplexe Posen-Umbauten oder individuelle Pauschalangebote</span>
+                </div>
+                <span class="badge-neutral">Direkt an info@baalphemor.de</span>
+              </summary>
+
+              <div class="special-inquiry-body">
+                <div class="beta-field" style="margin-bottom:12px;">
+                  <label for="beta-special-scope">Kategorie bei Großauftrag oder Spezialwunsch (optional)</label>
+                  <select id="beta-special-scope">
+                    <option value="">Kein Sonderfall (reguläre Anfrage oben nutzen)</option>
+                    <option value="Großauftrag / Armee-Paket (ab 16 bis 50+ Miniaturen)">Großauftrag / Armee-Paket (ab 16 bis 50+ Miniaturen, Wellen-Lieferung)</option>
+                    <option value="Komplette Kampagnen- oder Brettspiel-Box">Komplette Kampagnen- oder Brettspiel-Box (Helden, Monster &amp; Tisch-Zubehör)</option>
+                    <option value="Spezialumbau (Waffen-/Schild-Tausch, Sonder-Sockel, Reparatur)">Spezialumbau (Waffen-/Schild-Tausch, Sonder-Sockel, komplexe Mesh-Reparatur)</option>
+                    <option value="Creator- / Verlags- oder Serien-Anfrage">Creator-, Verlags- oder Serien-Anfrage (größere Modellreihen &amp; Sonderkonditionen)</option>
+                  </select>
+                </div>
+
+                <div class="beta-field">
+                  <label for="beta-special-notes">Details zu deinem Großauftrag oder deiner Spezialanfrage (geht gesondert markiert an info@baalphemor.de)</label>
+                  <textarea id="beta-special-notes" rows="3" maxlength="2500" placeholder="z. B. geschätzte Gesamtstückzahl (etwa 35 Armee-Modelle), gewünschte Sonderumbauten (Waffenwechsel, Fraktionswappen, einheitliche Muster-Bases), Wunschtermin oder Frage nach einem individuellen Komplettpreis..."></textarea>
+                </div>
+              </div>
+            </details>
+
+            <label class="beta-rights-check">
+              <input type="checkbox" id="beta-rights-confirm" required>
+              <span>
+                <strong>Urheberrechts- &amp; Leistungshinweis:</strong> Ich bestätige, dass ich eingereichte 3D-Dateien rechtmäßig erworben oder selbst erstellt habe, ausschließlich zur privaten Nutzung aufbereiten lasse und mir bewusst ist, dass <strong>ausschließlich digitale 3D-Dateien zum Download (kein physischer 3D-Druck)</strong> bereitgestellt werden (<a href="#modal-agb" class="modal-trigger" data-modal="modal-agb">AGB &amp; Widerrufsbelehrung</a>).
+              </span>
+            </label>
+
+            <label class="beta-rights-check">
+              <input type="checkbox" id="beta-waiver-confirm" required>
+              <span>
+                <strong>Sofortiger Leistungsbeginn &amp; Erlöschen des 14-Tage-Widerrufsrechts (§ 356 Abs. 4 &amp; 5 BGB):</strong> Ich verlange ausdrücklich und stimme zu, dass bei Beauftragung vor Ablauf der 14-tägigen Widerrufsfrist mit der individuellen digitalen Dateibearbeitung bzw. Download-Bereitstellung begonnen wird. Mir ist bekannt, dass ich dadurch mein 14-tägiges Widerrufsrecht mit Beginn der Bereitstellung digitaler Downloads (§ 356 Abs. 5 BGB) bzw. mit vollständiger Fertigstellung der digitalen Dienstleistung (§ 356 Abs. 4 BGB) verliere (<a href="#modal-agb" class="modal-trigger" data-modal="modal-agb">Details in § 7 AGB</a>).
+              </span>
+            </label>
+
+            <label class="beta-rights-check">
+              <input type="checkbox" id="beta-privacy-confirm" required>
+              <span>
+                Ich habe die <a href="#modal-datenschutz" class="modal-trigger" data-modal="modal-datenschutz">Datenschutzerklärung (DSGVO)</a> zur Kenntnis genommen und stimme der zweckgebundenen Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu (kein Werbe-Tracking, jederzeit widerrufbar).
+              </span>
+            </label>
+
+            <div class="form-actions-row">
+              <button type="submit" class="btn-primary btn-create-lead">
+                <span>Auftrag unverbindlich absenden</span>
+                <span>&rarr;</span>
+              </button>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Vergibt sofort deine Auftrags-ID (<code>#MS-2026-...</code>) &middot; Unverbindliche Vorprüfung per E-Mail</span>
+            </div>
+
+            <div class="lead-feedback" id="beta-form-feedback" role="alert" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Schwebender Entwurfs-Schnellbalken (erscheint automatisch ab 1 vorgemerktem Arbeitsauftrag) -->
+  <div class="floating-order-dock" id="floating-order-dock" role="region" aria-label="Vorgemerkte Arbeitsaufträge">
+    <div class="floating-order-dock-info">
+      <span class="floating-dock-kicker">Auftrags-Entwurf bereit</span>
+      <strong id="floating-order-dock-text" class="tabular-nums">1 Arbeitsauftrag &middot; 100 M.</strong>
+    </div>
+    <a href="#alpha-test" class="btn-primary btn-sm">
+      <span>Zum Abschluss &darr;</span>
+    </a>
+  </div>
+
   <!-- ========================================================
-       EINHEITLICHER FOOTER MIT RECHTLICHER ABSICHERUNG
+       FOOTER
        ======================================================== -->
   <footer class="site-footer">
     <div class="footer-container">
-      <div class="footer-col brand-col">
+      <div class="footer-col">
         <div class="footer-brand">
-          <img src="../assets/balphemor_shield.png" alt="BAALPHEMOR GAMING" class="footer-logo">
+          <img src="../assets/brand/emblem_512.webp" alt="Wappen der VTT-Schmiede" class="footer-logo">
           <div>
-            <span class="footer-brand-title">BAALPHEMOR GAMING</span>
+            <span class="footer-brand-title">VTT-SCHMIEDE <span class="badge-alpha" style="margin-left:4px;">ALPHA</span></span>
             <span class="footer-brand-sub">baalphemor-gaming.de/schmiede</span>
           </div>
         </div>
         <p class="footer-tagline">
-          Offizielle Vorstellung der VTT-Schmiede von Michael „Baalphemor“ Stahlschmidt — alle Live-Werkzeuge auf miniaturen-schmiede.de.
+          Die VTT-Schmiede von BAALPHEMOR GAMING: Wunsch-Umbauten, Tisch-Items, Wunschfarben und druckfertige <code>.STL</code>-Vorlagen — 100 % digital (kein physischer 3D-Druck).
         </p>
+        <a href="../" class="baalphemor-seal-pill" title="Ein digitaler 3D-Service von BAALPHEMOR GAMING">
+          <img src="../assets/balphemor_shield.png" alt="BAALPHEMOR Siegel">
+          <span>Teil von <strong>BAALPHEMOR GAMING</strong></span>
+        </a>
       </div>
 
       <div class="footer-col">
-        <h4>Hub-Bereiche</h4>
+        <h4>Bereiche &amp; Konto</h4>
         <ul class="footer-nav">
-          <li><a href="../">Startseite (Portal-Übersicht)</a></li>
-          <li><a href="../shop/">2D- &amp; 3D-Tabletop-Shop</a></li>
-          <li><a href="../schmiede/">VTT-Schmiede [BETA]</a></li>
-          <li><a href="../hoerbuecher/">Hörspiele (DSA · WoW · Auritan)</a></li>
-          <li><a href="../schatzkammer/">Gilden-Schatzkammer &amp; Rabatte</a></li>
-          <li><a href="../auritan/">PC-Spiel in Planung (Auritan)</a></li>
-          <li><a href="../regeln/">2W12-Würfel-App &amp; Regeln</a></li>
+          <li><a href="#modal-account-panel" class="modal-trigger" data-modal="modal-account-panel">Kunden-Login &amp; Konto (Alpha)</a></li>
+          <li><a href="#komplettbeispiel">4-Stufen-Beispiele</a></li>
+          <li><a href="#erschaffung">360°-Dateiprüfer (Alpha)</a></li>
+          <li><a href="#gratis-muster">Gratis-Musterpaket (.ZIP)</a></li>
+          <li><a href="#preisrechner">Leistungs- &amp; Preistabelle</a></li>
+          <li><a href="rechner.html">Beispielrechner (Alpha)</a></li>
+          <li><a href="#alpha-test">Alpha-Testplatz anfragen</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Rechtliches &amp; DSGVO</h4>
         <ul class="footer-nav">
-          <li><a href="../impressum/" class="modal-trigger" data-modal="modal-impressum">Impressum (§ 5 DDG)</a></li>
-          <li><a href="../datenschutz/" class="modal-trigger" data-modal="modal-datenschutz">Datenschutzerklärung (DSGVO)</a></li>
+          <li><a href="#modal-impressum" class="modal-trigger" data-modal="modal-impressum">Impressum (§ 5 DDG)</a></li>
+          <li><a href="#modal-datenschutz" class="modal-trigger" data-modal="modal-datenschutz">Datenschutzerklärung (DSGVO)</a></li>
+          <li><a href="#modal-agb" class="modal-trigger" data-modal="modal-agb">AGB &amp; Widerrufsbelehrung</a></li>
           <li><a href="#modal-disclaimer" class="modal-trigger" data-modal="modal-disclaimer">Urheberrecht &amp; Markenhinweis</a></li>
-          <li><a href="#cookie-banner" id="open-cookie-settings-btn">Privatsphäre &amp; Speicher</a></li>
+          <li><a href="#modal-privacy-settings" id="open-cookie-settings-btn">Privatsphäre &amp; Speicher (§ 25 TDDDG)</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Plattformen &amp; Kontakt</h4>
-        <p class="footer-subtext">Direkte Kanäle im BAALPHEMOR-Ökosystem:</p>
+        <h4>Kontakt &amp; Netzwerk</h4>
         <div class="footer-social-links">
-          <a href="https://miniaturen-schmiede.de" target="_blank" rel="noopener" class="footer-pill-link">miniaturen-schmiede.de</a>
-          <a href="https://miniaturen-schmiede.de/rechner.html" target="_blank" rel="noopener" class="footer-pill-link">miniaturen-schmiede.de/rechner.html</a>
-          <a href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener" class="footer-pill-link">patreon.com/baalphemor</a>
-          <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="footer-pill-link">www.baalphemor.de</a>
-          <a href="mailto:info@baalphemor.de?subject=VTT-Schmiede%20%E2%80%94%20BAALPHEMOR%20GAMING" class="footer-pill-link">info@baalphemor.de</a>
+          <a href="mailto:info@baalphemor.de?subject=Alpha-Anfrage%20VTT-Schmiede" class="footer-pill-link">info@baalphemor.de</a>
+          <a href="../" class="footer-pill-link">baalphemor-gaming.de</a>
+          <a href="https://auritan.de" target="_blank" rel="noopener" class="footer-pill-link">auritan.de</a>
         </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div class="footer-bottom-inner">
-        <p>
-          BAALPHEMOR GAMING © 2026 Michael „Baalphemor“ Stahlschmidt · Rein digitale 3D-Dateibearbeitung ohne physischen Warenversand · <em>Tabletop Simulator</em> und <em>Foundry Virtual Tabletop (Foundry VTT)</em> sind Marken ihrer jeweiligen Inhaber.
-        </p>
-      </div>
+      <p>
+        VTT-Schmiede (baalphemor-gaming.de/schmiede) &mdash; Öffentliche Alpha-Testversion &middot; Rein digitaler 3D-Dateiaufbereitungs-Service (kein physischer 3D-Druck, kein Warenversand) &middot; Ein Angebot von BAALPHEMOR GAMING &middot; &copy; 2026 Michael Stahlschmidt.
+        <em>Tabletop Simulator</em> und <em>Foundry Virtual Tabletop (Foundry VTT)</em> sind Marken ihrer jeweiligen Inhaber; es besteht keine gesellschaftsrechtliche Verbindung oder offizielle Partnerschaft.
+      </p>
     </div>
   </footer>
 
   <!-- ========================================================
-       MODALS: DYNAMISCHE LIGHTBOX & RECHTLICHES
+       MODALS (KUNDENKONTO, IMPRESSUM, DATENSCHUTZ, AGB, DISCLAIMER, VITRINE)
        ======================================================== -->
-  <div class="modal-overlay" id="modal-showcase-4stufen" role="dialog" aria-modal="true" aria-labelledby="modal-showcase-title">
-    <div class="modal-card modal-showcase-wide">
+
+  <!-- KUNDENKONTO- & LOGIN-PANEL (ALPHA) -->
+  <div class="modal-overlay" id="modal-account-panel" role="dialog" aria-modal="true" aria-labelledby="modal-account-title">
+    <div class="modal-card modal-account-wide">
       <div class="modal-header">
-        <h3 id="modal-showcase-title" data-lightbox-target-title>VTT-Schmiede — Detailansicht</h3>
-        <button type="button" class="modal-close" aria-label="Schließen">&times;</button>
+        <h3 id="modal-account-title">Kundenkonto &amp; Download-Tresor <span class="badge-alpha" style="margin-left:6px;">Alpha</span></h3>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
       </div>
-      <div class="modal-body" style="padding: 16px; text-align: center;">
-        <img src="../assets/schmiede/miniaturen_schmiede_4_stufen_showcase.webp" data-lightbox-target-img alt="VTT-Schmiede Detailansicht in voller Originalauflösung" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-iron);">
+      <div class="modal-body">
+        <div class="legal-meta-bar">
+          <span><strong>Rein digitaler Datei-Service:</strong> Bereitstellung ausschließlich als Download (kein physischer 3D-Druck).</span>
+          <span class="badge-neutral">DSGVO &middot; EU-Server</span>
+        </div>
+
+        <!-- ANSICHT A: NICHT ANGEMELDET (ANMELDEN / REGISTRIEREN / ZUGANGSLINK) -->
+        <div id="account-auth-view">
+          <div class="account-tabs" role="tablist" aria-label="Kundenkonto-Navigation">
+            <button type="button" class="account-tab-btn is-active" role="tab" aria-selected="true" data-acct-tab="login">Anmelden</button>
+            <button type="button" class="account-tab-btn" role="tab" aria-selected="false" data-acct-tab="register">Konto / Alpha-Zugang</button>
+            <button type="button" class="account-tab-btn" role="tab" aria-selected="false" data-acct-tab="recover">Passwort / Zugangslink</button>
+          </div>
+
+          <!-- TAB 1: ANMELDEN -->
+          <div class="account-pane is-active" id="acct-pane-login" role="tabpanel">
+            <form id="account-login-form" class="account-form-stack">
+              <div class="beta-field">
+                <label for="login-email">E-Mail-Adresse oder Konto-Kennung *</label>
+                <input type="email" id="login-email" required maxlength="160" autocomplete="username" placeholder="deine@mail.de">
+              </div>
+
+              <div class="beta-field">
+                <label for="login-password">Passwort oder Alpha-Freischaltcode *</label>
+                <div class="account-pw-row">
+                  <input type="password" id="login-password" required maxlength="128" autocomplete="current-password" placeholder="Passwort eingeben...">
+                  <button type="button" class="btn-tool-action" id="btn-toggle-login-pw">Anzeigen</button>
+                </div>
+              </div>
+
+              <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">
+                Technisch notwendige Sitzungsspeicherung gemäß § 25 Abs. 2 Nr. 2 TDDDG &amp; Art. 6 Abs. 1 lit. b DSGVO (kein Werbe-Tracking). Details in der <a href="#modal-datenschutz" class="modal-trigger" data-modal="modal-datenschutz">Datenschutzerklärung</a> und den <a href="#modal-agb" class="modal-trigger" data-modal="modal-agb">AGB</a>.
+              </p>
+
+              <div class="form-actions-row" style="margin-top:4px;">
+                <button type="submit" class="btn-primary btn-create-lead">
+                  <span>Im Kundenkonto anmelden</span>
+                  <span>&rarr;</span>
+                </button>
+                <a href="#acct-pane-recover" data-switch-acct-tab="recover" style="font-size:0.82rem;">Zugangslink anfordern?</a>
+              </div>
+
+              <div id="account-login-feedback" class="account-feedback" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="account-preview-strip">
+              <span>Noch kein freigeschaltetes Konto? Du kannst den Aufbau des Kundenbereichs direkt unverbindlich ansehen:</span>
+              <button type="button" class="btn-secondary btn-sm" id="btn-open-alpha-preview">Kundenbereich-Vorschau öffnen</button>
+            </div>
+          </div>
+
+          <!-- TAB 2: KONTO / ALPHA-ZUGANG ANFORDERN -->
+          <div class="account-pane" id="acct-pane-register" role="tabpanel">
+            <form id="account-register-form" class="account-form-stack">
+              <input type="text" name="website" id="reg-hp-website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; opacity:0; pointer-events:none;">
+
+              <div class="beta-grid-2" style="margin-bottom:0;">
+                <div class="beta-field">
+                  <label for="reg-name">Dein Name / Spielleiter-Alias *</label>
+                  <input type="text" id="reg-name" required maxlength="100" autocomplete="name" placeholder="z. B. Markus / DM_Schattenwald">
+                </div>
+                <div class="beta-field">
+                  <label for="reg-email">E-Mail-Adresse für dein Konto *</label>
+                  <input type="email" id="reg-email" required maxlength="160" autocomplete="email" placeholder="deine@mail.de">
+                </div>
+              </div>
+
+              <div class="beta-field">
+                <label for="reg-account-type">Gewünschter Kontotyp in der Alpha</label>
+                <select id="reg-account-type">
+                  <option value="Alpha-Testkonto (bis zu 5 Dateien gratis gegen Feedback)">Alpha-Testkonto (bis zu 5 vorhandene Dateien gratis gegen Feedback)</option>
+                  <option value="Reguläres Kundenkonto (Münz-Tresor &amp; Download-Archiv)">Reguläres Kundenkonto (Münz-Tresor &amp; 30-Tage-Download-Archiv)</option>
+                </select>
+              </div>
+
+              <label class="beta-rights-check" style="margin:2px 0;">
+                <input type="checkbox" id="reg-agb-confirm" required>
+                <span>
+                  Ich akzeptiere die <a href="#modal-agb" class="modal-trigger" data-modal="modal-agb">AGB &amp; Widerrufsbelehrung</a> und nehme zur Kenntnis, dass ausschließlich digitale 3D-Dateien zum Download bereitgestellt werden (kein physischer 3D-Druck).
+                </span>
+              </label>
+
+              <label class="beta-rights-check" style="margin:2px 0;">
+                <input type="checkbox" id="reg-waiver-confirm" required>
+                <span>
+                  Mir ist bekannt, dass bei digitalen Datei-Downloads und individuell beauftragten 3D-Aufbereitungen das 14-tägige Widerrufsrecht nach meiner ausdrücklichen Zustimmung zum vorzeitigen Ausführungsbeginn gemäß § 356 Abs. 4 &amp; 5 BGB vorzeitig erlischt.
+                </span>
+              </label>
+
+              <label class="beta-rights-check" style="margin:2px 0;">
+                <input type="checkbox" id="reg-privacy-confirm" required>
+                <span>
+                  Ich habe die <a href="#modal-datenschutz" class="modal-trigger" data-modal="modal-datenschutz">Datenschutzerklärung (DSGVO)</a> gelesen und stimme der Anlage bzw. Vormerkung meines Kundenkontos zu (jederzeit per E-Mail widerrufbar).
+                </span>
+              </label>
+
+              <div class="form-actions-row" style="margin-top:4px;">
+                <button type="submit" class="btn-primary btn-create-lead">
+                  <span>Kundenkonto-Freischaltung anfordern</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+
+              <div id="account-register-feedback" class="account-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- TAB 3: PASSWORT / ZUGANGSLINK -->
+          <div class="account-pane" id="acct-pane-recover" role="tabpanel">
+            <form id="account-recover-form" class="account-form-stack">
+              <p style="font-size:0.86rem; color:var(--text-muted); margin:0;">
+                Gib die E-Mail-Adresse deines freigeschalteten Alpha-Kundenkontos ein. Wir übermitteln dir anschließend einen frischen Zugangslink.
+              </p>
+              <div class="beta-field">
+                <label for="recover-email">Hinterlegte E-Mail-Adresse *</label>
+                <input type="email" id="recover-email" required maxlength="160" autocomplete="email" placeholder="deine@mail.de">
+              </div>
+              <div class="form-actions-row" style="margin-top:4px;">
+                <button type="submit" class="btn-primary btn-create-lead">
+                  <span>Neuen Zugangslink anfordern</span>
+                  <span>&rarr;</span>
+                </button>
+                <a href="#acct-pane-login" data-switch-acct-tab="login" style="font-size:0.82rem;">Zurück zur Anmeldung</a>
+              </div>
+              <div id="account-recover-feedback" class="account-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ANSICHT B: ANGEMELDETES KUNDENKONTO / ALPHA-VORSCHAU -->
+        <div id="account-dashboard-view" style="display:none;">
+          <div class="account-dash-top">
+            <div>
+              <div style="font-size:0.74rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;">Aktive Sitzung</div>
+              <strong id="acct-user-display" style="color:#fff; font-size:0.96rem;">Alpha-Gastvorschau</strong>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="badge-alpha" id="acct-mode-badge">Alpha-Vorschau</span>
+              <button type="button" class="btn-tool-action" id="btn-account-logout">Abmelden</button>
+            </div>
+          </div>
+
+          <div id="acct-registration-banner" class="account-reg-banner" style="display:none;"></div>
+
+          <div class="account-kpi-grid">
+            <div class="account-kpi-card">
+              <span class="account-kpi-label">Schmiedemünzen-Tresor</span>
+              <span class="account-kpi-val text-gold" id="acct-coin-balance">0 Münzen</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Kein Verfall &middot; <a href="#preisrechner" class="modal-action-btn">Zum Rechner</a></span>
+            </div>
+            <div class="account-kpi-card">
+              <span class="account-kpi-label">Meine Datei-Aufträge</span>
+              <span class="account-kpi-val" id="acct-kpi-orders">0 Aufträge</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Mit Auftrags-ID &amp; Arbeitsaufträgen</span>
+            </div>
+            <div class="account-kpi-card">
+              <span class="account-kpi-label">Download-Bereitstellung</span>
+              <span class="account-kpi-val" style="color:var(--emerald);">30 Tage (EU)</span>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Rein digital (.ZIP / .GLB / .STL)</span>
+            </div>
+          </div>
+
+          <div class="account-orders-box">
+            <div class="account-orders-head">
+              <h4 style="margin:0;">Meine Aufträge &amp; enthaltene Arbeitsaufträge</h4>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Klare Zuordnung: Was &middot; Leistung &middot; Wofür</span>
+            </div>
+            <div class="order-stages-legend" aria-label="Bearbeitungsstufen eines Auftrags">
+              <span class="stage-chip is-current">1. Datei-Vorprüfung</span>
+              <span>&rarr;</span>
+              <span class="stage-chip">2. Angebot &amp; Freigabe</span>
+              <span>&rarr;</span>
+              <span class="stage-chip">3. Digitale Bearbeitung</span>
+              <span>&rarr;</span>
+              <span class="stage-chip">4. 360°-Endkontrolle</span>
+              <span>&rarr;</span>
+              <span class="stage-chip">5. Download-Tresor</span>
+            </div>
+            <div id="acct-orders-list"></div>
+          </div>
+
+          <div class="account-orders-box">
+            <h4 style="margin-top:0;">Freigegebene Pakete im Download-Tresor</h4>
+            <div class="account-order-item">
+              <div>
+                <strong style="color:#fff;">Referenz-Musterpaket: Helden-Ritter (TTS + Foundry VTT .GLB + 2D-Token)</strong>
+                <div style="font-size:0.76rem; color:var(--text-muted);">12,5 MB .ZIP-Archiv &middot; Sofort abrufbar zum Testen deiner Spieltisch-Importe</div>
+              </div>
+              <a href="../assets/schmiede/BAALPHEMOR_Muster_Ritter_All_VTT.zip" download class="btn-secondary btn-sm">Download (.ZIP)</a>
+            </div>
+          </div>
+
+          <div class="account-orders-box" style="margin-bottom:0;">
+            <h4 style="margin-top:0;">Datenschutz-Selbstbedienung (Art. 15, 17 &amp; 20 DSGVO)</h4>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">
+              Du kannst deine lokal in diesem Browser gespeicherten Sitzungs- und Entwurfsdaten jederzeit sofort entfernen oder eine vollständige Auskunft bzw. Kontolöschung anfordern.
+            </p>
+            <div class="account-gdpr-actions">
+              <button type="button" class="btn-tool-action" id="btn-acct-wipe-local">Lokale Browser-Daten löschen</button>
+              <a href="mailto:info@baalphemor.de?subject=DSGVO-Auskunft%20VTT-Schmiede" class="btn-tool-action">Datenauskunft (Art. 15 DSGVO)</a>
+              <a href="mailto:info@baalphemor.de?subject=Kontol%C3%B6schung%20VTT-Schmiede" class="btn-tool-action">Kontolöschung anfordern (Art. 17 DSGVO)</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="modal-overlay" id="modal-impressum" role="dialog" aria-modal="true" aria-labelledby="modal-impressum-title">
+  <div class="modal-overlay" id="modal-founder-story" role="dialog" aria-modal="true" aria-labelledby="modal-founder-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modal-impressum-title">Impressum</h3>
-        <button type="button" class="modal-close" aria-label="Schließen">&times;</button>
+        <h3 id="modal-founder-title">Hintergrund: Warum ich die VTT-Schmiede gebaut habe</h3>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
       </div>
       <div class="modal-body">
-        <p class="legal-stand" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Stand: 01. Dezember 2026</p>
-        <h4>Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz):</h4>
         <p>
-          <strong>Michael Stahlschmidt</strong> (BAALPHEMOR)<br>
+          Ich bin Michael „Baalphemor“ Stahlschmidt — neben Konzertfotografie, Videoproduktion und Spieleentwicklung sammle und bespiele ich seit Jahren eigene Miniaturen ebenso wie digitale Taktik-Tische.
+        </p>
+        <p style="margin-top: 12px;">
+          <strong>Das konkrete Alltagsproblem:</strong> Man kauft großartige STL-Figuren, Props oder 3D-Modelle, aber im Tabletop Simulator sprengen Millionen Dreiecke den Tisch, für <strong>Foundry VTT</strong> fehlt eine lesbare Schattierung oder beim eigenen 3D-Druck hinterlassen falsch gesetzte Stützen Narben mitten im Gesicht der Figur.
+        </p>
+        <ul class="legal-list">
+          <li><strong>Gezielte Auftrags- &amp; Umbau-Werkstatt (Alpha):</strong> Wir bieten keinen physischen Druckversand an, sondern setzen deine konkreten Umbau-, Item- und Konvertierungswünsche für Tabletop Simulator, Foundry VTT und deinen eigenen Drucker um.</li>
+          <li><strong>Malkasten &amp; Living-Miniatures (Alpha):</strong> Kontrastreiches Sundrop-Shading, gezielte Wunschfarben, Waffentausch und dezente Atem-Animation.</li>
+          <li><strong>Druckfertige .STL-Vorlagen (Alpha):</strong> Wasserdichte Reparatur + automatische Rückenneigung &amp; frontfreie Baumstützen zum Selbst-Drucken.</li>
+          <li><strong>Direkte Brücke zum 2D- &amp; 3D-Shop:</strong> Fertige Pakete gibt es sofort im BAALPHEMOR GAMING Shop — individuelle Anpassungen und Sonderwünsche erledigen wir hier in der VTT-Schmiede.</li>
+        </ul>
+        <div style="margin-top:18px;">
+          <a href="#alpha-test" class="btn-primary modal-action-btn">Alpha-Testplatz für bis zu 5 Dateien anfragen &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPRESSUM (§ 5 DDG, § 18 Abs. 2 MStV, § 19 UStG, § 36 VSBG) -->
+  <div class="modal-overlay" id="modal-impressum" role="dialog" aria-modal="true" aria-labelledby="modal-impressum-title">
+    <div class="modal-card modal-legal-wide">
+      <div class="modal-header">
+        <h3 id="modal-impressum-title">Impressum</h3>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="legal-meta-bar">
+          <span>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) &amp; § 18 Abs. 2 MStV</span>
+          <span>Stand: 13. November 2026</span>
+        </div>
+
+        <h4>Diensteanbieter</h4>
+        <p>
+          <strong>Michael Stahlschmidt</strong><br>
+          BAALPHEMOR / BAALPHEMOR GAMING &mdash; Projekt: VTT-Schmiede<br>
           Limbecker Straße 13<br>
           44388 Dortmund<br>
           Deutschland
         </p>
-        <h4>Kontakt:</h4>
+
+        <h4>Kontakt</h4>
         <p>
           Telefon: <a href="tel:+491704003003">+49 170 4003003</a><br>
           E-Mail: <a href="mailto:info@baalphemor.de">info@baalphemor.de</a><br>
-          Web: <a href="https://www.baalphemor.de" target="_blank" rel="noopener">https://www.baalphemor.de</a><br>
-          Gaming-Portal: <a href="https://baalphemor-gaming.de">https://baalphemor-gaming.de</a><br>
-          VTT-Schmiede: <a href="https://miniaturen-schmiede.de" target="_blank" rel="noopener">https://miniaturen-schmiede.de</a>
+          Web: <a href="https://baalphemor-gaming.de/schmiede">https://baalphemor-gaming.de/schmiede</a> &middot; <a href="https://baalphemor-gaming.de">https://baalphemor-gaming.de</a>
         </p>
-        <h4>Umsatzsteuer:</h4>
-        <p>Kleinunternehmer gemäß § 19 UStG (es wird keine Umsatzsteuer ausgewiesen, sofern nicht ausdrücklich anders angegeben).</p>
-        <h4>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</h4>
-        <p>Michael Stahlschmidt, Limbecker Straße 13, 44388 Dortmund</p>
-        <h4>Verbraucherstreitbeilegung (§ 36 VSBG):</h4>
-        <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+        <h4>Art des Angebots (Kein physischer Handwerks- oder Druckbetrieb)</h4>
+        <p>
+          Die <strong>VTT-Schmiede</strong> ist ein rein digitaler 3D-Dateiaufbereitungs-, Konvertierungs- und Texturierungs-Service. Es erfolgt keine physische Herstellung, kein Lohn-3D-Druck und kein Versand körperlicher Waren.
+        </p>
+
+        <h4>Umsatzsteuer-Regelung</h4>
+        <p>
+          Kleinunternehmer gemäß § 19 UStG: Alle angegebenen Preise sind Endpreise. Gemäß § 19 Umsatzsteuergesetz wird keine Umsatzsteuer berechnet und nicht gesondert ausgewiesen.
+        </p>
+
+        <h4>Zahlungsdienstleister (bei kostenpflichtigen Buchungen)</h4>
+        <p>
+          Die Zahlungsabwicklung für kostenpflichtige Direktbuchungen und Schmiedemünzen-Pakete erfolgt über:<br>
+          <strong>Stripe Payments Europe, Limited</strong>, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland.
+        </p>
+
+        <h4>Redaktionell Verantwortlicher gemäß § 18 Abs. 2 MStV</h4>
+        <p>
+          Michael Stahlschmidt, Limbecker Straße 13, 44388 Dortmund, Deutschland.
+        </p>
+
+        <h4>Verbraucherstreitbeilegung (§ 36 VSBG)</h4>
+        <p>
+          Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. (Hinweis: Die frühere europäische OS-Plattform wurde gemäß Verordnung (EU) 2024/3228 eingestellt.)
+        </p>
       </div>
     </div>
   </div>
 
+  <!-- DATENSCHUTZERKLÄRUNG (ART. 13 & 14 DSGVO SOWIE § 25 TDDDG) -->
   <div class="modal-overlay" id="modal-datenschutz" role="dialog" aria-modal="true" aria-labelledby="modal-datenschutz-title">
-    <div class="modal-card">
+    <div class="modal-card modal-legal-wide">
       <div class="modal-header">
-        <h3 id="modal-datenschutz-title">Datenschutzerklärung (DSGVO)</h3>
-        <button type="button" class="modal-close" aria-label="Schließen">&times;</button>
+        <h3 id="modal-datenschutz-title">Datenschutzerklärung (DSGVO &amp; TDDDG)</h3>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
       </div>
       <div class="modal-body">
-        <p class="legal-stand" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Stand: 01. Dezember 2026 · Art. 13 &amp; 14 DSGVO</p>
-        <h4>1. Verantwortlicher</h4>
+        <div class="legal-meta-bar">
+          <span>Informationen gemäß Art. 13, 14 DSGVO &amp; § 25 TDDDG</span>
+          <span>Stand: 13. November 2026</span>
+        </div>
+
+        <h4>1. Verantwortlicher (Art. 4 Nr. 7 DSGVO)</h4>
         <p>
-          <strong>Michael Stahlschmidt</strong> (BAALPHEMOR), Limbecker Straße 13, 44388 Dortmund, Deutschland · Telefon: <a href="tel:+491704003003">+49 170 4003003</a> · E-Mail: <a href="mailto:info@baalphemor.de">info@baalphemor.de</a>
+          <strong>Michael Stahlschmidt</strong> (BAALPHEMOR / VTT-Schmiede), Limbecker Straße 13, 44388 Dortmund, Deutschland &middot; Telefon: <a href="tel:+491704003003">+49 170 4003003</a> &middot; E-Mail: <a href="mailto:info@baalphemor.de">info@baalphemor.de</a>. Ein gesetzlicher Datenschutzbeauftragter ist aufgrund der Unternehmensgröße nicht zu bestellen; Datenschutzanfragen bearbeitet der Inhaber persönlich.
         </p>
-        <h4>2. Hosting &amp; lokale Auslieferung</h4>
+
+        <h4>2. Grundsatz: 100 % Lokale Schriften, Lokales WebGL &amp; 0 Werbe-Tracker</h4>
         <p>
-          Diese Vorstellungs-Unterseite lädt sämtliche Schriftarten und Vorschaubilder direkt lokal ohne Drittanbieter-CDNs. Auslieferung über <strong>GitHub Pages</strong> sowie DNS/CDN über <strong>Cloudflare</strong> (Art. 6 Abs. 1 lit. f DSGVO).
+          Wir setzen kein Google Analytics, kein Meta-Pixel und keine Werbe- oder Profiling-Cookies ein. Alle Schriftarten (<code>Cinzel</code>, <code>Oswald</code>, <code>Inter</code>) und sämtliche <code>Three.js</code>-3D-Module werden lokal von unserer eigenen Domain geladen — es erfolgt beim Seitenaufruf keine Verbindung zu Google-Fonts- oder Drittanbieter-JavaScript-CDNs. Wenn du im <strong>360°-Dateiprüfer</strong> eigene <code>.stl</code>-, <code>.obj</code>- oder <code>.glb</code>-Dateien auswählst, werden diese ausschließlich lokal im Arbeitsspeicher (RAM/WebGL) deines Endgeräts verarbeitet und bei der Vorschau nicht auf unsere Server hochgeladen.
         </p>
-        <h4>3. Weiterleitung auf miniaturen-schmiede.de</h4>
+
+        <h4>3. Hosting, Content-Delivery &amp; Server-Sicherheitsprotokolle</h4>
         <p>
-          Beim Wechsel auf unsere eigenständige Plattform <a href="https://miniaturen-schmiede.de" target="_blank" rel="noopener">miniaturen-schmiede.de</a> gelten die dort ausgewiesenen Datenschutzhinweise für Dateiprüfung und Auftragsbearbeitung.
+          Zur sicheren und schnellen Auslieferung dieser Webseite nutzen wir <strong>Cloudflare Workers Static Assets</strong> des Auftragsverarbeiters <strong>Cloudflare, Inc.</strong> (101 Townsend St., San Francisco, CA 94107, USA / Cloudflare Germany GmbH, München; zertifiziert unter dem <strong>EU-US Data Privacy Framework</strong> gem. Art. 45 DSGVO sowie abgesichert über EU-Standardvertragsklauseln gem. Art. 46 DSGVO). Beim Aufruf werden technisch notwendige Verbindungsdaten (IP-Adresse, Datum/Uhrzeit, abgerufene URL, HTTP-Statuscode, Browser-/Betriebssystem-Kennung) zur Auslieferung und zur Abwehr von DDoS- bzw. Missbrauchsangriffen verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und ausfallsicheren Webbetrieb).
         </p>
-        <h4>4. Kein Werbe-Tracking &amp; Betroffenenrechte</h4>
+
+        <h4>4. Lokaler Endgeräte-Speicher &amp; Sitzungsverwaltung (§ 25 Abs. 2 Nr. 2 TDDDG)</h4>
         <p>
-          Kein Google Analytics, kein Meta-Pixel, keine Werbe-Cookies; lediglich technisch notwendige lokale Speicherung (§ 25 Abs. 2 Nr. 2 TDDDG) für deine Hinweis-Auswahl. Rechte nach Art. 15–21 DSGVO sowie Beschwerderecht bei der <strong>LDI NRW</strong>, Düsseldorf.
+          Wir speichern keine einwilligungspflichtigen Drittanbieter-Cookies auf deinem Endgerät. Genutzt werden ausschließlich technisch erforderliche Einträge im lokalen Browser-Speicher (<code>localStorage</code>):
+        </p>
+        <ul class="legal-list">
+          <li><code>miniaturen_schmiede_consent_v1</code>: Speichert deine Entscheidung zum Privatsphäre-Hinweisbanner, damit dieser nicht bei jedem Klick erneut überblendet wird.</li>
+          <li><code>miniaturen_schmiede_session_v1</code>: Speichert ausschließlich nach deiner aktiven Betätigung im Kundenkonto-Panel deinen Sitzungsstatus bis zum Abmelden.</li>
+          <li><code>miniaturen_schmiede_leads</code>: Sichert von dir aktiv abgesendete Formular-Anfragen lokal gegen Verbindungsabbrüche und zeigt sie dir in deiner persönlichen Konto-Übersicht an.</li>
+        </ul>
+        <p>
+          Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG (unbedingt erforderlich für den vom Nutzer ausdrücklich gewünschten digitalen Dienst) i. V. m. Art. 6 Abs. 1 lit. b und lit. f DSGVO. Unter <em>„Privatsphäre &amp; Speicher“</em> im Footer kannst du sämtliche lokalen Browser-Daten jederzeit mit einem Klick löschen.
+        </p>
+
+        <h4>5. Kundenkonto, Login-Panel &amp; Bearbeitung von Alpha-/Auftrags-Anfragen</h4>
+        <p>
+          Wenn du eine Alpha-Anfrage absendest, eine Kundenkonto-Freischaltung anforderst oder einen Zugangslink zurücksetzt, verarbeiten wir deine eingegebenen Angaben (Name/Alias, E-Mail-Adresse, Zielformat, Projektbeschreibung, Anfragezeitpunkt sowie IP-basierte Ratenbegrenzung gegen automatisierte Brute-Force-/Spam-Angriffe). Die Übermittlung erfolgt TLS-verschlüsselt über unsere zentrale BAALPHEMOR-Schnittstelle (<code>band-portal.de</code>, Infrastruktur: Vercel Inc. unter EU-US DPF; mandantengetrennte Datenbank: <strong>Upstash Redis in der EU-Region Frankfurt am Main</strong>; E-Mail-Kommunikation: <strong>One.com Group AB</strong>, Malmö, Schweden). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen und Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (Missbrauchs- und Brute-Force-Abwehr). Passwörter aktiver Kundenkonten werden niemals im Klartext gespeichert, sondern ausschließlich kryptografisch gehasht (<code>scrypt</code> mit individuellem Salt).
+        </p>
+
+        <h4>6. Vertraulicher Umgang mit 3D-Kundendateien &amp; Download-Tresor (Cloudflare R2 EU)</h4>
+        <p>
+          Zur Bearbeitung übermittelte 3D-Dateien (<code>.STL</code>, <code>.OBJ</code>, <code>.GLB</code>) werden ausschließlich zur Durchführung deines Auftrags verarbeitet (Art. 6 Abs. 1 lit. b DSGVO). Deine Dateien werden weder veröffentlicht noch an Dritte weiterverkauft und nicht zum Training externer KI-Modelle verwendet. Fertige Ergebnis-Archive stellen wir im geschützten europäischen Objektspeicher (<strong>Cloudflare R2, Jurisdiktion Europäische Union</strong>) für regulär <strong>30 Tage</strong> zum Download bereit; danach werden Arbeits- und Bereitstellungsdateien gelöscht, sofern keine längere Archivierung im Kundenkonto beauftragt wurde.
+        </p>
+
+        <h4>7. Zahlungsabwicklung (Stripe) &amp; Gesetzliche Aufbewahrungsfristen</h4>
+        <p>
+          Bei kostenpflichtigen Buchungen erfolgt die Zahlungsabwicklung über <strong>Stripe Payments Europe, Limited</strong> (Dublin, Irland; Art. 6 Abs. 1 lit. b DSGVO). Zahlungsdaten (Karten-/Kontodaten) werden direkt von Stripe verarbeitet. Steuer- und handelsrechtlich relevante Abrechnungsunterlagen bewahren wir gemäß § 257 HGB und § 147 AO für die gesetzlich vorgeschriebene Dauer von 6 bzw. 8/10 Jahren auf (Art. 6 Abs. 1 lit. c DSGVO).
+        </p>
+
+        <h4>8. Deine Rechte als betroffene Person (Art. 15–21 &amp; Art. 7 Abs. 3 DSGVO)</h4>
+        <p>
+          Du hast jederzeit das Recht auf unentgeltliche <strong>Auskunft</strong> (Art. 15 DSGVO), <strong>Berichtigung</strong> (Art. 16 DSGVO), <strong>Löschung</strong> (Art. 17 DSGVO), <strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO), <strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO) sowie <strong>Widerspruch</strong> gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO). Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Eine formlose E-Mail an <a href="mailto:info@baalphemor.de">info@baalphemor.de</a> genügt.
+        </p>
+
+        <h4>9. Beschwerderecht bei der Aufsichtsbehörde (Art. 77 DSGVO)</h4>
+        <p>
+          Unbeschadet anderweitiger Rechtsbehelfe steht dir das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde zu, insbesondere bei der für unseren Sitz zuständigen Behörde:<br>
+          <strong>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW)</strong>, Kavalleriestraße 2&ndash;4 (Postfach 20 04 44), 40102 Düsseldorf, <a href="https://www.ldi.nrw.de" target="_blank" rel="noopener">https://www.ldi.nrw.de</a>.
         </p>
       </div>
     </div>
   </div>
 
+  <!-- AGB & GESETZLICHE WIDERRUFSBELEHRUNG -->
+  <div class="modal-overlay" id="modal-agb" role="dialog" aria-modal="true" aria-labelledby="modal-agb-title">
+    <div class="modal-card modal-legal-wide">
+      <div class="modal-header">
+        <h3 id="modal-agb-title">Allgemeine Geschäftsbedingungen (AGB) &amp; Widerrufsbelehrung</h3>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="legal-meta-bar">
+          <span>Vertragsbedingungen für digitale 3D-Aufbereitungen &amp; Schmiedemünzen</span>
+          <span>Stand: 13. November 2026</span>
+        </div>
+
+        <div class="legal-callout-box">
+          <strong>Kernhinweis zum Leistungsgegenstand:</strong> Die VTT-Schmiede erbringt ausschließlich <strong>digitale Bearbeitungs-, Konvertierungs- und Texturierungsleistungen an 3D-Dateien</strong>. Wir bieten keinen physischen 3D-Druck, keinen Figurenguss und keinen Versand körperlicher Figuren an.
+        </div>
+
+        <h4>§ 1 Anbieter &amp; Geltungsbereich</h4>
+        <p>
+          Diese Allgemeinen Geschäftsbedingungen gelten für alle Verträge und Alpha-Testleistungen über <code>baalphemor-gaming.de/schmiede</code> zwischen <strong>Michael Stahlschmidt (BAALPHEMOR / VTT-Schmiede)</strong>, Limbecker Straße 13, 44388 Dortmund, und dem jeweiligen Auftraggeber (Verbraucher i. S. d. § 13 BGB oder Unternehmer i. S. d. § 14 BGB).
+        </p>
+
+        <h4>§ 2 Leistungsbeschreibung (Rein digitale Dateibearbeitung)</h4>
+        <p>
+          Gegenstand der Leistung ist — je nach vereinbartem Auftrag — die technische Polygon-Optimierung, Kollisionshüllen-Erstellung, digitale Farb-/Textur-Aufbereitung, Mikro-Animation oder Erstellung digitaler 3D-Druckvorlagen (inkl. Stützgeometrie als <code>.STL</code>-Datei) aus vom Auftraggeber bereitgestellten 3D-Dateien sowie die Bereitstellung der Ergebnisdateien zum digitalen Download. Das Ausdrucken der Dateien auf einem 3D-Drucker obliegt ausschließlich dem Auftraggeber.
+        </p>
+
+        <h4>§ 3 Öffentliche Alpha-Phase &amp; Vertragsschluss</h4>
+        <p>
+          Das Absenden des Anfrageformulars auf dieser Webseite stellt noch kein verbindliches Kaufangebot dar, sondern eine unverbindliche Anfrage zur technischen Vorprüfung. Ein kostenpflichtiger Vertrag kommt erst zustande, wenn wir nach Sichtung der Datei ein konkretes Angebot in Euro bzw. Schmiedemünzen unterbreiten und der Auftraggeber dieses ausdrücklich bestätigt bzw. über den Zahlungslink freigibt.
+        </p>
+
+        <h4>§ 4 Preise, Kleinunternehmerregelung (§ 19 UStG) &amp; Schmiedemünzen</h4>
+        <p>
+          Alle Preise sind Endpreise in Euro; gemäß § 19 UStG wird keine Umsatzsteuer erhoben und nicht ausgewiesen. <strong>Schmiedemünzen</strong> sind zweckgebundene digitale Leistungsguthaben zur Einlösung für digitale 3D-Aufbereitungen auf <code>baalphemor-gaming.de/schmiede</code> (Basiswert: 100 Münzen = 1,00 &euro; vor Mengenrabatt). Erworbene Schmiedemünzen verfallen während des regulären Plattformbetriebs nicht; eine Barauszahlung außerhalb gesetzlicher Widerrufs- oder Gewährleistungsansprüche ist ausgeschlossen.
+        </p>
+
+        <h4>§ 5 Rechte an eingereichten Dateien &amp; private Nutzung</h4>
+        <p>
+          Der Auftraggeber versichert, dass er über die erforderlichen Nutzungsrechte an den übermittelten 3D-Rohdateien verfügt, um diese für seinen eigenen privaten Gebrauch (eigene Spielrunde / eigener Heimdruck) technisch umwandeln zu lassen. Eine kommerzielle Weiterveräußerung fremder Urheberwerke findet weder durch uns noch für Dritte statt. Der Auftraggeber stellt den Anbieter von berechtigten Ansprüchen Dritter frei, falls er schuldhaft unrechtmäßig beschaffte Dateien einreicht.
+        </p>
+
+        <h4>§ 6 Digitale Bereitstellung, Abruffrist &amp; Mängelrechte</h4>
+        <p>
+          Fertiggestellte Dateien werden über einen persönlichen Download-Link bzw. im Kundenkonto-Tresor für mindestens 30 Tage bereitgestellt; der Auftraggeber sichert seine Dateien innerhalb dieser Frist lokal auf einem eigenen Speichermedium. Es gelten die gesetzlichen Mängelhaftungsrechte für digitale Produkte (§§ 327 ff. BGB). Offensichtliche Geometrie- oder Stützfehler bessern wir kostenfrei nach.
+        </p>
+
+        <h4>§ 7 Gesetzliche Widerrufsbelehrung, Kundenspezifikation &amp; Vorzeitiges Erlöschen bei digitalen Leistungen</h4>
+        <div class="legal-callout-box" style="margin-top:8px;">
+          <strong>Wichtiger Schutzhinweis zu digitalen Downloads &amp; Spezialanfertigungen:</strong> Ein pauschaler Totalausschluss des Verbraucher-Widerrufsrechts ohne Belehrung ist gesetzlich unzulässig (§ 312k BGB). Bei unseren rein digitalen Leistungen greifen jedoch die gesetzlichen Ausschluss- und Erlöschenstatbestände der <strong>§ 312g Abs. 2 Nr. 1 BGB</strong>, <strong>§ 356 Abs. 4 BGB</strong> und <strong>§ 356 Abs. 5 BGB</strong>: Sobald du dem sofortigen Bearbeitungsbeginn bzw. Datei-Download aktiv zustimmst und den Verlust des Widerrufsrechts bestätigst, ist eine nachträgliche Rückgabe bereits bearbeiteter oder bereitgestellter 3D-Dateien ausgeschlossen.
+        </div>
+        <p>
+          <strong>1. Grundsätzliches 14-tägiges Widerrufsrecht (§ 355 BGB):</strong> Verbraucher haben grundsätzlich das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses. Um dein Widerrufsrecht auszuüben, musst du uns (<strong>Michael Stahlschmidt, Limbecker Straße 13, 44388 Dortmund, Tel.: +49 170 4003003, E-Mail: info@baalphemor.de</strong>) mittels einer eindeutigen Erklärung (z. B. per E-Mail oder Brief) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Zur Wahrung der Frist reicht es aus, dass du die Mitteilung vor Ablauf der Widerrufsfrist absendest.
+        </p>
+        <p style="margin-top:8px;">
+          <strong>2. Folgen eines wirksamen Widerrufs &amp; Wertersatz (§ 357a Abs. 2 BGB):</strong> Wenn du diesen Vertrag wirksam widerrufst, bevor das Widerrufsrecht erloschen ist, haben wir dir alle Zahlungen unverzüglich und spätestens binnen vierzehn Tagen ab Eingang deines Widerrufs über dasselbe Zahlungsmittel zurückzuzahlen. Hast du verlangt, dass unsere digitale Dienstleistung während der Widerrufsfrist beginnen soll, so hast du uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zum Widerrufszeitpunkt bereits erbrachten Bearbeitungsleistung im Vergleich zum Gesamtumfang des Vertrags entspricht (§ 357a Abs. 2 BGB).
+        </p>
+        <p style="margin-top:8px;">
+          <strong>3. Vorzeitiges Erlöschen bei digitalen Inhalten / Datei-Downloads &amp; Schmiedemünzen (§ 356 Abs. 5 BGB):</strong> Bei Verträgen über die Bereitstellung digitaler Inhalte, die nicht auf einem körperlichen Datenträger geliefert werden (z. B. Download-Pakete, <code>.STL</code>/<code>.GLB</code>-Dateien, sofort gutgeschriebene Schmiedemünzen), <strong>erlischt das 14-tägige Widerrufsrecht sofort mit Beginn der Vertragsausführung</strong>, nachdem du (a) ausdrücklich zugestimmt hast, dass wir mit der Vertragsausführung vor Ablauf der Widerrufsfrist beginnen, (b) deine Kenntnis bestätigt hast, dass du durch deine Zustimmung mit Beginn der Vertragsausführung dein Widerrufsrecht verlierst, und (c) wir dir diese Bestätigung auf einem dauerhaften Datenträger (per E-Mail) zur Verfügung gestellt haben.
+        </p>
+        <p style="margin-top:8px;">
+          <strong>4. Vorzeitiges Erlöschen bei individuellen digitalen Bearbeitungs-Dienstleistungen (§ 356 Abs. 4 BGB &amp; § 312g Abs. 2 Nr. 1 BGB):</strong> Bei Verträgen zur Erbringung digitaler Dienstleistungen (individuelle 3D-Konvertierung, Wunschfarben-Texturierung, Stützenerstellung) <strong>erlischt das 14-tägige Widerrufsrecht vollständig</strong>, sobald wir die digitale Leistung vollständig erbracht haben und mit der Ausführung erst begonnen haben, nachdem du ausdrücklich zugestimmt und deine Kenntnis vom Verlust des Widerrufsrechts bei vollständiger Vertragserfüllung bestätigt hast. Soweit nach individuellen Kundenvorgaben nicht vorgefertigte Werkleistungen auf deine persönliche Spezifikation zugeschnitten werden, greift ergänzend § 312g Abs. 2 Nr. 1 BGB.
+        </p>
+        <p style="margin-top:8px; font-size:0.82rem; color:var(--text-muted);">
+          <strong>Muster-Widerrufsformular (nur sofern das Widerrufsrecht noch nicht nach Ziff. 3 oder 4 erloschen ist):</strong> An Michael Stahlschmidt, Limbecker Straße 13, 44388 Dortmund, E-Mail: info@baalphemor.de &mdash; <em>„Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden digitalen Leistung (*) &mdash; Bestellt am (*) &mdash; Name &amp; Anschrift des/der Verbraucher(s) &mdash; Datum.“</em> (*) Unzutreffendes streichen.
+        </p>
+
+        <h4>§ 8 Anwendbares Recht</h4>
+        <p>
+          Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Gegenüber Verbrauchern bleibt der Schutz durch zwingende Bestimmungen des Staates ihres gewöhnlichen Aufenthalts unberührt.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- URHEBERRECHT & MARKENHINWEIS -->
   <div class="modal-overlay" id="modal-disclaimer" role="dialog" aria-modal="true" aria-labelledby="modal-disclaimer-title">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="modal-disclaimer-title">Urheberrecht &amp; VTT-Kompatibilitätshinweis</h3>
-        <button type="button" class="modal-close" aria-label="Schließen">&times;</button>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
       </div>
       <div class="modal-body">
-        <h4>1. Rein digitale Auftragsbearbeitung kundeneigener 3D-Dateien</h4>
+        <h4>1. Digitale Werkleistung an kundeneigenen 3D-Dateien</h4>
         <p>
-          Die <strong>VTT-Schmiede</strong> (auf <strong>miniaturen-schmiede.de</strong>) von <strong>BAALPHEMOR GAMING</strong> erbringt ausschließlich digitale Konvertierungs-, Reparatur- und Texturierungs-Dienstleistungen an vom Auftraggeber rechtmäßig erworbenen oder selbst erstellten 3D-Dateien für dessen privaten Eigengebrauch. Es findet weder ein Weiterverkauf fremder Modelle noch ein physischer 3D-Druck oder Warenversand statt.
+          In der <strong>VTT-Schmiede</strong> erbringen wir ausschließlich eine digitale Konvertierungs-, Reparatur- und Texturierungs-Leistung an vom Auftraggeber rechtmäßig bereitgestellten 3D-Dateien für dessen privaten Gebrauch (keine physische Druckfertigung, kein Weiterverkauf fremder 3D-Modelle). Alle auf der Webseite gezeigten Studio-Referenzmodelle (wie der <em>Aegis-IV Sturmläufer-Mech</em> oder die <em>Stadtwache</em>) sind eigenständige Demonstrationsmodelle.
         </p>
-        <h4 style="margin-top: 14px;">2. Markenunabhängigkeit (§ 23 Nr. 3 MarkenG)</h4>
+        <h4>2. Markenunabhängigkeit (§ 23 Nr. 3 MarkenG)</h4>
         <p>
-          Kompatibilitätsangaben zu <em>Tabletop Simulator</em>, <em>Foundry VTT</em>, <em>Roll20</em>, <em>Fantasy Grounds</em> und <em>Owlbear Rodeo</em> beschreiben ausschließlich die unterstützten technischen Dateiformate. Es besteht keine gesellschaftsrechtliche Verbindung oder offizielle Lizenzpartnerschaft mit den jeweiligen Markeninhabern.
+          Hinweise wie <em>„Kompatibel mit Tabletop Simulator“</em>, <em>„Kompatibel mit Foundry VTT / Foundry Virtual Tabletop“</em>, <em>„Roll20“</em> oder <em>„Owlbear Rodeo“</em> dienen ausschließlich der sachlichen Beschreibung der technischen Dateiformat-Kompatibilität. Es besteht keine Lizenzierung oder offizielle Partnerschaft mit Berserk Games oder Foundry Gaming, LLC.
         </p>
       </div>
     </div>
   </div>
 
-  <!-- DSGVO Cookie Consent Banner -->
-  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie- und Datenschutzeinstellungen">
+  <!-- PRIVATSPHÄRE & LOKALER SPEICHER (§ 25 TDDDG) -->
+  <div class="modal-overlay" id="modal-privacy-settings" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-privacy-title">Privatsphäre &amp; Lokaler Speicher (§ 25 TDDDG)</h3>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.88rem; color:var(--text-muted);">
+          <code>baalphemor-gaming.de/schmiede</code> verzichtet vollständig auf Analyse-, Werbe- und Drittanbieter-Tracking. Alle Schriften und 3D-Bibliotheken liegen lokal auf unserem Server.
+        </p>
+
+        <div class="legal-callout-box" id="privacy-storage-summary">
+          Prüfe lokalen Speicherstatus...
+        </div>
+
+        <ul class="legal-list">
+          <li><strong>Technisch notwendig (Aktiv):</strong> Lokale 3D-WebGL-Vorschau im Arbeitsspeicher, Hinweis-Bestätigung (<code>miniaturen_schmiede_consent_v1</code>), Kundenpanel-Sitzung (<code>miniaturen_schmiede_session_v1</code>) und Offline-Sicherung deiner eigenen Formular-Anfragen.</li>
+          <li><strong>Statistik, Komfort-Drittmedien &amp; Werbung (Inaktiv / Nicht eingebaut):</strong> Es werden keinerlei Tracking-Skripte oder Marketing-Cookies geladen.</li>
+        </ul>
+
+        <div class="form-actions-row">
+          <button type="button" class="btn-primary btn-sm" id="btn-privacy-save-necessary">Nur technisch Notwendige bestätigen</button>
+          <button type="button" class="btn-secondary btn-sm" id="btn-clear-local-data">Lokale Browser-Daten jetzt löschen</button>
+        </div>
+
+        <div id="privacy-clear-feedback" class="account-feedback" style="margin-top:12px;" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOLLBILD-LIGHTBOX FÜR DIE 4-STUFEN-TAFELN -->
+  <div class="modal-overlay" id="modal-showcase-4stufen" role="dialog" aria-modal="true" aria-labelledby="modal-showcase-title">
+    <div class="modal-card modal-showcase-wide">
+      <div class="modal-header">
+        <h3 id="modal-showcase-title">Garde-Hauptmann VTT-Komplett-Umbau — Bartaxt statt Schwert, roter Schild, Steppwams &amp; Naturstein-Base</h3>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="modal-body" style="padding:14px; text-align:center;">
+        <img id="modal-showcase-img" src="../assets/schmiede/umbau_komplett_vorher_nachher.webp?v=20261202_vtts3" alt="Qualitätsbeispiel der VTT-Schmiede in voller Auflösung" style="width:100%; height:auto; border-radius:8px; border:1px solid var(--border-iron);">
+      </div>
+    </div>
+  </div>
+
+  <!-- DSGVO / TDDDG HINWEISBANNER -->
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Privatsphäre-Hinweis">
     <div class="cookie-content">
       <div class="cookie-text">
-        <strong>Privatsphäre auf BAALPHEMOR GAMING:</strong>
-        Diese Seite nutzt ausschließlich technisch notwendige lokale Speicherungen für deine Auswahl. Es erfolgt <strong>kein Werbe-Tracking</strong>.
-        <a href="../datenschutz/" class="modal-trigger cookie-link" data-modal="modal-datenschutz">Datenschutzerklärung</a>
+        <strong style="color:#fff;">100 % Lokal &amp; Ohne Werbe-Tracking:</strong>
+        <code>baalphemor-gaming.de/schmiede</code> lädt alle Schriften und 3D-Module lokal und nutzt ausschließlich technisch erforderlichen Browser-Speicher (§ 25 Abs. 2 Nr. 2 TDDDG) für deine Auswahl und Anmeldung.
+        <a href="#modal-datenschutz" class="modal-trigger" data-modal="modal-datenschutz">Datenschutzerklärung</a> &middot;
+        <a href="#modal-impressum" class="modal-trigger" data-modal="modal-impressum">Impressum</a>
       </div>
       <div class="cookie-buttons">
         <button type="button" id="cookie-necessary-btn" class="btn-secondary btn-sm">Nur Notwendige</button>
@@ -566,6 +1909,7 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261202_hub7"></script>
+  <script src="site-shell.js?v=20261202_vtts3"></script>
+  <script type="module" src="schmiede.js?v=20261202_vtts3"></script>
 </body>
 </html>

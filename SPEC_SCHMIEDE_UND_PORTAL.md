@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 27.11.2026 (`?v=20261127_hub2`) | **Sprache:** Deutsch (`BAALPHEMOR GAMING`)  
+> **Stand:** 02.12.2026 (`?v=20261202_vtts3`) | **Sprache:** Deutsch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -12,18 +12,18 @@
      1. **Tor 1 — 2D- & 3D-Tabletop-Shop (`/shop/`):** 90°-Battlemaps, animierte `.webm`-Props/Tiere, stützfreie `28mm` LockGrid-Gebäude-STLs (`<= 180×180 mm`, `0 % Supports`, Grauer-PLA-Beweis-Umschalter) & mehrsprachige 5E-Quellenhefte (`DE/EN/FR/ES`). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
      2. **Tor 2 — Gilden-Schatzkammer & Unterstützer-Rangliste (`/schatzkammer/`):** Patreon-Treuesystem (`1 € = 1 LP` + **`+12 Bonus-LP` je vollem Unterstützungsjahr**), 2-Säulen-Shop-Rabatt (*bis `20 %` dauerhafter Hausrabatt + bis `25 %` LP-Booster*), `0 €`-Einzelprop-Freischaltung & 8 Ordensränge (`⭐` je `100 LP`, DSGVO-Opt-In).
      3. **Tor 3 — Hörbücher & Hörspiele (`/hoerbuecher/`):** 3 klar getrennte Reihen (*Auritan*, *RSA – Rohals Schwarzes Auge*, *World of Warcraft – AGC*) mit Charakter-Kompass, Stimmungs-/Themen-Pills, klickbaren Suchbegriffen & strenger **2-Zonen-Markenrechts-Quarantäne**.
-     4. **Tor 4 — Spiele, 2W12-Regeln & Miniaturen-Schmiede (`/auritan/`, `/regeln/`, `/schmiede/`):** Offizielle Vorstellung von **Auritan** (ohne Untertitel), umgezogener interaktiver **`2W12`-Proben-Simulator** unter `/regeln/`, **Miniaturen-Schmiede `[BETA]`** (`miniaturen-schmiede.de`) sowie kompakter Ausblick in die Ideenschmiede ohne Projekt-Friedhof-Effekt.
+     4. **Tor 4 — Spiele, 2W12-Regeln & VTT-Schmiede (`/auritan/`, `/regeln/`, `/schmiede/`):** Offizielle Vorstellung von **Auritan** (ohne Untertitel), umgezogener interaktiver **`2W12`-Proben-Simulator** unter `/regeln/`, vollständig ins Portal integrierte **VTT-Schmiede** unter `/schmiede/` (3D-Werkbank mit 3er-VTT-Split für Figuren & 4er-Split für Gegenstände/Gelände, Münzrechner `/schmiede/rechner.html` & Auftragsformular; alte Domain `miniaturen-schmiede.de` geschlossen und weitergeleitet) sowie kompakter Ausblick in die Ideenschmiede.
 2. **Klare Zwei-Domains-Rollenverteilung (`auritan.de` ➔ `baalphemor-gaming.de`):**
    - **`auritan.de` = 100 % Fluff, Lore & Interaktiver Weltatlas von Balurea:** Werbe- und warenkorbfrei (Avesmaps-Reliefkarten von *Balurea* & *Kappland*, Regionen, Völker & Schauplätze ohne geheimes Meisterwissen). Der frühere `#simulator` ist entfernt; dezente **`location_slug`-Brückenboxen** verweisen für `2W12`/`5E`-Regeln und 2D/3D-Tisch-Assets gezielt auf `baalphemor-gaming.de/regeln/` und `baalphemor-gaming.de/shop/`.
 3. **Shop-Zahlungsarchitektur (Vorbereitung Etappe 2/3):**
-   - Eigener Cloudflare-Tresor (`Workers + D1 + R2`) + **Stripe Managed Payments (Merchant of Record)** für Echtgeld-Käufe ab `7,99 €` (`1` Sammelbeleg/Monat in FastBill, `0` UK-VAT/EU-OSS-Einzelmeldungen), flankiert von `Itch.io` & `DriveThruRPG` als Zweit-Bezugswegen sowie gebührenfreier `0 €`-LP-Einlösung für Kleinteile.
+   - Eigener Cloudflare-Tresor (`Workers + D1 + R2`) + **Stripe Managed Payments (Merchant of Record)** für Echtgeld-Käufe ab `7,99 €` (`1` Sammelbeleg/Monat in FastBill, `0` UK-VAT/EU-OSS-Einzelmeldungen), flankiert von `Itch.io` & `Fantasy Grounds Forge` als Zweit-Bezugswegen sowie gebührenfreier `0 €`-LP-Einlösung für Kleinteile.
 
 ---
 
 ## 2. Verbindliche Qualitäts- & Compliance-Gates (`scripts/portal_lint.mjs`)
 
-1. **JS-Syntax & Link-/Anker-/Bild-Integrität:** `node --check` für alle Skripte; alle lokalen Links, Bilder und `#hash`-Anker auf `baalphemor-gaming.de` UND `auritan.de` müssen existieren (`0` nackte `href="#"`).
-2. **Markenkanon & Untertitel-Sperre:** Kanonisch **`BAALPHEMOR`**, **`BAALPHEMOR GAMING`**, **`Miniaturen-Schmiede`**, **`Foundry VTT`**. Auf `index.html`, `auritan/index.html` und `auritan.de` erscheint das Hauptspiel strikt als **`Auritan`** ohne Untertitel (*kein* „Vanguard“, „Grid of Fate“, „Broadside“, „Empires“ oder „Seuchenwacht“). Kein veralteter Pfad `loyalitaet/`.
+1. **JS-Syntax & Link-/Anker-/Bild-Integrität:** `node --check` für alle Skripte; alle lokalen Links, Bilder und `#hash`-Anker auf `baalphemor-gaming.de` UND `auritan.de` müssen existieren (`0` nackte `href="#"`, `0` Verweise auf die geschlossene Domain `miniaturen-schmiede.de`).
+2. **Markenkanon & Untertitel-Sperre:** Kanonisch **`BAALPHEMOR`**, **`BAALPHEMOR GAMING`**, **`VTT-Schmiede`**, **`Foundry VTT`**. Auf `index.html`, `auritan/index.html` und `auritan.de` erscheint das Hauptspiel strikt als **`Auritan`** ohne Untertitel (*kein* „Vanguard“, „Grid of Fate“, „Broadside“, „Empires“ oder „Seuchenwacht“). Kein veralteter Pfad `loyalitaet/`.
 3. **2-Zonen-Markenrechts-Quarantäne für Fan-Hörspiele (`data-fan-quarantine="true"`):**
    - **Zone A (`/hoerbuecher/auritan/`):** 100 % eigene IP — Kapitel dürfen direkt auf passende 2D/3D-Schauplätze in `/shop/` verlinken.
    - **Zone B (`/hoerbuecher/rsa/`, `/hoerbuecher/warcraft/`, `/azeroth-atlas/`):** Strikter `0 %-Kommerz-Modus` — weder Header noch Seiteninhalt noch Footer dürfen auf `shop/`, `vtt-shop/`, `schatzkammer/`, `supporter-liste`, `patreon`, `stripe` oder `warenkorb` verweisen; offizielle Ulisses- bzw. Blizzard-Fan-Disclaimer sind Pflicht.
@@ -31,6 +31,13 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 02.12.2026 (`?v=20261202_vtts3` — Konsolidierung `VTT-Schmiede` ins Hauptportal):**
+  1. **Vollständige Einbettung der `VTT-Schmiede` unter `baalphemor-gaming.de/schmiede/`:**
+     - Übernahme der kompletten interaktiven 3D-WebGL-Werkbank (`schmiede/index.html`, `schmiede/schmiede.js`, `schmiede/schmiede.css`, `schmiede/site-shell.js`) sowie des Münz- & Beispielrechners (`schmiede/rechner.html`, `schmiede/rechner.js`) inkl. Alias `/vtt-schmiede/`.
+     - **3er-VTT-Split** auf Tab 01 (Figuren & Kreaturen rein für VTT ohne 3D-Druck) + automatischer **4er-Split** mit `.STL`-Export auf Tabs 02–04 (Gegenstände, Marker, Banner & Gelände), Studio-HDR-IBL-Ausleuchtung, Live-2D-Token-Vorschau, `?asset=`-Übergabe aus `/shop/` und JSON-Auftragsmanifest (`vtt_schmiede_manifest_v1`).
+  2. **Schließung von `miniaturen-schmiede.de`:**
+     - Alle internen Links auf `baalphemor-gaming.de` und `baalphemor.de/baalphemor-gaming/` zeigen direkt auf `/schmiede/`. `H:\MiniaturenSchmiede` leitet verbleibende Aufrufe inkl. Query- und Hash-Parametern sofort auf `https://baalphemor-gaming.de/schmiede/` weiter; Domain-Kündigung steht auf der Kündigungsliste neben der DB BahnCard 25.
 
 - **Umgesetzt am 02.12.2026 (`?v=20261202_hub7`):**
   1. **RSA-Unterseite (`/hoerbuecher/rsa/`) — Alle 7 Gezeichneten, getrennter Rohal-Mentorblock, Episoden-Bilder & Seitenmenü-Disclaimer:**
