@@ -32,9 +32,6 @@
 
 ## Handoff
 
-- **Umgesetzt am 03.12.2026 (Hub-Sortierung `index.html`):**
-  1. **3+2-Panel-Reihenfolge neu gegliedert:** `YT Baalphemor-Gaming & Twitch` rückt in Reihe 1 rechts neben `2D- & 3D-Shop & VTT-Schmiede` und `Hörspiele`; `Gilden-Schatzkammer` rückt in Reihe 2 links neben `PC-Spiel in Planung` (inkl. synchronisierter Aufzählung im Kopfbereich).
-
 - **Umgesetzt am 02.12.2026 (`?v=20261202_vtts3` — Konsolidierung `VTT-Schmiede` ins Hauptportal):**
   1. **Vollständige Einbettung der `VTT-Schmiede` unter `baalphemor-gaming.de/vtt-schmiede/`:**
      - Übernahme der kompletten interaktiven 3D-WebGL-Werkbank (`vtt-schmiede/index.html`, `vtt-schmiede/schmiede.js`, `vtt-schmiede/schmiede.css`, `vtt-schmiede/site-shell.js`) sowie des Münz- & Beispielrechners (`vtt-schmiede/rechner.html`, `vtt-schmiede/rechner.js`) inkl. Alias-Weiterleitung `/schmiede/` & `/VTT-Schmiede`.
