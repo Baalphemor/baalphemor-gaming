@@ -32,8 +32,9 @@
 
 ## Handoff
 
-- **Umgesetzt am 03.12.2026 (Vereinheitlichung Warcraft-Hörspiele auf „Geschichten aus Azeroth“):**
-  1. **Einheitlicher Reihentitel & Kanal (`Geschichten aus Azeroth (WoW)` / `@geschichtenausazeroth`):** Über alle 11 Portalseiten (`index.html`, Menüs, Footer, `/hoerbuecher/*`, `/azeroth-atlas/`) sowie `scripts/portal_lint.mjs` vollständig von „Azeroths Geschichten“ / `@azerothsgeschichten` auf **Geschichten aus Azeroth** (`https://www.youtube.com/@geschichtenausazeroth`) umgestellt.
+- **Umgesetzt am 03.12.2026 (Vereinheitlichung „Geschichten aus Azeroth“ & Dachmarken-Brücke):**
+  1. **Einheitlicher Reihentitel & Kanal (`Geschichten aus Azeroth (WoW)` / `@geschichtenausazeroth`):** Über alle 11 Portalseiten (`index.html`, Menüs, Footer, `/hoerbuecher/*`, `/azeroth-atlas/`), `baalphemor.de/baalphemor-gaming/` sowie `scripts/portal_lint.mjs` vollständig auf **Geschichten aus Azeroth** (`https://www.youtube.com/@geschichtenausazeroth`) umgestellt.
+  2. **Ziel-Routen & Auritan-Kanon auf `baalphemor.de/baalphemor-gaming/`:** Alte Ein-Seiten-Anker (`/#projekte`, `/#spielereien`, `/#ttrpg-assets`) auf die echten Unterseiten (`/auritan/`, `/auritan/#ideenschmiede`, `/regeln/`, `/shop/`) gezogen und interne Arbeitstitel (*Seuchenwacht* / *Vanguard*) entfernt.
 
 - **Umgesetzt am 02.12.2026 (`?v=20261202_vtts3` — Konsolidierung `VTT-Schmiede` ins Hauptportal):**
   1. **Vollständige Einbettung der `VTT-Schmiede` unter `baalphemor-gaming.de/vtt-schmiede/`:**

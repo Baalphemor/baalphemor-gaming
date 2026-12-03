@@ -577,7 +577,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   <div class="baal-bg-spotlight">
     <h3>⚔️ Taktisches Echtzeitspiel in der Welt Auritan</h3>
     <p>
-      Das Herzstück unserer Spiele-Entwicklung ist die eigene Dark-Fantasy- und Steampunk-Welt <strong>Auritan</strong> (u.&nbsp;a. <em>Auritan: Seuchenwacht</em> &amp; <em>Auritan: Vanguard</em>).
+      Das Herzstück unserer Spiele-Entwicklung ist unser düsteres Taktik-Rollenspiel <strong>Auritan</strong> in einer zu 100 % eigenen Dark-Fantasy- und Steampunk-Welt.
       Du führst einen handverlesenen Einsatztrupp und benannte Helden in <strong>Echtzeit-Gefechte mit jederzeit zuschaltbarer taktischer Zeitlupe und Pause</strong>:
       Statt blindem Zufall entscheiden Positionierung, Sichtlinien, ein dynamisches Zusammenspiel aus <strong>Lichtschein, Geräuschpegel und Umgebung</strong>, individuelle Helden-Ressourcen (<em>Karma, Mana, Fokus</em>) sowie unser mathematisch ausbalancierter <strong>2W12-Regelkern</strong> mit Erfolgsgraden.
     </p>
@@ -588,8 +588,9 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       <span class="baal-bg-pill">100 % eigene Spielwelt</span>
     </div>
     <div class="baal-bg-btns">
-      <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/#projekte" target="_blank" rel="noopener noreferrer">Auritan auf baalphemor-gaming.de entdecken ➔</a>
-      <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://auritan.de" target="_blank" rel="noopener noreferrer">Begleitwelt &amp; 2W12-Probe auf auritan.de ➔</a>
+      <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/auritan/" target="_blank" rel="noopener noreferrer">Auritan im Spiele-Portal entdecken ➔</a>
+      <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/regeln/" target="_blank" rel="noopener noreferrer">Interaktiver 2W12-Simulator &amp; Regeln ➔</a>
+      <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://auritan.de" target="_blank" rel="noopener noreferrer">Weltatlas auf auritan.de ➔</a>
     </div>
   </div>
 
@@ -603,7 +604,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
         </p>
       </div>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/#spielereien" target="_blank" rel="noopener noreferrer">Weitere Spieleprojekte ansehen ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/auritan/#ideenschmiede" target="_blank" rel="noopener noreferrer">Ideenschmiede &amp; Ausblick ansehen ➔</a>
       </div>
     </article>
 
@@ -645,7 +646,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       </ul>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io/the-hogrur-5e" target="_blank" rel="noopener noreferrer">📖 Zur 5E-Spielerweiterung (Itch.io) ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/#ttrpg-assets" target="_blank" rel="noopener noreferrer">Vorschau im Portal ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Im 2D- &amp; 3D-Shop ansehen ➔</a>
       </div>
     </div>
 
@@ -820,7 +821,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
         <p>Das vollständige Spiele-Portal mit Einblicken in <em>Auritan</em>, den 1-Klick-Manifesten für <strong>Foundry VTT</strong> und unserer <strong>Owlbear Rodeo 2.0 Vault-Extension</strong>.</p>
       </div>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/#ttrpg-assets" target="_blank" rel="noopener noreferrer">Direkt zum 5E- &amp; VTT-Bereich ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Direkt zum 2D- &amp; 3D-Shop ➔</a>
       </div>
     </article>
   </div>

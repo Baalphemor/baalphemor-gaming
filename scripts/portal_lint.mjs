@@ -428,6 +428,21 @@ if (!fs.existsSync(vttCatalogPath)) {
   }
 }
 
+// 9. WordPress-Brückenskript (baalphemor.de/baalphemor-gaming/) auf veraltete Anker & Untertitel prüfen
+const wpSyncPath = path.join(ROOT, 'scripts/sync_baalphemor_de_gaming_subpage.py');
+if (fs.existsSync(wpSyncPath)) {
+  const wpSyncSrc = fs.readFileSync(wpSyncPath, 'utf8');
+  if (/#(?:projekte|spielereien|ttrpg-assets)\b/.test(wpSyncSrc)) {
+    fail('sync_baalphemor_de_gaming_subpage.py: Veraltete Ein-Seiten-Anker (#projekte / #spielereien / #ttrpg-assets) gefunden');
+  } else if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(wpSyncSrc)) {
+    fail('sync_baalphemor_de_gaming_subpage.py: Unzulässiger Spiel-Untertitel (Seuchenwacht/Vanguard etc.) gefunden');
+  } else if (/Azeroths\s+Geschichten|Grenzchroniken|@azerothsgeschichten/i.test(wpSyncSrc)) {
+    fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Warcraft-Reihenname gefunden (Pflicht: Geschichten aus Azeroth)');
+  } else {
+    pass('sync_baalphemor_de_gaming_subpage.py: Dachmarken-Brücke (Routen, Auritan-Kanon & Geschichten aus Azeroth) verifiziert');
+  }
+}
+
 if (errors > 0) {
   console.error(`\n🛑 Portal-Linter fehlgeschlagen mit ${errors} Fehler(n).`);
   process.exit(1);
