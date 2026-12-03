@@ -132,6 +132,9 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   if (/miniaturen-schmiede\.de/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Verweis auf die geschlossene Alt-Domain "miniaturen-schmiede.de" gefunden (Pflicht: /vtt-schmiede/)`);
   }
+  if (/@azerothsgeschichten|@auritanlore/i.test(html)) {
+    fail(`${domainLabel}/${relHtml}: Veraltetes YouTube-Handle (@azerothsgeschichten / @auritanlore) gefunden (Pflicht: @geschichtenausazeroth bzw. @Baalphemorgaming)`);
+  }
   if (/discord/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Discord-Verweis gefunden`);
   }
@@ -352,6 +355,9 @@ for (const wowRel of ['azeroth-atlas/index.html', 'hoerbuecher/warcraft/index.ht
   const { activeHtml: wowHtml } = parsedPages.get(wowRel);
   if (wowRel === 'hoerbuecher/warcraft/index.html' && !wowHtml.includes('Blizzard Entertainment')) {
     fail(`${wowRel}: Pflicht-Fan-Disclaimer für Blizzard Entertainment fehlt`);
+  }
+  if (wowRel === 'hoerbuecher/warcraft/index.html' && !wowHtml.includes('https://www.youtube.com/@geschichtenausazeroth')) {
+    fail(`${wowRel}: YouTube-Kanal-Link auf https://www.youtube.com/@geschichtenausazeroth fehlt`);
   }
   if (/\b(patreon|stripe|warenkorb|ko-fi)\b/i.test(wowHtml)) {
     fail(`${wowRel}: Verbotenes Monetarisierungs-Element auf Warcraft-Fanseite gefunden`);
