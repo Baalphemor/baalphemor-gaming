@@ -135,6 +135,9 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   if (/@azerothsgeschichten|@auritanlore/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veraltetes YouTube-Handle (@azerothsgeschichten / @auritanlore) gefunden (Pflicht: @geschichtenausazeroth bzw. @Baalphemorgaming)`);
   }
+  if (/Azeroths(?:\s+|%20)Geschichten/i.test(html)) {
+    fail(`${domainLabel}/${relHtml}: Veralteter Reihentitel "Azeroths Geschichten" gefunden (Pflicht: Geschichten aus Azeroth)`);
+  }
   if (/discord/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Discord-Verweis gefunden`);
   }

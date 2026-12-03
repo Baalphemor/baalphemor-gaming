@@ -32,8 +32,8 @@
 
 ## Handoff
 
-- **Umgesetzt am 03.12.2026 (YouTube-Kanal-Umstellung Warcraft-Hörbücher):**
-  1. **Neues Handle `@geschichtenausazeroth` (*Geschichten aus Azeroth*):** Alle YouTube-Verweise und Handle-Nennungen auf `/hoerbuecher/warcraft/` und `/hoerbuecher/` von `@azerothsgeschichten` (leitet auf `@liverockundmetal` weiter) auf `https://www.youtube.com/@geschichtenausazeroth` umgestellt; Sperr-Assertion in `scripts/portal_lint.mjs` ergänzt.
+- **Umgesetzt am 03.12.2026 (Vereinheitlichung Warcraft-Hörspiele auf „Geschichten aus Azeroth“):**
+  1. **Einheitlicher Reihentitel & Kanal (`Geschichten aus Azeroth (WoW)` / `@geschichtenausazeroth`):** Über alle 11 Portalseiten (`index.html`, Menüs, Footer, `/hoerbuecher/*`, `/azeroth-atlas/`) sowie `scripts/portal_lint.mjs` vollständig von „Azeroths Geschichten“ / `@azerothsgeschichten` auf **Geschichten aus Azeroth** (`https://www.youtube.com/@geschichtenausazeroth`) umgestellt.
 
 - **Umgesetzt am 02.12.2026 (`?v=20261202_vtts3` — Konsolidierung `VTT-Schmiede` ins Hauptportal):**
   1. **Vollständige Einbettung der `VTT-Schmiede` unter `baalphemor-gaming.de/vtt-schmiede/`:**
