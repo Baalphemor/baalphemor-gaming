@@ -767,11 +767,11 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   <div class="baal-bg-spotlight">
     <h3>RSA – Rohals Schwarzes Auge (Aventurische Chroniken &amp; G7-Lexikon)</h3>
     <p>
-      Die <strong>RSA-Chroniken</strong> sind ab sofort fest unter dem Dach von <strong>BAALPHEMOR GAMING</strong> verankert: ruhige, mehrstimmige aventurische Abend- und Einschlaf-Hörspiele im Kupferstich-Stil rund um unsere vier <strong>Gezeichneten</strong> und <strong>Rohal den Weisen</strong> – samt interaktiver <code>BF</code>-Zeitlinien-Suche und Charakter-Verzeichnis. Daneben erwarten dich im Hörspiel-Bereich auch unsere <strong>Auritan-Chroniken</strong> (100 % eigene Spielwelt) sowie die <strong>World-of-Warcraft-Grenzchroniken (AGC)</strong>.
+      Die <strong>RSA-Chroniken</strong> sind ab sofort fest unter dem Dach von <strong>BAALPHEMOR GAMING</strong> verankert: ruhige, mehrstimmige aventurische Abend- und Einschlaf-Hörspiele im Kupferstich-Stil rund um unsere vier <strong>Gezeichneten</strong> und <strong>Rohal den Weisen</strong> – samt interaktiver <code>BF</code>-Zeitlinien-Suche und Charakter-Verzeichnis. Daneben erwarten dich im Hörspiel-Bereich auch unsere <strong>Auritan-Chroniken</strong> (100 % eigene Spielwelt) sowie <strong>Geschichten aus Azeroth (WoW)</strong>.
     </p>
     <div class="baal-bg-pills">
       <span class="baal-bg-pill">DSA · RSA – Rohals Schwarzes Auge</span>
-      <span class="baal-bg-pill">WoW · Azeroth Grenzchroniken</span>
+      <span class="baal-bg-pill">WoW · Geschichten aus Azeroth</span>
       <span class="baal-bg-pill">Auritan · Eigene Welt</span>
       <span class="baal-bg-pill">100 % Kostenfrei</span>
     </div>
@@ -783,7 +783,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   </div>
 
   <p class="baal-bg-note">
-    <strong>Hinweis zu Fan-Hörspielen &amp; Streams:</strong> <em>RSA – Rohals Schwarzes Auge</em> (Marken der Ulisses Medien &amp; Spiel Distribution GmbH) und <em>AGC</em> (Marken von Blizzard Entertainment, Inc.) sind inoffizielle, unentgeltliche Fan-Projekte ohne kommerzielle Absicht und strikt vom Shop getrennt. Auf unserem Kanal <a href="https://www.youtube.com/@Baalphemorgaming" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">@Baalphemorgaming</a> sowie auf Twitch folgen zudem bald eigene Gaming-Videos und Livestreams.
+    <strong>Hinweis zu Fan-Hörspielen &amp; Streams:</strong> <em>RSA – Rohals Schwarzes Auge</em> (Marken der Ulisses Medien &amp; Spiel Distribution GmbH) und <em>Geschichten aus Azeroth</em> (Marken von Blizzard Entertainment, Inc.) sind inoffizielle, unentgeltliche Fan-Projekte ohne kommerzielle Absicht und strikt vom Shop getrennt. Auf unserem Kanal <a href="https://www.youtube.com/@Baalphemorgaming" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">@Baalphemorgaming</a> sowie auf Twitch folgen zudem bald eigene Gaming-Videos und Livestreams.
   </p>
 
   <div class="baal-bg-sec">
