@@ -381,62 +381,63 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================
-  // 7. SCHATZKAMMER: LIVE PATREON-LP & +12 JAHRES-BONUS RECHNER
+  // 7. RANGLISTE: LIVE PATREON-LP, EINMAL-SUPPORT & +12 JAHRES-BONUS RECHNER
   // ========================================================
   const simRoot = document.getElementById('loyalty-simulator');
   if (simRoot) {
     const tierSel = document.getElementById('sim-tier-select');
     const monthsRange = document.getElementById('sim-months-range');
+    const oneTimeSel = document.getElementById('sim-onetime-select');
     const monthsLabel = document.getElementById('sim-months-label');
     const baseLpEl = document.getElementById('sim-base-lp');
     const yearBonusEl = document.getElementById('sim-year-bonus-lp');
+    const oneTimeLpEl = document.getElementById('sim-onetime-lp');
     const totalLpEl = document.getElementById('sim-total-lp');
     const rankNameEl = document.getElementById('sim-rank-name');
-    const permDiscEl = document.getElementById('sim-perm-discount');
-    const exPriceEl = document.getElementById('sim-example-price');
+    const bracketEl = document.getElementById('sim-list-bracket');
 
     function resolveRank(lp) {
-      if (lp >= 300) return { name: 'Rang 8 · Ewige Garde', stars: '⭐'.repeat(Math.min(5, Math.floor(lp / 100))) };
-      if (lp >= 250) return { name: 'Rang 7 · Legende von Balurea', stars: '⭐⭐' };
-      if (lp >= 150) return { name: 'Rang 6 · Hoher Ordensmeister', stars: '⭐' };
-      if (lp >= 100) return { name: 'Rang 5 · Ordensmeister', stars: '⭐' };
-      if (lp >= 50)  return { name: 'Rang 4 · Schildwache', stars: '' };
-      if (lp >= 25)  return { name: 'Rang 3 · Veteran der Grenzmark', stars: '' };
-      if (lp >= 10)  return { name: 'Rang 2 · Eingeweihter', stars: '' };
-      return { name: 'Rang 1 · Gefährte des Aufbruchs', stars: '' };
+      if (lp <= 0)  return { name: 'Noch kein Rang (0 LP)', bracket: 'Ab 1 LP gelistet' };
+      if (lp >= 300) return { name: 'Rang 8 · Ewige Garde', bracket: 'Bereich: Ab 250 LP' };
+      if (lp >= 250) return { name: 'Rang 7 · Legende von Balurea', bracket: 'Bereich: Ab 250 LP' };
+      if (lp >= 150) return { name: 'Rang 6 · Hoher Ordensmeister', bracket: 'Bereich: Ab 100 LP' };
+      if (lp >= 100) return { name: 'Rang 5 · Ordensmeister', bracket: 'Bereich: Ab 100 LP' };
+      if (lp >= 50)  return { name: 'Rang 4 · Schildwache', bracket: 'Bereich: Ab 50 LP' };
+      if (lp >= 25)  return { name: 'Rang 3 · Veteran der Grenzmark', bracket: 'Bereich: Ab 25 LP' };
+      if (lp >= 10)  return { name: 'Rang 2 · Eingeweihter', bracket: 'Bereich: Ab 10 LP' };
+      return { name: 'Rang 1 · Gefährte des Aufbruchs', bracket: 'Bereich: Ab 1 LP' };
     }
 
     function updateSim() {
-      const eurPerMonth = Number(tierSel ? tierSel.value : 9);
+      const eurPerMonth = Number(tierSel ? tierSel.value : 4);
       const months = Number(monthsRange ? monthsRange.value : 14);
-      const fullYears = Math.floor(months / 12);
-      const baseLp = eurPerMonth * months;
+      const oneTimeLp = Number(oneTimeSel ? oneTimeSel.value : 0);
+      const activeMonths = eurPerMonth > 0 ? months : 0;
+      const fullYears = Math.floor(activeMonths / 12);
+      const baseLp = eurPerMonth * activeMonths;
       const yearBonusLp = fullYears * 12;
-      const totalLp = baseLp + yearBonusLp;
-      const permDiscPct = Math.min(20, Math.floor(totalLp / 25));
+      const totalLp = baseLp + yearBonusLp + oneTimeLp;
       const rank = resolveRank(totalLp);
 
       if (monthsLabel) {
-        monthsLabel.textContent = `${months} ${months === 1 ? 'Monat' : 'Monate'}` +
-          (fullYears > 0 ? ` (${fullYears} ${fullYears === 1 ? 'volles Jahr' : 'volle Jahre'})` : '');
+        if (eurPerMonth === 0) {
+          monthsLabel.textContent = '0 Monate (reiner Einmal-Support)';
+        } else {
+          monthsLabel.textContent = `${months} ${months === 1 ? 'Monat' : 'Monate'}` +
+            (fullYears > 0 ? ` (${fullYears} ${fullYears === 1 ? 'volles Jahr' : 'volle Jahre'})` : '');
+        }
       }
       if (baseLpEl) baseLpEl.textContent = `${baseLp} LP`;
       if (yearBonusEl) yearBonusEl.textContent = `+${yearBonusLp} Bonus-LP (${fullYears}× +12 LP)`;
-      if (totalLpEl) totalLpEl.textContent = `${totalLp} LP ${rank.stars}`.trim();
+      if (oneTimeLpEl) oneTimeLpEl.textContent = `+${oneTimeLp} LP`;
+      if (totalLpEl) totalLpEl.textContent = `${totalLp} LP`;
       if (rankNameEl) rankNameEl.textContent = rank.name;
-      if (permDiscEl) permDiscEl.textContent = `-${permDiscPct} % Dauer-Hausrabatt (Shop & VTT-Schmiede)`;
-
-      if (exPriceEl) {
-        const raw = 24.90;
-        const afterHouse = raw * (1 - permDiscPct / 100);
-        const maxBoostEur = Math.min(raw * 0.25, Math.floor(totalLp) * 0.25);
-        const withBooster = Math.max(0, afterHouse - maxBoostEur);
-        exPriceEl.textContent = `${afterHouse.toFixed(2).replace('.', ',')} € dauerhaft (bzw. ${withBooster.toFixed(2).replace('.', ',')} € mit LP-Booster statt 24,90 €)`;
-      }
+      if (bracketEl) bracketEl.textContent = rank.bracket;
     }
 
     if (tierSel) tierSel.addEventListener('change', updateSim);
     if (monthsRange) monthsRange.addEventListener('input', updateSim);
+    if (oneTimeSel) oneTimeSel.addEventListener('change', updateSim);
     updateSim();
   }
 

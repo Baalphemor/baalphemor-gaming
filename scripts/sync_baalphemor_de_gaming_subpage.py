@@ -610,10 +610,10 @@ PAGE_CONTENT = r"""<!-- wp:html -->
 
     <article class="baal-bg-card">
       <div>
-        <span class="baal-bg-card-kicker">Digitaler 3D-Umbau · Shop-Rabatte gültig</span>
+        <span class="baal-bg-card-kicker">Digitaler 3D-Umbau &amp; Konvertierung</span>
         <h3>VTT-Schmiede (Virtueller Spieltisch &amp; 3D-Druck-Items)</h3>
         <p>
-          In unserer <strong>VTT-Schmiede</strong> direkt auf <strong>baalphemor-gaming.de/vtt-schmiede/</strong> bereiten wir Helden und Kreaturen gezielt für <strong>Tabletop Simulator</strong> und <strong>Foundry VTT</strong> auf (inkl. Wunschfarben, Waffen-/Posen-Umbau &amp; Living-Miniatures) und liefern individuelle Tisch-Items, Marker und Gelände zusätzlich druckfertig als <code>.STL</code>. <strong>Deine Rabatte aus der Gilden-Schatzkammer gelten sowohl im 2D-/3D-Shop als auch in der VTT-Schmiede.</strong>
+          In unserer <strong>VTT-Schmiede</strong> direkt auf <strong>baalphemor-gaming.de/vtt-schmiede/</strong> bereiten wir Helden und Kreaturen gezielt für <strong>Tabletop Simulator</strong> und <strong>Foundry VTT</strong> auf (inkl. Wunschfarben, Waffen-/Posen-Umbau &amp; Living-Miniatures) und liefern individuelle Tisch-Items, Marker und Gelände zusätzlich druckfertig als <code>.STL</code>.
         </p>
       </div>
       <div class="baal-bg-card-actions">
@@ -795,8 +795,8 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     <article class="baal-bg-card">
       <div>
         <span class="baal-bg-card-kicker">Einmalkauf ohne Abo &amp; ohne DRM</span>
-        <h3>🎲 Itch.io Store</h3>
-        <p>Alle 5E-Quellenhefte, das Komplett-Bundle sowie die grafischen und animierten VTT-Asset-Pakete als direkter Sofort-Download (inkl. kostenloser Demo-Pakete).</p>
+        <h3>Itch.io Store &amp; FG Forge</h3>
+        <p>Alle 5E-Quellenhefte, kostenlose Starter, kompakte Einzel-Assets sowie Sammel-Bundles als direkter Download ohne Abo-Bindung (inkl. kostenfreien Versions-Updates).</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io" target="_blank" rel="noopener noreferrer">baalphemor.itch.io öffnen ➔</a>
@@ -805,9 +805,9 @@ PAGE_CONTENT = r"""<!-- wp:html -->
 
     <article class="baal-bg-card">
       <div>
-        <span class="baal-bg-card-kicker">Gratis-Starter, Farbsets &amp; All-In-Module</span>
-        <h3>⭐ Patreon VTT-Hub</h3>
-        <p>Kostenlose Basis-PNG-Tokens für alle Free Member, gestaffelte Farb- und WebM-Animationspakete sowie ab 1 € Aufnahme in unsere <a href="https://www.baalphemor.de/supporter-liste/" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
+        <span class="baal-bg-card-kicker">Reine Projekt-Unterstützung &amp; Rangliste</span>
+        <h3>Patreon Support (Monatlich &amp; Einmalig)</h3>
+        <p>Freiwillige Förderung unserer unabhängigen Kreativ- und Spieleprojekte ohne gekoppelte Asset-Abos — wahlweise monatlich oder als Einmal-Support ab 5 €, inklusive <strong>1 € = 1 LP</strong> für unsere <a href="https://www.baalphemor.de/supporter-liste/" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">patreon.com/baalphemor ➔</a>
@@ -817,7 +817,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     <article class="baal-bg-card">
       <div>
         <span class="baal-bg-card-kicker">Zentrale Heimat &amp; Direkt-Manifeste</span>
-        <h3>🌐 BAALPHEMOR-GAMING.de</h3>
+        <h3>BAALPHEMOR-GAMING.de</h3>
         <p>Das vollständige Spiele-Portal mit Einblicken in <em>Auritan</em>, den 1-Klick-Manifesten für <strong>Foundry VTT</strong> und unserer <strong>Owlbear Rodeo 2.0 Vault-Extension</strong>.</p>
       </div>
       <div class="baal-bg-card-actions">

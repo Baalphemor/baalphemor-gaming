@@ -231,15 +231,26 @@ if (parsedPages.has('vtt-shop/index.html')) {
   }
 }
 
-// Schatzkammer & Rangliste (/schatzkammer/) inkl. +12 Jahresbonus
+// Schatzkammer & Rangliste (/schatzkammer/) inkl. +12 Jahresbonus & Einmal-Support (reine Rangliste ohne Rabatte/Booster)
 if (parsedPages.has('schatzkammer/index.html')) {
-  const { html: skHtml } = parsedPages.get('schatzkammer/index.html');
+  const { html: skHtml, activeHtml: skActive } = parsedPages.get('schatzkammer/index.html');
   if (!skHtml.includes('id="loyalty-simulator"') || !/\+12\s*(?:Bonus-)?LP/i.test(skHtml)) {
     fail('schatzkammer/index.html: Interaktiver LP-Simulator (#loyalty-simulator) oder +12 Bonus-LP Jahresregel fehlt');
+  } else if (!skHtml.includes('id="sim-onetime-select"')) {
+    fail('schatzkammer/index.html: Einmal-Support-Auswahl (#sim-onetime-select) fehlt im LP-Simulator');
   } else if (!skHtml.includes('Ewige Garde') || !skHtml.includes('Ordensmeister')) {
     fail('schatzkammer/index.html: 8-Stufen-Ordensrang-Tafel unvollständig');
   } else {
-    pass('schatzkammer/index.html: 2-Säulen-LP-Rechner, +12 Jahres-Bonus & 8 Ordensränge verifiziert');
+    pass('schatzkammer/index.html: Reine LP-Rangliste inkl. Einmal-Support, +12 Jahres-Bonus & 8 Ordensrängen verifiziert');
+  }
+  if (/Hausrabatt|LP-Booster|Zusatz-Booster|gegen freie Patreon-LP/i.test(skActive)) {
+    fail('schatzkammer/index.html: Entfernte Rabatt-/Booster-Zusagen noch im aktiven HTML enthalten');
+  }
+}
+
+for (const [relPage, { activeHtml: pActive }] of parsedPages.entries()) {
+  if (/Hausrabatt|LP-Booster|gegen freie Patreon-LP/i.test(pActive)) {
+    fail(`${relPage}: Veraltete Hausrabatt- oder LP-Booster-Zusage gefunden (LP-System ist aktuell reine Rangliste)`);
   }
 }
 
