@@ -25,9 +25,8 @@ function pass(msg) {
 // 1. JS Syntax Check (beide Domains)
 const jsTargets = [
   path.join(ROOT, 'script.js'),
-  path.join(ROOT, 'vtt-schmiede/schmiede.js'),
-  path.join(ROOT, 'vtt-schmiede/site-shell.js'),
-  path.join(ROOT, 'vtt-schmiede/rechner.js'),
+  path.join(ROOT, 'vtt-schmiede/i18n_and_nav.js'),
+  path.join(ROOT, 'vtt-schmiede/vault_ui.js'),
   path.join(ROOT, 'vtt/owlbear/baalphemor-vault/vault.js'),
   path.join(ROOT, 'azeroth-atlas/atlas_data.js'),
   path.join(ROOT, 'azeroth-atlas/atlas.js'),
@@ -62,6 +61,10 @@ const ALL_HTML_PAGES = [
   'schatzkammer/index.html',
   'regeln/index.html',
   'vtt-schmiede/index.html',
+  'vtt-schmiede/paket-einheiten-und-zauber.html',
+  'vtt-schmiede/paket-karten-und-schauplaetze.html',
+  'vtt-schmiede/agb.html',
+  'vtt-schmiede/schmiedebrief_gutschein_vorlage.html',
   'vtt-schmiede/rechner.html',
   'schmiede/index.html',
   'schmiede/rechner.html',
@@ -278,20 +281,28 @@ if (parsedPages.has('auritan/index.html')) {
 
 if (parsedPages.has('vtt-schmiede/index.html')) {
   const { html: schHtml } = parsedPages.get('vtt-schmiede/index.html');
-  for (const reqToken of ['id="forge-3d-canvas"', 'is-tri-split', 'id="work-orders-builder"', 'id="customer-file-handoff-box"', 'rechner.html']) {
+  for (const reqToken of [
+    'id="vtt-inquiry-form"',
+    'id="modal-vault"',
+    'id="order-mode-bar"',
+    'id="coin-voucher-strip"',
+    'paket-einheiten-und-zauber.html',
+    'paket-karten-und-schauplaetze.html',
+    'vault_ui.js'
+  ]) {
     if (!schHtml.includes(reqToken)) {
-      fail(`vtt-schmiede/index.html: Integriertes VTT-Schmiede-Element "${reqToken}" fehlt`);
+      fail(`vtt-schmiede/index.html: Pflicht-Element der neuen VTT-Schmiede "${reqToken}" fehlt`);
     }
   }
-  pass('vtt-schmiede/index.html: Vollständig integrierte 3D-VTT-Schmiede (3er-Split, Werkbank & Auftragsformular) verifiziert');
+  pass('vtt-schmiede/index.html: Neue VTT-Schmiede (Showcases, Unterseiten, Gast-/Konto-Checkout & Münz-Gutscheine) verifiziert');
 }
 
 if (parsedPages.has('vtt-schmiede/rechner.html')) {
   const { html: rechHtml } = parsedPages.get('vtt-schmiede/rechner.html');
-  if (!rechHtml.includes('id="rechner-rows-list"') || !rechHtml.includes('rechner.js')) {
-    fail('vtt-schmiede/rechner.html: Interaktiver Münz- & Beispielrechner unvollständig');
+  if (!rechHtml.includes('#tarife-und-patreon')) {
+    fail('vtt-schmiede/rechner.html: Weiterleitung auf ./index.html#tarife-und-patreon fehlt');
   } else {
-    pass('vtt-schmiede/rechner.html: Integrierter Münz- & Beispielrechner verifiziert');
+    pass('vtt-schmiede/rechner.html: Weiterleitung auf neue Festpreis- & Münz-Übersicht aktiv');
   }
 }
 

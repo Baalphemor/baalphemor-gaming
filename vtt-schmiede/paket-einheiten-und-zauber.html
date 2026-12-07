@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Slot Baukasten (39 € / 52 €) — Figur, Zauber &amp; Spezialangriff | BAALPHEMOR GAMING VTT-Schmiede</title>
+  <meta name="description" content="Stelle dir im 39-EUR-Paket (Stufe S) der BAALPHEMOR GAMING VTT-Schmiede 4 freie Schmiede-Slots aus animierter Einheit, Bewegungs-/Angriffs-Zuständen und individuellen Wunsch-Zaubern inkl. 48-kHz-Sound zusammen.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://baalphemor-gaming.de/vtt-schmiede/paket-einheiten-und-zauber.html">
+
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+
+  <style>
+    :root {
+      --bg-obsidian: #090807;
+      --bg-deep: #110e0b;
+      --bg-panel: #16120e;
+      --bg-card: #1b1712;
+      --bg-card-lit: #241e17;
+      --bg-input: #251e15;
+      --gold: #d8b065;
+      --gold-bright: #ecc574;
+      --ember: #d94826;
+      --ember-dark: #9e2d13;
+      --emerald: #4ade80;
+      --text-primary: #f6f1e7;
+      --text-muted: #bdb09b;
+      --text-dim: #8a7e6b;
+      --border-subtle: rgba(216, 176, 101, 0.14);
+      --border-iron: rgba(216, 176, 101, 0.25);
+      --border-gold: rgba(216, 176, 101, 0.5);
+      --font-cinzel: 'Cinzel', Georgia, serif;
+      --font-oswald: 'Oswald', 'Arial Narrow', sans-serif;
+      --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-deep: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 16% 0%, rgba(216, 176, 101, 0.09), transparent 40%),
+        radial-gradient(circle at 86% 6%, rgba(217, 72, 38, 0.08), transparent 36%),
+        var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-inter);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.85em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(216, 176, 101, 0.22);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--gold-bright);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .preview-notice-bar {
+      background: linear-gradient(90deg, #1b140d 0%, #2b190f 50%, #1b140d 100%);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 7px 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(9, 8, 7, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-iron);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-crest {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .brand-main {
+      display: block;
+      font-family: var(--font-cinzel);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-oswald);
+      font-size: 0.68rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch-pill {
+      display: inline-flex;
+      background: #14100c;
+      border: 1px solid var(--border-iron);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-oswald);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.is-active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #120d08;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-oswald);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .btn-ember {
+      background: linear-gradient(180deg, var(--ember) 0%, var(--ember-dark) 100%);
+      border-color: rgba(255, 142, 110, 0.45);
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px rgba(217, 72, 38, 0.3);
+    }
+
+    .btn-ember:hover {
+      filter: brightness(1.09);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: rgba(216, 176, 101, 0.14);
+      border-color: var(--border-gold);
+      color: var(--gold-bright) !important;
+    }
+
+    .btn-gold:hover {
+      background: rgba(216, 176, 101, 0.26);
+      color: #ffffff !important;
+    }
+
+    .btn-iron {
+      background: var(--bg-card);
+      border-color: var(--border-iron);
+      color: var(--text-primary) !important;
+    }
+
+    .btn-iron:hover {
+      border-color: var(--border-gold);
+      background: var(--bg-card-lit);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .kicker-tag {
+      font-family: var(--font-oswald);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .hero-subpage {
+      padding: 42px 0 34px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-subpage h1 {
+      font-family: var(--font-cinzel);
+      font-size: 2rem;
+      line-height: 1.22;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .hero-subpage h1 span {
+      color: var(--gold-bright);
+    }
+
+    .price-callout-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+
+    .price-chip {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      min-width: 210px;
+    }
+
+    .price-chip strong {
+      display: block;
+      font-family: var(--font-cinzel);
+      font-size: 1.45rem;
+      color: #ffffff;
+    }
+
+    .price-chip span {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hero-visual-stack figure {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-visual-stack .fig-head {
+      font-family: var(--font-cinzel);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+    }
+
+    .hero-visual-stack img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .hero-visual-stack figcaption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .section-block {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding: 14px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-md);
+    }
+
+    .preset-bar-label {
+      font-family: var(--font-oswald);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-right: 4px;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .module-card:hover {
+      border-color: var(--border-gold);
+      background: var(--bg-card-lit);
+    }
+
+    .module-title {
+      font-family: var(--font-cinzel);
+      font-size: 0.98rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .module-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .slot-cost-tag {
+      font-family: var(--font-oswald);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(216, 176, 101, 0.14);
+      border: 1px solid var(--border-gold);
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .tray-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-deep);
+      position: sticky;
+      top: 84px;
+    }
+
+    .slot-meter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .slot-pip {
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-iron);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-oswald);
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .slot-pip.is-filled {
+      border-style: solid;
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(216, 176, 101, 0.26), rgba(217, 72, 38, 0.22));
+      color: #ffffff;
+    }
+
+    .selected-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      min-height: 110px;
+    }
+
+    .selected-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .selected-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .selected-row-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .remove-slot-btn {
+      background: transparent;
+      border: 1px solid rgba(217, 72, 38, 0.45);
+      color: #fca5a5;
+      font-family: var(--font-oswald);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .slot-note-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 6px 9px;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-family: var(--font-inter);
+    }
+
+    .slot-note-input:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .tariff-select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: var(--font-inter);
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    .guardrail-box {
+      margin-top: 14px;
+      padding: 11px 13px;
+      background: rgba(9, 8, 7, 0.72);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .steps-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .step-card h3 {
+      font-family: var(--font-cinzel);
+      font-size: 1.06rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .plain-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .plain-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .plain-list li::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .site-footer {
+      padding: 30px 0 38px;
+      background: #060504;
+      color: var(--text-dim);
+      font-size: 0.83rem;
+    }
+
+    @media (max-width: 940px) {
+      .hero-split,
+      .builder-grid,
+      .steps-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .tray-panel {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand-logo">
+        <img src="../assets/brand/emblem_512.webp" alt="BAALPHEMOR GAMING Wappen" class="brand-crest" onerror="this.style.display='none'">
+        <div>
+          <span class="brand-main">BAALPHEMOR GAMING</span>
+          <span class="brand-sub" id="sub-brand-line">VTT-Schmiede · 4-Slot Figuren- &amp; Zauber-Baukasten</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch-pill" role="group" aria-label="Sprache">
+          <button type="button" class="lang-btn is-active" id="lang-btn-de">DE · Deutsch</button>
+          <button type="button" class="lang-btn" id="lang-btn-en">EN · English</button>
+        </div>
+        <a href="./paket-karten-und-schauplaetze.html" class="btn btn-iron btn-sm" id="nav-to-maps">Karten-Pakete (49–129 €)</a>
+        <a href="./index.html#tarife-und-patreon" class="btn btn-gold btn-sm" id="nav-back-main">Zurück zur Preisübersicht</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-subpage">
+      <div class="container hero-split">
+        <div>
+          <span class="kicker-tag" id="hero-kicker">PAKET-BESCHREIBUNG &amp; ZUSAMMENSTELLUNG · EINHEITEN &amp; ZAUBER</span>
+          <h1 id="hero-h1">Figur, Zauber &amp; Spezialangriff:<br><span>Dein freier 4-Slot-Baukasten</span></h1>
+          <p style="color: var(--text-muted); font-size: 0.95rem;" id="hero-lead">
+            Ein einzelner Zaubereffekt ist in unserer Pipeline schnell geschmiedet — deshalb bekommst du im Einstiegspaket nicht nur einen Effekt, sondern <strong>4 freie Schmiede-Slots</strong>. Kombiniere Wunsch-Zauber und die Bewegungs- oder Angriffs-Zustände deiner Einheit frei nach Bedarf.
+          </p>
+        </div>
+
+        <div class="hero-visual-stack">
+          <figure>
+            <strong class="fig-head" id="fig-head-1">Komplett-Einheit (4 Slots)</strong>
+            <img src="./assets/gallery/gal_03_hogrur_fraktionen_strip.webp?v=20261207_v9" alt="Animierte Einheit mit Idle, Marsch, Angriff und 0-TP-Zustand">
+            <figcaption id="fig-cap-1">Basis &amp; Atem-Idle + Marsch + Angriff + 0-TP-Am-Boden im einheitlichen Maßstab.</figcaption>
+          </figure>
+          <figure>
+            <strong class="fig-head" id="fig-head-2">Zauber- &amp; Hybrid-Mix (4 Slots)</strong>
+            <img src="./assets/gallery/gal_04_oktart_phasen_split.webp?v=20261207_v9" alt="Individuelle Zauber- und Phasen-Zirkel">
+            <figcaption id="fig-cap-2">Bis zu 4 Wunsch-Zauber (1x1 bis 4x4 Felder) oder Held + 2 Spezialzauber gemischt.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERAKTIVER 4-SLOT-KONFIGURATOR -->
+    <section class="section-block" id="konfigurator">
+      <div class="container">
+        <span class="kicker-tag" id="cfg-kicker">SCHRITT 1 · STELLE DIR DEINE 4 SCHMIEDE-SLOTS ZUSAMMEN</span>
+        <h2 style="font-family: var(--font-cinzel); font-size: 1.5rem; color: #fff; margin-bottom: 6px;" id="cfg-title">Interaktiver 4-Slot-Paketplaner</h2>
+        <p style="color: var(--text-muted); font-size: 0.91rem; margin-bottom: 16px;" id="cfg-sub">
+          Wähle unten eine fertige Schnell-Kombination oder klicke dir deine 4 Slots einzeln zusammen. Mit einem Klick übernimmst du deine Auswahl direkt in das Anfrageformular auf der Hauptseite.
+        </p>
+
+        <div class="preset-bar">
+          <span class="preset-bar-label" id="preset-lbl">Schnellwahl-Beispiele (4/4 Slots):</span>
+          <button type="button" class="btn btn-iron btn-sm" data-preset="spells4" id="pre-btn-1">4x Wunsch-Zauber</button>
+          <button type="button" class="btn btn-iron btn-sm" data-preset="boss4" id="pre-btn-2">1x Komplett-Monster (4 Zustände)</button>
+          <button type="button" class="btn btn-gold btn-sm" data-preset="hybrid4" id="pre-btn-3">Held (Idle + Angriff) + 2 Wunsch-Zauber</button>
+          <button type="button" class="btn btn-iron btn-sm" data-preset="clear" id="pre-btn-clear">Auswahl leeren</button>
+        </div>
+
+        <div class="builder-grid">
+          <!-- Linke Spalte: Verfügbare Bausteine -->
+          <div class="module-list" id="module-catalog">
+            <div class="module-card">
+              <div>
+                <span class="slot-cost-tag">1 Slot</span>
+                <strong class="module-title" id="mod-spell-t">Individueller Wunsch-Zauber / Spezialangriffs-FX</strong>
+                <span class="module-sub" id="mod-spell-s">Frei wählbarer Zauber, Kegel, Strahl oder Aura (<code>1x1</code> bis <code>4x4</code> Felder, bis zu 4x wählbar).</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" data-add-mod="spell">+ 1 Slot</button>
+            </div>
+
+            <div class="module-card">
+              <div>
+                <span class="slot-cost-tag">1 Slot</span>
+                <strong class="module-title" id="mod-unit-t">Figur / Monster: Basis-Token + Atem-Idle-Animation</strong>
+                <span class="module-sub" id="mod-unit-s">Neues freigestelltes Top-Down-Charakter-/Monster-Design (oder deine eigene Vorlage) inkl. ruhigem Stand- &amp; Atem-Loop.</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" data-add-mod="unit_idle">+ 1 Slot</button>
+            </div>
+
+            <div class="module-card">
+              <div>
+                <span class="slot-cost-tag">1 Slot</span>
+                <strong class="module-title" id="mod-walk-t">Bewegungs-Animation (Feld-Marsch + Schritt-Sound)</strong>
+                <span class="module-sub" id="mod-walk-s">Dynamischer Lauf-/Marsch-Zyklus inklusive passendem Schrittklang.</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" data-add-mod="unit_walk">+ 1 Slot</button>
+            </div>
+
+            <div class="module-card">
+              <div>
+                <span class="slot-cost-tag">1 Slot</span>
+                <strong class="module-title" id="mod-atk-t">Angriffs- oder Schuss-Animation (+ Waffen-Sound)</strong>
+                <span class="module-sub" id="mod-atk-s">Hieb-, Stich-, Biss- oder Fernkampf-Salve samt Mündungs-/Treffer-FX und Sound.</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" data-add-mod="unit_attack">+ 1 Slot</button>
+            </div>
+
+            <div class="module-card">
+              <div>
+                <span class="slot-cost-tag">1 Slot</span>
+                <strong class="module-title" id="mod-down-t">0-TP-Am-Boden-Zustand (+ Zusammenbruch-Sound)</strong>
+                <span class="module-sub" id="mod-down-s">Echtes besiegtes Gefallenen-Motiv am Boden statt rotem Standard-Kreuz.</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" data-add-mod="unit_down">+ 1 Slot</button>
+            </div>
+
+            <div class="module-card">
+              <div>
+                <span class="slot-cost-tag">2 Slots</span>
+                <strong class="module-title" id="mod-ritual-t">Mehrstufiger 3-Phasen-Ritualzirkel + 1-Klick-Makro</strong>
+                <span class="module-sub" id="mod-ritual-s">Ruhend &rarr; Aktiver Loop &rarr; Eskalations-Entladung inklusive modulfreiem Foundry-Core-Schalter.</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" data-add-mod="ritual_3p">+ 2 Slots</button>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Aktuelle 4-Slot-Box & Direkt-Übergabe -->
+          <aside class="tray-panel" aria-label="Deine 4-Slot-Zusammenstellung">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px;">
+              <strong style="font-family: var(--font-cinzel); font-size: 1.15rem; color: #fff;" id="tray-heading">Deine Paket-Belegung</strong>
+              <span style="font-family: var(--font-oswald); font-size: 0.9rem; color: var(--gold-bright);" id="slot-counter-label">4 / 4 Slots belegt</span>
+            </div>
+
+            <div class="slot-meter" id="slot-meter">
+              <div class="slot-pip is-filled">Slot 1</div>
+              <div class="slot-pip is-filled">Slot 2</div>
+              <div class="slot-pip is-filled">Slot 3</div>
+              <div class="slot-pip is-filled">Slot 4</div>
+            </div>
+
+            <div class="selected-items" id="selected-items-box"></div>
+
+            <div style="margin-bottom: 14px;">
+              <label for="sub-tariff-choice" style="font-family: var(--font-oswald); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-bright); display: block;" id="lbl-sub-tariff">Gewählter Tarif für dieses 4-Slot-Paket:</label>
+              <select id="sub-tariff-choice" class="tariff-select">
+                <option value="S_COMM">Community-Schmiede (-25 % Tarif): 39,00 €</option>
+                <option value="S_EXCL">100 % Exklusiv-Tarif (privat): 52,00 €</option>
+                <option value="S_GIFT">Weihnachts-Schmiedebrief S (DIN-A4 Gutschein): 39,00 €</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-ember" style="width: 100%;" id="btn-transfer-inquiry">
+              Diese 4-Slot-Auswahl in Anfrage übernehmen &rarr;
+            </button>
+
+            <div class="guardrail-box" id="cfo-guardrail-note">
+              <strong>1 Einheit pro Paket:</strong> Alle Figuren-Slots eines Pakets gelten für eine gemeinsame Kreatur (oder deine eigene Token-Vorlage).
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEPARATE SCHRITT-FÜR-SCHRITT- & VTT-IMPORT-ANLEITUNG -->
+    <section class="section-block">
+      <div class="container">
+        <span class="kicker-tag" id="guide-kicker">SCHRITT-FÜR-SCHRITT-ANLEITUNG &amp; TECHNISCHE LIEFERUNG</span>
+        <h2 style="font-family: var(--font-cinzel); font-size: 1.48rem; color: #fff;" id="guide-title">So läuft dein Auftrag ab — und so nutzt du die Dateien am Spieltisch</h2>
+
+        <div class="steps-grid-3">
+          <article class="step-card">
+            <h3 id="st1-h">1. Kurzbeschreibung ohne Upload-Zwang</h3>
+            <ul class="plain-list" id="st1-list">
+              <li>Übernimm oben deine 4 Wunsch-Slots ins Formular und ergänze 2–3 Sätze zu Stil, Farben oder Bewaffnung.</li>
+              <li>Ich prüfe die Machbarkeit persönlich innerhalb von 48 Stunden und bestätige dir Festpreis sowie Lieferfenster.</li>
+              <li>Vor dem finalen Export erhältst du eine Vorschau inklusive <strong>1 abgestimmten Feinschliff-Runde</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <h3 id="st2-h">2. Inhalt deines Liefer-ZIPs</h3>
+            <ul class="plain-list" id="st2-list">
+              <li><strong>Dual-WebM mit echtem Alpha-Kanal:</strong> <code>VP9-Alpha (.webm)</code> für Foundry VTT &amp; Owlbear Rodeo <strong>plus</strong> <code>VP8-Alpha (.webm)</code> speziell für Fantasy Grounds Unity.</li>
+              <li><strong>Statische Fallback-Tokens:</strong> Gestochen scharfe <code>.webp</code>/<code>.png</code>-Fassungen im 1-Zoll-Raster (<code>140 px / 280 px UHD</code> + <code>70 px</code>).</li>
+              <li><strong>48-kHz-Studio-Sounds:</strong> Abgemischte <code>.ogg</code>-Einzelspuren aus unserer REAPER-Pipeline für jeden Zauber-/Aktions-Slot.</li>
+            </ul>
+          </article>
+
+          <article class="step-card">
+            <h3 id="st3-h">3. Einbau im Ziel-VTT in 60 Sekunden</h3>
+            <ul class="plain-list" id="st3-list">
+              <li><strong>Foundry VTT (v12–v14):</strong> <code>VP9-Alpha .webm</code> direkt im Token- oder Kachel-Pfad auswählen; auf Wunsch liegt ein kurzes modulfreies Core-Umschaltmakro für die Hotbar bei.</li>
+              <li><strong>Fantasy Grounds Unity:</strong> Die mitgelieferte <code>VP8-Alpha .webm</code> direkt in den Kampagnen-Tokens/Images-Ordner ziehen — sofort freigestellt ohne schwarzen Kasten.</li>
+              <li><strong>Owlbear Rodeo 2.0:</strong> Datei per Drag-and-Drop als Prop oder Character-Attachment auf die Szene ziehen.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+      <div>
+        <strong style="color: var(--text-primary); font-family: var(--font-cinzel);">BAALPHEMOR GAMING · VTT-Schmiede</strong><br>
+        <span>Michael Stahlschmidt · Limbecker Straße 13 · 44388 Dortmund · Endpreise gem. § 19 UStG</span>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="./index.html" id="ft-l1">Hauptseite</a>
+        <a href="./paket-karten-und-schauplaetze.html" id="ft-l2">Karten-Pakete &amp; Raster-Guide</a>
+        <a href="./agb.html" id="ft-l3">AGB &amp; Widerruf</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const MAX_SLOTS = 4;
+      let lang = 'de';
+
+      const MOD_DEFS = {
+        spell: {
+          cost: 1,
+          uniqueUnitBase: false,
+          de: 'Wunsch-Zauber / Spezialangriff (1x1–4x4 + .ogg)',
+          en: 'Custom Spell / Special Attack FX (1x1–4x4 + .ogg)',
+          placeholderDe: 'z. B. Smaragd-Feuerkegel, Kettenblitz oder Heilzirkel',
+          placeholderEn: 'e.g. Emerald fire cone, chain lightning, or ward circle'
+        },
+        unit_idle: {
+          cost: 1,
+          uniqueUnitBase: true,
+          de: 'Figur / Monster: Basis-Token + Atem-Idle-Loop',
+          en: 'Unit / Monster: Base Token + Breathing Idle Loop',
+          placeholderDe: 'z. B. Gepanzerter Zwergen-Kanonier oder Gruftwächter',
+          placeholderEn: 'e.g. Armored dwarf cannoneer or crypt guardian'
+        },
+        unit_walk: {
+          cost: 1,
+          uniqueUnitBase: false,
+          de: 'Figur: Bewegungs-Animation (Marsch + Schritte)',
+          en: 'Unit: Movement Animation (Grid Walk + Footsteps)',
+          placeholderDe: 'z. B. Schwerer Stiefelmarsch oder Schweben',
+          placeholderEn: 'e.g. Heavy armored march or hovering glide'
+        },
+        unit_attack: {
+          cost: 1,
+          uniqueUnitBase: false,
+          de: 'Figur: Angriffs- / Schuss-Animation (+ Sound)',
+          en: 'Unit: Attack / Firing Animation (+ Weapon SFX)',
+          placeholderDe: 'z. B. Hellebarden-Stoß oder Schwarzpulver-Salve',
+          placeholderEn: 'e.g. Halberd thrust or blackpowder volley'
+        },
+        unit_down: {
+          cost: 1,
+          uniqueUnitBase: false,
+          de: 'Figur: 0-TP-Am-Boden-Motiv (+ Zusammenbruch-Sound)',
+          en: 'Unit: True 0-HP Downed State (+ Collapse SFX)',
+          placeholderDe: 'z. B. Entwaffnet am Boden mit rauchendem Schild',
+          placeholderEn: 'e.g. Fallen on stone floor with smoking weapon'
+        },
+        ritual_3p: {
+          cost: 2,
+          uniqueUnitBase: false,
+          de: '3-Phasen-Ritualzirkel inkl. 1-Klick-Core-Makro',
+          en: '3-Phase Ritual Circle incl. 1-Click Core Macro',
+          placeholderDe: 'z. B. Runen-Altar (Ruhend -> Puls -> Entladung)',
+          placeholderEn: 'e.g. Rune altar (Dormant -> Active Pulse -> Overload)'
+        }
+      };
+
+      const I18N_EN = {
+        '#sub-notice': '<strong>Package Guide &amp; 4-Slot Builder (Local Preview)</strong> · Detailed assembly subpage keeping the main page clean',
+        '#sub-brand-line': 'VTT Forge · 4-Slot Unit &amp; Spell Builder',
+        '#nav-to-maps': 'Map Packages (49–129 €)',
+        '#nav-back-main': 'Back to Pricing Overview',
+        '#hero-kicker': 'PACKAGE GUIDE &amp; CONFIGURATION · LIVING UNITS &amp; SPELLS',
+        '#hero-h1': 'Unit, Spell &amp; Special Attack:<br><span>Your Flexible 4-Slot Bundle</span>',
+        '#hero-lead': 'Because single spell animations are fast to produce in our studio pipeline, our entry bundle gives you <strong>4 flexible Forge Slots</strong> to mix and match custom spells and unit animation states.',
+        '#fig-head-1': 'Full Boss Unit (4 Slots)',
+        '#fig-cap-1': 'Base &amp; Breathing Idle + Walk + Attack + True 0-HP Downed art in consistent scale.',
+        '#fig-head-2': 'Spell &amp; Hybrid Mix (4 Slots)',
+        '#fig-cap-2': 'Up to 4 custom spells (1x1 to 4x4) or Hero + 2 signature spells combined.',
+        '#cfg-kicker': 'STEP 1 · ASSEMBLE YOUR 4 FORGE SLOTS',
+        '#cfg-title': 'Interactive 4-Slot Package Planner',
+        '#cfg-sub': 'Pick a 1-click preset below or build your own 4-slot combination, then transfer your setup directly into the main inquiry form.',
+        '#preset-lbl': '1-Click Presets (4/4 Slots):',
+        '#pre-btn-1': '4x Custom Spells',
+        '#pre-btn-2': '1x Full Boss Unit (4 States)',
+        '#pre-btn-3': 'Hero (Idle + Attack) + 2 Spells',
+        '#pre-btn-clear': 'Clear Slots',
+        '#mod-spell-t': 'Custom Spell / Special Attack FX',
+        '#mod-spell-s': 'Bespoke spell cone, beam, strike, or aura (<code>1x1</code> to <code>4x4</code> squares) incl. Alpha WebM &amp; 48-kHz SFX (add up to 4x).',
+        '#mod-unit-t': 'Unit / Monster: Base Token + Breathing Idle',
+        '#mod-unit-s': 'Custom top-down character/monster token (or your own art) with smooth 60-fps breathing &amp; stance loop.',
+        '#mod-walk-t': 'Movement Animation (Grid Walk + Footsteps)',
+        '#mod-walk-s': 'Dynamic walking/marching animation state for the same unit with synced 48-kHz footsteps.',
+        '#mod-atk-t': 'Attack or Firing Animation (+ Weapon SFX)',
+        '#mod-atk-s': 'Melee slash, bite, thrust, or ranged volley animation for the same unit with impact/muzzle FX.',
+        '#mod-down-t': 'True 0-HP Downed State (+ Collapse SFX)',
+        '#mod-down-s': 'Dedicated fallen/defeated artwork on the ground instead of a generic red X overlay.',
+        '#mod-ritual-t': '3-Phase Ritual Circle + 1-Click Core Macro',
+        '#mod-ritual-s': 'Like our Oktart Showcase: Dormant &rarr; Active Loop &rarr; Overload burst plus dependency-free Foundry Core switcher.',
+        '#tray-heading': 'Your 4-Slot Loadout',
+        '#lbl-sub-tariff': 'Selected Tariff for this 4-Slot Package:',
+        '#btn-transfer-inquiry': 'Transfer 4-Slot Loadout to Request Form &rarr;',
+        '#cfo-guardrail-note': '<strong>1 Creature per Bundle:</strong> All unit animation slots in one bundle belong to one shared creature (or your own supplied token art).',
+        '#ft-l1': 'Main Page',
+        '#ft-l2': 'Map Packages &amp; Grid Guide',
+        '#ft-l3': 'Terms &amp; Withdrawal',
+        '#guide-kicker': 'STEP-BY-STEP GUIDE &amp; TECHNICAL DELIVERY',
+        '#guide-title': 'How Your Commission Works — And How to Drop It Into Your VTT',
+        '#st1-h': '1. Short Brief Without Upload Hassle',
+        '#st1-list': '<li>Transfer your 4 chosen slots into the inquiry form and add 2–3 sentences on style, colors, or weapons.</li><li>I personally review feasibility within 48 hours and confirm your fixed price and delivery window.</li><li>Includes a preview check and <strong>1 polish revision round</strong> before final packaging.</li>',
+        '#st2-h': '2. What Arrives in Your ZIP',
+        '#st2-list': '<li><strong>Dual-WebM True Alpha:</strong> <code>VP9-Alpha (.webm)</code> for Foundry VTT &amp; Owlbear Rodeo <strong>plus</strong> <code>VP8-Alpha (.webm)</code> specifically encoded for Fantasy Grounds Unity.</li><li><strong>Static Fallback Tokens:</strong> Crisp <code>.webp</code>/<code>.png</code> tokens on the 1-inch grid (<code>140 px / 280 px UHD</code> + <code>70 px</code>).</li><li><strong>48-kHz Studio Audio:</strong> Mastered <code>.ogg</code> sound files from our REAPER pipeline for each slot.</li>',
+        '#st3-h': '3. Ready in Your VTT in 60 Seconds',
+        '#st3-list': '<li><strong>Foundry VTT (v12–v14):</strong> Select the <code>VP9-Alpha .webm</code> as token/tile source; optional zero-dependency Core macro included for hotbar state switching.</li><li><strong>Fantasy Grounds Unity:</strong> Drop the <code>VP8-Alpha .webm</code> straight into your campaign tokens/images folder with clean transparency.</li><li><strong>Owlbear Rodeo 2.0:</strong> Drag and drop directly onto the map as a character or attachment prop.</li>'
+      };
+
+      const origDE = new Map();
+      let selected = [];
+
+      function usedSlots() {
+        return selected.reduce((sum, item) => sum + MOD_DEFS[item.type].cost, 0);
+      }
+
+      function hasUnitBase() {
+        return selected.some((item) => MOD_DEFS[item.type].uniqueUnitBase);
+      }
+
+      let activePreset = 'hybrid4';
+
+      function syncPresetButtons() {
+        document.querySelectorAll('[data-preset]').forEach((btn) => {
+          const isCur = btn.getAttribute('data-preset') === activePreset && activePreset !== 'clear';
+          btn.classList.toggle('btn-gold', isCur);
+          btn.classList.toggle('btn-iron', !isCur);
+        });
+      }
+
+      function applyPreset(name) {
+        activePreset = name;
+        if (name === 'spells4') {
+          selected = [
+            { type: 'spell', note: '' },
+            { type: 'spell', note: '' },
+            { type: 'spell', note: '' },
+            { type: 'spell', note: '' }
+          ];
+        } else if (name === 'boss4') {
+          selected = [
+            { type: 'unit_idle', note: '' },
+            { type: 'unit_walk', note: '' },
+            { type: 'unit_attack', note: '' },
+            { type: 'unit_down', note: '' }
+          ];
+        } else if (name === 'hybrid4') {
+          selected = [
+            { type: 'unit_idle', note: '' },
+            { type: 'unit_attack', note: '' },
+            { type: 'spell', note: '' },
+            { type: 'spell', note: '' }
+          ];
+        } else {
+          selected = [];
+        }
+        syncPresetButtons();
+        renderTray();
+      }
+
+      function renderTray() {
+        const used = usedSlots();
+        const counterLbl = document.getElementById('slot-counter-label');
+        counterLbl.textContent = used + ' / ' + MAX_SLOTS + (lang === 'en' ? ' Slots used' : ' Slots belegt');
+
+        const pips = document.querySelectorAll('#slot-meter .slot-pip');
+        pips.forEach((pip, idx) => {
+          pip.classList.toggle('is-filled', idx < used);
+          pip.textContent = 'Slot ' + (idx + 1);
+        });
+
+        const box = document.getElementById('selected-items-box');
+        if (selected.length === 0) {
+          box.innerHTML = '<div style="padding: 18px; text-align: center; color: var(--text-dim); font-size: 0.85rem; border: 1px dashed var(--border-iron); border-radius: 6px;">' +
+            (lang === 'en' ? '0 slots selected — click "+ 1 Slot" on the left or choose a preset above.' : 'Noch 0 Slots gewählt — klicke links auf „+ 1 Slot“ oder oben auf ein Schnellwahl-Beispiel.') +
+            '</div>';
+        } else {
+          box.innerHTML = '';
+          selected.forEach((item, idx) => {
+            const def = MOD_DEFS[item.type];
+            const row = document.createElement('div');
+            row.className = 'selected-row';
+
+            const top = document.createElement('div');
+            top.className = 'selected-row-top';
+
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'selected-row-title';
+            titleSpan.textContent = (idx + 1) + '. ' + (lang === 'en' ? def.en : def.de) + ' [' + def.cost + (def.cost > 1 ? ' Slots]' : ' Slot]');
+
+            const remBtn = document.createElement('button');
+            remBtn.type = 'button';
+            remBtn.className = 'remove-slot-btn';
+            remBtn.textContent = lang === 'en' ? 'Remove' : 'Entfernen';
+            remBtn.addEventListener('click', () => {
+              selected.splice(idx, 1);
+              renderTray();
+            });
+
+            top.appendChild(titleSpan);
+            top.appendChild(remBtn);
+
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.className = 'slot-note-input';
+            inp.value = item.note;
+            inp.placeholder = lang === 'en' ? def.placeholderEn : def.placeholderDe;
+            inp.addEventListener('input', () => {
+              item.note = inp.value;
+            });
+
+            row.appendChild(top);
+            row.appendChild(inp);
+            box.appendChild(row);
+          });
+        }
+
+        // Buttons aktivieren/deaktivieren je nach freien Slots & 1-Figur-Regel
+        document.querySelectorAll('[data-add-mod]').forEach((btn) => {
+          const key = btn.getAttribute('data-add-mod');
+          const def = MOD_DEFS[key];
+          const fits = (used + def.cost) <= MAX_SLOTS;
+          const blockedUnique = def.uniqueUnitBase && hasUnitBase();
+          btn.disabled = !fits || blockedUnique;
+        });
+
+        document.getElementById('btn-transfer-inquiry').disabled = (used === 0);
+      }
+
+      document.querySelectorAll('[data-add-mod]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-add-mod');
+          const def = MOD_DEFS[key];
+          if ((usedSlots() + def.cost) <= MAX_SLOTS && !(def.uniqueUnitBase && hasUnitBase())) {
+            activePreset = 'custom';
+            syncPresetButtons();
+            selected.push({ type: key, note: '' });
+            renderTray();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-preset')));
+      });
+
+      document.getElementById('btn-transfer-inquiry').addEventListener('click', () => {
+        const tariffCode = document.getElementById('sub-tariff-choice').value;
+        const lines = selected.map((item, i) => {
+          const def = MOD_DEFS[item.type];
+          const label = (lang === 'en' ? def.en : def.de);
+          const extra = item.note.trim() ? ' -> ' + item.note.trim() : '';
+          return '- Slot-Pos ' + (i + 1) + ' (' + def.cost + ' Slot): ' + label + extra;
+        });
+        const summary = (lang === 'en'
+          ? '4-Slot Bundle Selection (' + usedSlots() + '/4 Slots):\n'
+          : 'Meine 4-Slot-Zusammenstellung (' + usedSlots() + '/4 Slots):\n') + lines.join('\n');
+
+        const onlySpells = selected.every((it) => it.type === 'spell' || it.type === 'ritual_3p');
+        const q = new URLSearchParams();
+        q.set('paket', tariffCode);
+        q.set('cat', tariffCode === 'S_GIFT' ? 'gift_scroll' : (onlySpells ? 'custom_spell' : 'unit_spell_4slot'));
+        q.set('slots', summary);
+        if (lang === 'en') q.set('lang', 'en');
+        window.location.href = './index.html?' + q.toString() + '#wunschliste';
+      });
+
+      function setLanguage(nextLang) {
+        Object.keys(I18N_EN).forEach((sel) => {
+          const el = document.querySelector(sel);
+          if (el && !origDE.has(sel)) origDE.set(sel, el.innerHTML);
+        });
+        lang = (nextLang === 'en') ? 'en' : 'de';
+        document.documentElement.lang = lang;
+        Object.entries(I18N_EN).forEach(([sel, enHtml]) => {
+          const el = document.querySelector(sel);
+          if (el) el.innerHTML = (lang === 'en') ? enHtml : (origDE.get(sel) || el.innerHTML);
+        });
+
+        const tSel = document.getElementById('sub-tariff-choice');
+        if (tSel && tSel.options.length === 3) {
+          if (lang === 'en') {
+            tSel.options[0].textContent = 'Community Forge (-25 % Tariff): 39.00 €';
+            tSel.options[1].textContent = '100 % Exclusive Tariff (private): 52.00 €';
+            tSel.options[2].textContent = 'Christmas Forge Scroll S (A4 Gift Certificate): 39.00 €';
+          } else {
+            tSel.options[0].textContent = 'Community-Schmiede (-25 % Tarif): 39,00 €';
+            tSel.options[1].textContent = '100 % Exklusiv-Tarif (privat): 52,00 €';
+            tSel.options[2].textContent = 'Weihnachts-Schmiedebrief S (DIN-A4 Gutschein): 39,00 €';
+          }
+        }
+
+        document.getElementById('lang-btn-de').classList.toggle('is-active', lang === 'de');
+        document.getElementById('lang-btn-en').classList.toggle('is-active', lang === 'en');
+        try { localStorage.setItem('baalphemor_vtt_lang', lang); } catch (e) {}
+        renderTray();
+      }
+
+      document.getElementById('lang-btn-de').addEventListener('click', () => setLanguage('de'));
+      document.getElementById('lang-btn-en').addEventListener('click', () => setLanguage('en'));
+
+      // Default preset: Held + Angriff + 2 Wunsch-Zauber (Michaels Hybrid-Empfehlung)
+      applyPreset('hybrid4');
+
+      const qLang = new URLSearchParams(window.location.search).get('lang');
+      let initLang = 'de';
+      if (qLang === 'en' || qLang === 'de') initLang = qLang;
+      else {
+        try {
+          if (localStorage.getItem('baalphemor_vtt_lang') === 'en') initLang = 'en';
+        } catch (e) {}
+      }
+      if (initLang === 'en') setLanguage('en');
+    })();
+  </script>
+</body>
+</html>

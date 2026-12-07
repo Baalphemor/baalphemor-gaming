@@ -1,0 +1,426 @@
+/* ==========================================================================
+   BAALPHEMOR GAMING — VTT-Schmiede Bilingual Switcher (DE / EN) & Side-Nav
+   100 % lokal, 0 externe Bibliotheken, 0 Cookies (nur optionaler localStorage)
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const TRANSLATIONS = {
+    en: {
+      '.preview-notice-bar': '<strong>Local Draft Preview (QA Chamber)</strong> No live push active · Ad-Ready Landing Page for BAALPHEMOR GAMING (<code>0</code> outbound third-party store links)',
+      '.brand-sub': 'VTT Forge · Bespoke Craft &amp; VTT Enhancement',
+      '#header-back-portal': '&larr; Main Portal',
+      '#header-cta-btn': 'Request a Slot',
+      '#sidenav-header-title': 'Page Navigation',
+      '[data-sidenav="top"]': '00 · Workshop',
+      '[data-sidenav="leistungen"]': '01 · 4 Services',
+      '[data-sidenav="showcase-hogrur"]': '02 · Unit &amp; HUD',
+      '[data-sidenav="showcase-lager"]': '03 · Camp Scene',
+      '[data-sidenav="showcase-oktart"]': '04 · Phase Magic',
+      '[data-sidenav="tarife-und-patreon"]': '05 · Pricing &amp; Tariffs',
+      '[data-sidenav="weihnachten"]': '06 · Gift Vouchers',
+      '[data-sidenav="wunschliste"]': '07 · Order / Request',
+
+      /* Hero */
+      '.hero-section .kicker-tag': 'BAALPHEMOR GAMING · PERSONAL VTT WORKSHOP',
+      '.hero-title': 'Your Campaign Scene.<br><span>Forged Ready-to-Play with Dynamic Light, Phase Shifts &amp; Studio Sound.</span>',
+      '.hero-lead': 'Got an unforgettable boss fight, a tense camp ambush, a custom unit, or a multi-stage ritual in mind — yet short on time after work to spend hours wiring walls, light cones, alpha WebMs, sound triggers, and VTT macros?',
+      '.boutique-box h2': 'GM-to-GM Craftsmanship Instead of Cold Upload Bots',
+      '.boutique-box p': 'I am <strong>Michael ("Baalphemor") Stahlschmidt</strong>, a Game Master of 15+ years and developer behind <em>Auritan</em>. In the VTT Forge, I intentionally take on only a handful of custom commissions each month. You never upload into an anonymous self-service bot: describe your idea in a few sentences, I personally review feasibility, and quote you a fixed all-in price with an honest delivery window.',
+      '#hero-btn-showcases': 'Try Live Showcases',
+      '#hero-btn-pricing': 'Fixed Prices &amp; Packages',
+      '.workshop-status-card .status-header .kicker-tag': 'LIVE WORKSHOP STATUS',
+      '.workshop-status-card .status-header h2': 'Monthly Slots &amp; Standards',
+      '.workshop-status-card .status-header .badge-pill': '2 / 3 Slots Open',
+      '.status-slots-visual .slot-chip:nth-child(1)': 'Slot 1 · Booked',
+      '.status-slots-visual .slot-chip:nth-child(2)': 'Slot 2 · Open',
+      '.status-slots-visual .slot-chip:nth-child(3)': 'Slot 3 · Open',
+      '#hero-bullet-1': '<strong>Personal Coordination:</strong> Reply within 48 hours with a fixed all-in quote and realistic delivery window.',
+      '#hero-bullet-2': '<strong>Zero-Fragile-Mods Core:</strong> Ready to play on native VTT Core without fragile third-party module chains.',
+      '#hero-bullet-3': '<strong>1 Polish Revision Included:</strong> Tested live in your target VTT before handover (strictly digital file delivery).',
+      '.hybrid-note': '<strong>Transparent Hybrid Craft:</strong> Custom 3D CAD, AI-assisted illustration and animation tools, manual compositing, Core macros, and custom REAPER sound design from one studio.',
+
+      /* 4 Services */
+      '#leistungen .section-head .kicker-tag': 'WHAT WE FORGE FOR YOUR TABLE',
+      '#leistungen .section-head h2': 'Four Custom Services for Your Virtual Tabletop',
+      '#leistungen .section-head p': 'Calibrated precisely to the 1-inch grid (<code>140 px / 280 px UHD</code> plus <code>70 px</code> direct ZIP), dependency-free and ready for game night.',
+      '#srv-1-num': 'SERVICE 01 · MULTI-VTT PORTING',
+      '#srv-1-title': 'System &amp; Platform Porting (VTT A to VTT B)',
+      '#srv-1-desc': 'We port your <strong>own homebrew adventures, custom maps, handouts, and open SRD content</strong> (<code>D&amp;D 5E SRD 5.1</code> &amp; <code>Forged in the Dark</code>) cleanly across <strong>Foundry VTT</strong>, <strong>Fantasy Grounds Unity (<code>.mod</code>)</strong>, and <strong>Owlbear Rodeo / Universal VTT (<code>.dd2vtt</code>)</strong>.',
+      '#srv-1-guard': '<strong>Copyright Safe:</strong> Strictly for your own works and open-license SRD content — no conversion of paid third-party publisher books (<a href="./agb.html">see Terms</a>).',
+      '#srv-2-num': 'SERVICE 02 · MAP AWAKENING',
+      '#srv-2-title': 'Map Enhancement: Walls, Doors, Light, Weather &amp; Audio',
+      '#srv-2-desc': 'Turn a flat image into a ready-to-play battlefield: precision sight and movement walls, interactive doors, day/night/torch lighting, weather layers, and wall-muffled 48-kHz spatial sound zones.',
+      '#srv-2-guard': '<strong>Private Map Protection:</strong> Your licensed map stays strictly private — third-party art is never published or resold (<a href="./agb.html">see Terms</a>).',
+      '#srv-3-num': 'SERVICE 03 · LIVING UNITS &amp; SPELLS',
+      '#srv-3-title': 'Animated Units, Faction Variants &amp; Custom Spells',
+      '#srv-3-desc': 'Multi-state 2D WebM animations (breathing idle, grid walk, attack &amp; true 0-HP downed state in <code>VP9</code> &amp; <code>VP8-Alpha</code>) plus custom spells in our flexible 4-Slot Builder with studio sound.',
+      '#srv-3-guard': '<strong>100 % In-House FX &amp; Audio:</strong> Ready to play without external FX subscriptions (<a href="./paket-einheiten-und-zauber.html">open 4-Slot Builder</a>).',
+      '#srv-4-num': 'SERVICE 04 · BESPOKE ENCOUNTER MAPS',
+      '#srv-4-title': 'Custom Encounter Scenes &amp; 1-Click Phase Shifts',
+      '#srv-4-desc': 'Forged from scratch from your rough sketch or short brief — optionally with a dependency-free 1-click phase shift mid-combat (ritual, collapse, flood) while tokens and initiative stay intact.',
+      '#srv-4-guard': '<strong>From Sketch to Full VTT:</strong> Calibrated grid spans from compact A4 rooms up to multi-floor locations (<a href="./paket-karten-und-schauplaetze.html">open Grid Guide</a>).',
+
+      /* Showcases 1–3 */
+      '#showcase-hogrur .section-head .kicker-tag': 'INTERACTIVE VTT SANDBOX · SHOWCASE 01',
+      '#showcase-hogrur .section-head h2': 'Living Unit &amp; Token HUD: Hogrur Siege Cannoneer (5 States on Identical Stone Grid)',
+      '#showcase-hogrur .section-head p': 'Use the thin VTT icons on the left, click the Hogrur token for the flanking Icon HUD, or click any square on the floor to march him there.',
+      '#sc1-top-title': 'Unit Showcase · 2x2 Inch Siege Token',
+      '#sc1-top-sub': 'Proportional 1:1 scaling on an identical 4x4 stone floor',
+      '#sc1-stage-hud': '2. Breathing Idle · Use the left icons or click directly on the stone grid!',
+      '#sc1-audio-lbl': 'Unit Sounds (48 kHz .ogg):',
+      '#sc1-chip-shoot': 'Cannon Blast',
+      '#sc1-chip-step': 'Armored Steps',
+      '#sc1-chip-reload': 'Drum Reload',
+      '#sc1-ogg-btn': 'Loop Sample',
+      '#sc1-proof-t': 'Isolated VTT Alpha Originals:',
+      '#sc1-proof-s': 'Ready-to-import <code>512x512</code> RGBA PNGs and true <code>VP9-Alpha</code> WebM.',
+      '#sc1-dl-1': 'Standing (.png)',
+      '#sc1-dl-2': 'Downed (.png)',
+      '#sc1-dl-3': 'VP9-Alpha (.webm)',
+
+      '#showcase-lager .section-head .kicker-tag': 'INTERACTIVE VTT SANDBOX · SHOWCASE 02',
+      '#showcase-lager .section-head h2': 'Dynamic Camp Scene (24x16): Lighting, Tent Doors, Weather &amp; Map-Linked Audio',
+      '#showcase-lager .section-head p': 'Switch time of day, campfire, rain, and spatial sound radii via the thin VTT icons on the left or the pins on the map — with the audio bar directly underneath.',
+      '#sc2-top-title': 'Scene Enhancement · Forest Clearing (24x16 Squares / 2400x1600 px)',
+      '#sc2-top-sub': '172 Sight Walls · 3 Tent Doors · Torch Light &amp; 3 Linked Sound Zones',
+      '#sc2-stage-hud': 'Daylight · Switch lighting &amp; weather via the left VTT icons or click the pins on the map!',
+      '#sc2-audio-lbl': 'Map Spatial Audio (AmbientSound Pins · 48 kHz .ogg):',
+      '#sc2-chip-rest': 'Peaceful Camp (Fire Pin)',
+      '#sc2-chip-threat': 'Ambush Threat (Brush Pin)',
+      '#sc2-chip-rain': 'Heavy Rain (Scene Weather)',
+      '#sc2-audio-stop': 'Mute',
+      '#sc2-proof-t': 'Real VTT Scene Export (0 External Mods):',
+      '#sc2-proof-s': 'Sight walls (<code>walls</code>), torch light (<code>lights</code>), and audio pins (<code>sounds</code>) included.',
+      '#btn-inspect-foundry': 'Inspect Foundry scene.json',
+      '#btn-inspect-uvtt': 'Inspect Universal .dd2vtt',
+      '#sc2-dl-json': 'Download scene.json',
+      '#sc2-dl-uvtt': 'Download .dd2vtt',
+
+      '#showcase-oktart .section-head .kicker-tag': 'INTERACTIVE VTT SANDBOX · SHOWCASE 03',
+      '#showcase-oktart .section-head h2': 'Multi-Stage Ritual &amp; Phase Magic: Oktart Leyline Seal (Mid-Combat)',
+      '#showcase-oktart .section-head p': 'Switch 3 combat phases via the thin left-corner icons — centered on the stone seal with living arcane lightning, Dual-Alpha WebMs (<code>VP9</code> + <code>VP8</code>), and zero-dependency Core macro.',
+      '#sc3-top-title': 'Phase &amp; Ritual Magic · Oktart Seal (1200x800 px + 512x512 Alpha Circle)',
+      '#sc3-top-sub': 'Tokens, initiative &amp; fog of war stay 100 % intact during phase switches',
+      '#sc3-stage-hud': '1. Dormant Oktart Seal · Switch ritual phases via the 3 left-hand icons!',
+      '#sc3-audio-lbl': 'Ritual Spatial Audio (48 kHz .ogg):',
+      '#sc3-chip-puls': 'Vitriol Resonance (Phase 2)',
+      '#sc3-chip-over': 'Arcane Overload (Phase 3)',
+      '#sc3-chip-mute': 'Mute',
+      '#sc3-proof-t': 'Dual-WebM Alpha (VP9 + VP8) &amp; Core Macro:',
+      '#sc3-proof-s': 'For Foundry VTT v12–v14, Owlbear Rodeo, and Fantasy Grounds Unity (<code>V_VP8</code>).',
+      '#btn-inspect-macro': 'Inspect Core Macro (.js)',
+      '#sc3-dl-macro': 'Download Macro (.js)',
+
+      /* Pricing & 3-Panel Row */
+      '#tarife-und-patreon .section-head .kicker-tag': 'TRANSPARENT FIXED PRICING (INCL. 1 POLISH REVISION)',
+      '#tarife-und-patreon .section-head h2': 'Fixed Prices &amp; Tariff Choice',
+      '#tarife-und-patreon .section-head p': 'No hourly surprises and no mandatory subscription: open any package link below for full grid spans and the interactive 4-Slot Builder.',
+      '#eb-kicker': 'LAUNCH PROMO UNTIL DEC 18, 2026 · CODE: SCHMIEDE10',
+      '#eb-title': '10 % Early-Bird Discount on Your First Commission or Christmas Forge Scroll',
+      '#eb-desc': 'Enter <code>SCHMIEDE10</code> by <strong>Dec 18, 2026</strong> to save 10 % on your chosen tariff (max. 1 promo code per order, <a href="./agb.html">see Terms</a>).',
+      '#btn-apply-schmiede10': 'Apply Code SCHMIEDE10',
+      '#th-col-1': 'Package',
+      '#th-col-2': 'Short Summary &amp; Package Guide',
+      '#link-explain-community': 'Community Forge (-25 %) *',
+      '#th-explain-sub': '* Explained right below ↓',
+      '#th-col-4': 'Exclusive Tariff',
+      '#tr-s-title': 'Unit, Spell or Special Attack',
+      '#tr-s-desc': '<strong>4-Slot Builder:</strong> Mix &amp; match 4 flexible slots across custom spells (1 slot each) and unit animation states (idle, walk, attack, 0-HP).',
+      '#tr-s-link': 'Open Package Guide &amp; 4-Slot Builder &rarr;',
+      '#tr-m-title': 'Map Awakening (1 Level)',
+      '#tr-m-desc': 'Your existing licensed map (up to <code>32x24 squares</code>) equipped ready-to-play with sight walls, doors, light, weather &amp; spatial audio.',
+      '#tr-m-link': 'Open Package Guide &amp; Grid Scale &rarr;',
+      '#tr-m-na': 'Not applicable<br>(private customer map)',
+      '#tr-l-title': 'Complete Custom Encounter Scene',
+      '#tr-l-desc': 'Newly forged 1-level encounter map from your sketch/idea (up to <code>32x24 squares</code>) incl. day, night, firelight, weather, walls &amp; audio.',
+      '#tr-l-link': 'Open Package Guide &amp; Grid Scale &rarr;',
+      '#tr-xl-title': 'Multi-Level / 3-Pack / Porting',
+      '#tr-xl-desc': 'Large battleground up to <code>44x32 squares</code> (~1,400 cells): 2–3 building floors, 3 compact A3 scenes, or homebrew/SRD porting.',
+      '#tr-xl-link': 'Open Package Guide &amp; Multi-Level Details &rarr;',
+      '#tr-b2b-title': 'Large Commissions &amp; Long-Term Partnerships',
+      '#tr-b2b-desc': 'Full campaign modules (<code>&gt; 1,400 squares</code>), ongoing Actual-Play stream support, or indie/publisher partnerships.',
+      '#tr-b2b-price': 'Custom Project Quote',
+      '#tr-b2b-btn': 'Request Partnership',
+
+      '#p3-excl-kick': '100 % PRIVATE &amp; CONFIDENTIAL',
+      '#p3-excl-title': 'Exclusive Craft',
+      '#p3-excl-desc': 'For secret campaign originals, streams with custom IP, or privately enhancing your own licensed maps (<a href="./agb.html">see Terms</a>).',
+      '#p3-excl-list': '<li><strong>100 % Vault Holdback:</strong> Never published on Patreon, in shops, or in public showcases.</li><li><strong>Confidential Handover:</strong> Tailored exclusively for your private tabletop group.</li>',
+      '#p3-excl-btn': 'Request Exclusive Slot',
+      '#p3-comm-kick': '* -25 % TARIFF EXPLAINED',
+      '#p3-comm-title': 'Community Forge',
+      '#p3-comm-desc': 'For generic motifs free of third-party IP: pay less upfront because BAALPHEMOR GAMING may later reuse the anonymized asset (<a href="./agb.html">see Terms</a>).',
+      '#p3-comm-list': '<li><strong>25 % Direct Savings:</strong> Deducted right off the final price — no subscription required.</li><li><strong>+5 % Forge Coin Cashback via Patreon:</strong> See Patreon panel on the right.</li>',
+      '#p3-comm-btn': 'Request Community Tariff',
+      '#p3-pat-kick': 'PATREON · AT A GLANCE',
+      '#p3-pat-title': 'Patreon Perks',
+      '#p3-pat-desc': 'Optional support with ongoing supporter assets and commission cashback (<a href="./agb.html">see Terms</a>):',
+      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; Loyalty Points (<code>1 € = 1 LP</code> + annual bonus).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> without expiration (small attack/spell FX while active) + compact 60-day packs.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>5 % Forge Coin Cashback</strong> from day 1 for your next purchase.</li>',
+      '#p3-pat-btn': 'Visit Patreon (@baalphemor)',
+
+      /* Christmas & Coin Vouchers */
+      '#weihnachten .section-head .kicker-tag': 'PRINTABLE DIN-A4 GIFT CERTIFICATES (MAX. 3 CHRISTMAS SLOTS)',
+      '#weihnachten .section-head h2': 'Christmas Forge Scrolls — The Group Gift for Your Game Master',
+      '#weihnachten .section-head p': '4 to 5 players chip in (~14–17 € per player for the 69 € Master Scroll) and hand over a personalized A4 parchment certificate; relaxed redemption starting <code>late January / February 2027</code>.',
+      '#gift-s-title': 'Small Forge Scroll (39 €)',
+      '#gift-s-desc': 'Printable A4 gift certificate for the <strong>4-Slot Unit &amp; Spell Builder</strong> (see pricing table above).',
+      '#gift-s-tpl': 'A4 Template',
+      '#gift-s-ord': 'Order',
+      '#gift-l-title': 'Master Forge Scroll (69 €)',
+      '#gift-l-desc': 'Most popular group gift (~15 € per player): A4 certificate for a <strong>Complete Custom Encounter Scene</strong>.',
+      '#gift-l-tpl': 'A4 Template',
+      '#gift-l-ord': 'Order',
+      '#gift-xl-title': 'Campaign Forge Scroll (129 €)',
+      '#gift-xl-desc': 'Large campaign gift: A4 certificate for the <strong>Multi-Level, 3-Scene Pack, or Porting Package</strong>.',
+      '#gift-xl-tpl': 'A4 Template',
+      '#gift-xl-ord': 'Order',
+      '#cv-kicker': 'FLEXIBLE CREDIT · 100 FORGE COINS = 1.00 €',
+      '#cv-title': 'Buy Forge Coin Vouchers (10 € to 100 €)',
+      '#cv-desc': 'Freely redeemable credit for VTT Forge commissions and upcoming shop packs — orderable directly <strong>as a Guest</strong> or <strong>with an Account</strong>, including a printable A4 certificate (<a href="./agb.html">see Terms</a>).',
+      '#cv-opt-10': '1,000 Forge Coins · 10.00 €',
+      '#cv-opt-25': '2,500 Forge Coins · 25.00 €',
+      '#cv-opt-50': '5,000 Forge Coins · 50.00 €',
+      '#cv-opt-100': '10,000 Forge Coins · 100.00 €',
+      '#coin-voucher-tpl-btn': 'A4 Template',
+      '#coin-voucher-order-btn': 'Order Voucher',
+
+      /* Form, Footer & Legal Modal */
+      '#wunschliste .section-head .kicker-tag': 'ORDER AS GUEST WITHOUT LOGIN OR WITH PERMANENT ACCOUNT &amp; PATREON',
+      '#wunschliste .section-head h2': 'Request a Scene or Order a Gift Voucher',
+      '#wunschliste .section-head p': 'Order or inquire directly <strong>as a Guest without a password</strong> — or sign in optionally (including <strong>Login with Patreon</strong> for the automatic <strong>+5 % Coin Cashback in the 7 € tier</strong>).',
+      '#subpage-prefill-banner': '<strong>Package Loadout Transferred:</strong> Your configuration is pre-filled below — simply add your name, e-mail, and 1–2 short style notes.',
+      '#mode-btn-guest': 'Order as Guest (No Login)',
+      '#mode-btn-account': 'With Account',
+      '#form-patreon-btn': 'Log in with Patreon (7 € Perk)',
+      'label[for="inq-name"]': '1. Your Name or GM Alias *',
+      'label[for="inq-email"]': '2. Your E-Mail Address for Reply / Voucher *',
+      'label[for="inq-category"]': '3. What Is Your Order or Request About? *',
+      'label[for="inq-vtt"]': '4. Target VTT Platform *',
+      'label[for="inq-tariff"]': '5. Chosen Package / Forge Scroll / Coin Voucher *',
+      'label[for="inq-code"]': 'Optional: Promo or Forge Coin Voucher Code',
+      '#btn-check-code': 'Check',
+      'label[for="inq-desc"]': '6. Describe Your Idea Briefly (3–5 Sentences) *',
+      '#chk-single-text': 'My request infringes no third-party publisher/trademark rights; I have noted the withdrawal &amp; privacy notices (<a href="./agb.html" target="_blank">see Terms</a>). *',
+      '#form-submit-btn': 'Submit Now (As Guest or With Account)',
+      '#form-direct-note': 'Direct submission to BAALPHEMOR Forge Vault (<code>0</code> third-party trackers)',
+      '#inquiry-copy-btn': 'Copy Receipt',
+      '#inquiry-mailto-link': 'Optional E-Mail Copy',
+      '#ft-brand': 'BAALPHEMOR GAMING · VTT Forge',
+      '#ft-sub': 'Michael Stahlschmidt · Limbecker Straße 13 · 44388 Dortmund, Germany · Small Business (§ 19 UStG) · 0 Ad Trackers',
+      '#ft-portal': 'Main Portal',
+      '#ft-ranks': 'Supporter Leaderboard (LP)',
+      '#ft-agb': 'Terms &amp; Withdrawal',
+      '#btn-open-legal': 'Imprint &amp; Legal',
+      '#legal-modal-title': 'Imprint (§ 5 DDG) &amp; Legal Summary',
+      '#legal-p-1': '<strong>Legal Notice (§ 5 DDG &amp; § 18 Abs. 2 MStV):</strong><br>Michael Stahlschmidt (BAALPHEMOR GAMING), Limbecker Straße 13, 44388 Dortmund, Germany · Phone: +49 170 4003003 · E-Mail: info@baalphemor.de · Small Business (§ 19 UStG).',
+      '#legal-p-2': '<strong>Copyright, Usage &amp; Tariff Terms:</strong> All copyright and neighboring rights (including REAPER audio and AI-assisted hybrid workflow) as well as Exclusive vs. Community Forge rules are governed by our Terms (<a href="./agb.html">see Terms</a>).',
+      '#legal-p-3': '<strong>Zero-Tracking Privacy:</strong> 0 external ad pixels, 0 Google Fonts CDNs, 0 third-party cookies.',
+      '#legal-agb-btn': 'Open &amp; Print Full Terms &amp; Withdrawal Policy',
+
+      /* Account & Vault Modal */
+      '#vault-modal-title': 'BAALPHEMOR GAMING Account &amp; Forge Vault',
+      '#vault-umbrella-note': 'One unified account for the VTT Forge, Shop, and future BAALPHEMOR GAMING releases — use only the modules you want, or order anytime as a Guest without an account.',
+      '#vault-pat-hero-t': '1-Click Sign-In with Patreon (@baalphemor)',
+      '#vault-pat-hero-d': 'Automatically detects your <strong>7 € tier</strong> for <strong>+5 % Forge Coin Cashback</strong> and unlocks the Evergreen Armory from 4 €.',
+      '#vault-pat-hero-btn': 'Log in with Patreon',
+      '#vtab-login': 'Permanent Login',
+      '#vtab-register': 'Create Account',
+      '#vtab-reset': 'Forgot Password',
+      '#vlbl-login-mail': 'E-Mail Address *',
+      '#vlbl-login-pw': 'Password *',
+      '#vbtn-login-submit': 'Sign In to Account',
+      '#vlbl-reg-name': 'Name / GM Alias *',
+      '#vlbl-reg-mail': 'E-Mail Address *',
+      '#vlbl-reg-pw': 'Choose Permanent Password (min. 8 chars) *',
+      '#vlbl-reg-terms': 'I agree to creating an account and have noted the privacy notices (<a href="./agb.html" target="_blank">see Terms</a>). *',
+      '#vbtn-reg-submit': 'Create Permanent Account',
+      '#vlbl-rst-mail': 'Account E-Mail Address *',
+      '#btn-req-pw-reset': 'Send Code',
+      '#vlbl-rst-code': '6-Digit Reset Code *',
+      '#vlbl-rst-pw': 'New Password (min. 8 chars) *',
+      '#vbtn-rst-submit': 'Save New Password',
+      '#vdash-active-lbl': 'Active Account',
+      '#vdash-patreon-sync': 'Link / Verify Patreon',
+      '#btn-vault-logout': 'Sign Out',
+      '#vdash-verify-txt': 'Verify e-mail (also links any prior guest orders)',
+      '#vdash-verify-btn': 'Verify',
+      '#vkpi-1-lbl': 'Forge Coin Vault',
+      '#vkpi-2-lbl': 'Patreon Benefit',
+      '#vkpi-3-lbl': 'Orders &amp; Vouchers',
+      '#vkpi-3-sub': 'Incl. voucher purchases',
+      '#vdash-redeem-h': 'Redeem Forge Coin Voucher',
+      '#vdash-redeem-btn': 'Credit Coins',
+      '#btn-jump-buy-coins': 'Buy Voucher',
+      '#vdash-armory-h': 'Your Unlocked Patreon Armory',
+      '#vdash-orders-h': 'My Commissions &amp; Voucher Orders'
+    }
+  };
+
+  const SELECT_OPTIONS_EN = {
+    '[data-cat-key="map_awaken"]': 'Map Enhancement (Walls, Light, Weather & Sound)',
+    '[data-cat-key="unit_spell_4slot"]': 'Animated Unit / Token + Studio Sound',
+    '[data-cat-key="custom_spell"]': 'Custom Spell / 1-Click Phase Shift',
+    '[data-cat-key="custom_scene"]': 'Complete Custom Encounter Scene from Sketch/Idea',
+    '[data-cat-key="multilevel_port"]': 'Homebrew / 5E SRD Multi-VTT Porting',
+    '[data-cat-key="b2b_campaign"]': 'Large Commission / Long-Term Partnership (Campaign, Stream, Indie)',
+    '[data-cat-key="gift_scroll"]': 'Christmas Forge Scroll (A4 Package Gift Certificate)',
+    '[data-cat-key="coin_voucher"]': 'Buy Forge Coin Gift Voucher (10 € – 100 €)',
+
+    '[data-vtt-key="foundry"]': 'Foundry VTT (v12–v14 Core without fragile third-party mods)',
+    '[data-vtt-key="fgu"]': 'Fantasy Grounds Unity (.mod incl. LoS & VP8-Alpha)',
+    '[data-vtt-key="owlbear"]': 'Owlbear Rodeo 2.0 / Universal VTT (.dd2vtt)',
+    '[data-vtt-key="roll20"]': 'Roll20 Direct ZIP (70 px) / Multi-VTT Bundle',
+
+    '[data-pkg-key="L_COMM"]': 'Tier L — Custom Scene up to 32x24 / ~DIN A2 (69.00 € Community -25 %)',
+    '[data-pkg-key="L_EXCL"]': 'Tier L — Custom Scene up to 32x24 / ~DIN A2 (92.00 € Exclusive)',
+    '[data-pkg-key="M_49"]': 'Tier M — Map Awakening up to 32x24 / ~DIN A2 (49.00 € Fixed Price)',
+    '[data-pkg-key="S_COMM"]': '4-Slot Unit & Spell Builder (39.00 € Community -25 %)',
+    '[data-pkg-key="S_EXCL"]': '4-Slot Unit & Spell Builder (52.00 € Exclusive)',
+    '[data-pkg-key="XL_COMM"]': 'Tier XL — Multi-Level / 3-Pack up to 44x32 / ~1,400 sq (129.00 € Community -25 %)',
+    '[data-pkg-key="XL_EXCL"]': 'Tier XL — Multi-Level / 3-Pack up to 44x32 / ~1,400 sq (169.00 € Exclusive)',
+    '[data-pkg-key="B2B"]': 'Large Commission / Partnership (> 1,400 squares, Series, Streamer/B2B)',
+    '[data-pkg-key="S_GIFT"]': 'Christmas Forge Scroll S (39.00 € · 4-Slot Unit & Spell Builder)',
+    '[data-pkg-key="L_GIFT"]': 'Christmas Forge Scroll L (69.00 € · Master Scroll up to 32x24)',
+    '[data-pkg-key="XL_GIFT"]': 'Christmas Forge Scroll XL (129.00 € · Campaign Scroll up to 44x32)',
+    '[data-pkg-key="COIN_1000"]': 'Forge Coin Voucher · 1,000 Coins (10.00 €)',
+    '[data-pkg-key="COIN_2500"]': 'Forge Coin Voucher · 2,500 Coins (25.00 €)',
+    '[data-pkg-key="COIN_5000"]': 'Forge Coin Voucher · 5,000 Coins (50.00 €)',
+    '[data-pkg-key="COIN_10000"]': 'Forge Coin Voucher · 10,000 Coins (100.00 €)'
+  };
+
+  const PLACEHOLDERS_EN = {
+    '#inq-name': 'e.g. Tobias / Greywatch Party',
+    '#inq-email': 'name@example.com',
+    '#inq-code': 'e.g. SCHMIEDE10 or SM-XXXX-XXXX-XXXX',
+    '#vault-login-email': 'name@example.com',
+    '#vault-login-pw': 'At least 8 characters',
+    '#vault-reg-name': 'e.g. Markus / Greywatch',
+    '#vault-reg-email': 'name@example.com',
+    '#vault-reg-pw': 'Choose a strong password',
+    '#vault-reset-email': 'name@example.com',
+    '#vault-verify-code': '6-digit code',
+    '#vault-redeem-code': 'Enter voucher code (SM-XXXX-XXXX-XXXX)'
+  };
+
+  const origDE = new Map();
+  const origOptDE = new Map();
+  const origPhDE = new Map();
+  let origTitleDE = '';
+  let currentLang = 'de';
+
+  function cacheGermanOriginals() {
+    if (!origTitleDE) origTitleDE = document.title;
+    Object.keys(TRANSLATIONS.en).forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el && !origDE.has(sel)) {
+        origDE.set(sel, el.innerHTML);
+      }
+    });
+    Object.keys(SELECT_OPTIONS_EN).forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el && !origOptDE.has(sel)) {
+        origOptDE.set(sel, el.textContent);
+      }
+    });
+    Object.keys(PLACEHOLDERS_EN).forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el && !origPhDE.has(sel)) {
+        origPhDE.set(sel, el.getAttribute('placeholder') || '');
+      }
+    });
+  }
+
+  function applyLanguage(lang) {
+    cacheGermanOriginals();
+    currentLang = (lang === 'en') ? 'en' : 'de';
+    document.documentElement.lang = currentLang;
+    document.title = (currentLang === 'en')
+      ? 'VTT Forge | BAALPHEMOR GAMING — Custom VTT Scenes, Units & Phase Magic'
+      : origTitleDE;
+
+    Object.entries(TRANSLATIONS.en).forEach(([sel, enHtml]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      el.innerHTML = (currentLang === 'en') ? enHtml : (origDE.get(sel) || el.innerHTML);
+    });
+
+    Object.entries(SELECT_OPTIONS_EN).forEach(([sel, enTxt]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      el.textContent = (currentLang === 'en') ? enTxt : (origOptDE.get(sel) || el.textContent);
+    });
+
+    Object.entries(PLACEHOLDERS_EN).forEach(([sel, enPh]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      el.setAttribute('placeholder', (currentLang === 'en') ? enPh : (origPhDE.get(sel) || ''));
+    });
+
+    document.querySelectorAll('.js-vol-lbl').forEach((lbl) => {
+      lbl.textContent = (currentLang === 'en') ? 'Vol:' : 'Pegel:';
+    });
+
+    const btnDe = document.getElementById('lang-btn-de');
+    const btnEn = document.getElementById('lang-btn-en');
+    if (btnDe && btnEn) {
+      btnDe.classList.toggle('is-active', currentLang === 'de');
+      btnEn.classList.toggle('is-active', currentLang === 'en');
+      btnDe.setAttribute('aria-pressed', String(currentLang === 'de'));
+      btnEn.setAttribute('aria-pressed', String(currentLang === 'en'));
+    }
+
+    try {
+      localStorage.setItem('baalphemor_vtt_lang', currentLang);
+    } catch (e) {}
+
+    window.dispatchEvent(new CustomEvent('baalphemor-lang-change', { detail: { lang: currentLang } }));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnDe = document.getElementById('lang-btn-de');
+    const btnEn = document.getElementById('lang-btn-en');
+    if (btnDe) btnDe.addEventListener('click', () => applyLanguage('de'));
+    if (btnEn) btnEn.addEventListener('click', () => applyLanguage('en'));
+
+    const qLang = new URLSearchParams(window.location.search).get('lang');
+    let startLang = 'de';
+    if (qLang === 'en' || qLang === 'de') {
+      startLang = qLang;
+    } else {
+      try {
+        const saved = localStorage.getItem('baalphemor_vtt_lang');
+        if (saved === 'en') startLang = 'en';
+      } catch (e) {}
+    }
+    if (startLang === 'en') applyLanguage('en');
+
+    const sideNav = document.getElementById('vtt-side-nav');
+    const sideToggle = document.getElementById('sidenav-toggle-btn');
+    if (sideToggle && sideNav) {
+      sideToggle.addEventListener('click', () => {
+        const collapsed = sideNav.classList.toggle('is-collapsed');
+        sideToggle.setAttribute('aria-expanded', String(!collapsed));
+        sideToggle.textContent = collapsed ? (currentLang === 'en' ? 'Menu' : 'Menü') : '×';
+      });
+    }
+
+    const navLinks = Array.from(document.querySelectorAll('[data-sidenav]'));
+    const sectionIds = navLinks.map((a) => a.getAttribute('data-sidenav'));
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+    if ('IntersectionObserver' in window && sections.length > 0) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((lnk) => {
+              lnk.classList.toggle('is-active', lnk.getAttribute('data-sidenav') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-22% 0px -62% 0px', threshold: 0.02 });
+      sections.forEach((sec) => obs.observe(sec));
+    }
+  });
+})();

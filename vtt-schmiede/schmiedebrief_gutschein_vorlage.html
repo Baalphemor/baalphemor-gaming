@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAALPHEMOR GAMING — Weihnachtlicher Schmiedebrief (DIN-A4 Druckvorlage)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+
+  <style>
+    :root {
+      --bg-obsidian: #090807;
+      --bg-panel: #16120e;
+      --bg-input: #251e15;
+      --gold: #d8b065;
+      --gold-bright: #ecc574;
+      --ember: #d94826;
+      --ember-dark: #9e2d13;
+      --text-primary: #f6f1e7;
+      --text-muted: #bdb09b;
+      --border-iron: rgba(216, 176, 101, 0.28);
+      --font-cinzel: 'Cinzel', Georgia, serif;
+      --font-oswald: 'Oswald', 'Arial Narrow', sans-serif;
+      --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 0%, rgba(216, 176, 101, 0.1), transparent 45%),
+        var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-inter);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Steuerleiste oberhalb des DIN-A4-Blattes (wird beim Druck ausgeblendet) */
+    .editor-toolbar {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-iron);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .toolbar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(216, 176, 101, 0.16);
+      margin-bottom: 16px;
+    }
+
+    .toolbar-title {
+      font-family: var(--font-cinzel);
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+    }
+
+    .toolbar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .toolbar-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .toolbar-field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .toolbar-field label {
+      font-family: var(--font-oswald);
+      font-size: 0.78rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .toolbar-field input,
+    .toolbar-field select,
+    .toolbar-field textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border-iron);
+      border-radius: 6px;
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-family: var(--font-inter);
+      font-size: 0.9rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(216, 176, 101, 0.16);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-oswald);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn-ember {
+      background: linear-gradient(180deg, var(--ember), var(--ember-dark));
+      border-color: rgba(255, 160, 132, 0.45);
+      color: #fff;
+    }
+
+    .btn-iron {
+      background: #1f1a14;
+      border-color: var(--border-iron);
+      color: var(--gold-bright);
+    }
+
+    /* DIN-A4 Pergament-Urkunde */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 50% 35%, #faf2df 0%, #efe0be 56%, #dfd0aa 100%);
+      color: #23170c;
+      padding: 16mm;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ornate-outer-frame {
+      flex: 1;
+      border: 2.5px solid #4a2f16;
+      padding: 4.5mm;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .ornate-inner-frame {
+      flex: 1;
+      border: 1px solid #7a522b;
+      padding: 10mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Eck-Ornamente (rein geometrisch ohne Emojis) */
+    .corner-svg {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      stroke: #4a2f16;
+      fill: none;
+      stroke-width: 2;
+    }
+    .corner-tl { top: 6px; left: 6px; }
+    .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .corner-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    .cert-header {
+      text-align: center;
+    }
+
+    .cert-crest {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      margin: 0 auto 8px;
+      display: block;
+    }
+
+    .cert-kicker {
+      font-family: var(--font-oswald);
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6b4623;
+    }
+
+    .cert-main-title {
+      font-family: var(--font-cinzel);
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #2b1608;
+      margin: 6px 0 4px;
+      line-height: 1.18;
+    }
+
+    .cert-subtitle {
+      font-family: var(--font-cinzel);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #7c2712;
+      letter-spacing: 0.05em;
+    }
+
+    .rule-ornament {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .rule-ornament::before,
+    .rule-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #6b4623, transparent);
+    }
+
+    .rule-diamond {
+      width: 9px;
+      height: 9px;
+      background: #6b4623;
+      transform: rotate(45deg);
+    }
+
+    .dedication-block {
+      background: rgba(92, 61, 30, 0.06);
+      border: 1px solid rgba(92, 61, 30, 0.28);
+      padding: 16px 20px;
+      margin: 6px 0 16px;
+    }
+
+    .dedication-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(92, 61, 30, 0.28);
+      align-items: baseline;
+    }
+
+    .dedication-row:last-child {
+      border-bottom: none;
+    }
+
+    .dedication-label {
+      font-family: var(--font-oswald);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6b4623;
+    }
+
+    .dedication-val {
+      font-family: var(--font-cinzel);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #1e1208;
+    }
+
+    .package-spotlight {
+      border: 1.5px solid #5c3b1c;
+      background: rgba(255, 252, 244, 0.52);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+
+    .package-badge {
+      display: inline-block;
+      font-family: var(--font-oswald);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #6b2412;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+
+    .package-title {
+      font-family: var(--font-cinzel);
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #2b1608;
+      margin-bottom: 8px;
+    }
+
+    .package-desc {
+      font-size: 0.93rem;
+      line-height: 1.58;
+      color: #322112;
+      margin-bottom: 10px;
+    }
+
+    .package-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.87rem;
+      color: #3a2614;
+    }
+
+    .package-bullets li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .package-bullets li::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: #6b2412;
+    }
+
+    .greeting-quote {
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #3b2816;
+      text-align: center;
+      padding: 10px 18px;
+    }
+
+    .redemption-box {
+      border-top: 1px solid rgba(92, 61, 30, 0.35);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 18px;
+      align-items: end;
+    }
+
+    .redemption-steps {
+      font-size: 0.8rem;
+      line-height: 1.52;
+      color: #4a331d;
+    }
+
+    .redemption-steps strong {
+      color: #24160a;
+    }
+
+    .seal-box {
+      border: 1px solid #5c3b1c;
+      padding: 10px 12px;
+      text-align: center;
+      background: rgba(92, 61, 30, 0.07);
+    }
+
+    .seal-code-label {
+      font-family: var(--font-oswald);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6b4623;
+    }
+
+    .seal-code-val {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #2b1608;
+      margin: 4px 0;
+    }
+
+    .seal-sign {
+      font-family: var(--font-cinzel);
+      font-size: 0.78rem;
+      color: #5c3b1c;
+      margin-top: 6px;
+      border-top: 1px solid rgba(92, 61, 30, 0.3);
+      padding-top: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 16px;
+      }
+      .toolbar-grid,
+      .dedication-row,
+      .redemption-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+        padding: 0;
+        margin: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .a4-sheet {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interaktiver Vorlagen-Editor (blendet sich beim Druck / PDF-Export komplett aus) -->
+  <section class="editor-toolbar no-print" aria-label="Schmiedebrief-Vorlage anpassen">
+    <div class="toolbar-head">
+      <div>
+        <div class="toolbar-title">DIN-A4 Druckvorlage: Weihnachtlicher Schmiedebrief (BAALPHEMOR GAMING)</div>
+        <p style="font-size: 0.83rem; color: var(--text-muted); margin-top: 2px;">
+          Wähle die gewünschte Stufe, trage Widmung und Grußtext ein und drucke das Blatt direkt als DIN-A4-Urkunde oder speichere es im Druckdialog als PDF.
+        </p>
+      </div>
+      <a href="./index.html#weihnachten" class="btn btn-iron">&larr; Zurück zur VTT-Schmiede</a>
+    </div>
+
+    <div class="toolbar-grid">
+      <div class="toolbar-field">
+        <label for="sel-tier">1. Gewählter Schmiedebrief oder Münz-Gutschein</label>
+        <select id="sel-tier">
+          <optgroup label="Sachpaket-Schmiedebriefe (Werkstufen)">
+            <option value="S">Kleiner Schmiedebrief (4-Slot Figuren- &amp; Zauber-Baukasten · 39,00 EUR)</option>
+            <option value="L" selected>Meister-Schmiedebrief (Stufe L · 69,00 EUR Wunsch-Schauplatz)</option>
+            <option value="XL">Kampagnen-Schmiedebrief (Stufe XL · 129,00 EUR Großpaket)</option>
+          </optgroup>
+          <optgroup label="Flexible Schmiedemünzen-Gutscheine (100 M. = 1,00 EUR)">
+            <option value="CM_10">1.000 Schmiedemünzen-Gutschein (10,00 EUR Guthaben)</option>
+            <option value="CM_25">2.500 Schmiedemünzen-Gutschein (25,00 EUR Guthaben)</option>
+            <option value="CM_50">5.000 Schmiedemünzen-Gutschein (50,00 EUR Guthaben)</option>
+            <option value="CM_100">10.000 Schmiedemünzen-Gutschein (100,00 EUR Guthaben)</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="toolbar-field">
+        <label for="inp-code">2. Gutschein-Kennung (wird nach Buchung vergeben)</label>
+        <input type="text" id="inp-code" value="SB-2026-MUSTER-01">
+      </div>
+
+      <div class="toolbar-field">
+        <label for="inp-recipient">3. Gewidmet für (Name / Spielleiter-Alias)</label>
+        <input type="text" id="inp-recipient" value="Unseren Spielleiter">
+      </div>
+
+      <div class="toolbar-field">
+        <label for="inp-givers">4. Überreicht von (Heldengruppe / Schenkende)</label>
+        <input type="text" id="inp-givers" value="Deiner Abendrunde am Spieltisch">
+      </div>
+
+      <div class="toolbar-field is-full">
+        <label for="inp-message">5. Persönlicher Weihnachtsgruß auf der Urkunde</label>
+        <textarea id="inp-message" rows="2">Danke für zahllose unvergessliche Spielabende, geduldige Regelerklärungen und epische Endkämpfe — für das neue Kampagnenjahr schmieden wir dir deine Wunsch-Szene!</textarea>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <span style="font-size: 0.8rem; color: var(--text-muted);">
+        Tipp für den Druckdialog: Aktiviere „Hintergrundgrafiken drucken“, damit die Pergament-Textur auf Papier und im PDF erhalten bleibt.
+      </span>
+      <button type="button" class="btn btn-ember" id="btn-trigger-print">Als DIN-A4 drucken / PDF speichern</button>
+    </div>
+  </section>
+
+  <!-- Druckbares DIN-A4-Zertifikat -->
+  <article class="a4-sheet" aria-label="Druckbare Geschenkurkunde">
+    <div class="ornate-outer-frame">
+      <div class="ornate-inner-frame">
+        <svg class="corner-svg corner-tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V2h20M7 14V7h7"/></svg>
+        <svg class="corner-svg corner-tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V2h20M7 14V7h7"/></svg>
+        <svg class="corner-svg corner-bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V2h20M7 14V7h7"/></svg>
+        <svg class="corner-svg corner-br" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V2h20M7 14V7h7"/></svg>
+
+        <div>
+          <header class="cert-header">
+            <img src="../assets/brand/emblem_512.webp" alt="Wappen BAALPHEMOR GAMING" class="cert-crest" onerror="this.style.display='none'">
+            <div class="cert-kicker">BAALPHEMOR GAMING · URKUNDE DER VTT-SCHMIEDE</div>
+            <h1 class="cert-main-title" id="out-main-title">WEIHNACHTLICHER SCHMIEDEBRIEF</h1>
+            <div class="cert-subtitle" id="out-subtitle">Meister-Schmiedebrief · Stufe L Wunsch-Schauplatz (69,00 EUR Sachpaket)</div>
+          </header>
+
+          <div class="rule-ornament" aria-hidden="true"><span class="rule-diamond"></span></div>
+
+          <section class="dedication-block" aria-label="Widmung">
+            <div class="dedication-row">
+              <span class="dedication-label">Gewidmet für</span>
+              <span class="dedication-val" id="out-recipient">Unseren Spielleiter</span>
+            </div>
+            <div class="dedication-row">
+              <span class="dedication-label">Überreicht von</span>
+              <span class="dedication-val" id="out-givers">Deiner Abendrunde am Spieltisch</span>
+            </div>
+            <div class="dedication-row">
+              <span class="dedication-label" id="out-row3-label">Ziel-Plattform</span>
+              <span class="dedication-val" id="out-row3-val" style="font-size: 0.96rem; font-family: var(--font-inter); font-weight: 600;">Freie Wahl: Foundry VTT (v12–v14), Fantasy Grounds Unity oder Owlbear Rodeo / .dd2vtt</span>
+            </div>
+          </section>
+
+          <section class="package-spotlight" aria-label="Verbriefter Leistungsumfang">
+            <span class="package-badge" id="out-badge">VERBRIEFTES WERKSTÜCK · STUFE L (MEISTER-PAKET)</span>
+            <h2 class="package-title" id="out-pkg-title">Kompletter Wunsch-Schauplatz nach deiner Idee (Voll-VTT)</h2>
+            <p class="package-desc" id="out-pkg-desc">
+              Dieser Schmiedebrief verbrieft die persönliche Einzelanfertigung eines komplett spielfertigen Wunsch-Schauplatzes in der VTT-Schmiede von Michael („Baalphemor“) Stahlschmidt — exakt abgestimmt auf deine eigene Kampagnen-Idee oder Handskizze.
+            </p>
+            <ul class="package-bullets" id="out-pkg-bullets">
+              <li>Neu geschmiedete Top-Down-Encounter-Karte im präzisen 1-Zoll-Raster (140 px / 280 px UHD)</li>
+              <li>Komplett gesetzte Sicht- und Bewegungswände, interaktive Türen sowie Tag-, Nacht- und Feuer-Beleuchtung</li>
+              <li>Zuschaltbarer Wetter-Layer und abgestimmte 48-kHz-Raumklang-Kulisse (.ogg) inkl. 1 Feinschliff-Runde</li>
+            </ul>
+          </section>
+
+          <p class="greeting-quote" id="out-message">
+            „Danke für zahllose unvergessliche Spielabende, geduldige Regelerklärungen und epische Endkämpfe — für das neue Kampagnenjahr schmieden wir dir deine Wunsch-Szene!“
+          </p>
+        </div>
+
+        <footer class="redemption-box">
+          <div class="redemption-steps" id="out-redemption-steps">
+            <strong>So löst du deinen Schmiedebrief entspannt im neuen Jahr ein:</strong><br>
+            1. Besuche ab Ende Januar / Februar 2027 <strong>baalphemor-gaming.de/vtt-schmiede/</strong> oder schreibe direkt an <strong>info@baalphemor.de</strong> unter Angabe deiner Gutschein-Kennung.<br>
+            2. Beschreibe in wenigen Sätzen deine Schauplatz-, Figuren- oder Zauber-Idee — wir stimmen Machbarkeit und Wunschtermin persönlich ohne Fließband-Hektik ab.<br>
+            <span style="font-size: 0.73rem; color: #63472c;">Hinweis: Zweckgebundener Sachpaket-Gutschein für eigene Homebrew-Ideen, freie 5E-SRD-Inhalte oder Konfigurationslayer eigenlizenzierter Karten (rein digitale Dateilieferung, keine Konvertierung fremder Verlags-Kaufbücher, siehe AGB unter baalphemor-gaming.de/vtt-schmiede/agb.html).</span>
+          </div>
+
+          <div class="seal-box">
+            <div class="seal-code-label">Gutschein-Kennung</div>
+            <div class="seal-code-val" id="out-code">SB-2026-MUSTER-01</div>
+            <div class="seal-sign">Michael „Baalphemor“ Stahlschmidt<br>BAALPHEMOR GAMING · Dortmund</div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const TIER_DATA = {
+        S: {
+          subtitle: 'Kleiner Schmiedebrief · 4-Slot Figuren- & Zauber-Baukasten (39,00 EUR Sachpaket)',
+          badge: 'VERBRIEFTES WERKSTÜCK · 4-SLOT BAUKASTEN (STUFE S)',
+          title: 'Freier 4-Slot-Baukasten: Animierte Einheit, Bewegungs-/Angriffs-Zustände & Wunsch-Zauber',
+          desc: 'Dieser Schmiedebrief verbrieft 4 frei kombinierbare Schmiede-Slots für Wunsch-Zauber (je 1 Slot) und/oder eine lebendige Charakter-/Monster-Einheit (Basis & Atem-Idle, Marsch, Angriff, 0-TP-Zustand) in der VTT-Schmiede von Michael („Baalphemor“) Stahlschmidt.',
+          bullets: [
+            '4 freie Slots (z. B. 4 Wunsch-Zauber ODER 1 Komplett-Monster mit 4 Zuständen ODER Held + 2 Zauber in VP9- & VP8-Alpha)',
+            'Phasengenau abgestimmtes 48-kHz-Studio-Sounddesign (.ogg) aus der eigenen REAPER-Pipeline für jeden Slot',
+            'Spielfertiges VTT-Setup inklusive persönlicher Abstimmung und 1 Feinschliff-Runde (Community-Schmiede-Tarif)'
+          ]
+        },
+        L: {
+          subtitle: 'Meister-Schmiedebrief · Stufe L Wunsch-Schauplatz bis 32x24 Felder / ~DIN A2 (69,00 EUR)',
+          badge: 'VERBRIEFTES WERKSTÜCK · STUFE L (16x11 DIN A3 BIS MAX. 32x24 FELDER)',
+          title: 'Kompletter Wunsch-Schauplatz nach deiner Idee (Voll-VTT, bis 32x24 Felder)',
+          desc: 'Dieser Schmiedebrief verbrieft die persönliche Einzelanfertigung eines komplett spielfertigen 1-Ebenen-Wunsch-Schauplatzes (bis max. 32x24 Felder / 768 Zellen, ca. DIN-A2-Spielplan) in der VTT-Schmiede von Michael („Baalphemor“) Stahlschmidt.',
+          bullets: [
+            'Neu geschmiedete Top-Down-Encounter-Karte im präzisen 1-Zoll-Raster (16x11 DIN A3 bis max. 32x24 Felder @ 140/280 px UHD)',
+            'Komplett gesetzte Sicht- und Bewegungswände, interaktive Türen sowie Tag-, Nacht- und Feuer-Beleuchtung',
+            'Zuschaltbarer Wetter-Layer und abgestimmte 48-kHz-Raumklang-Kulisse (.ogg) inkl. 1 Feinschliff-Runde'
+          ]
+        },
+        XL: {
+          subtitle: 'Kampagnen-Schmiedebrief · Stufe XL Großpaket bis 44x32 / ~1.400 Felder (129,00 EUR)',
+          badge: 'VERBRIEFTES WERKSTÜCK · STUFE XL (BIS MAX. 44x32 / 1.400 GESAMTFELDER)',
+          title: 'Multi-Level-Schauplatz (2–3 Etagen), 3er-DIN-A3-Set oder Homebrew-Portierung',
+          desc: 'Dieser Schmiedebrief verbrieft ein umfangreiches Kampagnen-Werkstück (bis max. 44x32 Felder bzw. 1.400 Gesamtzellen) aus der VTT-Schmiede von Michael („Baalphemor“) Stahlschmidt für Staffel-Finals, mehrstöckige Gebäude oder eigene Homebrew-Module.',
+          bullets: [
+            'Mehrstöckiger Schauplatz (2–3 Etagen bis 1.400 Gesamtfelder) ODER 3 kompakte DIN-A3-Szenen (je ~20x15) / Homebrew-Portierung',
+            '1-Klick-Phasenwechsel direkt im VTT-Core (ohne zerbrechliche Fremdmodul-Ketten) inkl. Sichtlinien & Lichtlogik',
+            'Abgestimmtes 48-kHz-Raumklang- & Effekt-Paket sowie persönliche Vorab-Planung und 1 Feinschliff-Runde'
+          ]
+        },
+        CM_10: {
+          isCoin: true,
+          mainTitle: 'SCHMIEDEMÜNZEN-GUTSCHEIN',
+          defaultCode: 'SM-2026-MUSTER-10',
+          subtitle: '1.000 Schmiedemünzen · Frei einlösbares Schmiede- & Shop-Guthaben (10,00 EUR)',
+          badge: 'WERTGUTSCHEIN · 1.000 SCHMIEDEMÜNZEN (= 10,00 EUR ANRECHNUNGSWERT)',
+          title: '1.000 Schmiedemünzen für die VTT-Schmiede & BAALPHEMOR GAMING',
+          desc: 'Dieser Gutschein verbrieft 1.000 Schmiedemünzen (fester Nennwert: 100 Münzen = 1,00 EUR) — flexibel einlösbar im persönlichen Schmiedemünzen-Tresor oder direkt bei einer Gast-Bestellung auf baalphemor-gaming.de.',
+          bullets: [
+            'Frei anrechenbar auf alle VTT-Schmiede-Aufträge (Figuren, Wunsch-Zauber, Karten-Veredelung & Wunsch-Schauplätze) sowie Shop-Pakete',
+            'Einlösbar direkt im Kundenkonto-Tresor oder ohne Login bei einer Gast-Bestellung (Restguthaben bleibt voll erhalten)',
+            'Dreijährige gesetzliche Einlösefrist im geschlossenen Ein-Anbieter-System (siehe AGB)'
+          ]
+        },
+        CM_25: {
+          isCoin: true,
+          mainTitle: 'SCHMIEDEMÜNZEN-GUTSCHEIN',
+          defaultCode: 'SM-2026-MUSTER-25',
+          subtitle: '2.500 Schmiedemünzen · Frei einlösbares Schmiede- & Shop-Guthaben (25,00 EUR)',
+          badge: 'WERTGUTSCHEIN · 2.500 SCHMIEDEMÜNZEN (= 25,00 EUR ANRECHNUNGSWERT)',
+          title: '2.500 Schmiedemünzen für die VTT-Schmiede & BAALPHEMOR GAMING',
+          desc: 'Dieser Gutschein verbrieft 2.500 Schmiedemünzen (fester Nennwert: 100 Münzen = 1,00 EUR) — ideal als Tisch-Zuschuss für einen eigenen Wunsch-Schauplatz, ein 4-Slot-Figurenpaket oder fertige VTT-Module.',
+          bullets: [
+            'Frei anrechenbar auf alle VTT-Schmiede-Aufträge (Figuren, Wunsch-Zauber, Karten-Veredelung & Wunsch-Schauplätze) sowie Shop-Pakete',
+            'Einlösbar direkt im Kundenkonto-Tresor oder ohne Login bei einer Gast-Bestellung (Restguthaben bleibt voll erhalten)',
+            'Dreijährige gesetzliche Einlösefrist im geschlossenen Ein-Anbieter-System (siehe AGB)'
+          ]
+        },
+        CM_50: {
+          isCoin: true,
+          mainTitle: 'SCHMIEDEMÜNZEN-GUTSCHEIN',
+          defaultCode: 'SM-2026-MUSTER-50',
+          subtitle: '5.000 Schmiedemünzen · Frei einlösbares Schmiede- & Shop-Guthaben (50,00 EUR)',
+          badge: 'WERTGUTSCHEIN · 5.000 SCHMIEDEMÜNZEN (= 50,00 EUR ANRECHNUNGSWERT)',
+          title: '5.000 Schmiedemünzen für die VTT-Schmiede & BAALPHEMOR GAMING',
+          desc: 'Dieser Gutschein verbrieft 5.000 Schmiedemünzen (fester Nennwert: 100 Münzen = 1,00 EUR) — deckt z. B. bereits ein komplettes 4-Slot-Figuren- & Zauber-Paket (39 EUR) oder eine Karten-Erweckung (49 EUR) ab.',
+          bullets: [
+            'Frei anrechenbar auf alle VTT-Schmiede-Aufträge (Figuren, Wunsch-Zauber, Karten-Veredelung & Wunsch-Schauplätze) sowie Shop-Pakete',
+            'Einlösbar direkt im Kundenkonto-Tresor oder ohne Login bei einer Gast-Bestellung (Restguthaben bleibt voll erhalten)',
+            'Dreijährige gesetzliche Einlösefrist im geschlossenen Ein-Anbieter-System (siehe AGB)'
+          ]
+        },
+        CM_100: {
+          isCoin: true,
+          mainTitle: 'SCHMIEDEMÜNZEN-GUTSCHEIN',
+          defaultCode: 'SM-2026-MUSTER-100',
+          subtitle: '10.000 Schmiedemünzen · Frei einlösbares Schmiede- & Shop-Guthaben (100,00 EUR)',
+          badge: 'WERTGUTSCHEIN · 10.000 SCHMIEDEMÜNZEN (= 100,00 EUR ANRECHNUNGSWERT)',
+          title: '10.000 Schmiedemünzen für die VTT-Schmiede & BAALPHEMOR GAMING',
+          desc: 'Dieser Gutschein verbrieft 10.000 Schmiedemünzen (fester Nennwert: 100 Münzen = 1,00 EUR) — großes Kampagnen-Guthaben für mehrere Wunsch-Schauplätze, Spezialeinheiten und VTT-Pakete.',
+          bullets: [
+            'Frei anrechenbar auf alle VTT-Schmiede-Aufträge (Figuren, Wunsch-Zauber, Karten-Veredelung & Wunsch-Schauplätze) sowie Shop-Pakete',
+            'Einlösbar direkt im Kundenkonto-Tresor oder ohne Login bei einer Gast-Bestellung (Restguthaben bleibt voll erhalten)',
+            'Dreijährige gesetzliche Einlösefrist im geschlossenen Ein-Anbieter-System (siehe AGB)'
+          ]
+        }
+      };
+
+      const selTier = document.getElementById('sel-tier');
+      const inpCode = document.getElementById('inp-code');
+      const inpRec = document.getElementById('inp-recipient');
+      const inpGiv = document.getElementById('inp-givers');
+      const inpMsg = document.getElementById('inp-message');
+
+      const DEFAULT_MSG_SCROLL = 'Danke für zahllose unvergessliche Spielabende, geduldige Regelerklärungen und epische Endkämpfe — für das neue Kampagnenjahr schmieden wir dir deine Wunsch-Szene!';
+      const DEFAULT_MSG_COIN = 'Danke für zahllose unvergessliche Spielabende am Tisch — mit diesen Schmiedemünzen hast du freie Auswahl in der VTT-Schmiede und im BAALPHEMOR GAMING Shop!';
+
+      function updateCertificate(tierChanged) {
+        const key = TIER_DATA[selTier.value] ? selTier.value : 'L';
+        const d = TIER_DATA[key];
+        document.getElementById('out-main-title').textContent = d.mainTitle || 'WEIHNACHTLICHER SCHMIEDEBRIEF';
+        document.getElementById('out-subtitle').textContent = d.subtitle;
+        document.getElementById('out-badge').textContent = d.badge;
+        document.getElementById('out-pkg-title').textContent = d.title;
+        document.getElementById('out-pkg-desc').textContent = d.desc;
+        document.getElementById('out-pkg-bullets').innerHTML = d.bullets.map((b) => '<li>' + b + '</li>').join('');
+
+        const r3Lbl = document.getElementById('out-row3-label');
+        const r3Val = document.getElementById('out-row3-val');
+        const redSteps = document.getElementById('out-redemption-steps');
+        if (d.isCoin) {
+          r3Lbl.textContent = 'Einlösbar für';
+          r3Val.textContent = 'Alle VTT-Schmiede-Aufträge & Digitalpakete auf baalphemor-gaming.de (Foundry, FGU, Owlbear Rodeo, 3D/2D-Shop)';
+          redSteps.innerHTML =
+            '<strong>So löst du deinen Schmiedemünzen-Gutschein ein:</strong><br>' +
+            '1. Öffne auf <strong>baalphemor-gaming.de/vtt-schmiede/</strong> oben rechts den <strong>Kunden-Login / Tresor</strong>, um die Münzen dauerhaft deinem Konto gutzuschreiben — oder trage die Gutschein-Kennung direkt bei einer <strong>Gast-Bestellung</strong> im Code-Feld ein.<br>' +
+            '2. Dein Guthaben wird sofort mit dem Paketpreis verrechnet; ein etwaiges Restguthaben bleibt vollständig erhalten.<br>' +
+            '<span style="font-size: 0.73rem; color: #63472c;">Hinweis: Wertgutschein über Schmiedemünzen (100 Münzen = 1,00 EUR) für eigene digitale Auftragsarbeiten und Digitalpakete von BAALPHEMOR GAMING (rein digitale Bereitstellung, keine Barauszahlung, siehe AGB unter baalphemor-gaming.de/vtt-schmiede/agb.html).</span>';
+          if (tierChanged && inpMsg.value.trim() === DEFAULT_MSG_SCROLL) {
+            inpMsg.value = DEFAULT_MSG_COIN;
+          }
+        } else {
+          r3Lbl.textContent = 'Ziel-Plattform';
+          r3Val.textContent = 'Freie Wahl: Foundry VTT (v12–v14), Fantasy Grounds Unity oder Owlbear Rodeo / .dd2vtt';
+          redSteps.innerHTML =
+            '<strong>So löst du deinen Schmiedebrief entspannt im neuen Jahr ein:</strong><br>' +
+            '1. Besuche ab Ende Januar / Februar 2027 <strong>baalphemor-gaming.de/vtt-schmiede/</strong> oder schreibe direkt an <strong>info@baalphemor.de</strong> unter Angabe deiner Gutschein-Kennung.<br>' +
+            '2. Beschreibe in wenigen Sätzen deine Schauplatz-, Figuren- oder Zauber-Idee — wir stimmen Machbarkeit und Wunschtermin persönlich ohne Fließband-Hektik ab.<br>' +
+            '<span style="font-size: 0.73rem; color: #63472c;">Hinweis: Zweckgebundener Sachpaket-Gutschein für eigene Homebrew-Ideen, freie 5E-SRD-Inhalte oder Konfigurationslayer eigenlizenzierter Karten (rein digitale Dateilieferung, keine Konvertierung fremder Verlags-Kaufbücher, siehe AGB unter baalphemor-gaming.de/vtt-schmiede/agb.html).</span>';
+          if (tierChanged && inpMsg.value.trim() === DEFAULT_MSG_COIN) {
+            inpMsg.value = DEFAULT_MSG_SCROLL;
+          }
+        }
+
+        const rawCode = inpCode.value.trim();
+        const fallbackCode = d.defaultCode || 'SB-2026-MUSTER-01';
+        document.getElementById('out-code').textContent =
+          !rawCode || rawCode === 'SB-2026-MUSTER-01' || rawCode.startsWith('SM-2026-MUSTER-') ? fallbackCode : rawCode;
+        document.getElementById('out-recipient').textContent = inpRec.value.trim() || 'Unseren Spielleiter';
+        document.getElementById('out-givers').textContent = inpGiv.value.trim() || 'Deiner Abendrunde am Spieltisch';
+        document.getElementById('out-message').textContent = '„' + (inpMsg.value.trim() || '') + '“';
+      }
+
+      const urlTier = new URLSearchParams(window.location.search).get('tier');
+      if (urlTier && TIER_DATA[urlTier.toUpperCase()]) {
+        selTier.value = urlTier.toUpperCase();
+      }
+
+      selTier.addEventListener('change', () => updateCertificate(true));
+      [inpCode, inpRec, inpGiv, inpMsg].forEach((el) => {
+        el.addEventListener('input', () => updateCertificate(false));
+        el.addEventListener('change', () => updateCertificate(false));
+      });
+
+      document.getElementById('btn-trigger-print').addEventListener('click', () => window.print());
+      updateCertificate(true);
+    })();
+  </script>
+</body>
+</html>

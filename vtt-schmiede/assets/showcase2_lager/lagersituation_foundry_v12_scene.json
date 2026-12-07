@@ -1,0 +1,3977 @@
+{
+  "_id": "QZE4ObInD2lUklgs",
+  "name": "BAALPHEMOR VTT-Schmiede — Waldlichtung: Lagersituation (24×16)",
+  "active": true,
+  "navigation": true,
+  "navOrder": 1,
+  "background": {
+    "src": "assets/showcase2_lager/02_lager_nacht_mondlicht.jpg"
+  },
+  "width": 2400,
+  "height": 1600,
+  "padding": 0.0,
+  "grid": {
+    "type": 1,
+    "size": 100,
+    "style": "solidLines",
+    "thickness": 1,
+    "color": "#f2daa5",
+    "alpha": 0.22,
+    "distance": 1.5,
+    "units": "m"
+  },
+  "tokenVision": true,
+  "fog": {
+    "exploration": true
+  },
+  "environment": {
+    "darknessLevel": 0.76,
+    "globalLight": {
+      "enabled": true,
+      "alpha": 0.24,
+      "bright": false,
+      "color": "#6e96d6",
+      "coloration": 1,
+      "luminosity": 0.2,
+      "darkness": {
+        "min": 0,
+        "max": 0.95
+      }
+    }
+  },
+  "walls": [
+    {
+      "_id": "rD1uovI00CB6tQUt",
+      "c": [
+        518,
+        350,
+        492,
+        412
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_nw_0"
+        }
+      }
+    },
+    {
+      "_id": "IMLnowgHtT1dMaxD",
+      "c": [
+        492,
+        412,
+        430,
+        438
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_nw_1"
+        }
+      }
+    },
+    {
+      "_id": "iuGwCDTzEBwo68Dh",
+      "c": [
+        430,
+        438,
+        368,
+        412
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_nw_2"
+        }
+      }
+    },
+    {
+      "_id": "ttkePiHjHorQiL6p",
+      "c": [
+        368,
+        412,
+        342,
+        350
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_nw_3"
+        }
+      }
+    },
+    {
+      "_id": "EuxTctojM8DH0x2F",
+      "c": [
+        342,
+        350,
+        368,
+        288
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_nw_4"
+        }
+      }
+    },
+    {
+      "_id": "bmIYMLXlbU1Os5ld",
+      "c": [
+        368,
+        288,
+        430,
+        262
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_nw_5"
+        }
+      }
+    },
+    {
+      "_id": "SphQKieTnysPgnCo",
+      "c": [
+        430,
+        262,
+        492,
+        288
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_nw_6"
+        }
+      }
+    },
+    {
+      "_id": "xLUktmfZ4qoMP6ce",
+      "c": [
+        492,
+        288,
+        518,
+        350
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_nw_7"
+        }
+      }
+    },
+    {
+      "_id": "mpywYuMeYfGZVcdC",
+      "c": [
+        572,
+        1210,
+        545,
+        1275
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw1_0"
+        }
+      }
+    },
+    {
+      "_id": "SBcuBvDjIdXFEx4N",
+      "c": [
+        545,
+        1275,
+        480,
+        1302
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw1_1"
+        }
+      }
+    },
+    {
+      "_id": "kvQBo4UQpsptBe4R",
+      "c": [
+        480,
+        1302,
+        415,
+        1275
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw1_2"
+        }
+      }
+    },
+    {
+      "_id": "DdeZtPrE4Vp26g2K",
+      "c": [
+        415,
+        1275,
+        388,
+        1210
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw1_3"
+        }
+      }
+    },
+    {
+      "_id": "WoWyb0o6GetCJmto",
+      "c": [
+        388,
+        1210,
+        415,
+        1145
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw1_4"
+        }
+      }
+    },
+    {
+      "_id": "a59uGkBuASGLrznN",
+      "c": [
+        415,
+        1145,
+        480,
+        1118
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw1_5"
+        }
+      }
+    },
+    {
+      "_id": "2H2zffcQiVb3IEO6",
+      "c": [
+        480,
+        1118,
+        545,
+        1145
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw1_6"
+        }
+      }
+    },
+    {
+      "_id": "nEUgdvQZ6k2MY3uo",
+      "c": [
+        545,
+        1145,
+        572,
+        1210
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw1_7"
+        }
+      }
+    },
+    {
+      "_id": "sZySf9q54TGkRR2B",
+      "c": [
+        682,
+        1280,
+        667,
+        1317
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw2_0"
+        }
+      }
+    },
+    {
+      "_id": "8m83wBwoCdYB9a4I",
+      "c": [
+        667,
+        1317,
+        630,
+        1332
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw2_1"
+        }
+      }
+    },
+    {
+      "_id": "n85bxAFb4eLf2t7g",
+      "c": [
+        630,
+        1332,
+        593,
+        1317
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw2_2"
+        }
+      }
+    },
+    {
+      "_id": "hD76VGkLnRw5Vf8N",
+      "c": [
+        593,
+        1317,
+        578,
+        1280
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw2_3"
+        }
+      }
+    },
+    {
+      "_id": "S70vSEFb0PErCGXu",
+      "c": [
+        578,
+        1280,
+        593,
+        1243
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw2_4"
+        }
+      }
+    },
+    {
+      "_id": "19w02ebosdPA8xqf",
+      "c": [
+        593,
+        1243,
+        630,
+        1228
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw2_5"
+        }
+      }
+    },
+    {
+      "_id": "Gyl8YhvBxnNmLBvL",
+      "c": [
+        630,
+        1228,
+        667,
+        1243
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw2_6"
+        }
+      }
+    },
+    {
+      "_id": "tk8655vAyTHhWKtb",
+      "c": [
+        667,
+        1243,
+        682,
+        1280
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_sw2_7"
+        }
+      }
+    },
+    {
+      "_id": "Y5rFqKvYl3BUn7fH",
+      "c": [
+        2014,
+        410,
+        1989,
+        469
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne1_0"
+        }
+      }
+    },
+    {
+      "_id": "7ixjH1JX6KullkeC",
+      "c": [
+        1989,
+        469,
+        1930,
+        494
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne1_1"
+        }
+      }
+    },
+    {
+      "_id": "ApoeS6ACR9cMb6PU",
+      "c": [
+        1930,
+        494,
+        1871,
+        469
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne1_2"
+        }
+      }
+    },
+    {
+      "_id": "iVp3F9i0AEDv0ci1",
+      "c": [
+        1871,
+        469,
+        1846,
+        410
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne1_3"
+        }
+      }
+    },
+    {
+      "_id": "HHWnHaw0B27IDwHY",
+      "c": [
+        1846,
+        410,
+        1871,
+        351
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne1_4"
+        }
+      }
+    },
+    {
+      "_id": "vCClCLHQPS01botx",
+      "c": [
+        1871,
+        351,
+        1930,
+        326
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne1_5"
+        }
+      }
+    },
+    {
+      "_id": "pV4ZaCAaSBkDDxvv",
+      "c": [
+        1930,
+        326,
+        1989,
+        351
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne1_6"
+        }
+      }
+    },
+    {
+      "_id": "J3KpfJdLnP8Kd8cA",
+      "c": [
+        1989,
+        351,
+        2014,
+        410
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne1_7"
+        }
+      }
+    },
+    {
+      "_id": "hKobcfCrM72u3i9E",
+      "c": [
+        2128,
+        490,
+        2114,
+        524
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne2_0"
+        }
+      }
+    },
+    {
+      "_id": "8wp0HYcSS4daMdXd",
+      "c": [
+        2114,
+        524,
+        2080,
+        538
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne2_1"
+        }
+      }
+    },
+    {
+      "_id": "FHfiNrsXuQkjoJGg",
+      "c": [
+        2080,
+        538,
+        2046,
+        524
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne2_2"
+        }
+      }
+    },
+    {
+      "_id": "vrOHZet6AMWgndw1",
+      "c": [
+        2046,
+        524,
+        2032,
+        490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne2_3"
+        }
+      }
+    },
+    {
+      "_id": "27vfiOeEKTvaiTQK",
+      "c": [
+        2032,
+        490,
+        2046,
+        456
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne2_4"
+        }
+      }
+    },
+    {
+      "_id": "PQ333mEx3DztH1GD",
+      "c": [
+        2046,
+        456,
+        2080,
+        442
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne2_5"
+        }
+      }
+    },
+    {
+      "_id": "FKJkfKCX2GNThIEu",
+      "c": [
+        2080,
+        442,
+        2114,
+        456
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne2_6"
+        }
+      }
+    },
+    {
+      "_id": "mbGUJZX0oRRssXiQ",
+      "c": [
+        2114,
+        456,
+        2128,
+        490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_ne2_7"
+        }
+      }
+    },
+    {
+      "_id": "QT8CiK4mcKZTQ1cv",
+      "c": [
+        2006,
+        1270,
+        1981,
+        1331
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_se_0"
+        }
+      }
+    },
+    {
+      "_id": "mIBwbvQQ5OtGlZCf",
+      "c": [
+        1981,
+        1331,
+        1920,
+        1356
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_se_1"
+        }
+      }
+    },
+    {
+      "_id": "DXuByQdgbLgdClkj",
+      "c": [
+        1920,
+        1356,
+        1859,
+        1331
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_se_2"
+        }
+      }
+    },
+    {
+      "_id": "vvX5HV6zPBGEAy66",
+      "c": [
+        1859,
+        1331,
+        1834,
+        1270
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_se_3"
+        }
+      }
+    },
+    {
+      "_id": "cBOqas6F7HhiKQU1",
+      "c": [
+        1834,
+        1270,
+        1859,
+        1209
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_se_4"
+        }
+      }
+    },
+    {
+      "_id": "FmFycDwJHetfZfWg",
+      "c": [
+        1859,
+        1209,
+        1920,
+        1184
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_se_5"
+        }
+      }
+    },
+    {
+      "_id": "cdMBBOaxk14yY5PT",
+      "c": [
+        1920,
+        1184,
+        1981,
+        1209
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_se_6"
+        }
+      }
+    },
+    {
+      "_id": "NSHpP9SnnoA9WkkF",
+      "c": [
+        1981,
+        1209,
+        2006,
+        1270
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "rock",
+          "key": "rock_se_7"
+        }
+      }
+    },
+    {
+      "_id": "ZgxkMeEzkMllwICb",
+      "c": [
+        1697,
+        355,
+        1472,
+        530
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_main_0"
+        }
+      }
+    },
+    {
+      "_id": "rv3WQ0BIbvIIuKHG",
+      "c": [
+        1472,
+        530,
+        1343,
+        365
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "flap",
+          "key": "tent_main_1"
+        }
+      }
+    },
+    {
+      "_id": "ntmgOlhbKwRdystD",
+      "c": [
+        1343,
+        365,
+        1568,
+        190
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_main_2"
+        }
+      }
+    },
+    {
+      "_id": "yokIa93YXkWXdCHO",
+      "c": [
+        1568,
+        190,
+        1697,
+        355
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_main_3"
+        }
+      }
+    },
+    {
+      "_id": "Vw4CSb4BeXjPdFZc",
+      "c": [
+        853,
+        509,
+        684,
+        377
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_nw_0"
+        }
+      }
+    },
+    {
+      "_id": "KzEPoTs8u5MKcTBV",
+      "c": [
+        684,
+        377,
+        767,
+        271
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_nw_1"
+        }
+      }
+    },
+    {
+      "_id": "Av8Cq0uRf4cvVp3N",
+      "c": [
+        767,
+        271,
+        936,
+        403
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_nw_2"
+        }
+      }
+    },
+    {
+      "_id": "r5Ajst1QRJjECi32",
+      "c": [
+        936,
+        403,
+        853,
+        509
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "flap",
+          "key": "tent_nw_3"
+        }
+      }
+    },
+    {
+      "_id": "hoQZDg5iGuw09NIv",
+      "c": [
+        1465,
+        1068,
+        1625,
+        1212
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_se_0"
+        }
+      }
+    },
+    {
+      "_id": "H0rXEom2dKsCs5Yg",
+      "c": [
+        1625,
+        1212,
+        1535,
+        1312
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_se_1"
+        }
+      }
+    },
+    {
+      "_id": "mL74DIevGq68jNXB",
+      "c": [
+        1535,
+        1312,
+        1375,
+        1168
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tent",
+          "key": "tent_se_2"
+        }
+      }
+    },
+    {
+      "_id": "zyBosERiMQCFAF1J",
+      "c": [
+        1375,
+        1168,
+        1465,
+        1068
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 10,
+      "dir": 0,
+      "door": 1,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "flap",
+          "key": "tent_se_3"
+        }
+      }
+    },
+    {
+      "_id": "0VV75HGadMaE6CL2",
+      "c": [
+        192,
+        160,
+        180,
+        190
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw1_0"
+        }
+      }
+    },
+    {
+      "_id": "FWZPqwec2v9RyesX",
+      "c": [
+        180,
+        190,
+        150,
+        202
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw1_1"
+        }
+      }
+    },
+    {
+      "_id": "FLyE4H5QV5jpi811",
+      "c": [
+        150,
+        202,
+        120,
+        190
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw1_2"
+        }
+      }
+    },
+    {
+      "_id": "8yZfKV8JyXIArGA5",
+      "c": [
+        120,
+        190,
+        108,
+        160
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw1_3"
+        }
+      }
+    },
+    {
+      "_id": "0V6L8fBahLKWA3f9",
+      "c": [
+        108,
+        160,
+        120,
+        130
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw1_4"
+        }
+      }
+    },
+    {
+      "_id": "baYFc7i477TI0MTV",
+      "c": [
+        120,
+        130,
+        150,
+        118
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw1_5"
+        }
+      }
+    },
+    {
+      "_id": "QGs357HMp3NENmQd",
+      "c": [
+        150,
+        118,
+        180,
+        130
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw1_6"
+        }
+      }
+    },
+    {
+      "_id": "7aexpzhdlqNWlImE",
+      "c": [
+        180,
+        130,
+        192,
+        160
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw1_7"
+        }
+      }
+    },
+    {
+      "_id": "zUaEZymK4iegyJik",
+      "c": [
+        482,
+        120,
+        470,
+        150
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw2_0"
+        }
+      }
+    },
+    {
+      "_id": "oN5FlhkXakiJ7tBG",
+      "c": [
+        470,
+        150,
+        440,
+        162
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw2_1"
+        }
+      }
+    },
+    {
+      "_id": "AQoBsJBi0Pktj2FV",
+      "c": [
+        440,
+        162,
+        410,
+        150
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw2_2"
+        }
+      }
+    },
+    {
+      "_id": "8BCkPzb42LtAyk0L",
+      "c": [
+        410,
+        150,
+        398,
+        120
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw2_3"
+        }
+      }
+    },
+    {
+      "_id": "WK25IoLYc3LHBJIu",
+      "c": [
+        398,
+        120,
+        410,
+        90
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw2_4"
+        }
+      }
+    },
+    {
+      "_id": "go8VlSzWub1XnHaf",
+      "c": [
+        410,
+        90,
+        440,
+        78
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw2_5"
+        }
+      }
+    },
+    {
+      "_id": "lAfQbwQF9DWU2US6",
+      "c": [
+        440,
+        78,
+        470,
+        90
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw2_6"
+        }
+      }
+    },
+    {
+      "_id": "aWEgctZBni9hMnnI",
+      "c": [
+        470,
+        90,
+        482,
+        120
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_nw2_7"
+        }
+      }
+    },
+    {
+      "_id": "n1hceEBCCbdNtQxw",
+      "c": [
+        822,
+        100,
+        810,
+        130
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n1_0"
+        }
+      }
+    },
+    {
+      "_id": "CWGr1eioH34AKGGz",
+      "c": [
+        810,
+        130,
+        780,
+        142
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n1_1"
+        }
+      }
+    },
+    {
+      "_id": "xiDl3ddbrqB8gV6A",
+      "c": [
+        780,
+        142,
+        750,
+        130
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n1_2"
+        }
+      }
+    },
+    {
+      "_id": "VZ7VnK0dKGpvboGu",
+      "c": [
+        750,
+        130,
+        738,
+        100
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n1_3"
+        }
+      }
+    },
+    {
+      "_id": "HjDxMyFWpWhP9kFz",
+      "c": [
+        738,
+        100,
+        750,
+        70
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n1_4"
+        }
+      }
+    },
+    {
+      "_id": "nzjRMQAans46V6bt",
+      "c": [
+        750,
+        70,
+        780,
+        58
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n1_5"
+        }
+      }
+    },
+    {
+      "_id": "Lncb0AxU3GwkJs5I",
+      "c": [
+        780,
+        58,
+        810,
+        70
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n1_6"
+        }
+      }
+    },
+    {
+      "_id": "vHK8OhnxYFAAZVhs",
+      "c": [
+        810,
+        70,
+        822,
+        100
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n1_7"
+        }
+      }
+    },
+    {
+      "_id": "867p05YOC5Qf0Dfy",
+      "c": [
+        1562,
+        90,
+        1550,
+        120
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n2_0"
+        }
+      }
+    },
+    {
+      "_id": "1GkbZoVIb1C9tL7f",
+      "c": [
+        1550,
+        120,
+        1520,
+        132
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n2_1"
+        }
+      }
+    },
+    {
+      "_id": "7x5mkkBqso9yw2vD",
+      "c": [
+        1520,
+        132,
+        1490,
+        120
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n2_2"
+        }
+      }
+    },
+    {
+      "_id": "Ci4blMtfwnFGznxo",
+      "c": [
+        1490,
+        120,
+        1478,
+        90
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n2_3"
+        }
+      }
+    },
+    {
+      "_id": "Htcp07VLr9JWQcwW",
+      "c": [
+        1478,
+        90,
+        1490,
+        60
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n2_4"
+        }
+      }
+    },
+    {
+      "_id": "SGPKH7SLVOHCI46k",
+      "c": [
+        1490,
+        60,
+        1520,
+        48
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n2_5"
+        }
+      }
+    },
+    {
+      "_id": "W5K6yuuTrwC71lVv",
+      "c": [
+        1520,
+        48,
+        1550,
+        60
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n2_6"
+        }
+      }
+    },
+    {
+      "_id": "HAdnFzkhaYttx5lT",
+      "c": [
+        1550,
+        60,
+        1562,
+        90
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_n2_7"
+        }
+      }
+    },
+    {
+      "_id": "Lh5ekU9aB3tHjsMp",
+      "c": [
+        1902,
+        140,
+        1890,
+        170
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_ne1_0"
+        }
+      }
+    },
+    {
+      "_id": "N3XEOFHeoTgHYra8",
+      "c": [
+        1890,
+        170,
+        1860,
+        182
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_ne1_1"
+        }
+      }
+    },
+    {
+      "_id": "AurnuMO4GrEsKHJS",
+      "c": [
+        1860,
+        182,
+        1830,
+        170
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_ne1_2"
+        }
+      }
+    },
+    {
+      "_id": "FIs7m9W47kONF459",
+      "c": [
+        1830,
+        170,
+        1818,
+        140
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_ne1_3"
+        }
+      }
+    },
+    {
+      "_id": "HdAIlLAWUNkkZO19",
+      "c": [
+        1818,
+        140,
+        1830,
+        110
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_ne1_4"
+        }
+      }
+    },
+    {
+      "_id": "JaptIpwvk9pd86m5",
+      "c": [
+        1830,
+        110,
+        1860,
+        98
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_ne1_5"
+        }
+      }
+    },
+    {
+      "_id": "6zzJtrwUTrrqUQ3U",
+      "c": [
+        1860,
+        98,
+        1890,
+        110
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_ne1_6"
+        }
+      }
+    },
+    {
+      "_id": "rfP3kgkfIANuWB1h",
+      "c": [
+        1890,
+        110,
+        1902,
+        140
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_ne1_7"
+        }
+      }
+    },
+    {
+      "_id": "wJpuAPVRO87U8vxk",
+      "c": [
+        172,
+        480,
+        160,
+        510
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w1_0"
+        }
+      }
+    },
+    {
+      "_id": "d52HpLUfCwP74sIU",
+      "c": [
+        160,
+        510,
+        130,
+        522
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w1_1"
+        }
+      }
+    },
+    {
+      "_id": "HiUYwkhV1fUAoROi",
+      "c": [
+        130,
+        522,
+        100,
+        510
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w1_2"
+        }
+      }
+    },
+    {
+      "_id": "BMAi1yn6LERYXmwR",
+      "c": [
+        100,
+        510,
+        88,
+        480
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w1_3"
+        }
+      }
+    },
+    {
+      "_id": "1XgeHCJCtd0OertD",
+      "c": [
+        88,
+        480,
+        100,
+        450
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w1_4"
+        }
+      }
+    },
+    {
+      "_id": "A5YvVJHWjXrQv9yW",
+      "c": [
+        100,
+        450,
+        130,
+        438
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w1_5"
+        }
+      }
+    },
+    {
+      "_id": "diEWOD4andebMbOm",
+      "c": [
+        130,
+        438,
+        160,
+        450
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w1_6"
+        }
+      }
+    },
+    {
+      "_id": "IcRd3InzGjjtGmsS",
+      "c": [
+        160,
+        450,
+        172,
+        480
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w1_7"
+        }
+      }
+    },
+    {
+      "_id": "IyWXneVF87hMaMzE",
+      "c": [
+        182,
+        1140,
+        170,
+        1170
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w2_0"
+        }
+      }
+    },
+    {
+      "_id": "75TblwRhUIQ0tHN6",
+      "c": [
+        170,
+        1170,
+        140,
+        1182
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w2_1"
+        }
+      }
+    },
+    {
+      "_id": "PyDCrUfB9WmKBsNs",
+      "c": [
+        140,
+        1182,
+        110,
+        1170
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w2_2"
+        }
+      }
+    },
+    {
+      "_id": "1dRFRL1TQHYvY47t",
+      "c": [
+        110,
+        1170,
+        98,
+        1140
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w2_3"
+        }
+      }
+    },
+    {
+      "_id": "mqXUMgAkXm6V9KUL",
+      "c": [
+        98,
+        1140,
+        110,
+        1110
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w2_4"
+        }
+      }
+    },
+    {
+      "_id": "P6rRhMwzYQiEVBCG",
+      "c": [
+        110,
+        1110,
+        140,
+        1098
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w2_5"
+        }
+      }
+    },
+    {
+      "_id": "8oAhII0D4btNPyby",
+      "c": [
+        140,
+        1098,
+        170,
+        1110
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w2_6"
+        }
+      }
+    },
+    {
+      "_id": "7QIsmKNw1Bp3G23I",
+      "c": [
+        170,
+        1110,
+        182,
+        1140
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_w2_7"
+        }
+      }
+    },
+    {
+      "_id": "CUrZq4y1uRXK4RHC",
+      "c": [
+        222,
+        1460,
+        210,
+        1490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_sw1_0"
+        }
+      }
+    },
+    {
+      "_id": "EVzukdyo5WSGlBUu",
+      "c": [
+        210,
+        1490,
+        180,
+        1502
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_sw1_1"
+        }
+      }
+    },
+    {
+      "_id": "kfARZclGg0vnSIhm",
+      "c": [
+        180,
+        1502,
+        150,
+        1490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_sw1_2"
+        }
+      }
+    },
+    {
+      "_id": "hHRqOlEs8xdTqH5Z",
+      "c": [
+        150,
+        1490,
+        138,
+        1460
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_sw1_3"
+        }
+      }
+    },
+    {
+      "_id": "dt7qi984WxXcLSYv",
+      "c": [
+        138,
+        1460,
+        150,
+        1430
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_sw1_4"
+        }
+      }
+    },
+    {
+      "_id": "Ry3sbmZvAQjpRYQk",
+      "c": [
+        150,
+        1430,
+        180,
+        1418
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_sw1_5"
+        }
+      }
+    },
+    {
+      "_id": "W1QdLJCesk0HBPyg",
+      "c": [
+        180,
+        1418,
+        210,
+        1430
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_sw1_6"
+        }
+      }
+    },
+    {
+      "_id": "iDiTmeja0oa2rprs",
+      "c": [
+        210,
+        1430,
+        222,
+        1460
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_sw1_7"
+        }
+      }
+    },
+    {
+      "_id": "HJfhyn1KW5G3FbC4",
+      "c": [
+        522,
+        1490,
+        510,
+        1520
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s1_0"
+        }
+      }
+    },
+    {
+      "_id": "ZSS3vagPRC6G2ulh",
+      "c": [
+        510,
+        1520,
+        480,
+        1532
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s1_1"
+        }
+      }
+    },
+    {
+      "_id": "0yTAGFfY1t0itBDX",
+      "c": [
+        480,
+        1532,
+        450,
+        1520
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s1_2"
+        }
+      }
+    },
+    {
+      "_id": "eFhwBZNi1xbKUrBE",
+      "c": [
+        450,
+        1520,
+        438,
+        1490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s1_3"
+        }
+      }
+    },
+    {
+      "_id": "qp1XTRrl32TBvEZH",
+      "c": [
+        438,
+        1490,
+        450,
+        1460
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s1_4"
+        }
+      }
+    },
+    {
+      "_id": "ytm8FIMTQSEi6Yhd",
+      "c": [
+        450,
+        1460,
+        480,
+        1448
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s1_5"
+        }
+      }
+    },
+    {
+      "_id": "IC84GW7vAiC33R9L",
+      "c": [
+        480,
+        1448,
+        510,
+        1460
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s1_6"
+        }
+      }
+    },
+    {
+      "_id": "daN8Xapaomc5pRE3",
+      "c": [
+        510,
+        1460,
+        522,
+        1490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s1_7"
+        }
+      }
+    },
+    {
+      "_id": "Ea8NfRSH3QJ9gueX",
+      "c": [
+        1182,
+        1490,
+        1170,
+        1520
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s2_0"
+        }
+      }
+    },
+    {
+      "_id": "pmJHyKIWpKsTZZTV",
+      "c": [
+        1170,
+        1520,
+        1140,
+        1532
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s2_1"
+        }
+      }
+    },
+    {
+      "_id": "6I7qWedwRGVuIONX",
+      "c": [
+        1140,
+        1532,
+        1110,
+        1520
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s2_2"
+        }
+      }
+    },
+    {
+      "_id": "oe4twgzrH2lTUg7I",
+      "c": [
+        1110,
+        1520,
+        1098,
+        1490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s2_3"
+        }
+      }
+    },
+    {
+      "_id": "2hO6yxE4TYDl5ZyG",
+      "c": [
+        1098,
+        1490,
+        1110,
+        1460
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s2_4"
+        }
+      }
+    },
+    {
+      "_id": "Iq0la1IQp46AlDLB",
+      "c": [
+        1110,
+        1460,
+        1140,
+        1448
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s2_5"
+        }
+      }
+    },
+    {
+      "_id": "ZbEF0ztUlbW4PBQ3",
+      "c": [
+        1140,
+        1448,
+        1170,
+        1460
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s2_6"
+        }
+      }
+    },
+    {
+      "_id": "JU3uTaMC5dnuSJ8a",
+      "c": [
+        1170,
+        1460,
+        1182,
+        1490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_s2_7"
+        }
+      }
+    },
+    {
+      "_id": "ltqD6lKhpCKrFZXm",
+      "c": [
+        1962,
+        1480,
+        1950,
+        1510
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se1_0"
+        }
+      }
+    },
+    {
+      "_id": "YtiOyxSvkzwG6Uue",
+      "c": [
+        1950,
+        1510,
+        1920,
+        1522
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se1_1"
+        }
+      }
+    },
+    {
+      "_id": "vhCPCLqGtl9E0p0g",
+      "c": [
+        1920,
+        1522,
+        1890,
+        1510
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se1_2"
+        }
+      }
+    },
+    {
+      "_id": "xDR1JVf0xKLsPU08",
+      "c": [
+        1890,
+        1510,
+        1878,
+        1480
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se1_3"
+        }
+      }
+    },
+    {
+      "_id": "XK4zsRRCk5yGn9KF",
+      "c": [
+        1878,
+        1480,
+        1890,
+        1450
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se1_4"
+        }
+      }
+    },
+    {
+      "_id": "Sz1UwgJ31HtOuihk",
+      "c": [
+        1890,
+        1450,
+        1920,
+        1438
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se1_5"
+        }
+      }
+    },
+    {
+      "_id": "Qc9cV7BI1HfGLUQh",
+      "c": [
+        1920,
+        1438,
+        1950,
+        1450
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se1_6"
+        }
+      }
+    },
+    {
+      "_id": "3eT5wBPky4o3oRBH",
+      "c": [
+        1950,
+        1450,
+        1962,
+        1480
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se1_7"
+        }
+      }
+    },
+    {
+      "_id": "upDJHXsHFilNsUpk",
+      "c": [
+        2292,
+        1430,
+        2280,
+        1460
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se2_0"
+        }
+      }
+    },
+    {
+      "_id": "uc0fl3AWx8IGLD8v",
+      "c": [
+        2280,
+        1460,
+        2250,
+        1472
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se2_1"
+        }
+      }
+    },
+    {
+      "_id": "HHoXfXpUaKY3Rkbl",
+      "c": [
+        2250,
+        1472,
+        2220,
+        1460
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se2_2"
+        }
+      }
+    },
+    {
+      "_id": "EgzZHSyUMCQsbYDu",
+      "c": [
+        2220,
+        1460,
+        2208,
+        1430
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se2_3"
+        }
+      }
+    },
+    {
+      "_id": "QjWiWIFt9zFk19Si",
+      "c": [
+        2208,
+        1430,
+        2220,
+        1400
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se2_4"
+        }
+      }
+    },
+    {
+      "_id": "mbGy56zKgGjoLXgf",
+      "c": [
+        2220,
+        1400,
+        2250,
+        1388
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se2_5"
+        }
+      }
+    },
+    {
+      "_id": "BaXRqBiSyavxXqKh",
+      "c": [
+        2250,
+        1388,
+        2280,
+        1400
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se2_6"
+        }
+      }
+    },
+    {
+      "_id": "TOBstHQMX8y2CeUd",
+      "c": [
+        2280,
+        1400,
+        2292,
+        1430
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_se2_7"
+        }
+      }
+    },
+    {
+      "_id": "RjHDh8X1NeUZtDoz",
+      "c": [
+        2312,
+        1130,
+        2300,
+        1160
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e1_0"
+        }
+      }
+    },
+    {
+      "_id": "mXWaYXWCcxiRA5pL",
+      "c": [
+        2300,
+        1160,
+        2270,
+        1172
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e1_1"
+        }
+      }
+    },
+    {
+      "_id": "KUJwkd2tkHc3owuK",
+      "c": [
+        2270,
+        1172,
+        2240,
+        1160
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e1_2"
+        }
+      }
+    },
+    {
+      "_id": "KSD1UDux5nNhj0lp",
+      "c": [
+        2240,
+        1160,
+        2228,
+        1130
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e1_3"
+        }
+      }
+    },
+    {
+      "_id": "Hr13A4yuS98E9RSW",
+      "c": [
+        2228,
+        1130,
+        2240,
+        1100
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e1_4"
+        }
+      }
+    },
+    {
+      "_id": "fXY4dX2amnFkjgu7",
+      "c": [
+        2240,
+        1100,
+        2270,
+        1088
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e1_5"
+        }
+      }
+    },
+    {
+      "_id": "bWpvC5gwRLfTNqMN",
+      "c": [
+        2270,
+        1088,
+        2300,
+        1100
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e1_6"
+        }
+      }
+    },
+    {
+      "_id": "n9KN0MzVZvWCElaa",
+      "c": [
+        2300,
+        1100,
+        2312,
+        1130
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e1_7"
+        }
+      }
+    },
+    {
+      "_id": "nAUuoBg7t25nEtN0",
+      "c": [
+        2302,
+        520,
+        2290,
+        550
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e2_0"
+        }
+      }
+    },
+    {
+      "_id": "shonZNAYHeYYmoVg",
+      "c": [
+        2290,
+        550,
+        2260,
+        562
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e2_1"
+        }
+      }
+    },
+    {
+      "_id": "DQeo5bMKDBldrsix",
+      "c": [
+        2260,
+        562,
+        2230,
+        550
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e2_2"
+        }
+      }
+    },
+    {
+      "_id": "yWPzB2cAEwerNWT1",
+      "c": [
+        2230,
+        550,
+        2218,
+        520
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e2_3"
+        }
+      }
+    },
+    {
+      "_id": "BEkeSeP5VSrDyZhN",
+      "c": [
+        2218,
+        520,
+        2230,
+        490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e2_4"
+        }
+      }
+    },
+    {
+      "_id": "LpEgeXyj3Y5UhhP9",
+      "c": [
+        2230,
+        490,
+        2260,
+        478
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e2_5"
+        }
+      }
+    },
+    {
+      "_id": "IOKg9wJ09um1IgDF",
+      "c": [
+        2260,
+        478,
+        2290,
+        490
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e2_6"
+        }
+      }
+    },
+    {
+      "_id": "EsksBqLcgBg0ULzI",
+      "c": [
+        2290,
+        490,
+        2302,
+        520
+      ],
+      "move": 20,
+      "sight": 20,
+      "light": 20,
+      "sound": 20,
+      "dir": 0,
+      "door": 0,
+      "ds": 0,
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "wallKind": "tree",
+          "key": "tree_e2_7"
+        }
+      }
+    }
+  ],
+  "lights": [
+    {
+      "_id": "gC6BsjJAvCpYVW8m",
+      "x": 1200,
+      "y": 800,
+      "elevation": 0,
+      "rotation": 0,
+      "walls": true,
+      "vision": false,
+      "hidden": false,
+      "config": {
+        "alpha": 0.52,
+        "angle": 360,
+        "bright": 4.5,
+        "dim": 10.5,
+        "color": "#ff9e3b",
+        "coloration": 1,
+        "attenuation": 0.5,
+        "luminosity": 0.5,
+        "saturation": 0.1,
+        "contrast": 0.05,
+        "shadows": 0.42,
+        "animation": {
+          "type": "torch",
+          "speed": 5,
+          "intensity": 6,
+          "reverse": false
+        },
+        "darkness": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "lightKey": "campfire_center",
+          "colorTempK": 2100
+        }
+      }
+    }
+  ],
+  "sounds": [
+    {
+      "_id": "NP4xDRY4O7kBGLf6",
+      "path": "assets/showcase2_lager/audio_01_entspannte_rast.ogg",
+      "x": 1200,
+      "y": 800,
+      "elevation": 0,
+      "radius": 15.0,
+      "volume": 0.75,
+      "repeat": true,
+      "walls": true,
+      "easing": true,
+      "hidden": false,
+      "darkness": {
+        "min": 0,
+        "max": 1
+      },
+      "effects": {
+        "base": {
+          "type": "",
+          "intensity": 5
+        },
+        "muffled": {
+          "type": "lowpass",
+          "intensity": 6
+        }
+      },
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "soundPreset": "entspannte_rast"
+        }
+      }
+    },
+    {
+      "_id": "5Zti6Jm0TZrOdceq",
+      "path": "assets/showcase2_lager/audio_02_bedrohung.ogg",
+      "x": 420,
+      "y": 1220,
+      "elevation": 0,
+      "radius": 18.0,
+      "volume": 0.72,
+      "repeat": true,
+      "walls": false,
+      "easing": true,
+      "hidden": true,
+      "darkness": {
+        "min": 0.35,
+        "max": 1
+      },
+      "effects": {
+        "base": {
+          "type": "",
+          "intensity": 5
+        },
+        "muffled": {
+          "type": "lowpass",
+          "intensity": 4
+        }
+      },
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "soundPreset": "bedrohung_gebuesch"
+        }
+      }
+    },
+    {
+      "_id": "zCCVe6L05Mk6vsni",
+      "path": "assets/showcase2_lager/audio_03_regen_sturm.ogg",
+      "x": 1200,
+      "y": 800,
+      "elevation": 0,
+      "radius": 22.0,
+      "volume": 0.78,
+      "repeat": true,
+      "walls": true,
+      "easing": true,
+      "hidden": true,
+      "darkness": {
+        "min": 0,
+        "max": 1
+      },
+      "effects": {
+        "base": {
+          "type": "",
+          "intensity": 5
+        },
+        "muffled": {
+          "type": "lowpass",
+          "intensity": 7
+        }
+      },
+      "flags": {
+        "baalphemor-vtt-schmiede": {
+          "soundPreset": "regen_sturm"
+        }
+      }
+    }
+  ],
+  "notes": [],
+  "tiles": [],
+  "flags": {
+    "baalphemor-vtt-schmiede": {
+      "showcase": "showcase2_lager",
+      "gridCells": "24x16",
+      "pixelsPerGrid": 100,
+      "foundryCompatibility": "v12-v14"
+    }
+  }
+}

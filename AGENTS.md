@@ -14,6 +14,8 @@
 - **Stufe 2 (`Carbon High` / `Neon XHigh` im `/swarm`):** Komplexe 3D-WebGL-/Three.js-Logik in `vtt-schmiede/schmiede.js`, interaktive Karten (`azeroth-atlas/`) und künftige Cloudflare-Worker-/D1-/Stripe-MoR-Module auf disjunkten Slices (`workspace: "share"`).
 - **Stufe 3 (`Carbon High` + Cross-Model-Prüfer `Claude Opus 5.5 High`):** Architektur, `/grill-me` -> `SPEC.md` und Merge-Hoheit bei `Carbon High`; vor Auth-/Patreon-OAuth-/Stripe-/R2-Schaltungen prüft ein unabhängiger `verifier` auf `claude-opus-5-5-high` via Skill `cloudflare-security-audit`.
 
-## 3. Pflicht-Prozesse (`diagnosing-bugs` & `handoff`)
+## 3. Pflicht-Prozesse (`diagnosing-bugs`, `handoff` & Fremdprüfung)
 - **`diagnosing-bugs` (Repro vor Fix):** Bei jedem Link-, Quarantäne- oder Layout-Fehler zuerst eine deterministische Prüfregel in `scripts/portal_lint.mjs` bzw. `scripts/lint_portal.js` ergänzen, bevor HTML/JS gepatcht wird.
 - **`handoff`:** Nach jedem Mehrdatei-Update den aktuellen Stand, Cache-Buster (`?v=YYYYMMDD_*`) und Verifikationsbefehl in `SPEC.md` (`## Handoff`) sowie `SPEC_SCHMIEDE_UND_PORTAL.md` nachführen.
+- **VTT-Showcase-UI (Keine Doppel-Menüs):** Interaktive Karten- und Token-Showcases schalten Licht, Wetter, Zustände und Phasen ausschließlich über **schlichte, dünne SVG-Icons oben links im Kartenfenster** (kein zweites Text-Menü rechts daneben); die Ton- und Raumklang-Leiste sitzt schlank **direkt unter der Karte**.
+- **Unabhängige UX- & Redundanz-Fremdprüfung vor Abnahme:** Nach größeren Landingpage- oder Unterseiten-Umbauten prüft zwingend ein frischer, unabhängiger `research`-Subagent (`Role: "UX & Redundancy Auditor"`, `Model: "inherit"`) alle geänderten Seiten inklusive DE/EN-Parität auf Doppelungen, vergessene Altpreise/Modals und Überfrachtung, bevor Michael das Ergebnis zur Abnahme erhält.

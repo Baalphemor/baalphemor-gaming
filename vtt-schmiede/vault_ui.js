@@ -1,0 +1,863 @@
+/* ==========================================================================
+   BAALPHEMOR GAMING — Kunden-Login, Patreon-OAuth, Gast-Bestellung & Münz-Tresor
+   Synchronisiert mit DE / EN Sprachumschalter & /api/gaming-vault/* Backend
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const isLiveDomain =
+    window.location.hostname === 'baalphemor-gaming.de' ||
+    window.location.hostname === 'www.baalphemor-gaming.de';
+  const API_BASE =
+    window.BG_VAULT_API_BASE ||
+    (isLiveDomain
+      ? 'https://baalphemor-gaming-vault.stahlschmidt-michael.workers.dev/api/gaming-vault'
+      : '/api/gaming-vault');
+  const TOKEN_STORAGE_KEY = 'bg_vault_token_v1';
+
+  function getStoredToken() {
+    try {
+      return localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function setStoredToken(tok) {
+    try {
+      if (tok) localStorage.setItem(TOKEN_STORAGE_KEY, tok);
+      else localStorage.removeItem(TOKEN_STORAGE_KEY);
+    } catch (_) {}
+  }
+
+  const T = {
+    de: {
+      loginBtnOut: 'Kunden-Login',
+      loginBtnIn: (coins) => `Mein Tresor (${coins} M.)`,
+      guestHint: 'Du bestellst aktuell <strong>als Gast ohne Login</strong> — kein Passwort nötig. Für <strong>+5 % Münz-Cashback (ab 7-€-Patreon)</strong> oder Münzguthaben kannst du dich jederzeit anmelden.',
+      loggedAsGuestOverride: (email) => `Du bist als <strong>${email}</strong> angemeldet, hast für diese Anfrage aber bewusst <strong>„Als Gast bestellen“</strong> gewählt.`,
+      loggedStatus: (u) => `Angemeldet als <strong>${u.name}</strong> (<code>${u.email}</code>) · Tresor: <strong>${u.coinBalance} Schmiedemünzen (${u.coinEurFormatted} €)</strong>`,
+      patreon7Active: '7-€-Patreon aktiv: +5 % Schmiedemünzen-Cashback greift automatisch',
+      patreon4Active: '4-€-Patreon aktiv: Rüstkammer im Tresor freigeschaltet',
+      patreonNone: 'Kein 7-€-Patreon verknüpft',
+      codeValidVoucher: (coins, eur) => `Schmiedemünzen-Gutschein gültig: ${coins} Münzen (${eur} €) werden beim Absenden direkt verrechnet.`,
+      codeValidPromo: 'Frühbuchercode SCHMIEDE10 gültig: 10 % Startvorteil wird direkt abgezogen.',
+      codeNotOnCoinBuy: 'Hinweis: Auf den Kauf von Schmiedemünzen-Gutscheinen sind keine Rabattcodes oder Münz-Anrechnungen kombinierbar.',
+      liveCalcTitle: (gross, payable, cashback) => {
+        let s = `Kalkulation: Paketpreis ${gross} € &rarr; <strong>Zu zahlen: ${payable} €</strong>`;
+        if (cashback > 0) s += ` · <span style="color:#8bf0be;">+ ${cashback} Schmiedemünzen Cashback (7-€-Patreon)</span>`;
+        return s;
+      },
+      orderSuccessHead: (id, mode) => `Bestellung / Anfrage gespeichert (${id} · ${mode === 'guest' ? 'Als Gast' : 'Kundenkonto'})`,
+      noOrdersYet: 'Noch keine Bestellungen oder Anfragen in diesem Konto gespeichert.',
+      emailUnverifiedNote: 'E-Mail noch unbestätigt — bestätige den 6-stelligen Code, um frühere Gast-Bestellungen automatisch zuzuordnen.',
+    },
+    en: {
+      loginBtnOut: 'Account Login',
+      loginBtnIn: (coins) => `My Vault (${coins} C.)`,
+      guestHint: 'You are currently ordering <strong>as a Guest without login</strong> — no password needed. Log in anytime for <strong>+5 % Coin Cashback (7 € Patreon tier)</strong> or to apply Forge Coins.',
+      loggedAsGuestOverride: (email) => `Signed in as <strong>${email}</strong>, currently switched to <strong>Guest Checkout</strong> for this request.`,
+      loggedStatus: (u) => `Signed in as <strong>${u.name}</strong> (<code>${u.email}</code>) · Vault: <strong>${u.coinBalance} Forge Coins (${u.coinEurFormatted} €)</strong>`,
+      patreon7Active: '7 € Patreon active: +5 % Forge Coin Cashback applies automatically',
+      patreon4Active: '4 € Patreon active: Evergreen Armory unlocked in Vault',
+      patreonNone: 'No 7 € Patreon linked',
+      codeValidVoucher: (coins, eur) => `Valid Forge Coin Voucher: ${coins} Coins (${eur} €) will be deducted upon submission.`,
+      codeValidPromo: 'Early-bird code SCHMIEDE10 valid: 10 % discount will be deducted.',
+      codeNotOnCoinBuy: 'Note: Promo codes and coin balances cannot be applied when purchasing Forge Coin Vouchers.',
+      liveCalcTitle: (gross, payable, cashback) => {
+        let s = `Estimate: Package ${gross} € &rarr; <strong>Payable: ${payable} €</strong>`;
+        if (cashback > 0) s += ` · <span style="color:#8bf0be;">+ ${cashback} Forge Coins Cashback (7 € Patreon)</span>`;
+        return s;
+      },
+      orderSuccessHead: (id, mode) => `Order / Inquiry Saved (${id} · ${mode === 'guest' ? 'Guest' : 'Account'})`,
+      noOrdersYet: 'No orders or inquiries stored in this account yet.',
+      emailUnverifiedNote: 'E-mail not verified yet — enter the 6-digit code to link any prior guest orders.',
+    },
+  };
+
+  let state = {
+    lang: document.documentElement.lang === 'en' ? 'en' : 'de',
+    authenticated: false,
+    user: null,
+    catalog: {},
+    checkoutMode: 'guest', // 'guest' | 'account'
+    checkedVoucher: null,  // { code, coins, eurValue }
+    lastDevVerifyCode: null,
+  };
+
+  const esc = (s) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[c]));
+
+  const fmtEur = (cents) => (cents / 100).toFixed(2).replace('.', state.lang === 'en' ? '.' : ',');
+
+  async function apiPost(endpoint, payload) {
+    const headers = {
+      'Content-Type': 'application/json',
+      'X-BG-Vault-Request': '1',
+    };
+    const tok = getStoredToken();
+    if (tok) headers.Authorization = 'Bearer ' + tok;
+
+    const resp = await fetch(API_BASE + endpoint, {
+      method: 'POST',
+      credentials: isLiveDomain ? 'omit' : 'same-origin',
+      headers,
+      body: JSON.stringify(payload || {}),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const err = new Error(data.error || `HTTP ${resp.status}`);
+      err.status = resp.status;
+      throw err;
+    }
+    return data;
+  }
+
+  async function consumeOAuthTicketIfPresent() {
+    const u = new URL(window.location.href);
+    const ticket = u.searchParams.get('vault_ticket');
+    if (!ticket) return;
+    u.searchParams.delete('vault_ticket');
+    window.history.replaceState({}, '', u.pathname + u.search + u.hash);
+    try {
+      const data = await apiPost('/auth/exchange-ticket', { ticket });
+      if (data.sessionToken) setStoredToken(data.sessionToken);
+    } catch (_) {}
+  }
+
+  async function fetchSession() {
+    try {
+      await consumeOAuthTicketIfPresent();
+      const headers = {};
+      const tok = getStoredToken();
+      if (tok) headers.Authorization = 'Bearer ' + tok;
+      const resp = await fetch(API_BASE + '/me', {
+        credentials: isLiveDomain ? 'omit' : 'same-origin',
+        headers,
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      state.authenticated = Boolean(data.authenticated && data.user);
+      state.user = data.user || null;
+      state.catalog = data.catalog || {};
+      if (!state.authenticated && tok) {
+        setStoredToken('');
+      }
+      if (state.authenticated) {
+        state.checkoutMode = 'account';
+      } else {
+        state.checkoutMode = 'guest';
+      }
+      renderAll();
+    } catch (_) {
+      renderAll();
+    }
+  }
+
+  function getSelectedPackageKey() {
+    const sel = document.getElementById('inq-tariff');
+    if (!sel) return 'L_COMM';
+    const opt = sel.options[sel.selectedIndex];
+    return (opt && opt.getAttribute('data-pkg-key')) || 'L_COMM';
+  }
+
+  function setFeedback(elId, msg, isError) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (!msg) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    el.hidden = false;
+    el.className = 'vault-feedback ' + (isError ? 'is-error' : 'is-ok');
+    el.textContent = msg;
+  }
+
+  function openVaultModal(initialTab) {
+    const modal = document.getElementById('modal-vault');
+    if (!modal) return;
+    if (initialTab && !state.authenticated) {
+      switchAuthTab(initialTab);
+    }
+    renderVaultModal();
+    modal.classList.add('is-open');
+  }
+
+  function switchAuthTab(tabId) {
+    document.querySelectorAll('[data-vault-tab]').forEach((btn) => {
+      const active = btn.getAttribute('data-vault-tab') === tabId;
+      btn.classList.toggle('is-active', active);
+    });
+    ['login', 'register', 'reset'].forEach((id) => {
+      const pane = document.getElementById(`vault-pane-${id}`);
+      if (pane) pane.hidden = id !== tabId;
+    });
+  }
+
+  function updateFormForCoinVoucherSelection() {
+    const pkgKey = getSelectedPackageKey();
+    const isCoin = pkgKey.startsWith('COIN_');
+    const vttGroup = document.getElementById('group-inq-vtt');
+    const descArea = document.getElementById('inq-desc');
+    const descLbl = document.querySelector('label[for="inq-desc"]');
+
+    if (vttGroup) {
+      vttGroup.style.opacity = isCoin ? '0.45' : '1';
+    }
+    if (descArea) {
+      descArea.required = !isCoin;
+      if (isCoin) {
+        descArea.placeholder =
+          state.lang === 'en'
+            ? 'Optional: Recipient name or short gift note for the Forge Coin Voucher...'
+            : 'Optional: Name des Beschenkten oder kurzer Hinweis zum Schmiedemünzen-Gutschein...';
+      } else {
+        descArea.placeholder =
+          state.lang === 'en'
+            ? 'Example: For our campaign finale in February I need a rainy river ford with watchfire, destructible bridge, and a cannoneer boss for Foundry VTT...'
+            : 'Beispiel: Für unser Kampagnen-Finale im Februar brauche ich eine verregnete Fluss-Furt mit Wachfeuer, umstürzbarem Holzsteg und einem Kanonier-Boss für Foundry VTT...';
+      }
+    }
+    if (descLbl) {
+      if (isCoin) {
+        descLbl.textContent =
+          state.lang === 'en'
+            ? '6. Optional: Recipient Name / Gift Note (No Scene Brief Needed)'
+            : '6. Optional: Name des Beschenkten / Widmung (keine Szenenbeschreibung nötig)';
+      } else {
+        descLbl.textContent =
+          state.lang === 'en'
+            ? '6. Describe Your Idea Briefly (3–5 Sentences) *'
+            : '6. Beschreibe kurz deine Idee (3–5 Sätze) *';
+      }
+    }
+    renderLiveCalculation();
+  }
+
+  function renderLiveCalculation() {
+    const box = document.getElementById('live-price-preview');
+    if (!box) return;
+    const pkgKey = getSelectedPackageKey();
+    const pkg = state.catalog[pkgKey];
+    if (!pkg || pkg.priceCents === null) {
+      box.hidden = true;
+      return;
+    }
+
+    const t = T[state.lang];
+    const codeVal = (document.getElementById('inq-code')?.value || '').trim().toUpperCase();
+    const useCoinsChk = document.getElementById('chk-use-account-coins');
+    const useAccountCoins = Boolean(
+      state.authenticated &&
+      state.checkoutMode === 'account' &&
+      useCoinsChk &&
+      useCoinsChk.checked
+    );
+
+    const gross = pkg.priceCents;
+    let promoOff = 0;
+    let voucherOff = 0;
+    let coinsOff = 0;
+
+    if (!pkg.isCoinVoucher) {
+      if (state.checkedVoucher && state.checkedVoucher.code === codeVal) {
+        voucherOff = Math.min(gross, state.checkedVoucher.coins);
+      } else if (codeVal === 'SCHMIEDE10') {
+        promoOff = Math.round(gross * 0.10);
+      }
+      const rem = Math.max(0, gross - promoOff - voucherOff);
+      if (useAccountCoins && state.user && state.user.coinBalance > 0) {
+        coinsOff = Math.min(rem, state.user.coinBalance);
+      }
+    }
+
+    const payable = Math.max(0, gross - promoOff - voucherOff - coinsOff);
+    let cashback = 0;
+    if (
+      !pkg.isCoinVoucher &&
+      payable > 0 &&
+      state.authenticated &&
+      state.checkoutMode === 'account' &&
+      state.user?.patreon?.cashbackPct > 0
+    ) {
+      cashback = Math.round((payable * state.user.patreon.cashbackPct) / 100);
+    }
+
+    const hasAdjustment = promoOff > 0 || voucherOff > 0 || coinsOff > 0 || cashback > 0 || pkg.isCoinVoucher;
+    if (!hasAdjustment) {
+      box.hidden = true;
+      return;
+    }
+
+    box.hidden = false;
+    box.innerHTML = t.liveCalcTitle(fmtEur(gross), fmtEur(payable), cashback);
+  }
+
+  function renderOrderAuthBar() {
+    const t = T[state.lang];
+    const btnGuest = document.getElementById('mode-btn-guest');
+    const btnAcct = document.getElementById('mode-btn-account');
+    const formPatBtn = document.getElementById('form-patreon-btn');
+    const statusLine = document.getElementById('order-auth-status-line');
+    const useCoinsWrap = document.getElementById('use-coins-row');
+    const useCoinsSpan = document.getElementById('use-coins-label');
+    const nameInput = document.getElementById('inq-name');
+    const emailInput = document.getElementById('inq-email');
+
+    const isAcctMode = state.authenticated && state.checkoutMode === 'account';
+    if (formPatBtn) formPatBtn.hidden = state.authenticated;
+
+    if (btnGuest && btnAcct) {
+      btnGuest.classList.toggle('is-active', !isAcctMode);
+      btnAcct.classList.toggle('is-active', isAcctMode);
+    }
+
+    if (statusLine) {
+      if (!state.authenticated) {
+        statusLine.innerHTML = `<span>${t.guestHint}</span>`;
+      } else if (!isAcctMode) {
+        statusLine.innerHTML = `<span>${t.loggedAsGuestOverride(esc(state.user.email))}</span>`;
+      } else {
+        const pat = state.user.patreon || {};
+        const patBadge =
+          pat.cashbackPct > 0
+            ? `<span class="patreon-tier-pill">${esc(t.patreon7Active)}</span>`
+            : pat.armoryUnlocked
+            ? `<span class="patreon-tier-pill">${esc(t.patreon4Active)}</span>`
+            : `<a href="${API_BASE}/patreon/start?returnTo=${encodeURIComponent(window.location.pathname + '#wunschliste')}" class="btn-patreon-inline">${state.lang === 'en' ? 'Link Patreon (7 € Perk)' : 'Patreon verknüpfen (7-€-Vorteil)'}</a>`;
+        statusLine.innerHTML = `<span>${t.loggedStatus({
+          name: esc(state.user.name),
+          email: esc(state.user.email),
+          coinBalance: state.user.coinBalance,
+          coinEurFormatted: esc(state.user.coinEurFormatted),
+        })}</span>${patBadge}`;
+      }
+    }
+
+    if (isAcctMode && state.user) {
+      if (nameInput && !nameInput.value) nameInput.value = state.user.name;
+      if (emailInput) {
+        emailInput.value = state.user.email;
+        emailInput.readOnly = true;
+      }
+    } else if (emailInput) {
+      emailInput.readOnly = false;
+    }
+
+    if (useCoinsWrap && useCoinsSpan) {
+      if (isAcctMode && state.user && state.user.coinBalance > 0 && !getSelectedPackageKey().startsWith('COIN_')) {
+        useCoinsWrap.hidden = false;
+        useCoinsSpan.textContent =
+          state.lang === 'en'
+            ? `Apply my available Forge Coin balance (${state.user.coinBalance} Coins = ${state.user.coinEurFormatted} €) to this order`
+            : `Vorhandenes Schmiedemünzen-Guthaben (${state.user.coinBalance} Münzen = ${state.user.coinEurFormatted} €) direkt auf diese Bestellung anrechnen`;
+      } else {
+        useCoinsWrap.hidden = true;
+      }
+    }
+
+    renderLiveCalculation();
+  }
+
+  function renderHeaderButton() {
+    const t = T[state.lang];
+    const btn = document.getElementById('header-vault-btn');
+    const lbl = document.getElementById('header-vault-label');
+    if (!btn || !lbl) return;
+    if (state.authenticated && state.user) {
+      btn.classList.add('is-logged-in');
+      lbl.textContent = t.loginBtnIn(state.user.coinBalance);
+    } else {
+      btn.classList.remove('is-logged-in');
+      lbl.textContent = t.loginBtnOut;
+    }
+  }
+
+  function renderVaultModal() {
+    const authWrap = document.getElementById('vault-guest-view');
+    const dashWrap = document.getElementById('vault-user-view');
+    if (!authWrap || !dashWrap) return;
+
+    const patreonLinks = document.querySelectorAll('.js-patreon-oauth-link');
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('vault_ticket');
+    const returnUrl = isLiveDomain
+      ? cleanUrl.origin + cleanUrl.pathname + cleanUrl.search + '#wunschliste'
+      : window.location.pathname + cleanUrl.search + '#wunschliste';
+    patreonLinks.forEach((a) => {
+      a.setAttribute('href', `${API_BASE}/patreon/start?returnTo=${encodeURIComponent(returnUrl)}`);
+    });
+
+    if (!state.authenticated || !state.user) {
+      authWrap.hidden = false;
+      dashWrap.hidden = true;
+      return;
+    }
+
+    authWrap.hidden = true;
+    dashWrap.hidden = false;
+
+    const u = state.user;
+    const t = T[state.lang];
+
+    const userHead = document.getElementById('vault-dash-user');
+    if (userHead) userHead.textContent = `${u.name} (${u.email})`;
+
+    const kpiCoins = document.getElementById('vault-kpi-coins');
+    const kpiCoinsSub = document.getElementById('vault-kpi-coins-sub');
+    if (kpiCoins) kpiCoins.textContent = `${u.coinBalance} ${state.lang === 'en' ? 'Coins' : 'Münzen'}`;
+    if (kpiCoinsSub) {
+      const eurStr = fmtEur(u.coinBalance);
+      kpiCoinsSub.textContent = state.lang === 'en'
+        ? `= ${eurStr} € (100 C. = 1.00 €)`
+        : `= ${eurStr} € (100 M. = 1,00 €)`;
+    }
+
+    const kpiPat = document.getElementById('vault-kpi-patreon');
+    const kpiPatSub = document.getElementById('vault-kpi-patreon-sub');
+    if (kpiPat && kpiPatSub) {
+      if (u.patreon?.cashbackPct > 0) {
+        kpiPat.textContent = state.lang === 'en' ? '7 € Tier Active' : '7-€-Tier aktiv';
+        kpiPatSub.textContent = state.lang === 'en' ? '+5 % Coin Cashback & Full Vault' : '+5 % Münz-Cashback & Schmiedekammer';
+      } else if (u.patreon?.armoryUnlocked) {
+        kpiPat.textContent = state.lang === 'en' ? '4 € Tier Active' : '4-€-Tier aktiv';
+        kpiPatSub.textContent = state.lang === 'en' ? 'Evergreen Armory unlocked' : 'Dauerhafte Rüstkammer aktiv';
+      } else {
+        kpiPat.textContent = state.lang === 'en' ? 'Not Linked' : 'Nicht verknüpft';
+        kpiPatSub.textContent = state.lang === 'en' ? 'Link Patreon for 7 € perk' : 'Mit Patreon verbinden für 7-€-Vorteil';
+      }
+    }
+
+    const kpiOrders = document.getElementById('vault-kpi-orders');
+    if (kpiOrders) {
+      kpiOrders.textContent = `${u.orders.length} ${
+        state.lang === 'en'
+          ? (u.orders.length === 1 ? 'Order' : 'Orders')
+          : (u.orders.length === 1 ? 'Bestellung' : 'Bestellungen')
+      }`;
+    }
+
+    // E-Mail-Verifizierungs-Box nur anzeigen, wenn ein Code aktiv versendet wurde (kein verwirrender Code-Zwang nach Selbst-Registrierung!)
+    const verifyBox = document.getElementById('vault-verify-email-box');
+    const devHint = document.getElementById('vault-dev-verify-hint');
+    if (verifyBox) {
+      verifyBox.hidden = Boolean(u.emailVerified || !state.lastDevVerifyCode);
+      if (!verifyBox.hidden && devHint) {
+        devHint.textContent = state.lastDevVerifyCode
+          ? (state.lang === 'en' ? `(Local preview code: ${state.lastDevVerifyCode})` : `(Lokaler Vorschau-Code: ${state.lastDevVerifyCode})`)
+          : '';
+      }
+    }
+
+    // Patreon-Rüstkammer (ab 4 EUR / 7 EUR Tier)
+    const armoryBox = document.getElementById('vault-armory-box');
+    const armoryList = document.getElementById('vault-armory-list');
+    if (armoryBox && armoryList) {
+      if (u.armory && u.armory.length > 0) {
+        armoryBox.hidden = false;
+        armoryList.innerHTML = u.armory
+          .map(
+            (item) => `<div class="vault-order-row">
+              <span><strong>${esc(state.lang === 'en' ? item.titleEn : item.titleDe)}</strong></span>
+              <a href="${esc(item.downloadPath)}" download class="btn btn-gold btn-sm">Download</a>
+            </div>`
+          )
+          .join('');
+      } else {
+        armoryBox.hidden = true;
+      }
+    }
+
+    // Bestell- & Gutschein-Historie
+    const ordersList = document.getElementById('vault-orders-list');
+    if (ordersList) {
+      if (!u.orders || u.orders.length === 0) {
+        ordersList.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">${esc(t.noOrdersYet)}</p>`;
+      } else {
+        ordersList.innerHTML = u.orders
+          .map((o) => {
+            const dt = o.createdAt ? new Date(o.createdAt).toLocaleDateString(state.lang === 'en' ? 'en-GB' : 'de-DE') : '';
+            const priceTxt = o.payableCents !== null ? `${fmtEur(o.payableCents)} €` : (state.lang === 'en' ? 'Custom Quote' : 'Projektangebot');
+            const cbTxt =
+              o.pendingCashbackCoins > 0
+                ? ` · <span style="color:#8bf0be;">+${o.pendingCashbackCoins} ${state.lang === 'en' ? 'C. Cashback' : 'M. Cashback'}</span>`
+                : '';
+            const statusTxt =
+              o.status === 'paid_active'
+                ? (state.lang === 'en' ? 'Active / Paid' : 'Freigeschaltet')
+                : o.isCoinVoucher
+                ? (state.lang === 'en' ? 'Awaiting Payment' : 'Wartet auf Zahlungseingang')
+                : (state.lang === 'en' ? 'Stage 1/5 · Feasibility Review' : 'Stufe 1/5 · Vorprüfung');
+            return `<div class="vault-order-row">
+              <div>
+                <strong style="color:#fff;">#${esc(o.orderId)} — ${esc(state.lang === 'en' ? o.packageLabelEn : o.packageLabelDe)}</strong>
+                <div style="color:var(--text-muted); font-size:0.8rem; margin-top:2px;">
+                  ${esc(dt)} · ${priceTxt}${cbTxt}
+                </div>
+              </div>
+              <span class="badge-pill">${esc(statusTxt)}</span>
+            </div>`;
+          })
+          .join('');
+      }
+    }
+  }
+
+  function renderAll() {
+    state.lang = document.documentElement.lang === 'en' ? 'en' : 'de';
+    renderHeaderButton();
+    renderOrderAuthBar();
+    renderVaultModal();
+    updateFormForCoinVoucherSelection();
+  }
+
+  // Sprachwechsel-Event sofort (vor DOMContentLoaded) registrieren, damit ?lang=en nicht verpasst wird
+  window.addEventListener('baalphemor-lang-change', (ev) => {
+    state.lang = ev.detail?.lang === 'en' ? 'en' : 'de';
+    renderAll();
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Header-Login-Button & Modal-Tabs
+    document.getElementById('header-vault-btn')?.addEventListener('click', () => openVaultModal('login'));
+
+    document.querySelectorAll('[data-vault-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchAuthTab(btn.getAttribute('data-vault-tab')));
+    });
+
+    const vaultModal = document.getElementById('modal-vault');
+    if (vaultModal) {
+      vaultModal.addEventListener('click', (ev) => {
+        if (ev.target === vaultModal) vaultModal.classList.remove('is-open');
+      });
+    }
+
+    // 2. Umschalter im Bestellformular: "Als Gast bestellen" vs. "Mit Kundenkonto"
+    document.getElementById('mode-btn-guest')?.addEventListener('click', () => {
+      state.checkoutMode = 'guest';
+      renderOrderAuthBar();
+    });
+
+    document.getElementById('mode-btn-account')?.addEventListener('click', () => {
+      if (!state.authenticated) {
+        openVaultModal('login');
+        return;
+      }
+      state.checkoutMode = 'account';
+      renderOrderAuthBar();
+    });
+
+    // 3. Schmiedemünzen-Gutschein-Auswahl in Sektion 06 (Vorlage & Direktbestellung)
+    const coinSel = document.getElementById('coin-voucher-select');
+    const coinTplBtn = document.getElementById('coin-voucher-tpl-btn');
+    const coinOrdBtn = document.getElementById('coin-voucher-order-btn');
+
+    function syncCoinGiftTemplateLink() {
+      if (!coinSel || !coinTplBtn) return;
+      const tierMap = {
+        COIN_1000: 'CM_10',
+        COIN_2500: 'CM_25',
+        COIN_5000: 'CM_50',
+        COIN_10000: 'CM_100',
+      };
+      const tKey = tierMap[coinSel.value] || 'CM_25';
+      coinTplBtn.setAttribute('href', `./schmiedebrief_gutschein_vorlage.html?tier=${tKey}`);
+    }
+    coinSel?.addEventListener('change', syncCoinGiftTemplateLink);
+    syncCoinGiftTemplateLink();
+
+    coinOrdBtn?.addEventListener('click', () => {
+      const chosenKey = coinSel ? coinSel.value : 'COIN_2500';
+      const tariffSel = document.getElementById('inq-tariff');
+      const catSel = document.getElementById('inq-category');
+      if (tariffSel) {
+        for (const opt of tariffSel.options) {
+          if (opt.getAttribute('data-pkg-key') === chosenKey) {
+            tariffSel.value = opt.value;
+            break;
+          }
+        }
+      }
+      if (catSel) {
+        for (const cOpt of catSel.options) {
+          if (cOpt.getAttribute('data-cat-key') === 'coin_voucher') {
+            catSel.value = cOpt.value;
+            break;
+          }
+        }
+      }
+      updateFormForCoinVoucherSelection();
+    });
+
+    document.getElementById('btn-jump-buy-coins')?.addEventListener('click', () => {
+      vaultModal?.classList.remove('is-open');
+      document.getElementById('coin-voucher-strip')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // 4. Live-Kalkulation & Code-Prüfung im Formular
+    document.getElementById('inq-tariff')?.addEventListener('change', updateFormForCoinVoucherSelection);
+    document.getElementById('chk-use-account-coins')?.addEventListener('change', renderLiveCalculation);
+    document.getElementById('inq-code')?.addEventListener('input', () => {
+      const val = (document.getElementById('inq-code')?.value || '').trim().toUpperCase();
+      if (state.checkedVoucher && state.checkedVoucher.code !== val) {
+        state.checkedVoucher = null;
+      }
+      setFeedback('form-code-feedback', '', false);
+      renderLiveCalculation();
+    });
+
+    document.getElementById('btn-check-code')?.addEventListener('click', async () => {
+      const t = T[state.lang];
+      const raw = (document.getElementById('inq-code')?.value || '').trim().toUpperCase();
+      if (!raw) return;
+      if (getSelectedPackageKey().startsWith('COIN_')) {
+        setFeedback('form-code-feedback', t.codeNotOnCoinBuy, true);
+        return;
+      }
+      if (raw === 'SCHMIEDE10') {
+        state.checkedVoucher = null;
+        setFeedback('form-code-feedback', t.codeValidPromo, false);
+        renderLiveCalculation();
+        return;
+      }
+      try {
+        const res = await apiPost('/vouchers/check', { code: raw });
+        const dispEur = state.lang === 'en' ? res.eurValue : res.eurValue.replace('.', ',');
+        state.checkedVoucher = { code: raw, coins: res.coins, eurValue: res.eurValue };
+        setFeedback('form-code-feedback', t.codeValidVoucher(res.coins, dispEur), false);
+        renderLiveCalculation();
+      } catch (err) {
+        state.checkedVoucher = null;
+        setFeedback('form-code-feedback', err.message, true);
+        renderLiveCalculation();
+      }
+    });
+
+    // 5. Fester Login, Registrierung, Passwort-Reset, E-Mail-Verifikation & Gutschein-Einlösung im Tresor
+    document.getElementById('vault-login-form')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      setFeedback('vault-login-feedback', '', false);
+      const email = document.getElementById('vault-login-email')?.value || '';
+      const password = document.getElementById('vault-login-pw')?.value || '';
+      try {
+        const data = await apiPost('/auth/login', { email, password });
+        if (data.sessionToken) setStoredToken(data.sessionToken);
+        state.authenticated = true;
+        state.user = data.user;
+        state.checkoutMode = 'account';
+        ev.target.reset();
+        renderAll();
+      } catch (err) {
+        setFeedback('vault-login-feedback', err.message, true);
+      }
+    });
+
+    document.getElementById('vault-register-form')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      setFeedback('vault-register-feedback', '', false);
+      const name = document.getElementById('vault-reg-name')?.value || '';
+      const email = document.getElementById('vault-reg-email')?.value || '';
+      const password = document.getElementById('vault-reg-pw')?.value || '';
+      const acceptTerms = Boolean(document.getElementById('vault-reg-terms')?.checked);
+      try {
+        const data = await apiPost('/auth/register', { name, email, password, acceptTerms });
+        if (data.sessionToken) setStoredToken(data.sessionToken);
+        state.authenticated = true;
+        state.user = data.user;
+        state.lastDevVerifyCode = data.devVerifyCode || null;
+        state.checkoutMode = 'account';
+        ev.target.reset();
+        renderAll();
+      } catch (err) {
+        setFeedback('vault-register-feedback', err.message, true);
+      }
+    });
+
+    document.getElementById('vault-verify-form')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const code = document.getElementById('vault-verify-code')?.value || '';
+      try {
+        const data = await apiPost('/auth/verify-email', { code });
+        state.user = data.user;
+        renderAll();
+      } catch (err) {
+        setFeedback('vault-dash-feedback', err.message, true);
+      }
+    });
+
+    document.getElementById('btn-req-pw-reset')?.addEventListener('click', async () => {
+      const email = document.getElementById('vault-reset-email')?.value || '';
+      try {
+        const data = await apiPost('/auth/password-reset/request', { email });
+        const msg = data.devResetCode
+          ? `${data.message} (${state.lang === 'en' ? 'Local preview code' : 'Lokaler Vorschau-Code'}: ${data.devResetCode})`
+          : data.message;
+        setFeedback('vault-reset-feedback', msg, false);
+      } catch (err) {
+        setFeedback('vault-reset-feedback', err.message, true);
+      }
+    });
+
+    document.getElementById('vault-reset-form')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const email = document.getElementById('vault-reset-email')?.value || '';
+      const code = document.getElementById('vault-reset-code')?.value || '';
+      const newPassword = document.getElementById('vault-reset-newpw')?.value || '';
+      try {
+        const data = await apiPost('/auth/password-reset/confirm', { email, code, newPassword });
+        state.authenticated = true;
+        state.user = data.user;
+        state.checkoutMode = 'account';
+        ev.target.reset();
+        renderAll();
+      } catch (err) {
+        setFeedback('vault-reset-feedback', err.message, true);
+      }
+    });
+
+    document.getElementById('vault-redeem-form')?.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const code = document.getElementById('vault-redeem-code')?.value || '';
+      try {
+        const data = await apiPost('/vouchers/redeem', { code });
+        state.user = data.user;
+        ev.target.reset();
+        setFeedback(
+          'vault-dash-feedback',
+          state.lang === 'en'
+            ? `+${data.coinsAdded} Forge Coins credited to your Vault!`
+            : `+${data.coinsAdded} Schmiedemünzen wurden deinem Tresor gutgeschrieben!`,
+          false
+        );
+        renderAll();
+      } catch (err) {
+        setFeedback('vault-dash-feedback', err.message, true);
+      }
+    });
+
+    document.getElementById('btn-vault-logout')?.addEventListener('click', async () => {
+      try {
+        await apiPost('/auth/logout', {});
+      } catch (_) {}
+      setStoredToken('');
+      state.authenticated = false;
+      state.user = null;
+      state.checkoutMode = 'guest';
+      renderAll();
+    });
+
+    // 6. Zentraler Formular-Submit (Echte Backend-Bestellung "Als Gast" ODER "Mit Kundenkonto" + Mailto-Backup)
+    const form = document.getElementById('vtt-inquiry-form');
+    if (form) {
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const submitBtn = document.getElementById('form-submit-btn');
+        const resultBox = document.getElementById('inquiry-result-box');
+        const resultHead = document.getElementById('inquiry-result-heading');
+        const previewText = document.getElementById('inquiry-preview-text');
+        const mailtoLink = document.getElementById('inquiry-mailto-link');
+
+        const payload = {
+          checkoutMode: state.authenticated && state.checkoutMode === 'account' ? 'account' : 'guest',
+          packageKey: getSelectedPackageKey(),
+          name: (document.getElementById('inq-name')?.value || '').trim(),
+          email: (document.getElementById('inq-email')?.value || '').trim(),
+          category: document.getElementById('inq-category')?.value || '',
+          vttSystem: document.getElementById('inq-vtt')?.value || '',
+          promoOrVoucherCode: (document.getElementById('inq-code')?.value || '').trim(),
+          description: (document.getElementById('inq-desc')?.value || '').trim(),
+          useAccountCoins: Boolean(document.getElementById('chk-use-account-coins')?.checked),
+          acceptTerms: Boolean(document.getElementById('chk-rights')?.checked),
+          website: document.getElementById('inq-hp-website')?.value || '',
+        };
+
+        if (submitBtn) submitBtn.disabled = true;
+        setFeedback('form-submit-error', '', false);
+
+        try {
+          const data = await apiPost('/orders', payload);
+          const ord = data.order;
+          if (data.user) {
+            state.user = data.user;
+          }
+          state.checkedVoucher = null;
+
+          const en = state.lang === 'en';
+          const pkgLabel = en ? ord.packageLabelEn : ord.packageLabelDe;
+          const lines = [
+            `BAALPHEMOR GAMING — ${ord.isCoinVoucher ? (en ? 'FORGE COIN VOUCHER ORDER' : 'SCHMIEDEMÜNZEN-GUTSCHEIN BESTELLUNG') : (en ? 'VTT FORGE INQUIRY' : 'VTT-SCHMIEDE ANFRAGE')}`,
+            '--------------------------------------------------',
+            `${en ? 'Order / Inquiry ID' : 'Bestell- / Anfrage-ID'}: ${ord.orderId}`,
+            `${en ? 'Checkout Mode' : 'Bestellmodus'}: ${ord.mode === 'guest' ? (en ? 'Guest (no account)' : 'Als Gast (ohne Kundenkonto)') : (en ? 'Permanent Account' : 'Mit festem Kundenkonto')}`,
+            `${en ? 'Name / Alias' : 'Name / Alias'}: ${ord.name}`,
+            `E-Mail: ${ord.email}`,
+            `${en ? 'Selected Package' : 'Gewähltes Paket'}: ${pkgLabel}`,
+          ];
+          if (!ord.isCoinVoucher) {
+            lines.push(`${en ? 'Target VTT' : 'Ziel-VTT'}: ${payload.vttSystem}`);
+          }
+          if (ord.grossCents !== null) {
+            lines.push(`${en ? 'Package Price' : 'Paketpreis'}: ${fmtEur(ord.grossCents)} EUR`);
+            if (ord.promoDiscountCents > 0) {
+              lines.push(`${en ? 'Promo Code' : 'Aktionscode'} (${ord.appliedPromoCode}): -${fmtEur(ord.promoDiscountCents)} EUR`);
+            }
+            if (ord.voucherCoinsApplied > 0) {
+              lines.push(`${en ? 'Redeemed Coin Voucher' : 'Eingelöster Münz-Gutschein'}: -${fmtEur(ord.voucherCoinsApplied)} EUR (${ord.voucherCoinsApplied} ${en ? 'Coins' : 'Münzen'})`);
+            }
+            if (ord.coinsApplied > 0) {
+              lines.push(`${en ? 'Applied Account Coins' : 'Angerechnetes Konto-Münzguthaben'}: -${fmtEur(ord.coinsApplied)} EUR (${ord.coinsApplied} ${en ? 'Coins' : 'Münzen'})`);
+            }
+            lines.push(`${en ? 'Total Payable' : 'Zu zahlender Endbetrag'}: ${fmtEur(ord.payableCents)} EUR`);
+          }
+          if (ord.pendingCashbackCoins > 0) {
+            lines.push(en
+              ? `7 EUR Patreon Perk Active: +${ord.pendingCashbackCoins} Forge Coins (+5 % Cashback credited after payment)`
+              : `7-EUR-Patreon-Vorteil aktiv: +${ord.pendingCashbackCoins} Schmiedemünzen (+5 % Cashback nach Zahlungseingang)`);
+          }
+          if (ord.remainderVoucherIssued) {
+            lines.push(en
+              ? `IMPORTANT — Your new remainder voucher code (${ord.remainderVoucherIssued.coins} Coins): ${ord.remainderVoucherIssued.code}`
+              : `WICHTIG — Dein neuer Restguthaben-Code (${ord.remainderVoucherIssued.coins} Münzen): ${ord.remainderVoucherIssued.code}`);
+          }
+          if (ord.isCoinVoucher) {
+            lines.push(en
+              ? 'Status: Awaiting payment — your 12-character Forge Coin Voucher code will be activated upon payment confirmation.'
+              : 'Status: Zahlung offen — der 12-stellige Schmiedemünzen-Gutscheincode wird nach Zahlungsbestätigung freigeschaltet.');
+          }
+          if (payload.description) {
+            lines.push('', en ? 'Description / Dedication:' : 'Beschreibung / Widmung:', payload.description);
+          }
+
+          const summary = lines.join('\n');
+          if (resultHead) resultHead.textContent = T[state.lang].orderSuccessHead(ord.orderId, ord.mode);
+          if (previewText) previewText.textContent = summary;
+          if (mailtoLink) {
+            mailtoLink.href =
+              'mailto:info@baalphemor.de?subject=' +
+              encodeURIComponent(`${ord.orderId}: ${pkgLabel}`) +
+              '&body=' +
+              encodeURIComponent(summary);
+          }
+          if (resultBox) {
+            resultBox.hidden = false;
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          renderAll();
+        } catch (err) {
+          setFeedback('form-submit-error', err.message, true);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    }
+
+    fetchSession();
+  });
+})();

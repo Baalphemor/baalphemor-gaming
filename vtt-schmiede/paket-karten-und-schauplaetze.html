@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karten-Pakete &amp; Raster-Guide (49 € / 69 € / 129 €) | BAALPHEMOR GAMING VTT-Schmiede</title>
+  <meta name="description" content="Detaillierte Paket-Beschreibung und DIN-/Zoll-Rasterspannen (DIN A4 11x8 bis 44x32 / ~1.400 Felder) für Karten-Erweckung (49 EUR), Wunsch-Schauplatz (69 EUR) und Multi-Level-Pakete (129 EUR).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://baalphemor-gaming.de/vtt-schmiede/paket-karten-und-schauplaetze.html">
+
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+
+  <style>
+    :root {
+      --bg-obsidian: #090807;
+      --bg-deep: #110e0b;
+      --bg-panel: #16120e;
+      --bg-card: #1b1712;
+      --bg-card-lit: #241e17;
+      --bg-input: #251e15;
+      --gold: #d8b065;
+      --gold-bright: #ecc574;
+      --ember: #d94826;
+      --ember-dark: #9e2d13;
+      --emerald: #4ade80;
+      --text-primary: #f6f1e7;
+      --text-muted: #bdb09b;
+      --text-dim: #8a7e6b;
+      --border-subtle: rgba(216, 176, 101, 0.14);
+      --border-iron: rgba(216, 176, 101, 0.25);
+      --border-gold: rgba(216, 176, 101, 0.5);
+      --font-cinzel: 'Cinzel', Georgia, serif;
+      --font-oswald: 'Oswald', 'Arial Narrow', sans-serif;
+      --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-deep: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 16% 0%, rgba(216, 176, 101, 0.09), transparent 40%),
+        radial-gradient(circle at 86% 6%, rgba(217, 72, 38, 0.08), transparent 36%),
+        var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-inter);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--gold-bright);
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.85em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(216, 176, 101, 0.22);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--gold-bright);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .preview-notice-bar {
+      background: linear-gradient(90deg, #1b140d 0%, #2b190f 50%, #1b140d 100%);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 7px 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(9, 8, 7, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-iron);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-crest {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    .brand-main {
+      display: block;
+      font-family: var(--font-cinzel);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-oswald);
+      font-size: 0.68rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch-pill {
+      display: inline-flex;
+      background: #14100c;
+      border: 1px solid var(--border-iron);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-oswald);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.is-active {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: #120d08;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-oswald);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .btn-ember {
+      background: linear-gradient(180deg, var(--ember) 0%, var(--ember-dark) 100%);
+      border-color: rgba(255, 142, 110, 0.45);
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px rgba(217, 72, 38, 0.3);
+    }
+
+    .btn-ember:hover {
+      filter: brightness(1.09);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: rgba(216, 176, 101, 0.14);
+      border-color: var(--border-gold);
+      color: var(--gold-bright) !important;
+    }
+
+    .btn-gold:hover {
+      background: rgba(216, 176, 101, 0.26);
+      color: #ffffff !important;
+    }
+
+    .btn-iron {
+      background: var(--bg-card);
+      border-color: var(--border-iron);
+      color: var(--text-primary) !important;
+    }
+
+    .btn-iron:hover {
+      border-color: var(--border-gold);
+      background: var(--bg-card-lit);
+    }
+
+    .kicker-tag {
+      font-family: var(--font-oswald);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-block {
+      padding: 42px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 84px;
+    }
+
+    /* Visueller DIN- & Raster-Größenvergleich */
+    .grid-scale-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .scale-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scale-preview-box {
+      height: 86px;
+      background: rgba(9, 8, 7, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .scale-rect {
+      border: 1.5px solid var(--gold-bright);
+      background:
+        linear-gradient(to right, rgba(216, 176, 101, 0.16) 1px, transparent 1px) 0 0 / 8px 8px,
+        linear-gradient(to bottom, rgba(216, 176, 101, 0.16) 1px, transparent 1px) 0 0 / 8px 8px,
+        rgba(216, 176, 101, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-oswald);
+      font-size: 0.72rem;
+      color: #ffffff;
+    }
+
+    .pkg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .pkg-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      scroll-margin-top: 90px;
+    }
+
+    .pkg-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border-iron);
+      margin: 10px 0 4px;
+    }
+
+    .pkg-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 16px;
+    }
+
+    .pkg-price-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: 10px 0 12px;
+    }
+
+    .pkg-price-main {
+      font-family: var(--font-cinzel);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .plain-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .plain-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .plain-list li::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .planner-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-deep);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: end;
+    }
+
+    .field-col label {
+      display: block;
+      font-family: var(--font-oswald);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .form-select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-iron);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: var(--font-inter);
+      font-size: 0.88rem;
+    }
+
+    .site-footer {
+      padding: 30px 0 38px;
+      background: #060504;
+      color: var(--text-dim);
+      font-size: 0.83rem;
+    }
+
+    @media (max-width: 960px) {
+      .grid-scale-row,
+      .pkg-grid-3,
+      .planner-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand-logo">
+        <img src="../assets/brand/emblem_512.webp" alt="BAALPHEMOR GAMING Wappen" class="brand-crest" onerror="this.style.display='none'">
+        <div>
+          <span class="brand-main">BAALPHEMOR GAMING</span>
+          <span class="brand-sub" id="map-brand-sub">VTT-Schmiede · Karten-Pakete &amp; Felder-Spannen</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch-pill" role="group" aria-label="Sprache">
+          <button type="button" class="lang-btn is-active" id="lang-btn-de">DE · Deutsch</button>
+          <button type="button" class="lang-btn" id="lang-btn-en">EN · English</button>
+        </div>
+        <a href="./paket-einheiten-und-zauber.html" class="btn btn-iron btn-sm" id="nav-to-4slot">4-Slot Figuren &amp; Zauber (39 €)</a>
+        <a href="./index.html#tarife-und-patreon" class="btn btn-gold btn-sm" id="nav-back-main">Zurück zur Preisübersicht</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ANSicht RASTER- & FELDER-SPANNEN (DIN A4 BIS >1.400 FELDER) -->
+    <section class="section-block">
+      <div class="container">
+        <span class="kicker-tag" id="scale-kicker">VERBINDLICHER RASTER-GUIDE · 1 FELD = 1 ZOLL (2,54 CM) = 1,50 M / 5 FT</span>
+        <h1 style="font-family: var(--font-cinzel); font-size: 1.9rem; color: #fff; margin-bottom: 8px;" id="scale-h1">Welche Kartengröße steckt in welchem Festpreis-Paket?</h1>
+        <p style="color: var(--text-muted); max-width: 860px; font-size: 0.94rem;" id="scale-lead">
+          Damit du vorab exakt weißt, wie groß dein Schauplatz werden darf, orientieren sich alle Pakete an den klassischen Tischmatten- und DIN-Formaten im 1-Zoll-Taktikmaßstab (ausgeliefert in <code>140 px / 280 px UHD</code> pro Feld plus <code>70 px</code> Direktfassung).
+        </p>
+
+        <div class="grid-scale-row">
+          <div class="scale-card">
+            <div>
+              <strong style="font-family: var(--font-cinzel); color: #fff; display: block; margin-bottom: 10px;" id="sc-a4-t">DIN A4 bis DIN A3 (88–176 Felder)</strong>
+              <div class="scale-preview-box">
+                <div class="scale-rect" style="width: 52px; height: 38px;">11x8 / 16x11</div>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;" id="sc-a4-d">
+                <code>11x8</code> (DIN A4) bis <code>16x11</code> (DIN A3): Kompakte Tavernenstube, Krypta-Kammer, Wachposten oder Brücken-Engpass.
+              </p>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--gold); font-family: var(--font-oswald); text-transform: uppercase;" id="sc-a4-f">Kompakte Einzelräume &amp; Engpässe</span>
+          </div>
+
+          <div class="scale-card">
+            <div>
+              <strong style="font-family: var(--font-cinzel); color: #fff; display: block; margin-bottom: 10px;" id="sc-a2-t">Standard bis ~DIN A2 (max. 32x24 / 768 Felder)</strong>
+              <div class="scale-preview-box">
+                <div class="scale-rect" style="width: 96px; height: 68px;">24x16 bis 32x24</div>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;" id="sc-a2-d">
+                Volle taktische Gefechtskarte mit Flankenwegen (wie unsere <code>24x16</code> Lagerszene) bis maximal <code>32x24 Felder</code>.
+              </p>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--gold); font-family: var(--font-oswald); text-transform: uppercase;" id="sc-a2-f">Reguläres Standardmaß für 1-Ebenen-Karten</span>
+          </div>
+
+          <div class="scale-card">
+            <div>
+              <strong style="font-family: var(--font-cinzel); color: #fff; display: block; margin-bottom: 10px;" id="sc-a1-t">Multi-Level / ~DIN A1 (bis 1.400 Gesamtfelder)</strong>
+              <div class="scale-preview-box">
+                <div class="scale-rect" style="width: 132px; height: 74px;">max. 44x32 (~1.400)</div>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;" id="sc-a1-d">
+                1 großes Belagerungsfeld (bis <code>44x32</code>), verteilt auf <strong>2–3 Gebäude-Etagen</strong> oder als <strong>3er-Set kompakter DIN-A3-Szenen</strong>.
+              </p>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--gold); font-family: var(--font-oswald); text-transform: uppercase;" id="sc-a1-f">Mehrstöckige Gebäude &amp; Szenen-Sets</span>
+          </div>
+
+          <div class="scale-card">
+            <div>
+              <strong style="font-family: var(--font-cinzel); color: #fff; display: block; margin-bottom: 10px;" id="sc-b2b-t">Mega-Dungeons, Streams &amp; Verlage</strong>
+              <div class="scale-preview-box">
+                <div class="scale-rect" style="width: 158px; height: 74px; border-style: dashed;">&gt; 1.400 Felder / Serie</div>
+              </div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 10px;" id="sc-b2b-d">
+                Ganze Abenteuer-Bände (<code>&gt; 1.400 Felder</code>), laufende Actual-Play-Staffeln oder dauerhafte Indie-/B2B-Kooperationen.
+              </p>
+            </div>
+            <span style="font-size: 0.75rem; color: var(--gold); font-family: var(--font-oswald); text-transform: uppercase;" id="sc-b2b-f">Individuelle Etappen- &amp; Serienplanung</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DIE 3 KARTEN-PAKETE IM DETAIL -->
+    <section class="section-block">
+      <div class="container">
+        <span class="kicker-tag" id="pkg-kicker">DIE DREI SCHAUPLATZ-PAKETE IM DIREKTVERGLEICH</span>
+        <h2 style="font-family: var(--font-cinzel); font-size: 1.52rem; color: #fff;" id="pkg-h2">Genaue Paket-Beschreibungen &amp; enthaltene Leistungen</h2>
+
+        <div class="pkg-grid-3">
+          <!-- Paket M: 49 EUR -->
+          <article class="pkg-card" id="stufe-m">
+            <div class="pkg-body">
+              <div>
+                <span class="kicker-tag" id="m-kick">VORHANDENE KARTE VEREDELN · BIS 32X24 FELDER</span>
+                <h3 style="font-family: var(--font-cinzel); font-size: 1.22rem; color: #fff;" id="m-title">Karten-Erweckung (1 Ebene)</h3>
+                <img src="./assets/showcase2_lager/01_lager_tag.jpg?v=20261207_v9" alt="Vorhandene Karte spielfertig ausstatten" class="pkg-thumb">
+                <div class="pkg-price-line">
+                  <span class="pkg-price-main">49,00 €</span>
+                  <span style="font-size: 0.78rem; color: var(--text-muted);" id="m-pnote">Privater Festpreis</span>
+                </div>
+                <ul class="plain-list" id="m-list">
+                  <li>Du lieferst deine vorhandene, lizenzierte oder selbst gezeichnete Karte (<code>11x8</code> bis max. <code>32x24 Felder</code>).</li>
+                  <li>Präzise Sicht- &amp; Bewegungswände, interaktive Türen, Lichtquellen, Wetter-Overlay und 48-kHz-Raumklang (<code>.ogg</code>).</li>
+                  <li><strong>100 % privat:</strong> Deine Kaufkarte bleibt streng vertraulich und wird niemals weiterverkauft (<a href="./agb.html">siehe AGB</a>).</li>
+                </ul>
+              </div>
+              <a href="./index.html?paket=M_49&amp;cat=map_awaken#wunschliste" class="btn btn-gold" id="m-btn">Karten-Erweckung (49 €) anfragen</a>
+            </div>
+          </article>
+
+          <!-- Paket L: 69 / 92 EUR -->
+          <article class="pkg-card" id="stufe-l">
+            <div class="pkg-body">
+              <div>
+                <span class="kicker-tag" id="l-kick">NEU GESCHMIEDET · BIS 32X24 FELDER</span>
+                <h3 style="font-family: var(--font-cinzel); font-size: 1.22rem; color: #fff;" id="l-title">Kompletter Wunsch-Schauplatz</h3>
+                <img src="./assets/gallery/gal_02_belagerter_gasthof_e0.webp?v=20261207_v9" alt="Neu geschmiedeter Wunsch-Schauplatz" class="pkg-thumb">
+                <div class="pkg-price-line">
+                  <span class="pkg-price-main">69,00 € *</span>
+                  <span style="font-size: 0.78rem; color: var(--text-muted);" id="l-pnote">-25 % Community · Exklusiv: 92,00 €</span>
+                </div>
+                <ul class="plain-list" id="l-list">
+                  <li>Neu nach deiner Handskizze oder Kurzidee geschmiedete 1-Ebenen-Karte (<code>16x11 DIN A3</code> bis max. <code>32x24 Felder</code>).</li>
+                  <li>Tag-, Nacht- und Feuerlicht-Stimmung, Sichtlinien, Türen, Wetter-Layer, 48-kHz-Raumklang und optionaler 1-Klick-Phasenwechsel.</li>
+                  <li>Auf Wunsch auch als druckbarer <strong>Meister-Schmiedebrief (69 €)</strong> verschenkbar.</li>
+                </ul>
+              </div>
+              <a href="./index.html?paket=L_COMM&amp;cat=custom_scene#wunschliste" class="btn btn-gold" id="l-btn">Wunsch-Schauplatz (69 €) anfragen</a>
+            </div>
+          </article>
+
+          <!-- Paket XL: 129 / 169 EUR -->
+          <article class="pkg-card" id="stufe-xl">
+            <div class="pkg-body">
+              <div>
+                <span class="kicker-tag" id="xl-kick">MEHRERE ETAGEN / 3ER-SET / PORTIERUNG · BIS 1.400 FELDER</span>
+                <h3 style="font-family: var(--font-cinzel); font-size: 1.22rem; color: #fff;" id="xl-title">Multi-Level, 3er-Set oder Portierung</h3>
+                <img src="./assets/gallery/gal_01_multivtt_triptych.webp?v=20261207_v9" alt="Multi-Level Gebäude oder Multi-VTT Portierung" class="pkg-thumb">
+                <div class="pkg-price-line">
+                  <span class="pkg-price-main">129,00 € *</span>
+                  <span style="font-size: 0.78rem; color: var(--text-muted);" id="xl-pnote">-25 % Community · Exklusiv: 169,00 €</span>
+                </div>
+                <ul class="plain-list" id="xl-list">
+                  <li>Bis zu <strong>1.400 Gesamtfelder (max. 44x32)</strong> — als <strong>2–3 Gebäude-Etagen</strong> oder <strong>3 kompakte DIN-A3-Szenen (je ~20x15)</strong>.</li>
+                  <li>Oder saubere Portierung eigener Homebrew- / <code>5E-SRD</code>-Abenteuer zwischen Foundry, FGU (<code>.mod</code>) und <code>.dd2vtt</code>.</li>
+                  <li>Inklusive modulfreier VTT-Core-Übergänge, Raumklang &amp; 1 Feinschliff-Runde.</li>
+                </ul>
+              </div>
+              <a href="./index.html?paket=XL_COMM&amp;cat=custom_scene#wunschliste" class="btn btn-gold" id="xl-btn">Großpaket (129 €) anfragen</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+      <div>
+        <strong style="color: var(--text-primary); font-family: var(--font-cinzel);">BAALPHEMOR GAMING · VTT-Schmiede</strong><br>
+        <span>Michael Stahlschmidt · Limbecker Straße 13 · 44388 Dortmund · Endpreise gem. § 19 UStG</span>
+      </div>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="./index.html" id="mft-1">Hauptseite</a>
+        <a href="./paket-einheiten-und-zauber.html" id="mft-2">4-Slot Figuren- &amp; Zauber-Planer (39 €)</a>
+        <a href="./agb.html" id="mft-3">AGB &amp; Widerruf</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      let lang = 'de';
+      const origDE = new Map();
+
+      const I18N_EN = {
+        '#map-notice': '<strong>Map Package Guide &amp; Grid Scale Reference (Local Preview)</strong> · Detailed grid ceilings &amp; deliverables',
+        '#map-brand-sub': 'VTT Forge · Map Packages &amp; Grid Spans',
+        '#nav-to-4slot': '4-Slot Units &amp; Spells (39 €)',
+        '#nav-back-main': 'Back to Pricing Overview',
+        '#scale-kicker': 'OFFICIAL GRID SCALE GUIDE · 1 SQUARE = 1 INCH = 5 FT / 1.50 M',
+        '#scale-h1': 'Which Map Grid Size Fits Into Which Fixed-Price Package?',
+        '#scale-lead': 'To make budgeting effortless, every tier uses clear tabletop DIN / playmat grid ceilings calibrated to the 1-inch tactical grid (<code>140 px / 280 px UHD</code> per square plus <code>70 px</code> direct ZIP).',
+        '#sc-a4-t': 'DIN A4 to DIN A3 (88–176 Squares)',
+        '#sc-a4-d': '<code>11x8</code> (A4) to <code>16x11</code> (A3): Compact tavern room, crypt chamber, watchpost, or bridge choke-point.',
+        '#sc-a4-f': 'Compact Single Rooms &amp; Choke-Points',
+        '#sc-a2-t': 'Standard to ~DIN A2 (max. 32x24 / 768 Squares)',
+        '#sc-a2-d': 'Full tactical encounter battlefield with flanking routes (like our <code>24x16</code> Camp Scene) up to <code>32x24 squares</code>.',
+        '#sc-a2-f': 'Standard Ceiling for 1-Level Maps',
+        '#sc-a1-t': 'Multi-Level / ~DIN A1 (up to 1,400 Total Squares)',
+        '#sc-a1-d': '1 large siege ground (up to <code>44x32</code>), split across <strong>2–3 building floors</strong>, or as a <strong>3-pack of compact A3 scenes</strong>.',
+        '#sc-a1-f': 'Multi-Floor Buildings &amp; Scene Sets',
+        '#sc-b2b-t': 'Mega-Dungeons, Streams &amp; Publishers',
+        '#sc-b2b-d': 'Full adventure modules (<code>&gt; 1,400 squares</code>), ongoing Actual-Play seasons, or long-term indie/publisher partnerships.',
+        '#sc-b2b-f': 'Custom Milestone &amp; Series Planning',
+        '#pkg-kicker': 'THE THREE SCENE PACKAGES SIDE BY SIDE',
+        '#pkg-h2': 'Detailed Scope &amp; Included Deliverables',
+        '#m-kick': 'ENHANCE YOUR EXISTING MAP · UP TO 32X24 SQUARES',
+        '#m-title': 'Map Awakening (1 Level)',
+        '#m-pnote': 'Private Fixed Price',
+        '#m-list': '<li>Bring your own licensed or hand-drawn map (<code>11x8</code> up to <code>32x24 squares</code>).</li><li>Precision sight &amp; movement walls, interactive doors, lighting, weather overlay, and 48-kHz spatial audio (<code>.ogg</code>).</li><li><strong>100 % Private:</strong> Your licensed map stays strictly confidential and is never resold (<a href="./agb.html">see Terms</a>).</li>',
+        '#m-btn': 'Request Map Awakening (49 €)',
+        '#l-kick': 'NEWLY FORGED · UP TO 32X24 SQUARES',
+        '#l-title': 'Complete Custom Encounter Scene',
+        '#l-pnote': '-25 % Community · Exclusive: 92.00 €',
+        '#l-list': '<li>Newly forged 1-level map from your sketch or short brief (<code>16x11 A3</code> up to <code>32x24 squares</code>).</li><li>Day, night, and firelight ambience, sight walls, doors, weather layer, 48-kHz spatial audio, and optional 1-click phase shift.</li><li>Also available as a printable <strong>69 € Master Forge Scroll</strong> gift certificate.</li>',
+        '#l-btn': 'Request Custom Scene (69 €)',
+        '#xl-kick': 'MULTI-FLOOR / 3-SCENE PACK / PORTING · UP TO 1,400 SQUARES',
+        '#xl-title': 'Multi-Level, 3-Scene Pack or Porting',
+        '#xl-pnote': '-25 % Community · Exclusive: 169.00 €',
+        '#xl-list': '<li>Up to <strong>1,400 total squares (max. 44x32)</strong> — as <strong>2–3 building floors</strong> or <strong>3 compact A3 scenes (~20x15 each)</strong>.</li><li>Or clean porting of your own homebrew / open <code>5E SRD</code> adventure across Foundry, FGU (<code>.mod</code>), and <code>.dd2vtt</code>.</li><li>Includes dependency-free VTT Core transitions, spatial audio &amp; 1 polish revision.</li>',
+        '#xl-btn': 'Request Campaign Tier (129 €)',
+        '#mft-1': 'Main Page',
+        '#mft-2': '4-Slot Unit &amp; Spell Planner (39 €)',
+        '#mft-3': 'Terms &amp; Withdrawal'
+      };
+
+      function setLanguage(nextLang) {
+        Object.keys(I18N_EN).forEach((sel) => {
+          const el = document.querySelector(sel);
+          if (el && !origDE.has(sel)) origDE.set(sel, el.innerHTML);
+        });
+        lang = (nextLang === 'en') ? 'en' : 'de';
+        document.documentElement.lang = lang;
+        Object.entries(I18N_EN).forEach(([sel, enHtml]) => {
+          const el = document.querySelector(sel);
+          if (el) el.innerHTML = (lang === 'en') ? enHtml : (origDE.get(sel) || el.innerHTML);
+        });
+        document.getElementById('lang-btn-de').classList.toggle('is-active', lang === 'de');
+        document.getElementById('lang-btn-en').classList.toggle('is-active', lang === 'en');
+        try { localStorage.setItem('baalphemor_vtt_lang', lang); } catch (e) {}
+      }
+
+      document.getElementById('lang-btn-de').addEventListener('click', () => setLanguage('de'));
+      document.getElementById('lang-btn-en').addEventListener('click', () => setLanguage('en'));
+
+      const qLang = new URLSearchParams(window.location.search).get('lang');
+      let initLang = 'de';
+      if (qLang === 'en' || qLang === 'de') initLang = qLang;
+      else {
+        try {
+          if (localStorage.getItem('baalphemor_vtt_lang') === 'en') initLang = 'en';
+        } catch (e) {}
+      }
+      if (initLang === 'en') setLanguage('en');
+    })();
+  </script>
+</body>
+</html>
