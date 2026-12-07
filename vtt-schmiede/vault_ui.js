@@ -41,7 +41,8 @@
       patreon4Active: '4-€-Patreon aktiv: Rüstkammer im Tresor freigeschaltet',
       patreonNone: 'Kein 7-€-Patreon verknüpft',
       codeValidVoucher: (coins, eur) => `Schmiedemünzen-Gutschein gültig: ${coins} Münzen (${eur} €) werden beim Absenden direkt verrechnet.`,
-      codeValidPromo: 'Frühbuchercode SCHMIEDE10 gültig: 10 % Startvorteil wird direkt abgezogen.',
+      codeValidPromo: '10 % Einführungs- & Weihnachtsrabatt (bis einschl. 20.12.2026) auf deinen Schmiedebrief aktiv.',
+      codeOnlyOnGiftScroll: 'Hinweis: Der 10-%-Einführungs- & Weihnachtsrabatt (SCHMIEDE10, bis 20.12.2026) gilt für unsere Geschenk-Schmiedebriefe.',
       codeNotOnCoinBuy: 'Hinweis: Auf den Kauf von Schmiedemünzen-Gutscheinen sind keine Rabattcodes oder Münz-Anrechnungen kombinierbar.',
       liveCalcTitle: (gross, payable, cashback) => {
         let s = `Kalkulation: Paketpreis ${gross} € &rarr; <strong>Zu zahlen: ${payable} €</strong>`;
@@ -62,7 +63,8 @@
       patreon4Active: '4 € Patreon active: Evergreen Armory unlocked in Vault',
       patreonNone: 'No 7 € Patreon linked',
       codeValidVoucher: (coins, eur) => `Valid Forge Coin Voucher: ${coins} Coins (${eur} €) will be deducted upon submission.`,
-      codeValidPromo: 'Early-bird code SCHMIEDE10 valid: 10 % discount will be deducted.',
+      codeValidPromo: '10 % launch & Christmas discount (valid through Dec 20, 2026) active on your Forge Scroll.',
+      codeOnlyOnGiftScroll: 'Note: The 10 % launch & Christmas discount (SCHMIEDE10, through Dec 20, 2026) applies to Gift Forge Scrolls.',
       codeNotOnCoinBuy: 'Note: Promo codes and coin balances cannot be applied when purchasing Forge Coin Vouchers.',
       liveCalcTitle: (gross, payable, cashback) => {
         let s = `Estimate: Package ${gross} € &rarr; <strong>Payable: ${payable} €</strong>`;
@@ -201,23 +203,38 @@
     });
   }
 
+  const GIFT_PROMO_DEADLINE_MS = new Date('2026-12-20T23:59:59+01:00').getTime();
+
   function updateFormForCoinVoucherSelection() {
     const pkgKey = getSelectedPackageKey();
     const isCoin = pkgKey.startsWith('COIN_');
+    const isGift = pkgKey.endsWith('_GIFT');
     const vttGroup = document.getElementById('group-inq-vtt');
     const descArea = document.getElementById('inq-desc');
     const descLbl = document.querySelector('label[for="inq-desc"]');
+    const codeInp = document.getElementById('inq-code');
+
+    if (isGift && Date.now() <= GIFT_PROMO_DEADLINE_MS && codeInp && !codeInp.value.trim()) {
+      codeInp.value = 'SCHMIEDE10';
+    } else if (!isGift && codeInp && codeInp.value.trim().toUpperCase() === 'SCHMIEDE10') {
+      codeInp.value = '';
+    }
 
     if (vttGroup) {
       vttGroup.style.opacity = isCoin ? '0.45' : '1';
     }
     if (descArea) {
-      descArea.required = !isCoin;
+      descArea.required = !(isCoin || isGift);
       if (isCoin) {
         descArea.placeholder =
           state.lang === 'en'
             ? 'Optional: Recipient name or short gift note for the Forge Coin Voucher...'
             : 'Optional: Name des Beschenkten oder kurzer Hinweis zum Schmiedemünzen-Gutschein...';
+      } else if (isGift) {
+        descArea.placeholder =
+          state.lang === 'en'
+            ? 'Optional: Occasion (e.g. Christmas or Birthday) & Game Master name — the recipient picks the exact scene motif upon redemption...'
+            : 'Optional: Anlass (z. B. Weihnachten oder Geburtstag) und Name eures Spielleiters — das genaue Motiv stimmt der Beschenkte bei Einlösung selbst ab...';
       } else {
         descArea.placeholder =
           state.lang === 'en'
@@ -226,11 +243,11 @@
       }
     }
     if (descLbl) {
-      if (isCoin) {
+      if (isCoin || isGift) {
         descLbl.textContent =
           state.lang === 'en'
-            ? '6. Optional: Recipient Name / Gift Note (No Scene Brief Needed)'
-            : '6. Optional: Name des Beschenkten / Widmung (keine Szenenbeschreibung nötig)';
+            ? '6. Optional: Recipient Name & Occasion (Christmas / Birthday — No Scene Brief Needed)'
+            : '6. Optional: Name des Beschenkten & Anlass (Weihnachten / Geburtstag — kein Motiv nötig)';
       } else {
         descLbl.textContent =
           state.lang === 'en'
@@ -267,9 +284,11 @@
     let coinsOff = 0;
 
     if (!pkg.isCoinVoucher) {
+      const isGift = Boolean(pkg.isGiftScroll || pkgKey.endsWith('_GIFT'));
+      const promoActive = Date.now() <= GIFT_PROMO_DEADLINE_MS;
       if (state.checkedVoucher && state.checkedVoucher.code === codeVal) {
         voucherOff = Math.min(gross, state.checkedVoucher.coins);
-      } else if (codeVal === 'SCHMIEDE10') {
+      } else if (isGift && promoActive && (!codeVal || codeVal === 'SCHMIEDE10')) {
         promoOff = Math.round(gross * 0.10);
       }
       const rem = Math.max(0, gross - promoOff - voucherOff);
@@ -623,7 +642,11 @@
       }
       if (raw === 'SCHMIEDE10') {
         state.checkedVoucher = null;
-        setFeedback('form-code-feedback', t.codeValidPromo, false);
+        if (!getSelectedPackageKey().endsWith('_GIFT') || Date.now() > GIFT_PROMO_DEADLINE_MS) {
+          setFeedback('form-code-feedback', t.codeOnlyOnGiftScroll, true);
+        } else {
+          setFeedback('form-code-feedback', t.codeValidPromo, false);
+        }
         renderLiveCalculation();
         return;
       }

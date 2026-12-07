@@ -10,7 +10,7 @@
 
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./vault_ui.css?v=20261207_v10">
+  <link rel="stylesheet" href="./vault_ui.css?v=20261207_v12">
 
   <style>
     /* ========================================================
@@ -347,6 +347,18 @@
       color: #bbf7d0;
     }
 
+    .badge-pill.is-amber {
+      background: rgba(234, 158, 52, 0.16);
+      border-color: rgba(234, 158, 52, 0.48);
+      color: #fde68a;
+    }
+
+    .badge-pill.is-crimson {
+      background: rgba(217, 72, 38, 0.18);
+      border-color: rgba(217, 72, 38, 0.52);
+      color: #fecaca;
+    }
+
     .hero-title {
       font-family: var(--font-cinzel);
       font-size: clamp(1.9rem, 3.3vw, 2.75rem);
@@ -418,33 +430,123 @@
       margin-bottom: 16px;
     }
 
-    .status-slots-visual {
+    /* Compact Top Traffic Light Strip (Auftrags-Ampel ganz oben) */
+    .top-ampel-strip {
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.96) 0%, rgba(15, 12, 9, 0.96) 100%);
+      border-bottom: 1px solid var(--border-iron);
+      padding: 12px 0;
+    }
+
+    .top-ampel-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .top-ampel-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .workshop-ampel {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 16px;
+      flex: 1 1 640px;
     }
 
-    .slot-chip {
-      padding: 10px;
+    .ampel-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
       border-radius: var(--radius-sm);
-      text-align: center;
-      font-family: var(--font-oswald);
-      font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      background: rgba(11, 9, 7, 0.55);
+      border: 1px solid var(--border-subtle);
+      opacity: 0.56;
+      transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    .slot-chip.is-taken {
+    .ampel-row.is-active {
+      opacity: 1;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-dim);
+      border-color: var(--border-iron);
     }
 
-    .slot-chip.is-open {
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.42);
-      color: #dcfce7;
+    .ampel-lamp {
+      flex: 0 0 11px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .ampel-lamp.is-green {
+      background: #1d4d30;
+    }
+    .ampel-row.is-active .ampel-lamp.is-green {
+      background: #4ade80;
+      border-color: #bbf7d0;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+    }
+
+    .ampel-lamp.is-orange {
+      background: #5c3d14;
+    }
+    .ampel-row.is-active .ampel-lamp.is-orange {
+      background: #f59e0b;
+      border-color: #fde68a;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.85);
+    }
+
+    .ampel-lamp.is-red {
+      background: #5c1d13;
+    }
+    .ampel-row.is-active .ampel-lamp.is-red {
+      background: #ef4444;
+      border-color: #fecaca;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+    }
+
+    .ampel-text {
+      font-size: 0.78rem;
+      line-height: 1.32;
+      color: var(--text-muted);
+    }
+
+    .ampel-row.is-active .ampel-text {
+      color: var(--text-primary);
+    }
+
+    .ampel-text strong {
+      color: #ffffff;
+    }
+
+    .gift-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .gift-price-now {
+      font-family: var(--font-oswald);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+    }
+
+    .gift-price-old {
+      font-family: var(--font-oswald);
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      text-decoration: line-through;
     }
 
     .plain-list {
@@ -1842,7 +1944,8 @@
       .services-grid,
       .compare-grid-3,
       .gift-grid-3,
-      .form-grid-2 {
+      .form-grid-2,
+      .workshop-ampel {
         grid-template-columns: 1fr;
       }
       .showcase-stage {
@@ -1891,22 +1994,143 @@
       <button type="button" class="sidenav-toggle-btn" id="sidenav-toggle-btn" aria-expanded="true" title="Seitenmenü ein-/ausklappen">&times;</button>
     </div>
     <ul class="vtt-side-nav-list">
-      <li><a href="#top" class="is-active" data-sidenav="top">00 · Werkstatt</a></li>
-      <li><a href="#leistungen" data-sidenav="leistungen">01 · 4 Leistungen</a></li>
-      <li><a href="#showcase-hogrur" data-sidenav="showcase-hogrur">02 · Einheit &amp; HUD</a></li>
-      <li><a href="#showcase-lager" data-sidenav="showcase-lager">03 · Lagerszene</a></li>
-      <li><a href="#showcase-oktart" data-sidenav="showcase-oktart">04 · Phasenzauber</a></li>
-      <li><a href="#tarife-und-patreon" data-sidenav="tarife-und-patreon">05 · Preise &amp; Tarife</a></li>
-      <li><a href="#weihnachten" data-sidenav="weihnachten">06 · Gutscheine</a></li>
+      <li><a href="#top" class="is-active" data-sidenav="top">00 · Ampel &amp; Gutscheine</a></li>
+      <li><a href="#werkstatt" data-sidenav="werkstatt">01 · Werkstatt</a></li>
+      <li><a href="#leistungen" data-sidenav="leistungen">02 · 4 Leistungen</a></li>
+      <li><a href="#showcase-hogrur" data-sidenav="showcase-hogrur">03 · Einheit &amp; HUD</a></li>
+      <li><a href="#showcase-lager" data-sidenav="showcase-lager">04 · Lagerszene</a></li>
+      <li><a href="#showcase-oktart" data-sidenav="showcase-oktart">05 · Phasenzauber</a></li>
+      <li><a href="#tarife-und-patreon" data-sidenav="tarife-und-patreon">06 · Preise &amp; Tarife</a></li>
       <li><a href="#wunschliste" data-sidenav="wunschliste">07 · Bestellen</a></li>
     </ul>
   </aside>
 
   <main id="top">
     <!-- ========================================================
-         1. BOUTIQUE-HERO, KAPAZITÄTS-AMPEL & HYBRID-HANDWERK
+         0A. KOMPAKTE AUFTRAGS-AMPEL GANZ OBEN (SOFORT SICHTBAR, 0 PSEUDO-SLOTS)
          ======================================================== -->
-    <section class="hero-section">
+    <section class="top-ampel-strip" aria-label="Aktuelle Auftrags-Ampel">
+      <div class="container top-ampel-inner">
+        <div class="top-ampel-head">
+          <span class="kicker-tag" id="ampel-kicker" style="margin: 0;">AUFTRAGS-AMPEL</span>
+          <span class="badge-pill is-emerald" id="ampel-badge">Ampel: Grün</span>
+        </div>
+
+        <div class="workshop-ampel" id="workshop-ampel" role="status" aria-label="Dreistufige Werkstatt-Ampel">
+          <div class="ampel-row is-active" data-ampel-row="green">
+            <span class="ampel-lamp is-green" aria-hidden="true"></span>
+            <div class="ampel-text" id="ampel-txt-green"><strong>Grün (Aktuell):</strong> Gute und schnelle Auftragsabhandlung.</div>
+          </div>
+          <div class="ampel-row" data-ampel-row="orange">
+            <span class="ampel-lamp is-orange" aria-hidden="true"></span>
+            <div class="ampel-text" id="ampel-txt-orange"><strong>Orange:</strong> Aufträge werden angenommen — längere Wartezeiten möglich.</div>
+          </div>
+          <div class="ampel-row" data-ampel-row="red">
+            <span class="ampel-lamp is-red" aria-hidden="true"></span>
+            <div class="ampel-text" id="ampel-txt-red"><strong>Rot:</strong> Keine weiteren Aufträge / Auftragsstopp bis Datum.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         0B. GANZJÄHRIGE GESCHENK-SCHMIEDEBRIEFE (GANZ OBEN + 10 % BIS 20.12.2026)
+         ======================================================== -->
+    <section class="page-section alt-bg" id="weihnachten" style="padding: 34px 0 38px;">
+      <div class="container">
+        <div class="section-head" style="margin-bottom: 22px;">
+          <span class="kicker-tag" id="gift-sec-kicker">GANZJÄHRIGE DIN-A4 GESCHENKURKUNDEN · 10 % EINFÜHRUNGS- &amp; WEIHNACHTSRABATT BIS EINSCHL. 20. DEZEMBER</span>
+          <h2 id="gift-sec-title">Geschenk-Schmiedebriefe — Jetzt zu Weihnachten (-10 %) oder ganzjährig zum Geburtstag</h2>
+          <p id="gift-sec-desc">
+            4 bis 5 Spieler am Tisch legen zusammen und überreichen ihrem Spielleiter eine personalisierbare DIN-A4-Pergamenturkunde (Anlass in der Druckvorlage frei wählbar: <strong>Weihnachten</strong>, <strong>Geburtstag</strong> oder <strong>Runden-Dank</strong>). Bis einschließlich <strong>20. Dezember 2026</strong> gilt automatisch <strong>10 % Einführungs- und Weihnachtsrabatt</strong>.
+          </p>
+        </div>
+
+        <div class="gift-grid-3">
+          <article class="gift-card">
+            <div>
+              <h3 id="gift-s-title" style="margin-top: 0;">Kleiner Schmiedebrief</h3>
+              <div class="gift-price-row" data-gift-base="39,00 €" data-gift-disc="35,10 €">
+                <span class="gift-price-now js-gift-now">35,10 €</span>
+                <span class="gift-price-old js-gift-old">39,00 €</span>
+                <span class="badge-pill is-emerald js-gift-tag">-10 % bis 20.12.</span>
+              </div>
+              <p style="font-size: 0.87rem; color: var(--text-muted); margin-top: 8px;" id="gift-s-desc">
+                DIN-A4-Geschenkurkunde für den <strong>4-Slot Figuren- &amp; Zauber-Baukasten</strong> (<a href="#tarife-und-patreon">siehe Pakete unten</a>).
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="./schmiedebrief_gutschein_vorlage.html?tier=S" class="btn btn-gold btn-sm" id="gift-s-tpl">DIN-A4 Vorlage</a>
+              <a href="#wunschliste" class="btn btn-iron btn-sm" id="gift-s-ord" data-prefill-key="S_GIFT" data-prefill-cat="gift_scroll" data-prefill-code="SCHMIEDE10">Bestellen (-10 %)</a>
+            </div>
+          </article>
+
+          <article class="gift-card">
+            <div>
+              <h3 id="gift-l-title" style="margin-top: 0;">Meister-Schmiedebrief</h3>
+              <div class="gift-price-row" data-gift-base="69,00 €" data-gift-disc="62,10 €">
+                <span class="gift-price-now js-gift-now">62,10 €</span>
+                <span class="gift-price-old js-gift-old">69,00 €</span>
+                <span class="badge-pill is-emerald js-gift-tag">-10 % bis 20.12.</span>
+              </div>
+              <p style="font-size: 0.87rem; color: var(--text-muted); margin-top: 8px;" id="gift-l-desc">
+                Beliebtestes Gruppengeschenk (~13–16 € pro Spieler): DIN-A4-Urkunde für einen <strong>kompletten Wunsch-Schauplatz</strong>.
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="./schmiedebrief_gutschein_vorlage.html?tier=L" class="btn btn-gold btn-sm" id="gift-l-tpl">DIN-A4 Vorlage</a>
+              <a href="#wunschliste" class="btn btn-ember btn-sm" id="gift-l-ord" data-prefill-key="L_GIFT" data-prefill-cat="gift_scroll" data-prefill-code="SCHMIEDE10">Bestellen (-10 %)</a>
+            </div>
+          </article>
+
+          <article class="gift-card">
+            <div>
+              <h3 id="gift-xl-title" style="margin-top: 0;">Kampagnen-Schmiedebrief</h3>
+              <div class="gift-price-row" data-gift-base="129,00 €" data-gift-disc="116,10 €">
+                <span class="gift-price-now js-gift-now">116,10 €</span>
+                <span class="gift-price-old js-gift-old">129,00 €</span>
+                <span class="badge-pill is-emerald js-gift-tag">-10 % bis 20.12.</span>
+              </div>
+              <p style="font-size: 0.87rem; color: var(--text-muted); margin-top: 8px;" id="gift-xl-desc">
+                Großes Gruppengeschenk: DIN-A4-Urkunde für das <strong>Multi-Level-, 3er-Set- oder Portierungs-Paket</strong>.
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="./schmiedebrief_gutschein_vorlage.html?tier=XL" class="btn btn-gold btn-sm" id="gift-xl-tpl">DIN-A4 Vorlage</a>
+              <a href="#wunschliste" class="btn btn-iron btn-sm" id="gift-xl-ord" data-prefill-key="XL_GIFT" data-prefill-cat="gift_scroll" data-prefill-code="SCHMIEDE10">Bestellen (-10 %)</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Flexible Schmiedemünzen-Wertgutscheine (100 Münzen = 1,00 EUR) -->
+        <div class="coin-voucher-strip" id="coin-voucher-strip">
+          <div>
+            <span class="kicker-tag" id="cv-kicker">GANZJÄHRIGES WERTGUTHABEN · 100 SCHMIEDEMÜNZEN = 1,00 €</span>
+            <h3 id="cv-title" style="margin-top: 4px;">Schmiedemünzen-Gutscheine kaufen (10 € bis 100 €)</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 6px;" id="cv-desc">
+              Frei einlösbares Guthaben für VTT-Schmiede-Aufträge und künftige BAALPHEMOR GAMING Pakete — direkt <strong>als Gast</strong> oder <strong>mit Kundenkonto</strong> bestellbar, inklusive druckbarer DIN-A4-Urkunde (<a href="./agb.html">siehe AGB</a>).
+            </p>
+          </div>
+          <div class="coin-voucher-controls">
+            <select id="coin-voucher-select" class="form-select" aria-label="Schmiedemünzen-Gutschein wählen">
+              <option value="COIN_1000" id="cv-opt-10">1.000 Schmiedemünzen · 10,00 €</option>
+              <option value="COIN_2500" id="cv-opt-25" selected>2.500 Schmiedemünzen · 25,00 €</option>
+              <option value="COIN_5000" id="cv-opt-50">5.000 Schmiedemünzen · 50,00 €</option>
+              <option value="COIN_10000" id="cv-opt-100">10.000 Schmiedemünzen · 100,00 €</option>
+            </select>
+            <div class="coin-voucher-btn-row">
+              <a href="./schmiedebrief_gutschein_vorlage.html?tier=CM_25" class="btn btn-gold btn-sm" id="coin-voucher-tpl-btn">DIN-A4 Vorlage</a>
+              <a href="#wunschliste" class="btn btn-ember btn-sm" id="coin-voucher-order-btn">Gutschein bestellen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         1. BOUTIQUE-HERO & ARBEITSWEISE (OHNE DOPPELTE AMPEL)
+         ======================================================== -->
+    <section class="hero-section" id="werkstatt">
       <div class="container hero-grid">
         <div>
           <div class="kicker-row">
@@ -1926,7 +2150,7 @@
           <div class="boutique-box">
             <h2>Spielleiter-zu-Spielleiter statt kaltem Upload-Automaten</h2>
             <p>
-              Ich bin <strong>Michael („Baalphemor“) Stahlschmidt</strong>, seit über 15 Jahren Spielleiter und Entwickler hinter <em>Auritan</em>. In der VTT-Schmiede übernehme ich bewusst nur eine kleine Zahl individueller Aufträge pro Monat. Du lädst hier nichts blind in einen anonymen Self-Service-Bot hoch: Du schreibst mir deine Wunschliste in wenigen Sätzen, ich prüfe die Machbarkeit persönlich und nenne dir vorab einen festen Komplettpreis sowie ein ehrliches Lieferfenster.
+              Ich bin <strong>Michael („Baalphemor“) Stahlschmidt</strong>, seit über 15 Jahren Spielleiter und Entwickler hinter <em>Auritan</em>. In der VTT-Schmiede übernehme ich bewusst nur eine kleine Zahl individueller Aufträge. Du lädst hier nichts blind in einen anonymen Self-Service-Bot hoch: Du schreibst mir deine Wunschliste in wenigen Sätzen, ich prüfe die Machbarkeit persönlich und nenne dir vorab einen festen Komplettpreis sowie ein ehrliches Lieferfenster.
             </p>
           </div>
 
@@ -1936,22 +2160,15 @@
           </div>
         </div>
 
-        <aside class="workshop-status-card" aria-label="Werkstatt-Kapazität und Qualitätsversprechen">
+        <aside class="workshop-status-card" aria-label="Arbeitsweise und Qualitätsversprechen">
           <div class="status-header">
             <div>
-              <span class="kicker-tag">AKTUELLE WERKSTATT-AMPEL</span>
-              <h2 style="font-family: var(--font-cinzel); font-size: 1.18rem; color: #fff; margin-top: 2px;">Kontingent &amp; Arbeitsweise</h2>
+              <span class="kicker-tag" id="craft-kicker">EINBLICK IN DIE SCHMIEDE</span>
+              <h2 id="craft-heading" style="font-family: var(--font-cinzel); font-size: 1.18rem; color: #fff; margin-top: 2px;">Arbeitsweise &amp; Qualitätsstandards</h2>
             </div>
-            <span class="badge-pill is-emerald">2 / 3 Slots frei</span>
           </div>
 
-          <img src="./assets/gallery/gal_05_werkstatt_amboss.webp?v=20261207_v9" alt="BAALPHEMOR VTT-Schmiede Amboss &amp; Spieltisch" class="hero-card-thumb" loading="eager">
-
-          <div class="status-slots-visual" aria-label="Monatliche Auftrags-Slots">
-            <div class="slot-chip is-taken">Slot 1 · Belegt</div>
-            <div class="slot-chip is-open">Slot 2 · Frei</div>
-            <div class="slot-chip is-open">Slot 3 · Frei</div>
-          </div>
+          <img src="./assets/gallery/gal_05_werkstatt_amboss.webp?v=20261207_v9" alt="BAALPHEMOR VTT-Schmiede Amboss &amp; Spieltisch" class="hero-card-thumb" loading="lazy">
 
           <ul class="plain-list">
             <li id="hero-bullet-1"><strong>Persönliche Abstimmung:</strong> Rückmeldung innerhalb von 48 Stunden mit festem Komplettpreis und realistischem Lieferfenster.</li>
@@ -2075,8 +2292,11 @@
                 <button type="button" class="fvtt-icon-btn" data-sc1-mode="walk" title="3 · Raster-Marsch (oder Feld anklicken)">
                   <svg viewBox="0 0 24 24"><path d="M5 19h14"/><path d="M7 15l4-5 3 3 4-6"/><path d="M15 7h3v3"/></svg>
                 </button>
-                <button type="button" class="fvtt-icon-btn" data-sc1-mode="full" title="4 · Hogrur schießt! (Mündungsblitz + Sound)">
+                <button type="button" class="fvtt-icon-btn" data-sc1-mode="full" title="4 · Hogrur schießt! (Mündungsblitz + 48-kHz-Sound)">
                   <svg viewBox="0 0 24 24"><path d="M12 2l2.4 5.6L20 8.5l-4.2 3.9 1.2 5.6-5-2.9-5 2.9 1.2-5.6L4 8.5l5.6-.9L12 2z"/></svg>
+                </button>
+                <button type="button" class="fvtt-icon-btn" id="sc1-left-reload" title="Trommel nachladen (48-kHz-Sound)">
+                  <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
                 </button>
                 <button type="button" class="fvtt-icon-btn is-danger" data-sc1-mode="down" title="5 · Knockdown / Am Boden (0 TP)">
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 16v4h6v-4"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="10" r="1"/></svg>
@@ -2123,17 +2343,15 @@
             </div>
           </div>
 
-          <!-- Kompakte Ton-Leiste direkt unter dem Einheiten-Spielfeld -->
+          <!-- Schlanke Ton-Leiste direkt unter dem Einheiten-Spielfeld (0 doppelte Aktions-Buttons) -->
           <div class="vtt-audio-deck">
             <div class="vtt-audio-deck-left">
               <span class="vtt-audio-label">
                 <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-                <span id="sc1-audio-lbl">Einheiten-Sounds (48 kHz .ogg):</span>
+                <span id="sc1-audio-lbl">Einheiten-Ton (48 kHz .ogg · über Icons im Bild):</span>
+                <strong id="sc1-audio-live" style="color: var(--text-primary); font-weight: 600; margin-left: 4px;">Bereit</strong>
               </span>
-              <button type="button" class="vtt-sound-chip" data-sc1-sfx="shoot" id="sc1-chip-shoot">Kanonenschlag</button>
-              <button type="button" class="vtt-sound-chip" data-sc1-sfx="step" id="sc1-chip-step">Gepanzerte Schritte</button>
-              <button type="button" class="vtt-sound-chip" data-sc1-sfx="reload" id="sc1-chip-reload">Nachladen</button>
-              <button type="button" class="vtt-sound-chip" id="sc1-ogg-btn">Loop-Probe</button>
+              <button type="button" class="vtt-sound-chip" id="sc1-mute-btn">Ton aus</button>
               <audio id="sc1-ogg-player" src="./assets/showcase1_hogrur/hogrur_kanonenschlag_loop.ogg" preload="none" loop></audio>
             </div>
             <div class="volume-row" style="min-width: 190px;">
@@ -2167,9 +2385,9 @@
       <div class="container">
         <div class="section-head">
           <span class="kicker-tag">INTERAKTIVER VORHER / NACHHER SHOWCASE 02</span>
-          <h2>Dynamische Mini-Map „Lagersituation“: Lichtzeit, Wetter, Raumklang &amp; Foundry-Szene</h2>
+          <h2>Dynamische Mini-Map „Lagersituation“: Lichtzeit, Wetter, Überfall-Zustand &amp; Foundry-Szene</h2>
           <p>
-            Kombiniere Tageszeit, flackerndes Lagerfeuer, zuschaltbaren Regen und drei dramatische Klangkulissen — inklusive direkter Einsicht in die echte Foundry-V12-<code>scene.json</code> und die Universal-VTT-<code>.dd2vtt</code>-Datei.
+            Kombiniere Tageszeit, flackerndes Lagerfeuer, Regen, den Phasenwechsel zum geplünderten Lagerplatz und verknüpfte Klang-Pins direkt über die Icons auf der Karte — samt echter Foundry-V12-<code>scene.json</code> und Universal-VTT-<code>.dd2vtt</code>.
           </p>
         </div>
 
@@ -2177,15 +2395,15 @@
           <div class="showcase-topbar">
             <div>
               <strong style="font-family: var(--font-cinzel); color: #fff; font-size: 1.05rem;" id="sc2-top-title">Schauplatz-Veredelung · Waldlichtung (24x16 Felder / 2400x1600 px)</strong>
-              <span style="color: var(--text-dim); font-size: 0.84rem; margin-left: 10px;" id="sc2-top-sub">172 Sichtwände · 3 Zelt-Türen · Flackerlicht &amp; 3 verknüpfte Klangzonen</span>
+              <span style="color: var(--text-dim); font-size: 0.84rem; margin-left: 10px;" id="sc2-top-sub">172 Sichtwände · 3 Zelt-Türen · Flackerlicht · Geplündert-Phase &amp; Klang-Pins</span>
             </div>
           </div>
 
           <div class="showcase-body">
             <div class="showcase-stage" id="sc2-stage-wrap" oncontextmenu="return false;">
-              <span class="stage-hud-badge" id="sc2-stage-hud">Lager bei Tag · Schalte links über die feinen Icons Licht &amp; Regen oder klicke auf Türen &amp; Klang-Pins!</span>
+              <span class="stage-hud-badge" id="sc2-stage-hud">Lager bei Tag · Schalte links über die Icons Licht, Regen &amp; Überfall-Phase oder klicke die Pins auf der Karte!</span>
 
-              <!-- Linke feine VTT-Icon-Spalte (einzige Steuerung für Licht, Regen & Raumklang-Zonen — 0 Doppelmenüs!) -->
+              <!-- Linke feine VTT-Icon-Spalte (einzige Steuerung für Licht, Regen, Überfall-Phase & Raumklang-Zonen — 0 Doppelmenüs!) -->
               <div class="vtt-left-tools" aria-label="VTT-Szenenwerkzeuge">
                 <button type="button" class="fvtt-icon-btn is-active" data-sc2-quick="day" title="Taglicht (Klare Sichtlinien)">
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
@@ -2193,11 +2411,14 @@
                 <button type="button" class="fvtt-icon-btn" data-sc2-quick="moon" title="Mondnacht (Reduzierte Sicht)">
                   <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
                 </button>
-                <button type="button" class="fvtt-icon-btn" data-sc2-quick="fire" title="Nacht + Flackerndes Lagerfeuer">
+                <button type="button" class="fvtt-icon-btn" data-sc2-quick="fire" title="Intaktes Lager: Nacht + Flackerndes Lagerfeuer">
                   <svg viewBox="0 0 24 24"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3.2 2-6 4-8 0 2.5 2 3.5 2 3.5S11 5.5 12 2z"/></svg>
                 </button>
-                <button type="button" class="fvtt-icon-btn" data-sc2-quick="rain" title="Regen-Wetter-Overlay zuschalten">
+                <button type="button" class="fvtt-icon-btn" data-sc2-quick="rain" title="Regen-Wetter-Overlay &amp; Regengeprassel an / aus">
                   <svg viewBox="0 0 24 24"><path d="M16 13a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.5 3.5 0 0 0 6 13h10z"/><path d="M8 16l-1.5 4M12 16l-1.5 4M16 16l-1.5 4"/></svg>
+                </button>
+                <button type="button" class="fvtt-icon-btn is-danger" data-sc2-quick="ransacked" title="Phasenwechsel: Geplünderter &amp; verwüsteter Lagerplatz an / aus">
+                  <svg viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/></svg>
                 </button>
                 <button type="button" class="fvtt-icon-btn is-active" id="sc2-toggle-radii" title="Verknüpfte Raumklang-Radien (AmbientSounds) auf der Karte ein-/ausblenden">
                   <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -2262,6 +2483,9 @@
                   <button type="button" class="fvtt-icon-btn" data-sc2-ctx="toggle-rain" title="Regen-Wetter an / aus">
                     <svg viewBox="0 0 24 24"><path d="M16 13a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.5 3.5 0 0 0 6 13h10z"/><path d="M9 16l-1 4M14 16l-1 4"/></svg>
                   </button>
+                  <button type="button" class="fvtt-icon-btn is-danger" data-sc2-ctx="toggle-ransacked" title="Geplünderter &amp; verwüsteter Lagerplatz an / aus">
+                    <svg viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/></svg>
+                  </button>
                   <button type="button" class="fvtt-icon-btn is-danger" data-sc2-ctx="audio-threat" title="Bedrohung im Gebüsch (48 kHz)">
                     <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
                   </button>
@@ -2272,16 +2496,14 @@
             </div>
           </div>
 
-          <!-- Schlanke Karten-Tonleiste direkt UNTER der Lagerszene (verknüpft mit den Hörkreisen auf der Karte!) -->
+          <!-- Schlanke Karten-Tonleiste direkt UNTER der Lagerszene (0 doppelte Sound-Panels — Steuerung über Icons & Pins auf der Karte!) -->
           <div class="vtt-audio-deck">
             <div class="vtt-audio-deck-left">
               <span class="vtt-audio-label">
                 <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                <span id="sc2-audio-lbl">Karten-Raumklang (AmbientSound-Pins · 48 kHz .ogg):</span>
+                <span id="sc2-audio-lbl">Karten-Raumklang (48 kHz .ogg · über Pins &amp; Icons im Bild):</span>
+                <strong id="sc2-audio-live" style="color: var(--text-primary); font-weight: 600; margin-left: 4px;">Stumm</strong>
               </span>
-              <button type="button" class="vtt-sound-chip" data-sc2-audio="rest" id="sc2-chip-rest">Entspannte Rast (Feuer-Pin)</button>
-              <button type="button" class="vtt-sound-chip" data-sc2-audio="threat" id="sc2-chip-threat">Bedrohung (Gebüsch-Pin)</button>
-              <button type="button" class="vtt-sound-chip" data-sc2-audio="rain" id="sc2-chip-rain">Regengeprassel (Szenen-Wetter)</button>
               <button type="button" class="vtt-sound-chip" id="sc2-audio-stop">Ton aus</button>
 
               <audio id="sc2-audio-rest" src="./assets/showcase2_lager/audio_01_entspannte_rast.ogg" preload="none" loop></audio>
@@ -2389,15 +2611,14 @@
             </div>
           </div>
 
-          <!-- Schlanke Ritual-Tonleiste direkt UNTER der Karte (Video läuft dauerhaft flüssig weiter!) -->
+          <!-- Schlanke Ritual-Tonleiste direkt UNTER der Karte (0 doppelte Phasen-Knöpfe — Ton folgt den Phasen-Icons im Bild!) -->
           <div class="vtt-audio-deck">
             <div class="vtt-audio-deck-left">
               <span class="vtt-audio-label">
                 <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
-                <span id="sc3-audio-lbl">Ritual-Raumklang (48 kHz .ogg):</span>
+                <span id="sc3-audio-lbl">Ritual-Raumklang (48 kHz .ogg · über Phasen-Icons im Bild):</span>
+                <strong id="sc3-audio-live" style="color: var(--text-primary); font-weight: 600; margin-left: 4px;">Stumm</strong>
               </span>
-              <button type="button" class="vtt-sound-chip" data-sc3-sound="puls" id="sc3-chip-puls">Vitriol-Resonanz (Phase 2)</button>
-              <button type="button" class="vtt-sound-chip" data-sc3-sound="overload" id="sc3-chip-over">Arkane Entladung (Phase 3)</button>
               <button type="button" class="vtt-sound-chip" data-sc3-sound="none" id="sc3-chip-mute">Ton aus</button>
 
               <audio id="sc3-ogg-player" src="./assets/showcase3_oktart/oktart_vitriol_puls_loop.ogg" preload="none" loop></audio>
@@ -2442,21 +2663,7 @@
           </p>
         </div>
 
-        <!-- Einmalige, kompakte Nennung des Eröffnungscodes SCHMIEDE10 (0 Wiederholung in Tabellenzeilen!) -->
-        <div class="earlybird-banner">
-          <div style="max-width: 780px;">
-            <span class="kicker-tag" id="eb-kicker" style="display: block; margin-bottom: 3px;">ERÖFFNUNGS-AKTION BIS 18. DEZEMBER 2026 · CODE: SCHMIEDE10</span>
-            <strong style="font-family: var(--font-cinzel); font-size: 1.06rem; color: #fff; display: block; margin-bottom: 3px;" id="eb-title">
-              10 % Frühbucher-Nachlass auf deinen ersten Auftrag oder Weihnachts-Schmiedebrief
-            </strong>
-            <p style="font-size: 0.85rem; color: var(--text-muted);" id="eb-desc">
-              Mit <code>SCHMIEDE10</code> sparst du bis zum <strong>18.12.2026</strong> einmalig 10 % auf den gewählten Tarif (maximal 1 Vorteils-Code pro Bestellung, <a href="./agb.html">siehe AGB</a>).
-            </p>
-          </div>
-          <a href="#wunschliste" class="btn btn-ember btn-sm" id="btn-apply-schmiede10">Code SCHMIEDE10 übernehmen</a>
-        </div>
-
-        <!-- 4-Stufen-Festpreistabelle (schlank, ohne Rabatt-Wiederholungen in jeder Zeile) -->
+        <!-- 4-Stufen-Festpreistabelle (schlank, ohne Rabatt-Wiederholungen) -->
         <div class="pricing-table-wrap" aria-label="Festpreissystem der VTT-Schmiede">
           <table class="pricing-table">
             <thead>
@@ -2614,85 +2821,6 @@
     </section>
 
     <!-- ========================================================
-         6. WEIHNACHTS-GESCHENKSEKTION: DRUCKBARE SCHMIEDEBRIEFE (SCHLANK & OHNE DOPPELUNGEN)
-         ======================================================== -->
-    <section class="page-section alt-bg" id="weihnachten">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker-tag">DRUCKBARE DIN-A4 GESCHENKURKUNDEN (MAX. 3 WEIHNACHTS-SLOTS)</span>
-          <h2>Weihnachtliche Schmiedebriefe — Das Gruppengeschenk für Spielleiter</h2>
-          <p>
-            4 bis 5 Spieler am Tisch legen zusammen (beim 69-€-Meister-Schmiedebrief rund <strong>14 bis 17 € pro Person</strong>) und überreichen eine personalisierbare DIN-A4-Pergamenturkunde; entspannte Einlösung im neuen Jahr <code>ab Ende Januar / Februar 2027</code>.
-          </p>
-        </div>
-
-        <div class="gift-grid-3">
-          <article class="gift-card">
-            <div>
-              <h3 id="gift-s-title" style="margin-top: 0;">Kleiner Schmiedebrief (39 €)</h3>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;" id="gift-s-desc">
-                DIN-A4-Geschenkurkunde für den <strong>4-Slot Figuren- &amp; Zauber-Baukasten</strong> (laut Preistabelle oben).
-              </p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="./schmiedebrief_gutschein_vorlage.html?tier=S" class="btn btn-gold btn-sm" id="gift-s-tpl">DIN-A4 Vorlage</a>
-              <a href="#wunschliste" class="btn btn-iron btn-sm" id="gift-s-ord" data-prefill-key="S_GIFT" data-prefill-cat="gift_scroll">Bestellen</a>
-            </div>
-          </article>
-
-          <article class="gift-card">
-            <div>
-              <h3 id="gift-l-title" style="margin-top: 0;">Meister-Schmiedebrief (69 €)</h3>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;" id="gift-l-desc">
-                Beliebtestes Gruppengeschenk (~15 € pro Person): DIN-A4-Urkunde für einen <strong>kompletten Wunsch-Schauplatz</strong>.
-              </p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="./schmiedebrief_gutschein_vorlage.html?tier=L" class="btn btn-gold btn-sm" id="gift-l-tpl">DIN-A4 Vorlage</a>
-              <a href="#wunschliste" class="btn btn-ember btn-sm" id="gift-l-ord" data-prefill-key="L_GIFT" data-prefill-cat="gift_scroll">Bestellen</a>
-            </div>
-          </article>
-
-          <article class="gift-card">
-            <div>
-              <h3 id="gift-xl-title" style="margin-top: 0;">Kampagnen-Schmiedebrief (129 €)</h3>
-              <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 8px;" id="gift-xl-desc">
-                Großes Kampagnen-Geschenk: DIN-A4-Urkunde für das <strong>Multi-Level-, 3er-Set- oder Portierungs-Paket</strong>.
-              </p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <a href="./schmiedebrief_gutschein_vorlage.html?tier=XL" class="btn btn-gold btn-sm" id="gift-xl-tpl">DIN-A4 Vorlage</a>
-              <a href="#wunschliste" class="btn btn-iron btn-sm" id="gift-xl-ord" data-prefill-key="XL_GIFT" data-prefill-cat="gift_scroll">Bestellen</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Flexible Schmiedemünzen-Wertgutscheine (100 Münzen = 1,00 EUR) -->
-        <div class="coin-voucher-strip" id="coin-voucher-strip">
-          <div>
-            <span class="kicker-tag" id="cv-kicker">FLEXIBLES GUTHABEN · 100 SCHMIEDEMÜNZEN = 1,00 €</span>
-            <h3 id="cv-title" style="margin-top: 4px;">Schmiedemünzen-Gutscheine kaufen (10 € bis 100 €)</h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 6px;" id="cv-desc">
-              Frei einlösbares Guthaben für VTT-Schmiede-Aufträge und künftige Shop-Pakete — direkt <strong>als Gast</strong> oder <strong>mit Kundenkonto</strong> bestellbar, inklusive druckbarer DIN-A4-Urkunde (<a href="./agb.html">siehe AGB</a>).
-            </p>
-          </div>
-          <div class="coin-voucher-controls">
-            <select id="coin-voucher-select" class="form-select" aria-label="Schmiedemünzen-Gutschein wählen">
-              <option value="COIN_1000" id="cv-opt-10">1.000 Schmiedemünzen · 10,00 €</option>
-              <option value="COIN_2500" id="cv-opt-25" selected>2.500 Schmiedemünzen · 25,00 €</option>
-              <option value="COIN_5000" id="cv-opt-50">5.000 Schmiedemünzen · 50,00 €</option>
-              <option value="COIN_10000" id="cv-opt-100">10.000 Schmiedemünzen · 100,00 €</option>
-            </select>
-            <div class="coin-voucher-btn-row">
-              <a href="./schmiedebrief_gutschein_vorlage.html?tier=CM_25" class="btn btn-gold btn-sm" id="coin-voucher-tpl-btn">DIN-A4 Vorlage</a>
-              <a href="#wunschliste" class="btn btn-ember btn-sm" id="coin-voucher-order-btn">Gutschein bestellen</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================
          7. EINZIGES BESTELL- & ANFRAGEFORMULAR (ALS GAST ODER MIT LOGIN / PATREON)
          ======================================================== -->
     <section class="page-section" id="wunschliste">
@@ -2750,7 +2878,7 @@
                   <option data-cat-key="custom_scene" value="Kompletter Wunsch-Schauplatz nach Skizze/Idee">Kompletter Wunsch-Schauplatz nach Skizze/Idee</option>
                   <option data-cat-key="multilevel_port" value="Homebrew- / 5E-SRD-Portierung zwischen VTT-Systemen">Homebrew- / 5E-SRD-Portierung zwischen VTT-Systemen</option>
                   <option data-cat-key="b2b_campaign" value="Großauftrag / Dauerhafte Zusammenarbeit (Kampagne, Stream, Indie-Autor)">Großauftrag / Dauerhafte Zusammenarbeit (Kampagne, Stream, Indie-Autor)</option>
-                  <option data-cat-key="gift_scroll" value="Weihnachts-Schmiedebrief (Geschenkgutschein)">Weihnachts-Schmiedebrief (Geschenkgutschein)</option>
+                  <option data-cat-key="gift_scroll" value="Geschenk-Schmiedebrief (Weihnachten / Geburtstag)">Geschenk-Schmiedebrief (Weihnachten / Geburtstag)</option>
                   <option data-cat-key="coin_voucher" value="Schmiedemünzen-Gutschein kaufen (10 € – 100 €)">Schmiedemünzen-Gutschein kaufen (10 € – 100 €)</option>
                 </select>
               </div>
@@ -2778,9 +2906,9 @@
                   <option data-pkg-key="XL_COMM" value="Stufe XL — Multi-Level / 3er-Set bis 44x32 (129 EUR Community -25 %)">Stufe XL — Multi-Level / 3er-Set bis 44x32 / ~1.400 Felder (129,00 € Community -25 %)</option>
                   <option data-pkg-key="XL_EXCL" value="Stufe XL — Multi-Level / 3er-Set bis 44x32 (169 EUR Exklusiv)">Stufe XL — Multi-Level / 3er-Set bis 44x32 / ~1.400 Felder (169,00 € Exklusiv)</option>
                   <option data-pkg-key="B2B" value="Großauftrag / Dauerhafte Zusammenarbeit (Individuelles Projektangebot)">Großauftrag / Dauerhafte Zusammenarbeit (&gt; 1.400 Felder, Serie, Streamer/B2B)</option>
-                  <option data-pkg-key="S_GIFT" value="Weihnachts-Schmiedebrief S (39 EUR · 4-Slot Figuren- &amp; Zauber-Baukasten)">Weihnachts-Schmiedebrief S (39,00 € · 4-Slot Figuren- &amp; Zauber-Baukasten)</option>
-                  <option data-pkg-key="L_GIFT" value="Weihnachts-Schmiedebrief L (69 EUR Meister-Schmiedebrief bis 32x24)">Weihnachts-Schmiedebrief L (69,00 € Meister-Schmiedebrief bis 32x24)</option>
-                  <option data-pkg-key="XL_GIFT" value="Weihnachts-Schmiedebrief XL (129 EUR Kampagnen-Schmiedebrief bis 44x32)">Weihnachts-Schmiedebrief XL (129,00 € Kampagnen-Schmiedebrief bis 44x32)</option>
+                  <option data-pkg-key="S_GIFT" value="Geschenk-Schmiedebrief S (39 EUR · 4-Slot Figuren- &amp; Zauber-Baukasten)">Geschenk-Schmiedebrief S (39,00 € · 4-Slot Figuren- &amp; Zauber-Baukasten)</option>
+                  <option data-pkg-key="L_GIFT" value="Geschenk-Schmiedebrief L (69 EUR Meister-Schmiedebrief bis 32x24)">Geschenk-Schmiedebrief L (69,00 € Meister-Schmiedebrief bis 32x24)</option>
+                  <option data-pkg-key="XL_GIFT" value="Geschenk-Schmiedebrief XL (129 EUR Kampagnen-Schmiedebrief bis 44x32)">Geschenk-Schmiedebrief XL (129,00 € Kampagnen-Schmiedebrief bis 44x32)</option>
                   <option data-pkg-key="COIN_1000" value="Schmiedemünzen-Gutschein 1.000 Münzen (10 EUR)">Schmiedemünzen-Gutschein · 1.000 Münzen (10,00 €)</option>
                   <option data-pkg-key="COIN_2500" value="Schmiedemünzen-Gutschein 2.500 Münzen (25 EUR)">Schmiedemünzen-Gutschein · 2.500 Münzen (25,00 €)</option>
                   <option data-pkg-key="COIN_5000" value="Schmiedemünzen-Gutschein 5.000 Münzen (50 EUR)">Schmiedemünzen-Gutschein · 5.000 Münzen (50,00 €)</option>
@@ -3088,13 +3216,19 @@
       const sfxDown = new Audio('./assets/showcase1_hogrur/sfx_downed_collapse.ogg');
       const sfxReload = new Audio('./assets/showcase1_hogrur/sfx_drum_reload.ogg');
 
+      let sc1Muted = false;
+      const sc1AudioLive = document.getElementById('sc1-audio-live');
+      const sc1MuteBtn = document.getElementById('sc1-mute-btn');
+
       function playVttSfx(audioObj, labelText) {
+        if (sc1Muted) return;
         try {
           const clone = audioObj.cloneNode();
           clone.volume = parseFloat(sc1Volume.value || '0.8');
           clone.play().then(() => {
             sc1AudioPill.textContent = labelText;
             sc1AudioPill.classList.add('is-playing');
+            if (sc1AudioLive) sc1AudioLive.textContent = labelText.replace(/^Audio:\s*/i, '');
           }).catch(() => {});
         } catch (e) {}
       }
@@ -3332,15 +3466,24 @@
         });
       }
 
-      document.querySelectorAll('[data-sc1-sfx]').forEach((sBtn) => {
-        sBtn.addEventListener('click', () => {
-          stopSc1Ogg();
-          const k = sBtn.getAttribute('data-sc1-sfx');
-          if (k === 'shoot') playVttSfx(sfxShoot, 'Audio: 48-kHz Kanonenschlag');
-          else if (k === 'step') playVttSfx(sfxStep, 'Audio: Gepanzerter Schritt');
-          else if (k === 'reload') playVttSfx(sfxReload, 'Audio: Trommel nachgeladen');
+      const sc1LeftReload = document.getElementById('sc1-left-reload');
+      if (sc1LeftReload) {
+        sc1LeftReload.addEventListener('click', () => {
+          sc1Muted = false;
+          if (sc1MuteBtn) sc1MuteBtn.classList.remove('is-active');
+          playVttSfx(sfxReload, document.documentElement.lang === 'en' ? 'Audio: Drum Reloaded' : 'Audio: Trommel nachgeladen');
         });
-      });
+      }
+
+      if (sc1MuteBtn) {
+        sc1MuteBtn.addEventListener('click', () => {
+          sc1Muted = !sc1Muted;
+          sc1MuteBtn.classList.toggle('is-active', sc1Muted);
+          stopSc1Ogg();
+          const en = document.documentElement.lang === 'en';
+          if (sc1AudioLive) sc1AudioLive.textContent = sc1Muted ? (en ? 'Muted' : 'Stumm') : (en ? 'Ready' : 'Bereit');
+        });
+      }
 
       document.querySelectorAll('[data-sc1-hud]').forEach((item) => {
         item.addEventListener('click', (ev) => {
@@ -3719,20 +3862,20 @@
         sc1OggPlayer.volume = v;
       });
 
-      /* --- 3. Showcase 2: Dynamische Mini-Map Lagersituation --- */
+      /* --- 3. Showcase 2: Dynamische Mini-Map Lagersituation (inkl. Geplündert-Phase) --- */
       let sc2Light = 'day';
       let sc2Rain = false;
+      let sc2Ransacked = false;
       let sc2AudioKey = 'none';
 
       const sc2ImgBase = document.getElementById('sc2-img-base');
       const sc2VidFire = document.getElementById('sc2-video-fire');
       const sc2VidFireRain = document.getElementById('sc2-video-fire-rain');
       const sc2RainOverlay = document.getElementById('sc2-rain-overlay');
-      const sc2RainBtn = document.getElementById('sc2-rain-toggle');
-      const sc2WeatherBar = document.getElementById('sc2-weather-bar');
       const sc2Badge = document.getElementById('sc2-active-badge');
       const sc2Hud = document.getElementById('sc2-stage-hud');
       const sc2AudioPill = document.getElementById('sc2-audio-indicator');
+      const sc2AudioLive = document.getElementById('sc2-audio-live');
       const sc2Volume = document.getElementById('sc2-volume');
 
       const sc2Audios = {
@@ -3741,18 +3884,24 @@
         rain: document.getElementById('sc2-audio-rain')
       };
 
-      const lightNames = {
-        day: 'Tag (Grundkarte)',
-        moon: 'Nacht (Mondlicht)',
-        fire: 'Nacht + Lagerfeuer'
-      };
+      function getSc2LightName() {
+        const en = document.documentElement.lang === 'en';
+        if (sc2Ransacked) {
+          return sc2Light === 'moon'
+            ? (en ? 'Ransacked Camp (Moonlight)' : 'Geplündertes Lager (Mondnacht)')
+            : (en ? 'Ransacked & Devastated Camp (Day)' : 'Geplündert & Verwüstet (Tag)');
+        }
+        const mapDe = { day: 'Tag (Intaktes Lager)', moon: 'Nacht (Mondlicht)', fire: 'Nacht + Lagerfeuer' };
+        const mapEn = { day: 'Daylight (Intact Camp)', moon: 'Moonlight Night', fire: 'Night + Campfire' };
+        return (en ? mapEn : mapDe)[sc2Light] || mapDe.day;
+      }
 
-      const audioNames = {
-        none: 'Audio aus',
-        rest: 'Entspannte Rast',
-        threat: 'Bedrohung im Gebüsch',
-        rain: 'Regengeprassel'
-      };
+      function getSc2AudioName(key) {
+        const en = document.documentElement.lang === 'en';
+        const mapDe = { none: 'Stumm', rest: 'Entspannte Rast (Feuer-Pin)', threat: 'Bedrohung (Gebüsch-Pin)', rain: 'Regengeprassel (Wetter)' };
+        const mapEn = { none: 'Muted', rest: 'Peaceful Camp (Fire Pin)', threat: 'Ambush Threat (Brush Pin)', rain: 'Heavy Rain (Weather)' };
+        return (en ? mapEn : mapDe)[key] || (en ? 'Muted' : 'Stumm');
+      }
 
       function renderSc2Stage() {
         sc2VidFire.pause();
@@ -3764,7 +3913,16 @@
         sc2VidFireRain.hidden = true;
         sc2RainOverlay.hidden = true;
 
-        if (sc2Light === 'day') {
+        if (sc2Ransacked) {
+          sc2ImgBase.src = (sc2Light === 'moon')
+            ? './assets/showcase2_lager/06_lager_gepluendert_nacht.jpg?v=20261207_v12'
+            : './assets/showcase2_lager/05_lager_gepluendert_tag.jpg?v=20261207_v12';
+          sc2ImgBase.hidden = false;
+          if (sc2Rain) {
+            sc2RainOverlay.hidden = false;
+            sc2RainOverlay.play().catch(() => {});
+          }
+        } else if (sc2Light === 'day') {
           sc2ImgBase.src = './assets/showcase2_lager/01_lager_tag.jpg?v=20261207_v8';
           sc2ImgBase.hidden = false;
           if (sc2Rain) {
@@ -3788,42 +3946,56 @@
           }
         }
 
+        const firePinEl = document.getElementById('sc2-fire-pin');
+        if (firePinEl) {
+          firePinEl.hidden = sc2Ransacked;
+          firePinEl.classList.toggle('is-active', !sc2Ransacked && sc2Light === 'fire');
+        }
+        const sndPinEl = document.getElementById('sc2-sound-pin');
+        if (sndPinEl) sndPinEl.classList.toggle('is-active', sc2AudioKey === 'threat');
+        document.querySelectorAll('[data-tent-door]').forEach((dEl) => {
+          dEl.hidden = sc2Ransacked;
+        });
+
         document.querySelectorAll('[data-sc2-quick]').forEach((qb) => {
           const qk = qb.getAttribute('data-sc2-quick');
-          qb.classList.toggle('is-active', qk === 'rain' ? sc2Rain : qk === sc2Light);
+          if (qk === 'rain') qb.classList.toggle('is-active', sc2Rain);
+          else if (qk === 'ransacked') qb.classList.toggle('is-active', sc2Ransacked);
+          else if (qk === 'fire') qb.classList.toggle('is-active', !sc2Ransacked && sc2Light === 'fire');
+          else qb.classList.toggle('is-active', qk === sc2Light);
         });
         const radRest = document.getElementById('sc2-radius-rest');
         const radThreat = document.getElementById('sc2-radius-threat');
         if (radRest) radRest.classList.toggle('is-playing', sc2AudioKey === 'rest');
         if (radThreat) radThreat.classList.toggle('is-playing', sc2AudioKey === 'threat');
 
-        const weatherLabel = sc2Rain ? 'Regen-Overlay' : 'Klar';
-        if (sc2Hud) sc2Hud.textContent = lightNames[sc2Light] + (sc2Rain ? ' + Regen-Wetter-Overlay' : '');
-        if (sc2Badge) sc2Badge.textContent = lightNames[sc2Light] + ' · ' + weatherLabel + ' · ' + audioNames[sc2AudioKey];
+        const en = document.documentElement.lang === 'en';
+        const lName = getSc2LightName();
+        if (sc2Hud) sc2Hud.textContent = lName + (sc2Rain ? (en ? ' + Rain Overlay' : ' + Regen-Wetter-Overlay') : '');
+        if (sc2AudioLive) sc2AudioLive.textContent = getSc2AudioName(sc2AudioKey);
+        if (sc2Badge) sc2Badge.textContent = lName;
       }
 
       function setSc2Audio(key) {
         Object.entries(sc2Audios).forEach(([k, el]) => {
-          if (k !== key && !el.paused) {
+          if (k !== key && el && !el.paused) {
             el.pause();
             el.currentTime = 0;
           }
         });
 
-        document.querySelectorAll('[data-sc2-audio]').forEach((btn) => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-sc2-audio') === key);
-        });
-
+        const stopBtn = document.getElementById('sc2-audio-stop');
         if (key === 'none' || !sc2Audios[key]) {
           sc2AudioKey = 'none';
           sc2AudioPill.textContent = 'Klangkulisse: Aus';
           sc2AudioPill.classList.remove('is-playing');
+          if (stopBtn) stopBtn.classList.remove('is-active');
         } else {
           sc2AudioKey = key;
           const target = sc2Audios[key];
           target.volume = parseFloat(sc2Volume.value || '0.8');
           target.play().catch(() => {});
-          sc2AudioPill.textContent = 'Klangkulisse: ' + audioNames[key];
+          sc2AudioPill.textContent = 'Klangkulisse: ' + getSc2AudioName(key);
           sc2AudioPill.classList.add('is-playing');
         }
         renderSc2Stage();
@@ -3839,13 +4011,6 @@
           });
         });
       }
-
-      document.querySelectorAll('[data-sc2-audio]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const clicked = btn.getAttribute('data-sc2-audio');
-          setSc2Audio(sc2AudioKey === clicked ? 'none' : clicked);
-        });
-      });
 
       document.getElementById('sc2-audio-stop').addEventListener('click', () => setSc2Audio('none'));
 
@@ -3868,11 +4033,28 @@
           const q = qb.getAttribute('data-sc2-quick');
           if (q === 'rain') {
             sc2Rain = !sc2Rain;
-            if (sc2Rain && sc2AudioKey === 'none') setSc2Audio('rain');
+            if (sc2Rain) setSc2Audio('rain');
+            else if (sc2AudioKey === 'rain') setSc2Audio('none');
+            else renderSc2Stage();
+          } else if (q === 'ransacked') {
+            sc2Ransacked = !sc2Ransacked;
+            if (sc2Ransacked) {
+              if (sc2Light === 'fire') sc2Light = 'day';
+              if (sc2AudioKey !== 'rain') setSc2Audio('threat');
+              else renderSc2Stage();
+            } else {
+              if (sc2AudioKey === 'threat') setSc2Audio('none');
+              else renderSc2Stage();
+            }
+          } else if (q === 'fire') {
+            sc2Ransacked = false;
+            sc2Light = 'fire';
+            if (sc2AudioKey !== 'rain') setSc2Audio('rest');
             else renderSc2Stage();
           } else {
             sc2Light = q;
-            renderSc2Stage();
+            if (sc2AudioKey === 'rest') setSc2Audio('none');
+            else renderSc2Stage();
           }
         });
       });
@@ -3880,9 +4062,11 @@
       if (sc2FirePin) {
         sc2FirePin.addEventListener('click', (ev) => {
           ev.stopPropagation();
+          sc2Ransacked = false;
           sc2Light = (sc2Light === 'fire') ? 'day' : 'fire';
           sc2FirePin.classList.toggle('is-active', sc2Light === 'fire');
-          if (sc2Light === 'fire' && sc2AudioKey === 'none') setSc2Audio('rest');
+          if (sc2Light === 'fire') setSc2Audio('rest');
+          else if (sc2AudioKey === 'rest') setSc2Audio('none');
           else renderSc2Stage();
         });
       }
@@ -3932,12 +4116,20 @@
           const act = cBtn.getAttribute('data-sc2-ctx');
           sc2SceneHud.hidden = true;
           if (act === 'day' || act === 'moon' || act === 'fire') {
+            if (act === 'fire') sc2Ransacked = false;
             sc2Light = act;
-            if (act === 'fire' && sc2AudioKey === 'none') setSc2Audio('rest');
+            if (act === 'fire') setSc2Audio('rest');
             else renderSc2Stage();
           } else if (act === 'toggle-rain') {
             sc2Rain = !sc2Rain;
-            renderSc2Stage();
+            if (sc2Rain) setSc2Audio('rain');
+            else if (sc2AudioKey === 'rain') setSc2Audio('none');
+            else renderSc2Stage();
+          } else if (act === 'toggle-ransacked') {
+            sc2Ransacked = !sc2Ransacked;
+            if (sc2Ransacked && sc2Light === 'fire') sc2Light = 'day';
+            if (sc2Ransacked && sc2AudioKey !== 'rain') setSc2Audio('threat');
+            else renderSc2Stage();
           } else if (act === 'audio-threat') {
             setSc2Audio(sc2AudioKey === 'threat' ? 'none' : 'threat');
           }
@@ -3987,6 +4179,7 @@
       };
 
       const sc3OverloadPlayer = document.getElementById('sc3-overload-player');
+      const sc3AudioLive = document.getElementById('sc3-audio-live');
       let sc3SoundKey = 'none';
 
       function setSc3Sound(key) {
@@ -3997,23 +4190,24 @@
             el.currentTime = 0;
           }
         });
-        document.querySelectorAll('[data-sc3-sound]').forEach((sb) => {
-          sb.classList.toggle('is-active', sb.getAttribute('data-sc3-sound') === key && key !== 'none');
-        });
         const vol = parseFloat((sc3Volume && sc3Volume.value) || '0.8');
+        const en = document.documentElement.lang === 'en';
         if (key === 'puls' && sc3OggPlayer) {
           sc3OggPlayer.volume = vol;
           sc3OggPlayer.play().catch(() => {});
           sc3AudioPill.textContent = 'Audio: Vitriol-Resonanz aktiv';
           sc3AudioPill.classList.add('is-playing');
+          if (sc3AudioLive) sc3AudioLive.textContent = en ? 'Vitriol Resonance (Phase 2)' : 'Vitriol-Resonanz (Phase 2)';
         } else if (key === 'overload' && sc3OverloadPlayer) {
           sc3OverloadPlayer.volume = vol;
           sc3OverloadPlayer.play().catch(() => {});
           sc3AudioPill.textContent = 'Audio: Arkane Entladung (48 kHz)';
           sc3AudioPill.classList.add('is-playing');
+          if (sc3AudioLive) sc3AudioLive.textContent = en ? 'Arcane Overload (Phase 3)' : 'Arkane Entladung (Phase 3)';
         } else {
           sc3AudioPill.textContent = 'Audio: Stumm';
           sc3AudioPill.classList.remove('is-playing');
+          if (sc3AudioLive) sc3AudioLive.textContent = en ? 'Muted' : 'Stumm';
         }
       }
 
@@ -4030,7 +4224,7 @@
         if (mode === 'p2') {
           sc3P2.currentTime = 0;
           sc3P2.play().catch(() => {});
-          if (userClick && sc3SoundKey === 'overload') setSc3Sound('puls');
+          if (userClick) setSc3Sound('puls');
         } else if (mode === 'p3') {
           // Video läuft immer stummgeschaltet als echter 24-fps-Loop (friert nie ein!); Sound läuft separat über sc3OverloadPlayer
           sc3P3.muted = true;
@@ -4202,9 +4396,9 @@
       const PAKET_PARAM_MAP = {
         S_COMM: 'Stufe S — 4-Slot Figuren- & Zauber-Baukasten (39 EUR',
         S_EXCL: 'Stufe S — 4-Slot Figuren- & Zauber-Baukasten (52 EUR',
-        S_GIFT: 'Weihnachts-Schmiedebrief S (39 EUR',
-        L_GIFT: 'Weihnachts-Schmiedebrief L (69 EUR',
-        XL_GIFT: 'Weihnachts-Schmiedebrief XL (129 EUR',
+        S_GIFT: 'Geschenk-Schmiedebrief S (39 EUR',
+        L_GIFT: 'Geschenk-Schmiedebrief L (69 EUR',
+        XL_GIFT: 'Geschenk-Schmiedebrief XL (129 EUR',
         M_49: 'Stufe M — Eigene Karte erwecken',
         L_COMM: 'Stufe L — Wunsch-Schauplatz bis 32x24 (69 EUR',
         L_EXCL: 'Stufe L — Wunsch-Schauplatz bis 32x24 (92 EUR',
@@ -4224,7 +4418,7 @@
         custom_scene: 'Kompletter Wunsch-Schauplatz',
         multilevel_port: 'Homebrew- / 5E-SRD-Portierung',
         b2b_campaign: 'Großauftrag / Dauerhafte Zusammenarbeit',
-        gift_scroll: 'Weihnachts-Schmiedebrief (Geschenkgutschein)',
+        gift_scroll: 'Geschenk-Schmiedebrief (Weihnachten / Geburtstag)',
         coin_voucher: 'Schmiedemünzen-Gutschein kaufen'
       };
 
@@ -4260,9 +4454,35 @@
         if (prefillBanner) prefillBanner.hidden = false;
       }
 
+      const GIFT_PROMO_END_MS = new Date('2026-12-20T23:59:59+01:00').getTime();
+      function syncGiftScrollPromoCards() {
+        const promoLive = Date.now() <= GIFT_PROMO_END_MS;
+        const en = document.documentElement.lang === 'en';
+        document.querySelectorAll('.gift-price-row').forEach((row) => {
+          const base = row.getAttribute('data-gift-base') || '';
+          const disc = row.getAttribute('data-gift-disc') || '';
+          const nowEl = row.querySelector('.js-gift-now');
+          const oldEl = row.querySelector('.js-gift-old');
+          const tagEl = row.querySelector('.js-gift-tag');
+          if (nowEl) nowEl.textContent = promoLive ? disc : base;
+          if (oldEl) oldEl.hidden = !promoLive;
+          if (tagEl) {
+            tagEl.hidden = !promoLive;
+            tagEl.textContent = en ? '-10 % through Dec 20' : '-10 % bis 20.12.';
+          }
+        });
+      }
+      syncGiftScrollPromoCards();
+
       document.querySelectorAll('[data-prefill-key]').forEach((link) => {
         link.addEventListener('click', () => {
+          const codeInputEl = document.getElementById('inq-code');
+          const preCode = link.getAttribute('data-prefill-code');
+          if (preCode && codeInputEl && Date.now() <= GIFT_PROMO_END_MS) {
+            codeInputEl.value = preCode;
+          }
           selectByKey(link.getAttribute('data-prefill-key'), link.getAttribute('data-prefill-cat'));
+          if (codeInputEl) codeInputEl.dispatchEvent(new Event('input', { bubbles: true }));
         });
       });
 
@@ -4298,9 +4518,63 @@
           }).catch(() => {});
         });
       }
+      /* --- 0. Zentrale 1-Zeilen-Steuerung der Werkstatt-Ampel ('green' | 'orange' | 'red') --- */
+      const WORKSHOP_AMPEL = { status: 'green', pauseUntilDe: '', pauseUntilEn: '' };
+
+      function syncWorkshopAmpel() {
+        const en = document.documentElement.lang === 'en';
+        const st = WORKSHOP_AMPEL.status || 'green';
+        const badge = document.getElementById('ampel-badge');
+        if (badge) {
+          badge.classList.remove('is-emerald', 'is-amber', 'is-crimson');
+          if (st === 'orange') {
+            badge.classList.add('is-amber');
+            badge.textContent = en ? 'Status: Orange' : 'Ampel: Orange';
+          } else if (st === 'red') {
+            badge.classList.add('is-crimson');
+            badge.textContent = en ? 'Status: Red' : 'Ampel: Rot';
+          } else {
+            badge.classList.add('is-emerald');
+            badge.textContent = en ? 'Status: Green' : 'Ampel: Grün';
+          }
+        }
+        document.querySelectorAll('[data-ampel-row]').forEach((row) => {
+          row.classList.toggle('is-active', row.getAttribute('data-ampel-row') === st);
+        });
+        const tGreen = document.getElementById('ampel-txt-green');
+        const tOrange = document.getElementById('ampel-txt-orange');
+        const tRed = document.getElementById('ampel-txt-red');
+        const activeSuffix = en ? ' (Current)' : ' (Aktuell)';
+        if (tGreen) {
+          tGreen.innerHTML = en
+            ? '<strong>Green' + (st === 'green' ? activeSuffix : '') + ':</strong> Smooth and fast commission turnaround.'
+            : '<strong>Grün' + (st === 'green' ? activeSuffix : '') + ':</strong> Gute und schnelle Auftragsabhandlung.';
+        }
+        if (tOrange) {
+          tOrange.innerHTML = en
+            ? '<strong>Orange' + (st === 'orange' ? activeSuffix : '') + ':</strong> Commissions still open — longer lead times may apply.'
+            : '<strong>Orange' + (st === 'orange' ? activeSuffix : '') + ':</strong> Aufträge werden noch angenommen — es können längere Wartezeiten auftreten.';
+        }
+        if (tRed) {
+          const untilDe = WORKSHOP_AMPEL.pauseUntilDe ? ' bis ' + WORKSHOP_AMPEL.pauseUntilDe : ' bis zum angegebenen Datum';
+          const untilEn = WORKSHOP_AMPEL.pauseUntilEn ? ' until ' + WORKSHOP_AMPEL.pauseUntilEn : ' until the posted date';
+          tRed.innerHTML = en
+            ? '<strong>Red' + (st === 'red' ? activeSuffix : '') + ':</strong> Currently no new commissions / order pause' + untilEn + '.'
+            : '<strong>Rot' + (st === 'red' ? activeSuffix : '') + ':</strong> Aktuell keine weiteren Aufträge / Auftragsstopp' + untilDe + '.';
+        }
+      }
+      syncWorkshopAmpel();
+      window.addEventListener('baalphemor-lang-change', () => {
+        syncWorkshopAmpel();
+        syncGiftScrollPromoCards();
+        renderSc2Stage();
+        const en = document.documentElement.lang === 'en';
+        if (sc1AudioLive) sc1AudioLive.textContent = sc1Muted ? (en ? 'Muted' : 'Stumm') : (en ? 'Ready' : 'Bereit');
+        if (sc3AudioLive && sc3SoundKey === 'none') sc3AudioLive.textContent = en ? 'Muted' : 'Stumm';
+      });
     })();
   </script>
-  <script src="./i18n_and_nav.js?v=20261207_v11"></script>
-  <script src="./vault_ui.js?v=20261207_v11"></script>
+  <script src="./i18n_and_nav.js?v=20261207_v12"></script>
+  <script src="./vault_ui.js?v=20261207_v12"></script>
 </body>
 </html>

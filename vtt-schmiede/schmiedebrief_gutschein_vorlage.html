@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BAALPHEMOR GAMING — Weihnachtlicher Schmiedebrief (DIN-A4 Druckvorlage)</title>
+  <title>BAALPHEMOR GAMING — Geschenk-Schmiedebrief für Weihnachten &amp; Geburtstag (DIN-A4 Druckvorlage)</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
@@ -451,9 +451,9 @@
   <section class="editor-toolbar no-print" aria-label="Schmiedebrief-Vorlage anpassen">
     <div class="toolbar-head">
       <div>
-        <div class="toolbar-title">DIN-A4 Druckvorlage: Weihnachtlicher Schmiedebrief (BAALPHEMOR GAMING)</div>
+        <div class="toolbar-title">DIN-A4 Druckvorlage: Geschenk-Schmiedebrief für Weihnachten, Geburtstag &amp; Spielrunde (BAALPHEMOR GAMING)</div>
         <p style="font-size: 0.83rem; color: var(--text-muted); margin-top: 2px;">
-          Wähle die gewünschte Stufe, trage Widmung und Grußtext ein und drucke das Blatt direkt als DIN-A4-Urkunde oder speichere es im Druckdialog als PDF.
+          Wähle Stufe und Anlass (Weihnachten, Geburtstag oder neutrales Geschenk), trage Widmung und Grußtext ein und drucke das Blatt direkt als DIN-A4-Urkunde oder speichere es als PDF.
         </p>
       </div>
       <a href="./index.html#weihnachten" class="btn btn-iron">&larr; Zurück zur VTT-Schmiede</a>
@@ -478,22 +478,31 @@
       </div>
 
       <div class="toolbar-field">
-        <label for="inp-code">2. Gutschein-Kennung (wird nach Buchung vergeben)</label>
+        <label for="sel-occasion">2. Anlass der Urkunde (ganzjährig wählbar)</label>
+        <select id="sel-occasion">
+          <option value="xmas" selected>Weihnachten (Weihnachtlicher Schmiedebrief)</option>
+          <option value="bday">Geburtstag (Geburtstags-Schmiedebrief)</option>
+          <option value="neutral">Ganzjährig / Kampagnen-Dank (Geschenk-Schmiedebrief)</option>
+        </select>
+      </div>
+
+      <div class="toolbar-field">
+        <label for="inp-code">3. Gutschein-Kennung (wird nach Buchung vergeben)</label>
         <input type="text" id="inp-code" value="SB-2026-MUSTER-01">
       </div>
 
       <div class="toolbar-field">
-        <label for="inp-recipient">3. Gewidmet für (Name / Spielleiter-Alias)</label>
+        <label for="inp-recipient">4. Gewidmet für (Name / Spielleiter-Alias)</label>
         <input type="text" id="inp-recipient" value="Unseren Spielleiter">
       </div>
 
       <div class="toolbar-field">
-        <label for="inp-givers">4. Überreicht von (Heldengruppe / Schenkende)</label>
+        <label for="inp-givers">5. Überreicht von (Heldengruppe / Schenkende)</label>
         <input type="text" id="inp-givers" value="Deiner Abendrunde am Spieltisch">
       </div>
 
       <div class="toolbar-field is-full">
-        <label for="inp-message">5. Persönlicher Weihnachtsgruß auf der Urkunde</label>
+        <label for="inp-message">6. Persönlicher Grußtext auf der Urkunde</label>
         <textarea id="inp-message" rows="2">Danke für zahllose unvergessliche Spielabende, geduldige Regelerklärungen und epische Endkämpfe — für das neue Kampagnenjahr schmieden wir dir deine Wunsch-Szene!</textarea>
       </div>
     </div>
@@ -673,18 +682,31 @@
       };
 
       const selTier = document.getElementById('sel-tier');
+      const selOccasion = document.getElementById('sel-occasion');
       const inpCode = document.getElementById('inp-code');
       const inpRec = document.getElementById('inp-recipient');
       const inpGiv = document.getElementById('inp-givers');
       const inpMsg = document.getElementById('inp-message');
 
-      const DEFAULT_MSG_SCROLL = 'Danke für zahllose unvergessliche Spielabende, geduldige Regelerklärungen und epische Endkämpfe — für das neue Kampagnenjahr schmieden wir dir deine Wunsch-Szene!';
-      const DEFAULT_MSG_COIN = 'Danke für zahllose unvergessliche Spielabende am Tisch — mit diesen Schmiedemünzen hast du freie Auswahl in der VTT-Schmiede und im BAALPHEMOR GAMING Shop!';
+      const OCCASION_TITLES = {
+        xmas: 'WEIHNACHTLICHER SCHMIEDEBRIEF',
+        bday: 'GEBURTSTAGS-SCHMIEDEBRIEF',
+        neutral: 'GESCHENK-SCHMIEDEBRIEF'
+      };
 
-      function updateCertificate(tierChanged) {
+      const OCCASION_MSG_SCROLL = {
+        xmas: 'Danke für zahllose unvergessliche Spielabende, geduldige Regelerklärungen und epische Endkämpfe — für das neue Kampagnenjahr schmieden wir dir deine Wunsch-Szene!',
+        bday: 'Alles Gute zum Geburtstag und danke für zahllose unvergessliche Spielabende — für deine nächste Kampagne schmieden wir dir deine persönliche Wunsch-Szene!',
+        neutral: 'Als Dankeschön deiner Spielrunde für unvergessliche Abende am Tisch — wir schmieden dir deine persönliche Wunsch-Szene für unsere Kampagne!'
+      };
+      const DEFAULT_MSG_COIN = 'Danke für zahllose unvergessliche Spielabende am Tisch — mit diesen Schmiedemünzen hast du freie Auswahl in der VTT-Schmiede und im BAALPHEMOR GAMING Shop!';
+      const ALL_PRESET_MSGS = new Set([...Object.values(OCCASION_MSG_SCROLL), DEFAULT_MSG_COIN]);
+
+      function updateCertificate(presetChanged) {
         const key = TIER_DATA[selTier.value] ? selTier.value : 'L';
+        const occ = OCCASION_TITLES[selOccasion.value] ? selOccasion.value : 'xmas';
         const d = TIER_DATA[key];
-        document.getElementById('out-main-title').textContent = d.mainTitle || 'WEIHNACHTLICHER SCHMIEDEBRIEF';
+        document.getElementById('out-main-title').textContent = d.isCoin ? d.mainTitle : OCCASION_TITLES[occ];
         document.getElementById('out-subtitle').textContent = d.subtitle;
         document.getElementById('out-badge').textContent = d.badge;
         document.getElementById('out-pkg-title').textContent = d.title;
@@ -702,19 +724,21 @@
             '1. Öffne auf <strong>baalphemor-gaming.de/vtt-schmiede/</strong> oben rechts den <strong>Kunden-Login / Tresor</strong>, um die Münzen dauerhaft deinem Konto gutzuschreiben — oder trage die Gutschein-Kennung direkt bei einer <strong>Gast-Bestellung</strong> im Code-Feld ein.<br>' +
             '2. Dein Guthaben wird sofort mit dem Paketpreis verrechnet; ein etwaiges Restguthaben bleibt vollständig erhalten.<br>' +
             '<span style="font-size: 0.73rem; color: #63472c;">Hinweis: Wertgutschein über Schmiedemünzen (100 Münzen = 1,00 EUR) für eigene digitale Auftragsarbeiten und Digitalpakete von BAALPHEMOR GAMING (rein digitale Bereitstellung, keine Barauszahlung, siehe AGB unter baalphemor-gaming.de/vtt-schmiede/agb.html).</span>';
-          if (tierChanged && inpMsg.value.trim() === DEFAULT_MSG_SCROLL) {
+          if (presetChanged && ALL_PRESET_MSGS.has(inpMsg.value.trim())) {
             inpMsg.value = DEFAULT_MSG_COIN;
           }
         } else {
           r3Lbl.textContent = 'Ziel-Plattform';
           r3Val.textContent = 'Freie Wahl: Foundry VTT (v12–v14), Fantasy Grounds Unity oder Owlbear Rodeo / .dd2vtt';
+          const redLead = occ === 'xmas'
+            ? '<strong>So löst du deinen Schmiedebrief entspannt im neuen Jahr ein:</strong><br>1. Besuche ab Ende Januar / Februar 2027 <strong>baalphemor-gaming.de/vtt-schmiede/</strong> oder schreibe direkt an <strong>info@baalphemor.de</strong> unter Angabe deiner Gutschein-Kennung.<br>'
+            : '<strong>So löst du deinen Schmiedebrief jederzeit entspannt ein:</strong><br>1. Besuche <strong>baalphemor-gaming.de/vtt-schmiede/</strong> oder schreibe direkt an <strong>info@baalphemor.de</strong> unter Angabe deiner Gutschein-Kennung.<br>';
           redSteps.innerHTML =
-            '<strong>So löst du deinen Schmiedebrief entspannt im neuen Jahr ein:</strong><br>' +
-            '1. Besuche ab Ende Januar / Februar 2027 <strong>baalphemor-gaming.de/vtt-schmiede/</strong> oder schreibe direkt an <strong>info@baalphemor.de</strong> unter Angabe deiner Gutschein-Kennung.<br>' +
+            redLead +
             '2. Beschreibe in wenigen Sätzen deine Schauplatz-, Figuren- oder Zauber-Idee — wir stimmen Machbarkeit und Wunschtermin persönlich ohne Fließband-Hektik ab.<br>' +
             '<span style="font-size: 0.73rem; color: #63472c;">Hinweis: Zweckgebundener Sachpaket-Gutschein für eigene Homebrew-Ideen, freie 5E-SRD-Inhalte oder Konfigurationslayer eigenlizenzierter Karten (rein digitale Dateilieferung, keine Konvertierung fremder Verlags-Kaufbücher, siehe AGB unter baalphemor-gaming.de/vtt-schmiede/agb.html).</span>';
-          if (tierChanged && inpMsg.value.trim() === DEFAULT_MSG_COIN) {
-            inpMsg.value = DEFAULT_MSG_SCROLL;
+          if (presetChanged && ALL_PRESET_MSGS.has(inpMsg.value.trim())) {
+            inpMsg.value = OCCASION_MSG_SCROLL[occ];
           }
         }
 
@@ -727,12 +751,18 @@
         document.getElementById('out-message').textContent = '„' + (inpMsg.value.trim() || '') + '“';
       }
 
-      const urlTier = new URLSearchParams(window.location.search).get('tier');
+      const qs = new URLSearchParams(window.location.search);
+      const urlTier = qs.get('tier');
       if (urlTier && TIER_DATA[urlTier.toUpperCase()]) {
         selTier.value = urlTier.toUpperCase();
       }
+      const urlOcc = qs.get('occasion');
+      if (urlOcc && OCCASION_TITLES[urlOcc]) {
+        selOccasion.value = urlOcc;
+      }
 
       selTier.addEventListener('change', () => updateCertificate(true));
+      selOccasion.addEventListener('change', () => updateCertificate(true));
       [inpCode, inpRec, inpGiv, inpMsg].forEach((el) => {
         el.addEventListener('input', () => updateCertificate(false));
         el.addEventListener('change', () => updateCertificate(false));
