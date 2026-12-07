@@ -7,7 +7,6 @@
 
   const TRANSLATIONS = {
     en: {
-      '.preview-notice-bar': '<strong>Local Draft Preview (QA Chamber)</strong> No live push active · Ad-Ready Landing Page for BAALPHEMOR GAMING (<code>0</code> outbound third-party store links)',
       '.brand-sub': 'VTT Forge · Bespoke Craft &amp; VTT Enhancement',
       '#header-back-portal': '&larr; Main Portal',
       '#header-cta-btn': 'Request Commission',
@@ -23,7 +22,7 @@
 
       /* Top Traffic Light & Hero */
       '#ampel-kicker': 'WORKSHOP STATUS',
-      '.hero-section .kicker-tag': 'BAALPHEMOR GAMING · PERSONAL VTT WORKSHOP',
+      '.hero-section .kicker-row .kicker-tag': 'BAALPHEMOR GAMING · PERSONAL VTT WORKSHOP',
       '.hero-title': 'Your Campaign Scene.<br><span>Forged Ready-to-Play with Dynamic Light, Phase Shifts &amp; Studio Sound.</span>',
       '.hero-lead': 'Got an unforgettable boss fight, a tense camp ambush, a custom unit, or a multi-stage ritual in mind — yet short on time after work to spend hours wiring walls, light cones, alpha WebMs, sound triggers, and VTT macros?',
       '.boutique-box h2': 'GM-to-GM Craftsmanship Instead of Cold Upload Bots',

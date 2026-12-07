@@ -10,7 +10,7 @@
 
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./vault_ui.css?v=20261207_v12">
+  <link rel="stylesheet" href="./vault_ui.css?v=20261207_v13">
 
   <style>
     /* ========================================================
@@ -3262,44 +3262,34 @@
 
       const sc1Meta = {
         static: {
-          badge: 'Zustand 1 · Standbild (Vorher)',
           hud: '1. Statisches Basis-Token (0 Bewegung · identischer Boden)',
+          hudEn: '1. Static Base Token (0 motion · identical stone floor)',
           audio: 'Audio: Stumm',
-          playing: false,
-          specTitle: 'Zustand 1 · Statisches Basis-Token (Vorher-Vergleich)',
-          specText: 'Unbewegtes PNG-Standbild auf exakt demselben 4x4-Steinpflaster wie alle animierten Zustände — 0 % wechselnder KI-Hintergrund.'
+          playing: false
         },
         idle: {
-          badge: 'Zustand 2 · Atem-Idle (Live)',
-          hud: '2. Atem-Idle · Rechtsklick aufs Token für VTT-HUD!',
+          hud: '2. Atem-Idle · Nutze links die Icons oder klicke aufs Spielfeld!',
+          hudEn: '2. Breathing Idle · Use the left icons or click on the stone grid!',
           audio: 'Audio: Bereit',
-          playing: false,
-          specTitle: 'Zustand 2 · Lebendige Stand- & Atembewegung vor Ort',
-          specText: 'Läuft dauerhaft flüssig mit 60 fps: Ruhiges Brust-/Schulter-Atmen, leichtes Wiegen der Dreilauf-Kanone und funkensprühende Lunte auf unverändertem Steinboden.'
+          playing: false
         },
         walk: {
-          badge: 'Zustand 3 · Raster-Marsch',
           hud: '3. Feld-zu-Feld Marsch · Klicke auf ein beliebiges Rasterfeld!',
+          hudEn: '3. Grid-to-Grid Walk · Click any square on the stone floor!',
           audio: 'Audio: Schwere Schritte (48 kHz)',
-          playing: true,
-          specTitle: 'Zustand 3 · Taktische Raster-Bewegung (Feld zu Feld + Schrittklang)',
-          specText: 'Die Einheit marschiert mit VTT-Wegpunktlinie, grünem Zielfeld und gepanzertem 48-kHz-Stiefelklang von Feld zu Feld — klicke direkt ins Spielfeld, um ein eigenes Zielfeld vorzugeben!'
+          playing: true
         },
         full: {
-          badge: 'Zustand 4 · Hogrur schießt!',
           hud: '4. Dreilauf-Salve · Mündungsblitz, Rückstoß & 48-kHz-Donner',
+          hudEn: '4. Triple-Barrel Volley · Muzzle Flash, Recoil & 48 kHz Blast',
           audio: 'Audio: Kanonenschlag (48 kHz)',
-          playing: true,
-          specTitle: 'Zustand 4 · Angriffs-Salve mit dynamischem Boden-Auflicht',
-          specText: 'Feuert aus allen drei Läufen: Das Mündungsfeuer beleuchtet exakt denselben Steinboden dynamisch mit, während Rückstoß, Pulverdampf und 48-kHz-Schwarzpulver-Donner zusammenspielen.'
+          playing: true
         },
         down: {
-          badge: 'Zustand 5 · Knockdown (0 TP)',
-          hud: '5. Niedergestreckt am Boden (Rechtsklick -> Wieder aufstehen)',
+          hud: '5. Niedergestreckt am Boden (0 TP · Klick aufs Token für HUD)',
+          hudEn: '5. Downed on the Grid (0 HP · Click token for HUD)',
           audio: 'Audio: Rüstungs-Aufprall',
-          playing: true,
-          specTitle: 'Zustand 5 · Echter Knockdown-Zustand am selben Ort',
-          specText: 'Genau an der aktuellen Rasterposition wechselt das Token per Rechtsklick-HUD oder Makro auf das am Boden liegende Gefallenen-Motiv mit entglittener, nachrauchender Kanone.'
+          playing: true
         }
       };
 
@@ -3333,9 +3323,11 @@
           });
         }
         if (withSound) {
-          playVttSfx(sfxShoot, 'Audio: 48-kHz Kanonenschlag!');
+          const en = document.documentElement.lang === 'en';
+          playVttSfx(sfxShoot, en ? 'Audio: 48 kHz Cannon Blast' : 'Audio: 48-kHz Kanonenschlag');
           setTimeout(() => {
-            if (sc1Mode === 'full') playVttSfx(sfxReload, 'Audio: Trommel-Rastung');
+            const en2 = document.documentElement.lang === 'en';
+            if (sc1Mode === 'full') playVttSfx(sfxReload, en2 ? 'Audio: Drum Indexing' : 'Audio: Trommel-Rastung');
           }, 1150);
         }
       }
@@ -3357,7 +3349,7 @@
             decay: 0.9
           });
         }
-        if (withSound) playVttSfx(sfxDown, 'Audio: Knockdown-Aufprall');
+        if (withSound) playVttSfx(sfxDown, document.documentElement.lang === 'en' ? 'Audio: Knockdown Impact' : 'Audio: Knockdown-Aufprall');
       }
 
       function stopSc1Ogg() {
@@ -3381,8 +3373,9 @@
 
         if (sc1HpFill && sc1HpText) {
           const isDown = (mode === 'down');
+          const en = document.documentElement.lang === 'en';
           sc1HpFill.classList.toggle('is-zero', isDown);
-          sc1HpText.textContent = isDown ? '0 / 42 TP' : '42 / 42 TP';
+          sc1HpText.textContent = isDown ? (en ? '0 / 42 HP' : '0 / 42 TP') : (en ? '42 / 42 HP' : '42 / 42 TP');
         }
         document.querySelectorAll('[data-sc1-hud]').forEach((hb) => {
           const hAct = hb.getAttribute('data-sc1-hud');
@@ -3420,13 +3413,12 @@
         }
 
         const info = sc1Meta[mode] || sc1Meta.idle;
-        if (sc1Badge) sc1Badge.textContent = info.badge;
-        if (sc1Hud) sc1Hud.textContent = info.hud;
+        const en = document.documentElement.lang === 'en';
+        if (sc1Hud) sc1Hud.textContent = en ? info.hudEn : info.hud;
         if (sc1AudioPill) {
           sc1AudioPill.textContent = info.audio;
           sc1AudioPill.classList.toggle('is-playing', info.playing);
         }
-        if (sc1SpecBox) sc1SpecBox.innerHTML = '<strong>' + info.specTitle + '</strong>' + info.specText;
       }
 
       sc1Buttons.forEach((btn) => {
@@ -3501,7 +3493,7 @@
           } else if (act === 'static') {
             setSc1Mode('static', true);
           } else if (act === 'reload') {
-            playVttSfx(sfxReload, 'Audio: Trommel nachgeladen');
+            playVttSfx(sfxReload, document.documentElement.lang === 'en' ? 'Audio: Drum Reloaded' : 'Audio: Trommel nachgeladen');
           }
         });
       });
@@ -3552,7 +3544,7 @@
           stepAccum += stepMove;
           if (stepAccum >= 0.48) {
             stepAccum = 0;
-            playVttSfx(sfxStep, 'Audio: Gepanzerter Schritt');
+            playVttSfx(sfxStep, document.documentElement.lang === 'en' ? 'Audio: Armored Step' : 'Audio: Gepanzerter Schritt');
             const footX = (tokGX + 1.0) * GRID_CELL + (Math.sin(walkPhase) * 28);
             const footY = (tokGY + 1.0) * GRID_CELL + 60;
             particles.push({
@@ -3803,7 +3795,7 @@
           sc1Ctx.fillStyle = '#ffffff';
           sc1Ctx.font = '700 11px Oswald, sans-serif';
           sc1Ctx.textAlign = 'center';
-          sc1Ctx.fillText('0 TP · AM BODEN', boxX + boxW - 66, boxY + 26);
+          sc1Ctx.fillText(document.documentElement.lang === 'en' ? '0 HP · DOWNED' : '0 TP · AM BODEN', boxX + boxW - 66, boxY + 26);
           sc1Ctx.restore();
         }
 
@@ -4153,28 +4145,16 @@
 
       const sc3Meta = {
         p1: {
-          badge: 'Phase 1 · Ruhend',
           hud: '1. Ruhende Oktart-Fassung (Grundzustand)',
-          audio: 'Audio: Stumm',
-          playing: false,
-          specTitle: 'Phase 1 · Ruhende Ausgangsszene',
-          specText: 'Vor Aktivierung des Rituals liegt der Schauplatz ruhig im Sichtnebel; per 1-Klick-Core-Dialog schaltet der Spielleiter Hintergrund, Lichter, Durchbrüche und Sound live weiter.'
+          hudEn: '1. Dormant Oktart Seal (Base State)'
         },
         p2: {
-          badge: 'Phase 2 · Vitriol-Strom Aktiv',
           hud: '2. Aktiv: Pulsierende Kraftlinien (#2ee6b8) & Oktart-Zirkel',
-          audio: 'Audio: Stumm (reiner Phasen-Loop)',
-          playing: false,
-          specTitle: 'Phase 2 · Aktiver Ritual-Zirkel (VP9-Alpha + VP8-Alpha)',
-          specText: 'Nahtloser Energiefluss durch die Bodenrinnen samt rotierendem Oktart-Zirkel — alle platzierten Helden-Tokens, die Kampf-Initiative und der Sichtnebel bleiben zu 100 % erhalten.'
+          hudEn: '2. Active: Pulsing Leylines (#2ee6b8) & Oktart Circle'
         },
         p3: {
-          badge: 'Phase 3 · Überladung + 48-kHz-Sound',
           hud: '3. Oktart-Bruch: Lichtbögen, Mauer-Öffnung & Subbass-Impuls',
-          audio: 'Audio: Aktiv (48 kHz Vitriol-Überladung)',
-          playing: true,
-          specTitle: 'Phase 3 · Eskalations-Finale mit Mauer-Öffnung & Studio-Sound',
-          specText: 'Das Core-Makro schaltet AmbientLight auf Hochfrequenz-Puls, öffnet gesperrte Breschen-Wände (breachWall) automatisch für Sicht/Bewegung und triggert den 48-kHz-Entladungsklang.'
+          hudEn: '3. Oktart Breach: Living Lightning, Wall Breach & 48 kHz Sub-Bass'
         }
       };
 
@@ -4236,9 +4216,8 @@
         }
 
         const info = sc3Meta[mode];
-        if (sc3Badge) sc3Badge.textContent = info.badge;
-        if (sc3Hud) sc3Hud.textContent = info.hud;
-        if (sc3SpecBox) sc3SpecBox.innerHTML = '<strong>' + info.specTitle + '</strong>' + info.specText;
+        const en = document.documentElement.lang === 'en';
+        if (sc3Hud && info) sc3Hud.textContent = en ? info.hudEn : info.hud;
       }
 
       document.querySelectorAll('[data-sc3-macro]').forEach((mb) => {
@@ -4569,12 +4548,21 @@
         syncGiftScrollPromoCards();
         renderSc2Stage();
         const en = document.documentElement.lang === 'en';
+        const s1Info = sc1Meta[sc1Mode] || sc1Meta.idle;
+        if (sc1Hud) sc1Hud.textContent = en ? s1Info.hudEn : s1Info.hud;
+        if (sc1HpText) sc1HpText.textContent = (sc1Mode === 'down') ? (en ? '0 / 42 HP' : '0 / 42 TP') : (en ? '42 / 42 HP' : '42 / 42 TP');
         if (sc1AudioLive) sc1AudioLive.textContent = sc1Muted ? (en ? 'Muted' : 'Stumm') : (en ? 'Ready' : 'Bereit');
-        if (sc3AudioLive && sc3SoundKey === 'none') sc3AudioLive.textContent = en ? 'Muted' : 'Stumm';
+        const s3Info = sc3Meta[sc3CurrentMode] || sc3Meta.p1;
+        if (sc3Hud) sc3Hud.textContent = en ? s3Info.hudEn : s3Info.hud;
+        if (sc3AudioLive) {
+          if (sc3SoundKey === 'puls') sc3AudioLive.textContent = en ? 'Vitriol Resonance (Phase 2)' : 'Vitriol-Resonanz (Phase 2)';
+          else if (sc3SoundKey === 'overload') sc3AudioLive.textContent = en ? 'Arcane Overload (Phase 3)' : 'Arkane Entladung (Phase 3)';
+          else sc3AudioLive.textContent = en ? 'Muted' : 'Stumm';
+        }
       });
     })();
   </script>
-  <script src="./i18n_and_nav.js?v=20261207_v12"></script>
-  <script src="./vault_ui.js?v=20261207_v12"></script>
+  <script src="./i18n_and_nav.js?v=20261207_v13"></script>
+  <script src="./vault_ui.js?v=20261207_v13"></script>
 </body>
 </html>

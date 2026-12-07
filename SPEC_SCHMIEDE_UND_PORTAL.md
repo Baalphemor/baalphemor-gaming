@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 07.12.2026 (`?v=20261207_v11`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 07.12.2026 (`?v=20261207_v12`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -32,12 +32,13 @@
 
 ## Handoff
 
-- **Umgesetzt am 07.12.2026 (`?v=20261207_v11` — Live-Rollout neue VTT-Schmiede + zentrales `BAALPHEMOR GAMING` Tresor-Backend):**
+- **Umgesetzt am 07.12.2026 (`?v=20261207_v12` — Live-Rollout neue VTT-Schmiede + zentrales `BAALPHEMOR GAMING` Tresor-Backend):**
   1. **Cloudflare Edge Worker + SQLite Durable Object (`baalphemor-gaming-vault.stahlschmidt-michael.workers.dev`):**
      - Zentrales, modulares `BAALPHEMOR GAMING` Konto-Schema (`users`, `user_entitlements`, `sessions`, `oauth_tickets`, `vouchers`, `orders`, `coin_ledger`) für VTT-Schmiede, Shop und zukünftige Spiele.
      - Feste Selbst-Registrierung & Login (`PBKDF2-SHA256 100k`), Patreon-OAuth2 v2 (`campaign_id: 3110286`, erkennt `>= 7,00 €` für `+5 %` Schmiedemünzen-Cashback & `>= 4,00 €` für die Dauerhafte Patreon-Rüstkammer), Einmal-Ticket-Handoff (`60 Sek.`), Gast-Bestellung ohne Login sowie Kauf & atomare Einlösung von Schmiedemünzen-Gutscheinen (`10 € – 100 €`).
-  2. **Live-Schaltung unter `baalphemor-gaming.de/vtt-schmiede/`:**
-     - Aufgeräumte Hauptseite (`0` Doppelungen, feine linke VTT-Icons + Tonleiste unter den 3 Showcases, 3er-Tarif-/Patreon-Reihe, `DE/EN`-Umschaltung) plus Unterseiten `paket-einheiten-und-zauber.html` (4-Slot-Planer), `paket-karten-und-schauplaetze.html` (DIN-/Raster-Guide), `schmiedebrief_gutschein_vorlage.html` (DIN-A4-Urkunde für Schmiedebriefe & Münz-Gutscheine) und `agb.html` (`v2.1`).
+  2. **Live-Schaltung & Feinschliff unter `baalphemor-gaming.de/vtt-schmiede/` (`e2d417e`):**
+     - **Kompakte Auftrags-Ampel ganz oben** (`WORKSHOP_AMPEL = { status: 'green' }`, ohne Pseudo-Slots) + direkt darunter **ganzjährige Geschenk-Schmiedebriefe** (für Weihnachten, Geburtstag & Spielrunde, inkl. Anlass-Umschalter in `schmiedebrief_gutschein_vorlage.html`) mit automatischem **10-%-Einführungs- und Weihnachtsrabatt bis einschl. 20.12.2026** (`35,10 €` / `62,10 €` / `116,10 €`).
+     - **Showcase 02 (Lagerszene 24x16)** erweitert um den Phasenwechsel **Geplündert & Verwüstet** (`05_lager_gepluendert_tag.jpg` + `06_lager_gepluendert_nacht.jpg`) über das linke Überfall-Icon; alle 3 Showcases unter dem Bild auf reine Status- + `Ton aus`- + `Pegel`-Leiste ohne doppelte Sound-Knöpfe verschlankt.
      - Verlustfreie Archivierung der früheren 3D-STL-Werkbank unter `H:\Auritan\Baalphemor_Gaming\_archiv_3d_werkbank_20261207\`.
 
 - **Umgesetzt am 03.12.2026 (Vereinheitlichung „Geschichten aus Azeroth“ & Dachmarken-Brücke):**
