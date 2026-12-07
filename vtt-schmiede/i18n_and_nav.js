@@ -140,7 +140,7 @@
       '#p3-pat-kick': 'PATREON · AT A GLANCE',
       '#p3-pat-title': 'Patreon Perks',
       '#p3-pat-desc': 'Optional support with ongoing supporter assets and commission cashback (<a href="./agb.html">see Terms</a>):',
-      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; Loyalty Points (<code>1 € = 1 LP</code> + annual bonus).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> without expiration (small attack/spell FX while active) + compact 60-day packs.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>5 % Forge Coin Cashback</strong> from day 1 for your next purchase.</li>',
+      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; Loyalty Points (<code>1 € = 1 LP</code> + annual bonus).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> without expiration (small attack/spell FX while active) + compact 60-day packs.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>5 % Forge Coin Cashback</strong> from day 1 for your next purchase.</li><li><strong>From 12 € / month:</strong> All bonuses of the previous tiers + a benefit that will be unlocked soon.</li>',
       '#p3-pat-btn': 'Visit Patreon (@baalphemor)',
 
       /* Year-Round Gift Forge Scrolls (-10 % through Dec 20) & Coin Vouchers */

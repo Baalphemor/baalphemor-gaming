@@ -37,6 +37,7 @@
       guestHint: 'Du bestellst aktuell <strong>als Gast ohne Login</strong> — kein Passwort nötig. Für <strong>+5 % Münz-Cashback (ab 7-€-Patreon)</strong> oder Münzguthaben kannst du dich jederzeit anmelden.',
       loggedAsGuestOverride: (email) => `Du bist als <strong>${email}</strong> angemeldet, hast für diese Anfrage aber bewusst <strong>„Als Gast bestellen“</strong> gewählt.`,
       loggedStatus: (u) => `Angemeldet als <strong>${u.name}</strong> (<code>${u.email}</code>) · Tresor: <strong>${u.coinBalance} Schmiedemünzen (${u.coinEurFormatted} €)</strong>`,
+      patreon12Active: '12-€-Patreon aktiv: Alle Boni (+5 % Cashback & Schmiedekammer) + baldiger Benefit',
       patreon7Active: '7-€-Patreon aktiv: +5 % Schmiedemünzen-Cashback greift automatisch',
       patreon4Active: '4-€-Patreon aktiv: Rüstkammer im Tresor freigeschaltet',
       patreonNone: 'Kein 7-€-Patreon verknüpft',
@@ -59,6 +60,7 @@
       guestHint: 'You are currently ordering <strong>as a Guest without login</strong> — no password needed. Log in anytime for <strong>+5 % Coin Cashback (7 € Patreon tier)</strong> or to apply Forge Coins.',
       loggedAsGuestOverride: (email) => `Signed in as <strong>${email}</strong>, currently switched to <strong>Guest Checkout</strong> for this request.`,
       loggedStatus: (u) => `Signed in as <strong>${u.name}</strong> (<code>${u.email}</code>) · Vault: <strong>${u.coinBalance} Forge Coins (${u.coinEurFormatted} €)</strong>`,
+      patreon12Active: '12 € Patreon active: All perks (+5 % Cashback & Full Vault) + upcoming benefit',
       patreon7Active: '7 € Patreon active: +5 % Forge Coin Cashback applies automatically',
       patreon4Active: '4 € Patreon active: Evergreen Armory unlocked in Vault',
       patreonNone: 'No 7 € Patreon linked',
@@ -346,7 +348,9 @@
       } else {
         const pat = state.user.patreon || {};
         const patBadge =
-          pat.cashbackPct > 0
+          pat.tierCents >= 1200
+            ? `<span class="patreon-tier-pill">${esc(t.patreon12Active)}</span>`
+            : pat.cashbackPct > 0
             ? `<span class="patreon-tier-pill">${esc(t.patreon7Active)}</span>`
             : pat.armoryUnlocked
             ? `<span class="patreon-tier-pill">${esc(t.patreon4Active)}</span>`
@@ -442,7 +446,10 @@
     const kpiPat = document.getElementById('vault-kpi-patreon');
     const kpiPatSub = document.getElementById('vault-kpi-patreon-sub');
     if (kpiPat && kpiPatSub) {
-      if (u.patreon?.cashbackPct > 0) {
+      if (u.patreon?.tierCents >= 1200) {
+        kpiPat.textContent = state.lang === 'en' ? '12 € Tier Active' : '12-€-Tier aktiv';
+        kpiPatSub.textContent = state.lang === 'en' ? 'All perks (+5 % Cashback) + upcoming benefit' : 'Alle Boni (+5 % Cashback) + baldiger Benefit';
+      } else if (u.patreon?.cashbackPct > 0) {
         kpiPat.textContent = state.lang === 'en' ? '7 € Tier Active' : '7-€-Tier aktiv';
         kpiPatSub.textContent = state.lang === 'en' ? '+5 % Coin Cashback & Full Vault' : '+5 % Münz-Cashback & Schmiedekammer';
       } else if (u.patreon?.armoryUnlocked) {
