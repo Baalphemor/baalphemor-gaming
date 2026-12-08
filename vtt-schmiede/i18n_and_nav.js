@@ -144,31 +144,14 @@
       '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; Loyalty Points (<code>1 € = 1 LP</code> + annual bonus).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> without expiration (small attack/spell FX while active) + compact 60-day packs.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>5 % Forge Coin Cashback</strong> from day 1 for your next purchase.</li><li><strong>From 12 € / month:</strong> All 7 € perks plus <code>280 px</code> Retina UHD masters, print-ready <code>300 DPI</code> tabletop PDFs, and complete Multi-VTT bundles inside the 60-day window.</li>',
       '#p3-pat-btn': 'Visit Patreon (@baalphemor)',
 
-      /* Year-Round Gift Forge Scrolls (-10 % through Dec 20) & Coin Vouchers */
-      '#gift-sec-kicker': 'YEAR-ROUND DIN-A4 GIFT CERTIFICATES · 10 % LAUNCH &amp; CHRISTMAS DISCOUNT THROUGH DEC 20',
-      '#gift-sec-title': 'Gift Forge Scrolls — For Christmas (-10 %) or Year-Round for Birthdays',
-      '#gift-sec-desc': '4 to 5 players at the table chip in and present their Game Master with a personalized A4 parchment certificate in the Community Forge tariff (freely switchable in the template between <strong>Christmas</strong>, <strong>Birthday</strong>, or <strong>Campaign Thank-You</strong>; upgradeable anytime to Exclusive for the tariff difference, <a href="./agb.html">see Terms</a>). Through <strong>December 20, 2026</strong>, an automatic <strong>10 % launch &amp; Christmas discount</strong> applies.',
-      '#gift-s-title': 'Small Forge Scroll',
-      '#gift-s-desc': 'Printable A4 gift certificate for the <strong>4-Slot Unit &amp; Spell Builder</strong> (<a href="#tarife-und-patreon">see packages below</a>).',
-      '#gift-s-tpl': 'A4 Template',
-      '#gift-s-ord': 'Order (-10 %)',
-      '#gift-l-title': 'Master Forge Scroll',
-      '#gift-l-desc': 'Most popular group gift (~13–16 € per player): A4 certificate for a <strong>Complete Custom Encounter Scene</strong>.',
-      '#gift-l-tpl': 'A4 Template',
-      '#gift-l-ord': 'Order (-10 %)',
-      '#gift-xl-title': 'Campaign Forge Scroll',
-      '#gift-xl-desc': 'Large group gift: A4 certificate for the <strong>Multi-Level, 3-Scene Pack, or Porting Package</strong>.',
-      '#gift-xl-tpl': 'A4 Template',
-      '#gift-xl-ord': 'Order (-10 %)',
-      '#cv-kicker': 'YEAR-ROUND CREDIT · 100 FORGE COINS = 1.00 €',
-      '#cv-title': 'Buy Forge Coin Vouchers (10 € to 100 €)',
-      '#cv-desc': 'Freely redeemable credit for VTT Forge commissions and upcoming shop packs — orderable directly <strong>as a Guest</strong> or <strong>with an Account</strong>, including a printable A4 certificate (<a href="./agb.html">see Terms</a>).',
-      '#cv-opt-10': '1,000 Forge Coins · 10.00 €',
-      '#cv-opt-25': '2,500 Forge Coins · 25.00 €',
-      '#cv-opt-50': '5,000 Forge Coins · 50.00 €',
-      '#cv-opt-100': '10,000 Forge Coins · 100.00 €',
-      '#coin-voucher-tpl-btn': 'A4 Template',
-      '#coin-voucher-order-btn': 'Order Voucher',
+      /* Unified Gift Forge Scroll (Custom Amount from 10 EUR) */
+      '#gift-sec-kicker': 'GIFT FORGE SCROLL &amp; FORGE COIN CERTIFICATE · CUSTOM AMOUNT FROM 10 €',
+      '#gift-sec-title': 'Gift a Forge Scroll — Your Custom Amount on A4 Parchment',
+      '#gift-sec-desc': 'Simply enter any amount from <strong>10 € (= 1,000 Forge Coins)</strong> — ideal as a spontaneous small thank-you or pooled by the whole party (occasion freely selectable on the scroll: Christmas, Birthday, or Party Thank-You). Use our <a href="#tarife-und-patreon">price list</a> as a guide (e.g. <code>39 €</code> 4-Slot Builder or <code>49 €</code> Map Awakening; larger projects simply top up the difference, <a href="./agb.html">see Terms</a>). <strong style="color: #8bf0be;" id="gift-promo-inline">Through Dec 20, 2026 with -10 % launch &amp; Christmas discount.</strong>',
+      '#gift-eur-lbl': 'Amount (€):',
+      '#coin-voucher-tpl-btn': 'A4 Parchment Certificate',
+      '#coin-voucher-order-btn': 'Order Forge Scroll',
+      '#lbl-inq-gift-eur': '5a. Desired Forge Scroll Amount in € (from 10 € · 1 € = 100 Coins) *',
 
       /* Form, Footer & Legal Modal */
       '#wunschliste .section-head .kicker-tag': 'ORDER AS GUEST WITHOUT LOGIN OR WITH PERMANENT ACCOUNT &amp; PATREON',
@@ -249,8 +232,7 @@
     '[data-cat-key="custom_scene"]': 'Complete Custom Encounter Scene from Sketch/Idea',
     '[data-cat-key="multilevel_port"]': 'Homebrew / 5E SRD Multi-VTT Porting',
     '[data-cat-key="b2b_campaign"]': 'Large Commission / Long-Term Partnership (Campaign, Stream, Indie)',
-    '[data-cat-key="gift_scroll"]': 'Gift Forge Scroll (Christmas / Birthday A4 Certificate)',
-    '[data-cat-key="coin_voucher"]': 'Buy Forge Coin Gift Voucher (10 € – 100 €)',
+    '[data-cat-key="gift_scroll"]': 'Gift Forge Scroll / Forge Coin Certificate (Custom Amount from 10 €)',
 
     '[data-vtt-key="foundry"]': 'Foundry VTT (v12–v14 Core without fragile third-party mods)',
     '[data-vtt-key="fgu"]': 'Fantasy Grounds Unity (.mod incl. LoS & VP8-Alpha)',
@@ -265,13 +247,7 @@
     '[data-pkg-key="XL_COMM"]': 'Tier XL — Multi-Level / 3-Pack up to 44x32 / ~1,400 sq (129.00 € Community -25 %)',
     '[data-pkg-key="XL_EXCL"]': 'Tier XL — Multi-Level / 3-Pack up to 44x32 / ~1,400 sq (169.00 € Exclusive)',
     '[data-pkg-key="B2B"]': 'Large Commission / Partnership (> 1,400 squares, Series, Streamer/B2B)',
-    '[data-pkg-key="S_GIFT"]': 'Gift Forge Scroll S (39.00 € · 4-Slot Unit & Spell Builder)',
-    '[data-pkg-key="L_GIFT"]': 'Gift Forge Scroll L (69.00 € · Master Scroll up to 32x24)',
-    '[data-pkg-key="XL_GIFT"]': 'Gift Forge Scroll XL (129.00 € · Campaign Scroll up to 44x32)',
-    '[data-pkg-key="COIN_1000"]': 'Forge Coin Voucher · 1,000 Coins (10.00 €)',
-    '[data-pkg-key="COIN_2500"]': 'Forge Coin Voucher · 2,500 Coins (25.00 €)',
-    '[data-pkg-key="COIN_5000"]': 'Forge Coin Voucher · 5,000 Coins (50.00 €)',
-    '[data-pkg-key="COIN_10000"]': 'Forge Coin Voucher · 10,000 Coins (100.00 €)'
+    '[data-pkg-key="GIFT_CUSTOM"]': 'Gift Forge Scroll / Forge Coin Certificate (Custom Amount from 10.00 €)'
   };
 
   const PLACEHOLDERS_EN = {

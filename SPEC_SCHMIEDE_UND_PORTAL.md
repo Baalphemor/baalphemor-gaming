@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 08.12.2026 (`?v=20261208_v15`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 08.12.2026 (`?v=20261208_v17`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -31,6 +31,11 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 08.12.2026 (`?v=20261208_v17` — Zusammenlegung auf 1 kompakten Geschenk-Schmiedebrief ab 10 € + Selbstausfüll-Widmung + Sofort-Einlösung):**
+  1. **1 einheitlicher Geschenk-Schmiedebrief statt 3 Karten + separater Münzleiste (`GIFT_CUSTOM`, frei eintippbar `10 € – 500 €`):** Die frühere Dreifach-Urkunde (`39/69/129 €`) und die Münzleiste sind zu **einem einzigen schlanken Schmiedebrief-Panel** zusammengefasst (`1 € = 100 Schmiedemünzen`, Orientierungsverweis auf die Preisliste z. B. `39 €` 4-Slot-Baukasten oder `49 €` Karten-Erweckung; größere Projekte einfach per Differenz-Zuzahlung, Restmünzen bleiben im Tresor; `-10 %` bis `20.12.2026` inkl. Anti-Stacking & Erstattungsdeckel in § 3 Abs. 3 & 4 `agb.html`). Sowohl Web-Frontend als auch `cloudflare-vault-worker/src/worker.js` validieren `GIFT_CUSTOM` (`10..500 €`).
+  2. **Frei ausfüllbare Spieler-Widmung direkt auf dem Pergament + Handschrift-Modus (`schmiedebrief_gutschein_vorlage.html`):** Empfänger, Schenkende und das Widmungs-Zitat unten sind direkt auf dem DIN-A4-Pergament per Klick editierbar (`contenteditable`), per 1-Klick leerbar und wahlweise auf **2 gepunktete Schreiblinien für handschriftliche Widmung mit Stift** (`#chk-handwrite-quote`) umschaltbar.
+  3. **Wegfall der „ab Ende Januar“-Sperre:** Anfragen und Einlösungen sind sofort ab Freischaltung jederzeit möglich (`portal_lint.mjs`-Sperrregel aktiv).
 
 - **Umgesetzt am 08.12.2026 (`?v=20261208_v15` — VTT-Schmiede Produktions-Werkbank, 5-Gate-QA, Beweis-Modul-Fix & AGB/DE-EN-Härtung):**
   1. **Live-Beweisdateien in Showcase 02 & 03 repariert (`baalphemor_vtt_schmiede_lager_demo_foundry.zip`):** Showcase 02 auf echte `140 px` UHD (`3360x2240`, `grid.size: 140`) gehoben, alle 172 Wände/Lichter/Audio-Pfade auf valide Foundry-Modulpfade (`modules/baalphemor-vtt-schmiede-demo/...`) umgestellt und als sofort importierbares Foundry-v12–v14-Demo-ZIP bereitgestellt; Showcase 03 Core-Makro auf exakten 3-Phasen-Umschalter (`DialogV2`/`Dialog`) bereinigt.

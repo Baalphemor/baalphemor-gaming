@@ -307,8 +307,17 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
   if (phRe.test(schHtml) || phRe.test(i18nRaw) || phRe.test(vaultUiRaw) || phRe.test(schatzRaw)) {
     fail('vtt-schmiede / schatzkammer: Unfertiger Patreon-Platzhalter ("bald freigeschaltet" / "baldiger Benefit") gefunden');
   }
-  if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('Differenzbetrag zum Exklusiv-Tarif')) {
-    fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder Schmiedebrief-Tarifklarstellung (§ 3 Abs. 4) fehlt');
+  if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('ab <code>10,00 €</code>')) {
+    fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder einheitliche Schmiedebrief-Regelung ab 10 EUR (§ 3 Abs. 3/4) fehlt');
+  }
+  const certRaw = parsedPages.has('vtt-schmiede/schmiedebrief_gutschein_vorlage.html')
+    ? parsedPages.get('vtt-schmiede/schmiedebrief_gutschein_vorlage.html').html
+    : '';
+  if (/ab Ende Januar/i.test(agbRaw) || /ab Ende Januar/i.test(certRaw) || /ab Ende Januar/i.test(schHtml)) {
+    fail('vtt-schmiede: Veraltete Einlösesperre "ab Ende Januar" gefunden (Anfragen müssen sofort möglich sein)');
+  }
+  if (!certRaw.includes('id="inp-eur"') || !certRaw.includes('chk-handwrite-quote') || !schHtml.includes('id="gift-eur-input"')) {
+    fail('vtt-schmiede: Einheitlicher Schmiedebrief ab 10 EUR (inp-eur / gift-eur-input) oder persönliche Widmungs-Option fehlt');
   }
   const sc2JsonPath = path.join(ROOT, 'vtt-schmiede/assets/showcase2_lager/lagersituation_foundry_v12_scene.json');
   if (fs.existsSync(sc2JsonPath)) {

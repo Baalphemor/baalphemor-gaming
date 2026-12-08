@@ -749,7 +749,7 @@
               <select id="sub-tariff-choice" class="tariff-select">
                 <option value="S_COMM">Community-Schmiede (-25 % Tarif): 39,00 €</option>
                 <option value="S_EXCL">100 % Exklusiv-Tarif (privat): 52,00 €</option>
-                <option value="S_GIFT">Geschenk-Schmiedebrief S (DIN-A4 Urkunde): 39,00 € (-10 % bis 20.12.)</option>
+                <option value="GIFT_CUSTOM">Schmiedebrief verschenken (Wunschbetrag ab 10 €, z. B. 39 € · -10 % bis 20.12.)</option>
               </select>
             </div>
 
@@ -1075,7 +1075,8 @@
         const onlySpells = selected.every((it) => it.type === 'spell' || it.type === 'ritual_3p');
         const q = new URLSearchParams();
         q.set('paket', tariffCode);
-        q.set('cat', tariffCode === 'S_GIFT' ? 'gift_scroll' : (onlySpells ? 'custom_spell' : 'unit_spell_4slot'));
+        if (tariffCode === 'GIFT_CUSTOM') q.set('eur', '39');
+        q.set('cat', tariffCode === 'GIFT_CUSTOM' ? 'gift_scroll' : (onlySpells ? 'custom_spell' : 'unit_spell_4slot'));
         q.set('slots', summary);
         if (lang === 'en') q.set('lang', 'en');
         window.location.href = './index.html?' + q.toString() + '#wunschliste';
@@ -1102,11 +1103,11 @@
           if (lang === 'en') {
             tSel.options[0].textContent = 'Community Forge (-25 % Tariff): 39.00 €';
             tSel.options[1].textContent = '100 % Exclusive Tariff (private): 52.00 €';
-            tSel.options[2].textContent = 'Gift Forge Scroll S (A4 Certificate): 39.00 € (-10 % through Dec 20)';
+            tSel.options[2].textContent = 'Gift Forge Scroll (Custom Amount from 10 €, e.g. 39 € · -10 % through Dec 20)';
           } else {
             tSel.options[0].textContent = 'Community-Schmiede (-25 % Tarif): 39,00 €';
             tSel.options[1].textContent = '100 % Exklusiv-Tarif (privat): 52,00 €';
-            tSel.options[2].textContent = 'Geschenk-Schmiedebrief S (DIN-A4 Urkunde): 39,00 € (-10 % bis 20.12.)';
+            tSel.options[2].textContent = 'Schmiedebrief verschenken (Wunschbetrag ab 10 €, z. B. 39 € · -10 % bis 20.12.)';
           }
         }
 
