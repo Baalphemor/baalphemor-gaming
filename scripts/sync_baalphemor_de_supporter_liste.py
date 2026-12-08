@@ -1,8 +1,8 @@
 """
 Aktualisiert die öffentliche Supporter-Rangliste auf https://www.baalphemor.de/supporter-liste/ (Page ID 9219):
 - Bewahrt alle bestehenden Supporter-Einträge (272, 68, 60, 56, 45, 11 LP) unverändert.
-- Vereinheitlicht die Zählweise auf Treuepunkte (LP): 1 EUR = 1 LP für laufende Monatsstufen (1/4/9/12 EUR inkl. +12 Bonus-LP/Jahr) UND für den neuen Einmal-Support (5/10/25/50 EUR) im Patreon-Shop.
-- Reine ideelle Unterstützer-Rangliste (keine gekoppelten Asset-Abos, keine Shop-Rabatte, keine Emojis).
+- Vereinheitlicht die Zählweise auf Treuepunkte (LP): 1 EUR = 1 LP ohne Jahresbonus über Patreon-Monatsstufen (1/4/7/12 EUR), Patreon-Einmal-Support (5/10/25/50 EUR), Direktkäufe auf baalphemor-gaming.de sowie Kickstarter-Unterstützungen.
+- Ideelle Unterstützer-Rangliste (keine E-Geld-Funktion, keine Shop-Rabatte, keine Emojis).
 """
 
 import os
@@ -205,8 +205,8 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     <span class="baal-sl-badge">SL &bull; Offizielle Unterstützer-Rangliste (1 € = 1 LP)</span>
     <h1>SL – Supporter-Liste</h1>
     <p class="baal-sl-lead">
-      Ein herzliches Dankeschön an alle Menschen, die meine unabhängigen Kreativ- und Spieleprojekte freiwillig unterstützen!
-      Jeder unterstützte Euro — egal ob über die laufenden <strong>Monatsstufen (1 / 4 / 9 / 12 €)</strong> oder als <strong>Einmal-Support (5 / 10 / 25 / 50 €)</strong> auf Patreon — zählt dauerhaft als <strong>1 Treuepunkt (LP)</strong> (+12 Bonus-LP je vollem Unterstützungsjahr bei Monatsbegleitung). Gesammelte Punkte verfallen nicht.
+      Ein herzliches Dankeschön an alle Menschen, die meine unabhängigen Kreativ- und Spieleprojekte unterstützen!
+      Jeder Euro — egal ob über die laufenden <strong>Patreon-Monatsstufen (1 / 4 / 7 / 12 €)</strong>, als <strong>Einmal-Support (5–50 €)</strong>, über <strong>Direktkäufe auf baalphemor-gaming.de</strong> oder über unsere <strong>Kickstarter-Kampagnen</strong> — zählt dauerhaft als <strong>1 Treuepunkt (LP)</strong> auf demselben Konto. Gesammelte Punkte verfallen nicht.
     </p>
     <div class="baal-sl-btns">
       <a class="baal-sl-btn baal-sl-btn-red" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">Monats-Support auf Patreon ➔</a>

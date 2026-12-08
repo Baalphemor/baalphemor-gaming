@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 08.12.2026 (`?v=20261208_v17`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 08.12.2026 (`?v=20261208_lp2`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -10,7 +10,7 @@
 1. **Visueller 4-Tore-Hub (`baalphemor-gaming.de/index.html`):**
    - Jedes der 4 Haupt-Panels trägt ein kontrastreiches `16:9`-Schlüsselmotiv (`assets/hub/tile_*.jpg`) ohne eingebrannte Text-Artefakte + Format-Badges + maximal 1 prägnante Unterzeile (`< 3.500` Zeichen Gesamttext in `<main>`):
      1. **Tor 1 — 2D- & 3D-Tabletop-Shop (`/shop/`):** 90°-Battlemaps, animierte `.webm`-Props/Tiere, stützfreie `28mm` LockGrid-Gebäude-STLs (`<= 180×180 mm`, `0 % Supports`, Grauer-PLA-Beweis-Umschalter) & mehrsprachige 5E-Quellenhefte (`DE/EN/FR/ES`). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
-     2. **Tor 2 — Gilden-Schatzkammer & Unterstützer-Rangliste (`/schatzkammer/`):** Patreon-Treuesystem (`1 € = 1 LP` + **`+12 Bonus-LP` je vollem Unterstützungsjahr**), 2-Säulen-Shop-Rabatt (*bis `20 %` dauerhafter Hausrabatt + bis `25 %` LP-Booster*), `0 €`-Einzelprop-Freischaltung & 8 Ordensränge (`⭐` je `100 LP`, DSGVO-Opt-In).
+     2. **Tor 2 — Gilden-Schatzkammer & Unterstützer-Rangliste (`/schatzkammer/`):** Gemeinsames Treuekonto (`1 € = 1 LP` ohne Jahresbonus über Patreon `1/4/7/12 €`, Direktkäufe im Portal & Kickstarter), kosmetische Spielbuch-Meilensteine (Würfelfarben/Rahmen) & 8 Ordensränge (`100 LP` = 1. Ehrenstufe, DSGVO-Opt-In).
      3. **Tor 3 — Hörbücher & Hörspiele (`/hoerbuecher/`):** 3 klar getrennte Reihen (*Auritan*, *RSA – Rohals Schwarzes Auge*, *World of Warcraft – AGC*) mit Charakter-Kompass, Stimmungs-/Themen-Pills, klickbaren Suchbegriffen & strenger **2-Zonen-Markenrechts-Quarantäne**.
      4. **Tor 4 — Spiele, 2W12-Regeln & VTT-Schmiede (`/auritan/`, `/regeln/`, `/vtt-schmiede/`):** Offizielle Vorstellung von **Auritan** (ohne Untertitel), umgezogener interaktiver **`2W12`-Proben-Simulator** unter `/regeln/`, vollständig ins Portal integrierte **VTT-Schmiede** unter `/vtt-schmiede/` (3D-Werkbank mit 3er-VTT-Split für Figuren & 4er-Split für Gegenstände/Gelände, Münzrechner `/vtt-schmiede/rechner.html` & Auftragsformular; alte Domain `miniaturen-schmiede.de` geschlossen und weitergeleitet) sowie kompakter Ausblick in die Ideenschmiede.
 2. **Klare Zwei-Domains-Rollenverteilung (`auritan.de` ➔ `baalphemor-gaming.de`):**
@@ -31,6 +31,11 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 08.12.2026 (`?v=20261208_lp2` — Shop-Konsolidierung, Wegfall `+12` Jahresbonus & Vereinigung von Patreon-, Shop- & Kickstarter-LP):**
+  1. **`+12 Bonus-LP / Jahr` entfernt:** Über alle Portalseiten (`index.html`, `schatzkammer/index.html`, `shop/index.html`, `vtt-schmiede/index.html`, `vtt-schmiede/i18n_and_nav.js`, `vtt-schmiede/agb.html`, `script.js?v=20261208_lp2` & `scripts/sync_baalphemor_de_supporter_liste.py`) auf reine `1 € = 1 LP`-Zählung ohne Jahresbonus umgestellt.
+  2. **Gemeinsames 3-Quellen-Treuekonto (Patreon + Direktkäufe + Kickstarter):** Live-Rechner (`#sim-direct-select`) und Schatzkammer-Tabellen bündeln Patreon-Monats-/Einmal-Support, Direktkäufe auf `baalphemor-gaming.de` und Kickstarter-Pledges auf demselben `Lifetime-LP`-Konto (inkl. Vorschau auf kosmetische Hör- & Abenteuerbuch-Extras wie Bonus-Würfelfarben ab `12 LP`).
+  3. **Aktive Vertriebskanäle geschärft:** Aktive Kanäle sind ausschließlich `baalphemor-gaming.de`, `Patreon`, `Kickstarter`, `Itch.io` und `Fantasy Grounds Forge` (letzter `DriveThruRPG`-Link aus `vtt-shop/index.html` entfernt; Sperrregel für ausgeklinkte 3D-/Gumroad-/KI-Verbots-Portale in `scripts/portal_lint.mjs` aktiv).
 
 - **Umgesetzt am 08.12.2026 (`?v=20261208_v17` — Zusammenlegung auf 1 kompakten Geschenk-Schmiedebrief ab 10 € + Selbstausfüll-Widmung + Sofort-Einlösung):**
   1. **1 einheitlicher Geschenk-Schmiedebrief statt 3 Karten + separater Münzleiste (`GIFT_CUSTOM`, frei eintippbar `10 € – 500 €`):** Die frühere Dreifach-Urkunde (`39/69/129 €`) und die Münzleiste sind zu **einem einzigen schlanken Schmiedebrief-Panel** zusammengefasst (`1 € = 100 Schmiedemünzen`, Orientierungsverweis auf die Preisliste z. B. `39 €` 4-Slot-Baukasten oder `49 €` Karten-Erweckung; größere Projekte einfach per Differenz-Zuzahlung, Restmünzen bleiben im Tresor; `-10 %` bis `20.12.2026` inkl. Anti-Stacking & Erstattungsdeckel in § 3 Abs. 3 & 4 `agb.html`). Sowohl Web-Frontend als auch `cloudflare-vault-worker/src/worker.js` validieren `GIFT_CUSTOM` (`10..500 €`).

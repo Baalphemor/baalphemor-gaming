@@ -381,20 +381,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================
-  // 7. RANGLISTE: LIVE PATREON-LP, EINMAL-SUPPORT & +12 JAHRES-BONUS RECHNER
+  // 7. RANGLISTE: LIVE PATREON-LP, DIREKTKÄUFE & KICKSTARTER RECHNER (1 € = 1 LP)
   // ========================================================
   const simRoot = document.getElementById('loyalty-simulator');
   if (simRoot) {
     const tierSel = document.getElementById('sim-tier-select');
     const monthsRange = document.getElementById('sim-months-range');
     const oneTimeSel = document.getElementById('sim-onetime-select');
+    const directSel = document.getElementById('sim-direct-select');
     const monthsLabel = document.getElementById('sim-months-label');
     const baseLpEl = document.getElementById('sim-base-lp');
-    const yearBonusEl = document.getElementById('sim-year-bonus-lp');
+    const directLpEl = document.getElementById('sim-direct-lp');
     const oneTimeLpEl = document.getElementById('sim-onetime-lp');
     const totalLpEl = document.getElementById('sim-total-lp');
     const rankNameEl = document.getElementById('sim-rank-name');
     const bracketEl = document.getElementById('sim-list-bracket');
+    const bonusUnlocksEl = document.getElementById('sim-bonus-unlocks');
 
     function resolveRank(lp) {
       if (lp <= 0)  return { name: 'Noch kein Rang (0 LP)', bracket: 'Ab 1 LP gelistet' };
@@ -408,36 +410,44 @@ document.addEventListener('DOMContentLoaded', () => {
       return { name: 'Rang 1 · Gefährte des Aufbruchs', bracket: 'Bereich: Ab 1 LP' };
     }
 
+    function resolveUnlocks(lp) {
+      if (lp >= 100) return 'Smaragd- & Blutgold-Würfel, Rahmen + 1. Ehrenstern';
+      if (lp >= 60)  return 'Smaragd- & Blutgold-Würfel + Charakterrahmen';
+      if (lp >= 30)  return 'Smaragd-Würfel + Inquisitions-Charakterrahmen';
+      if (lp >= 12)  return 'Smaragd-Würfel im Hör- & Abenteuerbuch';
+      return 'Ab 12 LP: Erste Bonus-Würfelfarbe im Abenteuerbuch';
+    }
+
     function updateSim() {
       const eurPerMonth = Number(tierSel ? tierSel.value : 4);
-      const months = Number(monthsRange ? monthsRange.value : 14);
+      const months = Number(monthsRange ? monthsRange.value : 12);
       const oneTimeLp = Number(oneTimeSel ? oneTimeSel.value : 0);
+      const directLp = Number(directSel ? directSel.value : 19);
       const activeMonths = eurPerMonth > 0 ? months : 0;
-      const fullYears = Math.floor(activeMonths / 12);
       const baseLp = eurPerMonth * activeMonths;
-      const yearBonusLp = fullYears * 12;
-      const totalLp = baseLp + yearBonusLp + oneTimeLp;
+      const totalLp = baseLp + oneTimeLp + directLp;
       const rank = resolveRank(totalLp);
 
       if (monthsLabel) {
         if (eurPerMonth === 0) {
-          monthsLabel.textContent = '0 Monate (reiner Einmal-Support)';
+          monthsLabel.textContent = '0 Monate (ohne Monatsstufe)';
         } else {
-          monthsLabel.textContent = `${months} ${months === 1 ? 'Monat' : 'Monate'}` +
-            (fullYears > 0 ? ` (${fullYears} ${fullYears === 1 ? 'volles Jahr' : 'volle Jahre'})` : '');
+          monthsLabel.textContent = `${months} ${months === 1 ? 'Monat' : 'Monate'}`;
         }
       }
       if (baseLpEl) baseLpEl.textContent = `${baseLp} LP`;
-      if (yearBonusEl) yearBonusEl.textContent = `+${yearBonusLp} Bonus-LP (${fullYears}× +12 LP)`;
+      if (directLpEl) directLpEl.textContent = `+${directLp} LP`;
       if (oneTimeLpEl) oneTimeLpEl.textContent = `+${oneTimeLp} LP`;
       if (totalLpEl) totalLpEl.textContent = `${totalLp} LP`;
       if (rankNameEl) rankNameEl.textContent = rank.name;
       if (bracketEl) bracketEl.textContent = rank.bracket;
+      if (bonusUnlocksEl) bonusUnlocksEl.textContent = resolveUnlocks(totalLp);
     }
 
     if (tierSel) tierSel.addEventListener('change', updateSim);
     if (monthsRange) monthsRange.addEventListener('input', updateSim);
     if (oneTimeSel) oneTimeSel.addEventListener('change', updateSim);
+    if (directSel) directSel.addEventListener('change', updateSim);
     updateSim();
   }
 

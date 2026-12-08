@@ -147,6 +147,12 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   if (/ec\.europa\.eu\/consumers\/odr/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Abgeschalteter EU-OS-Streitschlichtungslink gefunden`);
   }
+  if (/(?:drivethrurpg\.com|gumroad\.com|makerworld\.com|printables\.com|myminifactory\.com|moulinette\.cloud)/i.test(activeHtml)) {
+    fail(`${domainLabel}/${relHtml}: Ausgeklinkter oder gesperrter Dritt-Marktplatz verlinkt (nur eigener Shop, Patreon, Kickstarter, Itch.io & FG Forge erlaubt)`);
+  }
+  if (/\+12\s*(?:Bonus-)?LP|Jahresbonus|Jahres-Treuebonus|annual bonus/i.test(activeHtml)) {
+    fail(`${domainLabel}/${relHtml}: Gestrichener +12 Jahresbonus noch im aktiven HTML enthalten`);
+  }
   if (/\b(realfinanzen|alltagswissenleichtgemacht|smashingcellos)\b/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Anonymitäts-Verletzung (isolierter Kanal gefunden)!`);
   }
@@ -234,17 +240,19 @@ if (parsedPages.has('vtt-shop/index.html')) {
   }
 }
 
-// Schatzkammer & Rangliste (/schatzkammer/) inkl. +12 Jahresbonus & Einmal-Support (reine Rangliste ohne Rabatte/Booster)
+// Schatzkammer & Rangliste (/schatzkammer/) — Vereinigtes LP-Modell (Patreon + Direktkäufe + Kickstarter, 1 € = 1 LP ohne Jahresbonus)
 if (parsedPages.has('schatzkammer/index.html')) {
   const { html: skHtml, activeHtml: skActive } = parsedPages.get('schatzkammer/index.html');
-  if (!skHtml.includes('id="loyalty-simulator"') || !/\+12\s*(?:Bonus-)?LP/i.test(skHtml)) {
-    fail('schatzkammer/index.html: Interaktiver LP-Simulator (#loyalty-simulator) oder +12 Bonus-LP Jahresregel fehlt');
+  if (!skHtml.includes('id="loyalty-simulator"') || !skHtml.includes('id="sim-direct-select"')) {
+    fail('schatzkammer/index.html: Interaktiver LP-Simulator (#loyalty-simulator) oder Direktkauf-/Kickstarter-Auswahl (#sim-direct-select) fehlt');
   } else if (!skHtml.includes('id="sim-onetime-select"')) {
     fail('schatzkammer/index.html: Einmal-Support-Auswahl (#sim-onetime-select) fehlt im LP-Simulator');
+  } else if (!/Kickstarter/i.test(skActive)) {
+    fail('schatzkammer/index.html: Kickstarter-Anbindung an das gemeinsame LP-Konto fehlt');
   } else if (!skHtml.includes('Ewige Garde') || !skHtml.includes('Ordensmeister')) {
     fail('schatzkammer/index.html: 8-Stufen-Ordensrang-Tafel unvollständig');
   } else {
-    pass('schatzkammer/index.html: Reine LP-Rangliste inkl. Einmal-Support, +12 Jahres-Bonus & 8 Ordensrängen verifiziert');
+    pass('schatzkammer/index.html: Vereinigte LP-Rangliste (Patreon, Direktkäufe & Kickstarter, ohne Jahresbonus) & 8 Ordensränge verifiziert');
   }
   if (/Hausrabatt|LP-Booster|Zusatz-Booster|gegen freie Patreon-LP/i.test(skActive)) {
     fail('schatzkammer/index.html: Entfernte Rabatt-/Booster-Zusagen noch im aktiven HTML enthalten');
@@ -306,6 +314,9 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
   const phRe = /bald freigeschaltet|unlocked soon|baldiger Benefit|upcoming benefit/i;
   if (phRe.test(schHtml) || phRe.test(i18nRaw) || phRe.test(vaultUiRaw) || phRe.test(schatzRaw)) {
     fail('vtt-schmiede / schatzkammer: Unfertiger Patreon-Platzhalter ("bald freigeschaltet" / "baldiger Benefit") gefunden');
+  }
+  if (/annual bonus|Jahresbonus|\+12\s*(?:Bonus-)?LP/i.test(i18nRaw)) {
+    fail('vtt-schmiede/i18n_and_nav.js: Gestrichener Jahresbonus noch in Übersetzung enthalten');
   }
   if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('ab <code>10,00 €</code>')) {
     fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder einheitliche Schmiedebrief-Regelung ab 10 EUR (§ 3 Abs. 3/4) fehlt');
