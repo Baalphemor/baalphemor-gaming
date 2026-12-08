@@ -75,13 +75,14 @@
       '#showcase-lager .section-head .kicker-tag': 'INTERACTIVE VTT SANDBOX · SHOWCASE 02',
       '#showcase-lager .section-head h2': 'Dynamic Camp Scene (24x16): Lighting, Weather, Ransacked Raid Phase &amp; Foundry Scene',
       '#showcase-lager .section-head p': 'Switch time of day, campfire, rain, the ransacked camp phase, and spatial sound pins directly via the icons on the map — including the real Foundry v12 <code>scene.json</code> and Universal VTT <code>.dd2vtt</code>.',
-      '#sc2-top-title': 'Scene Enhancement · Forest Clearing (24x16 Squares / 2400x1600 px)',
+      '#sc2-top-title': 'Scene Enhancement · Forest Clearing (24x16 Squares / 3360x2240 px · 140 px UHD)',
       '#sc2-top-sub': '172 Sight Walls · 3 Tent Doors · Torch Light · Ransacked Phase &amp; Sound Pins',
       '#sc2-stage-hud': 'Daylight · Switch light, rain &amp; ransacked phase via the left icons or click the pins on the map!',
       '#sc2-audio-lbl': 'Map Spatial Audio (48 kHz .ogg · via map pins &amp; icons):',
       '#sc2-audio-stop': 'Mute',
       '#sc2-proof-t': 'Real VTT Scene Export (0 External Mods):',
       '#sc2-proof-s': 'Sight walls (<code>walls</code>), torch light (<code>lights</code>), and audio pins (<code>sounds</code>) included.',
+      '#sc2-dl-modzip': 'Foundry Demo Module (.zip)',
       '#btn-inspect-foundry': 'Inspect Foundry scene.json',
       '#btn-inspect-uvtt': 'Inspect Universal .dd2vtt',
       '#sc2-dl-json': 'Download scene.json',
@@ -140,13 +141,13 @@
       '#p3-pat-kick': 'PATREON · AT A GLANCE',
       '#p3-pat-title': 'Patreon Perks',
       '#p3-pat-desc': 'Optional support with ongoing supporter assets and commission cashback (<a href="./agb.html">see Terms</a>):',
-      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; Loyalty Points (<code>1 € = 1 LP</code> + annual bonus).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> without expiration (small attack/spell FX while active) + compact 60-day packs.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>5 % Forge Coin Cashback</strong> from day 1 for your next purchase.</li><li><strong>From 12 € / month:</strong> All bonuses of the previous tiers + a benefit that will be unlocked soon.</li>',
+      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; Loyalty Points (<code>1 € = 1 LP</code> + annual bonus).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> without expiration (small attack/spell FX while active) + compact 60-day packs.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>5 % Forge Coin Cashback</strong> from day 1 for your next purchase.</li><li><strong>From 12 € / month:</strong> All 7 € perks plus <code>280 px</code> Retina UHD masters, print-ready <code>300 DPI</code> tabletop PDFs, and complete Multi-VTT bundles inside the 60-day window.</li>',
       '#p3-pat-btn': 'Visit Patreon (@baalphemor)',
 
       /* Year-Round Gift Forge Scrolls (-10 % through Dec 20) & Coin Vouchers */
       '#gift-sec-kicker': 'YEAR-ROUND DIN-A4 GIFT CERTIFICATES · 10 % LAUNCH &amp; CHRISTMAS DISCOUNT THROUGH DEC 20',
       '#gift-sec-title': 'Gift Forge Scrolls — For Christmas (-10 %) or Year-Round for Birthdays',
-      '#gift-sec-desc': '4 to 5 players at the table chip in and present their Game Master with a personalized A4 parchment certificate (freely switchable in the template between <strong>Christmas</strong>, <strong>Birthday</strong>, or <strong>Campaign Thank-You</strong>). Through <strong>December 20, 2026</strong>, an automatic <strong>10 % launch &amp; Christmas discount</strong> applies.',
+      '#gift-sec-desc': '4 to 5 players at the table chip in and present their Game Master with a personalized A4 parchment certificate in the Community Forge tariff (freely switchable in the template between <strong>Christmas</strong>, <strong>Birthday</strong>, or <strong>Campaign Thank-You</strong>; upgradeable anytime to Exclusive for the tariff difference, <a href="./agb.html">see Terms</a>). Through <strong>December 20, 2026</strong>, an automatic <strong>10 % launch &amp; Christmas discount</strong> applies.',
       '#gift-s-title': 'Small Forge Scroll',
       '#gift-s-desc': 'Printable A4 gift certificate for the <strong>4-Slot Unit &amp; Spell Builder</strong> (<a href="#tarife-und-patreon">see packages below</a>).',
       '#gift-s-tpl': 'A4 Template',
@@ -172,11 +173,11 @@
       /* Form, Footer & Legal Modal */
       '#wunschliste .section-head .kicker-tag': 'ORDER AS GUEST WITHOUT LOGIN OR WITH PERMANENT ACCOUNT &amp; PATREON',
       '#wunschliste .section-head h2': 'Request a Scene or Order a Gift Voucher',
-      '#wunschliste .section-head p': 'Order or inquire directly <strong>as a Guest without a password</strong> — or sign in optionally (including <strong>Login with Patreon</strong> for the automatic <strong>+5 % Coin Cashback in the 7 € tier</strong>).',
+      '#wunschliste .section-head p': 'Order or inquire directly <strong>as a Guest without a password</strong> — or sign in optionally (including <strong>Login with Patreon</strong> for the automatic <strong>+5 % Coin Cashback from the 7 € tier</strong>).',
       '#subpage-prefill-banner': '<strong>Package Loadout Transferred:</strong> Your configuration is pre-filled below — simply add your name, e-mail, and 1–2 short style notes.',
       '#mode-btn-guest': 'Order as Guest (No Login)',
       '#mode-btn-account': 'With Account',
-      '#form-patreon-btn': 'Log in with Patreon (7 € Perk)',
+      '#form-patreon-btn': 'Log in with Patreon (7 €+ Perk)',
       'label[for="inq-name"]': '1. Your Name or GM Alias *',
       'label[for="inq-email"]': '2. Your E-Mail Address for Reply / Voucher *',
       'label[for="inq-category"]': '3. What Is Your Order or Request About? *',
@@ -206,7 +207,7 @@
       '#vault-modal-title': 'BAALPHEMOR GAMING Account &amp; Forge Vault',
       '#vault-umbrella-note': 'One unified account for the VTT Forge, Shop, and future BAALPHEMOR GAMING releases — use only the modules you want, or order anytime as a Guest without an account.',
       '#vault-pat-hero-t': '1-Click Sign-In with Patreon (@baalphemor)',
-      '#vault-pat-hero-d': 'Automatically detects your <strong>7 € tier</strong> for <strong>+5 % Forge Coin Cashback</strong> and unlocks the Evergreen Armory from 4 €.',
+      '#vault-pat-hero-d': 'Automatically detects your Patreon tier (<strong>from 7 €</strong>) for <strong>+5 % Forge Coin Cashback</strong> and unlocks the Evergreen Armory from 4 €.',
       '#vault-pat-hero-btn': 'Log in with Patreon',
       '#vtab-login': 'Permanent Login',
       '#vtab-register': 'Create Account',
@@ -287,9 +288,53 @@
     '#vault-redeem-code': 'Enter voucher code (SM-XXXX-XXXX-XXXX)'
   };
 
+  const TITLE_MAP_EN = {
+    'Kundenkonto, Patreon-Login & Schmiedemünzen-Tresor öffnen': 'Open Account, Patreon Login & Forge Coin Vault',
+    'Seitenmenü ein-/ausklappen': 'Toggle side navigation',
+    '1 · Statisches Vorher-Standbild': '1 · Static Before Image',
+    '2 · Atem-Idle vor Ort (Live)': '2 · Breathing Idle Loop (Live)',
+    '3 · Raster-Marsch (oder Feld anklicken)': '3 · Grid Walk (or click a floor tile)',
+    '4 · Hogrur schießt! (Mündungsblitz + 48-kHz-Sound)': '4 · Fire Volley! (Muzzle Flash + 48-kHz Audio)',
+    'Trommel nachladen (48-kHz-Sound)': 'Reload Drum (48-kHz Audio)',
+    '5 · Knockdown / Am Boden (0 TP)': '5 · True 0-HP Downed State',
+    'Statisches Vorher-Standbild': 'Static Before Image',
+    'Atem-Idle vor Ort': 'Breathing Idle Loop',
+    'Raster-Marsch': 'Grid Walk',
+    'Hogrur schießt! (48 kHz)': 'Fire Volley! (48 kHz)',
+    'Trommel nachladen (48 kHz)': 'Reload Drum (48 kHz)',
+    'Knockdown / Am Boden (0 TP)': 'True 0-HP Downed State',
+    'Taglicht (Klare Sichtlinien)': 'Daylight (Clear Sightlines)',
+    'Mondnacht (Reduzierte Sicht)': 'Moonlit Night (Reduced Vision)',
+    'Intaktes Lager: Nacht + Flackerndes Lagerfeuer': 'Intact Camp: Night + Flickering Campfire',
+    'Regen-Wetter-Overlay & Regengeprassel an / aus': 'Toggle Rain Weather Overlay & Audio',
+    'Phasenwechsel: Geplünderter & verwüsteter Lagerplatz an / aus': 'Toggle Phase Shift: Ransacked & Raided Camp',
+    'Verknüpfte Raumklang-Radien (AmbientSounds) auf der Karte ein-/ausblenden': 'Toggle Linked Spatial Sound Radii (AmbientSounds)',
+    'Klick auf Symbole zum Schalten von Türen, Feuer und Raumklang': 'Click pins to toggle doors, campfire, and spatial audio',
+    'Zelt 1 Tür öffnen / schließen': 'Toggle Tent 1 Door',
+    'Zelt 2 Tür öffnen / schließen': 'Toggle Tent 2 Door',
+    'Zelt 3 Tür öffnen / schließen': 'Toggle Tent 3 Door',
+    'Lagerfeuer-Licht & Rast-Klangquelle umschalten': 'Toggle Campfire Light & Rest Audio',
+    'Verknüpfter Karten-Sound: Bedrohung im Gebüsch (48 kHz)': 'Linked Spatial Sound: Threat in the Brush (48 kHz)',
+    'Taglicht': 'Daylight',
+    'Mondnacht': 'Moonlit Night',
+    'Lagerfeuer + Rastklang': 'Campfire + Rest Audio',
+    'Regen-Wetter an / aus': 'Toggle Rain Weather',
+    'Geplünderter & verwüsteter Lagerplatz an / aus': 'Toggle Ransacked Camp Phase',
+    'Bedrohung im Gebüsch (48 kHz)': 'Threat in the Brush (48 kHz)',
+    'Phase 1 · Ruhend (Kalter Steinsaal)': 'Phase 1 · Dormant (Cold Stone Hall)',
+    'Phase 2 · Aktives Vitriol-Siegel (Zentrierter Runen-Puls)': 'Phase 2 · Active Vitriol Seal (Centered Rune Pulse)',
+    'Phase 3 · Arkane Überladung & lebende Lichtbögen (+ 48-kHz-Sound)': 'Phase 3 · Arcane Overload & Living Arcs (+ 48-kHz Audio)',
+    'Klick oder Rechtsklick für Phasen-Icon-Ring': 'Click or right-click for phase icon ring',
+    'Phase 1 · Ruhend': 'Phase 1 · Dormant',
+    'Phase 2 · Aktives Vitriol-Siegel': 'Phase 2 · Active Vitriol Seal',
+    'Phase 3 · Arkane Überladung & Blitze': 'Phase 3 · Arcane Overload & Lightning',
+    'Schließen': 'Close'
+  };
+
   const origDE = new Map();
   const origOptDE = new Map();
   const origPhDE = new Map();
+  const origTitleAttrDE = new Map();
   let origTitleDE = '';
   let currentLang = 'de';
 
@@ -311,6 +356,11 @@
       const el = document.querySelector(sel);
       if (el && !origPhDE.has(sel)) {
         origPhDE.set(sel, el.getAttribute('placeholder') || '');
+      }
+    });
+    document.querySelectorAll('[title]').forEach((el) => {
+      if (!origTitleAttrDE.has(el)) {
+        origTitleAttrDE.set(el, el.getAttribute('title') || '');
       }
     });
   }
@@ -343,6 +393,11 @@
 
     document.querySelectorAll('.js-vol-lbl').forEach((lbl) => {
       lbl.textContent = (currentLang === 'en') ? 'Vol:' : 'Pegel:';
+    });
+
+    origTitleAttrDE.forEach((deVal, el) => {
+      if (!deVal) return;
+      el.setAttribute('title', (currentLang === 'en' && TITLE_MAP_EN[deVal]) ? TITLE_MAP_EN[deVal] : deVal);
     });
 
     const btnDe = document.getElementById('lang-btn-de');

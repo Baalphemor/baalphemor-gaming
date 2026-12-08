@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 07.12.2026 (`?v=20261207_v12`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 08.12.2026 (`?v=20261208_v15`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -31,6 +31,11 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 08.12.2026 (`?v=20261208_v15` — VTT-Schmiede Produktions-Werkbank, 5-Gate-QA, Beweis-Modul-Fix & AGB/DE-EN-Härtung):**
+  1. **Live-Beweisdateien in Showcase 02 & 03 repariert (`baalphemor_vtt_schmiede_lager_demo_foundry.zip`):** Showcase 02 auf echte `140 px` UHD (`3360x2240`, `grid.size: 140`) gehoben, alle 172 Wände/Lichter/Audio-Pfade auf valide Foundry-Modulpfade (`modules/baalphemor-vtt-schmiede-demo/...`) umgestellt und als sofort importierbares Foundry-v12–v14-Demo-ZIP bereitgestellt; Showcase 03 Core-Makro auf exakten 3-Phasen-Umschalter (`DialogV2`/`Dialog`) bereinigt.
+  2. **AGB-, Patreon-12-€- & DE/EN-Paritäts-Härtung:** Unfertige Platzhalter (`bald freigeschaltet` / `baldiger Benefit`) in `vtt-schmiede/index.html`, `i18n_and_nav.js`, `vault_ui.js` und `schatzkammer/index.html` durch den konkreten 12-€-Leistungsumfang (`280 px` Retina-UHD, `300 DPI` PDFs, komplette Multi-VTT-Archive im 60-Tage-Fenster) ersetzt und in `agb.html` § 7 sowie als Sperrregel in `scripts/portal_lint.mjs` verankert; Tarifbindung der Geschenk-Schmiedebriefe (`Community-Schmiede-Tarif`, jederzeit gegen Differenz auf Exklusiv aufstockbar) in `agb.html` § 3 Abs. 4 ergänzt; alle 40+ VTT-Icon-Tooltips & Unterseiten-`<title>` vollständig zweisprachig geschaltet.
+  3. **Produktions-Werkbank & 3-Aufträge-Gegentest (`H:\Rollenspiel_Codex\vtt_schmiede_werkbank\` + Skill `vtt-schmiede-studio`):** Single-Source Multi-VTT Compiler, Stufe-M-Kartenkalibrator, Dual-Alpha-WebM-Encoder (`VP9` + `VP8`), feste 5-Gate-QA und Social-Showcase-Generator aufgebaut und mit 3 realen Stresstests (`TEST-S-001`, `TEST-M-002`, `TEST-L-003`) in `15,42 s` (`QA=PASS`) abgenommen.
 
 - **Umgesetzt am 07.12.2026 (`?v=20261207_v12` — Live-Rollout neue VTT-Schmiede + zentrales `BAALPHEMOR GAMING` Tresor-Backend):**
   1. **Cloudflare Edge Worker + SQLite Durable Object (`baalphemor-gaming-vault.stahlschmidt-michael.workers.dev`):**

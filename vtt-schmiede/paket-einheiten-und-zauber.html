@@ -876,7 +876,6 @@
       };
 
       const I18N_EN = {
-        '#sub-notice': '<strong>Package Guide &amp; 4-Slot Builder (Local Preview)</strong> · Detailed assembly subpage keeping the main page clean',
         '#sub-brand-line': 'VTT Forge · 4-Slot Unit &amp; Spell Builder',
         '#nav-to-maps': 'Map Packages (49–129 €)',
         '#nav-back-main': 'Back to Pricing Overview',
@@ -1082,6 +1081,7 @@
         window.location.href = './index.html?' + q.toString() + '#wunschliste';
       });
 
+      const origDocTitleDE = document.title;
       function setLanguage(nextLang) {
         Object.keys(I18N_EN).forEach((sel) => {
           const el = document.querySelector(sel);
@@ -1089,6 +1089,9 @@
         });
         lang = (nextLang === 'en') ? 'en' : 'de';
         document.documentElement.lang = lang;
+        document.title = (lang === 'en')
+          ? '4-Slot Unit & Spell Builder (39 €) | BAALPHEMOR GAMING VTT Forge'
+          : origDocTitleDE;
         Object.entries(I18N_EN).forEach(([sel, enHtml]) => {
           const el = document.querySelector(sel);
           if (el) el.innerHTML = (lang === 'en') ? enHtml : (origDE.get(sel) || el.innerHTML);

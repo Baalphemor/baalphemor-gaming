@@ -606,7 +606,6 @@
       const origDE = new Map();
 
       const I18N_EN = {
-        '#map-notice': '<strong>Map Package Guide &amp; Grid Scale Reference (Local Preview)</strong> · Detailed grid ceilings &amp; deliverables',
         '#map-brand-sub': 'VTT Forge · Map Packages &amp; Grid Spans',
         '#nav-to-4slot': '4-Slot Units &amp; Spells (39 €)',
         '#nav-back-main': 'Back to Pricing Overview',
@@ -647,6 +646,7 @@
         '#mft-3': 'Terms &amp; Withdrawal'
       };
 
+      const origDocTitleDE = document.title;
       function setLanguage(nextLang) {
         Object.keys(I18N_EN).forEach((sel) => {
           const el = document.querySelector(sel);
@@ -654,6 +654,9 @@
         });
         lang = (nextLang === 'en') ? 'en' : 'de';
         document.documentElement.lang = lang;
+        document.title = (lang === 'en')
+          ? 'Map Packages & Grid Scale Guide (49–129 €) | BAALPHEMOR GAMING VTT Forge'
+          : origDocTitleDE;
         Object.entries(I18N_EN).forEach(([sel, enHtml]) => {
           const el = document.querySelector(sel);
           if (el) el.innerHTML = (lang === 'en') ? enHtml : (origDE.get(sel) || el.innerHTML);

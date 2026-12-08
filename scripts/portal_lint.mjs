@@ -288,13 +288,46 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
     'id="coin-voucher-strip"',
     'paket-einheiten-und-zauber.html',
     'paket-karten-und-schauplaetze.html',
-    'vault_ui.js'
+    'vault_ui.js',
+    'baalphemor_vtt_schmiede_lager_demo_foundry.zip'
   ]) {
     if (!schHtml.includes(reqToken)) {
       fail(`vtt-schmiede/index.html: Pflicht-Element der neuen VTT-Schmiede "${reqToken}" fehlt`);
     }
   }
-  pass('vtt-schmiede/index.html: Neue VTT-Schmiede (Showcases, Unterseiten, Gast-/Konto-Checkout & Münz-Gutscheine) verifiziert');
+  const i18nRaw = fs.existsSync(path.join(ROOT, 'vtt-schmiede/i18n_and_nav.js'))
+    ? fs.readFileSync(path.join(ROOT, 'vtt-schmiede/i18n_and_nav.js'), 'utf8')
+    : '';
+  const vaultUiRaw = fs.existsSync(path.join(ROOT, 'vtt-schmiede/vault_ui.js'))
+    ? fs.readFileSync(path.join(ROOT, 'vtt-schmiede/vault_ui.js'), 'utf8')
+    : '';
+  const schatzRaw = parsedPages.has('schatzkammer/index.html') ? parsedPages.get('schatzkammer/index.html').html : '';
+  const agbRaw = parsedPages.has('vtt-schmiede/agb.html') ? parsedPages.get('vtt-schmiede/agb.html').html : '';
+  const phRe = /bald freigeschaltet|unlocked soon|baldiger Benefit|upcoming benefit/i;
+  if (phRe.test(schHtml) || phRe.test(i18nRaw) || phRe.test(vaultUiRaw) || phRe.test(schatzRaw)) {
+    fail('vtt-schmiede / schatzkammer: Unfertiger Patreon-Platzhalter ("bald freigeschaltet" / "baldiger Benefit") gefunden');
+  }
+  if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('Differenzbetrag zum Exklusiv-Tarif')) {
+    fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder Schmiedebrief-Tarifklarstellung (§ 3 Abs. 4) fehlt');
+  }
+  const sc2JsonPath = path.join(ROOT, 'vtt-schmiede/assets/showcase2_lager/lagersituation_foundry_v12_scene.json');
+  if (fs.existsSync(sc2JsonPath)) {
+    const sc2Obj = JSON.parse(fs.readFileSync(sc2JsonPath, 'utf8'));
+    if (sc2Obj?.grid?.size !== 140 || sc2Obj?.width !== 3360 || sc2Obj?.height !== 2240) {
+      fail(`Showcase 02 Foundry scene.json: Raster/Auflösung muss 140 px (3360x2240 UHD) sein, ist ${sc2Obj?.grid?.size} px (${sc2Obj?.width}x${sc2Obj?.height})`);
+    }
+    if (!String(sc2Obj?.background?.src || '').startsWith('modules/baalphemor-vtt-schmiede-demo/')) {
+      fail(`Showcase 02 Foundry scene.json: background.src ("${sc2Obj?.background?.src}") ist kein gültiger Foundry-Modulpfad (modules/baalphemor-vtt-schmiede-demo/...)`);
+    }
+  }
+  const sc3MacroPath = path.join(ROOT, 'vtt-schmiede/assets/showcase3_oktart/baalphemor_oktart_phase_switcher_v12.js');
+  if (fs.existsSync(sc3MacroPath)) {
+    const sc3MacroRaw = fs.readFileSync(sc3MacroPath, 'utf8');
+    if (/Phase4_Frayed\.webp/i.test(sc3MacroRaw)) {
+      fail('Showcase 03 Core-Makro: Verweist noch auf nicht enthaltene 4-Phasen-Entwurfsdateien (Phase4_Frayed.webp) statt auf den 3-Phasen-Showcase');
+    }
+  }
+  pass('vtt-schmiede/index.html: Neue VTT-Schmiede (Showcases, 140px-Foundry-Demo-ZIP, 3-Phasen-Core-Makro, Gast-/Konto-Checkout & Münz-Gutscheine) verifiziert');
 }
 
 if (parsedPages.has('vtt-schmiede/rechner.html')) {
