@@ -10,7 +10,7 @@
 
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./vault_ui.css?v=20261208_v17">
+  <link rel="stylesheet" href="./vault_ui.css?v=20261210_shop2">
 
   <style>
     /* ========================================================
@@ -2733,7 +2733,7 @@
               </p>
               <ul class="plain-list" id="p3-comm-list">
                 <li><strong>25 % Geldvorteil:</strong> Direkt vom Endpreis abgezogen — kein Abo nötig.</li>
-                <li><strong>+5 % Schmiedemünzen-Cashback über Patreon:</strong> Siehe dort im Panel rechts.</li>
+                <li><strong>+2 % / +5 % / +8 % Schmiedemünzen-Cashback über Patreon:</strong> Gültig direkt auf <code>baalphemor-gaming.de</code> (siehe Panel rechts).</li>
               </ul>
             </div>
             <div>
@@ -2747,13 +2747,13 @@
               <span class="kicker-tag" style="display: block; margin-bottom: 6px;" id="p3-pat-kick">PATREON · KURZ &amp; KNAPP</span>
               <h3 style="font-family: var(--font-cinzel); font-size: 1.24rem; color: #fff;" id="p3-pat-title">Patreon-Vorteile</h3>
               <p style="font-size: 0.9rem; color: var(--text-muted); margin: 10px 0 12px;" id="p3-pat-desc">
-                Optionale Unterstützung mit laufenden Supporter-Assets und Auftrags-Cashback (<a href="./agb.html">siehe AGB</a>):
+                Optionale Unterstützung mit mitwachsender Patreon-Rüstkammer und Münz-Cashback exklusiv hier auf <code>baalphemor-gaming.de</code> (<a href="./agb.html">siehe AGB</a>):
               </p>
               <ul class="plain-list" id="p3-pat-list">
                 <li><strong>Ab 1 € / Monat:</strong> Projekt-Support &amp; Treuepunkte (<code>1 € = 1 LP</code> auf dem gemeinsamen Konto mit Shop &amp; Kickstarter).</li>
-                <li><strong>Ab 4 € / Monat:</strong> <strong>Dauerhafte Rüstkammer</strong> ohne Zeitablauf (kleine Angriffs-/Zauber-FX, solange aktiv) + kompakte 60-Tage-Pakete.</li>
-                <li><strong>Ab 7 € / Monat:</strong> Volle 60-Tage-Schmiedekammer (inkl. großer Schauplätze) + <strong>5 % Schmiedemünzen-Cashback</strong> ab Tag 1 für deinen nächsten Kauf.</li>
-                <li><strong>Ab 12 € / Monat:</strong> Alle Vorteile der 7-€-Stufe inklusive <code>280 px</code> Retina-UHD-Mastern, druckfertigen <code>300 DPI</code> Tisch-PDFs und kompletten Multi-VTT-Archiven im 60-Tage-Fenster.</li>
+                <li><strong>Ab 4 € / Monat:</strong> <strong>Dauerhafte Rüstkammer</strong> (kleinere Mini- &amp; Effekt-Assets, solange aktiv) + <strong>+2 % Schmiedemünzen-Cashback</strong> im Portal.</li>
+                <li><strong>Ab 7 € / Monat:</strong> Volle 60-Tage-Schmiedekammer (inkl. großer Schauplätze) + <strong>+5 % Schmiedemünzen-Cashback</strong> im Portal.</li>
+                <li><strong>Ab 12 € / Monat:</strong> Alle 7-€-Vorteile inkl. <code>280 px</code> Retina-UHD, <code>300 DPI</code> Tisch-PDFs &amp; Multi-VTT-Archiven + <strong>+8 % Schmiedemünzen-Cashback</strong> im Portal.</li>
               </ul>
             </div>
             <div>
@@ -2773,7 +2773,7 @@
           <span class="kicker-tag">ALS GAST OHNE LOGIN ODER MIT FESTEM KUNDENKONTO &amp; PATREON</span>
           <h2>Wunsch anfragen oder Gutschein bestellen</h2>
           <p>
-            Du kannst direkt <strong>als Gast ohne Passwort</strong> anfragen bzw. bestellen — oder dich optional anmelden (inklusive <strong>Login mit Patreon</strong> für den automatischen <strong>+5 % Münz-Cashback ab dem 7-€-Tier</strong>).
+            Du kannst direkt <strong>als Gast ohne Passwort</strong> anfragen bzw. bestellen — oder dich optional anmelden (inklusive <strong>Login mit Patreon</strong> für den automatischen <strong>+2 % / +5 % / +8 % Münz-Cashback ab 4 €</strong> hier auf <code>baalphemor-gaming.de</code>).
           </p>
         </div>
 
@@ -2789,7 +2789,7 @@
                 <button type="button" class="mode-toggle-btn is-active" id="mode-btn-guest">Als Gast bestellen (ohne Login)</button>
                 <button type="button" class="mode-toggle-btn" id="mode-btn-account">Mit Kundenkonto</button>
               </div>
-              <a href="https://baalphemor-gaming-vault.stahlschmidt-michael.workers.dev/api/gaming-vault/patreon/start" class="btn-patreon-inline js-patreon-oauth-link" id="form-patreon-btn">Mit Patreon anmelden (ab 7-€-Vorteil)</a>
+              <a href="https://baalphemor-gaming-vault.stahlschmidt-michael.workers.dev/api/gaming-vault/patreon/start" class="btn-patreon-inline js-patreon-oauth-link" id="form-patreon-btn">Mit Patreon anmelden (ab 4-€-Vorteil)</a>
             </div>
             <div class="order-auth-status" id="order-auth-status-line"></div>
             <label class="checkbox-row" id="use-coins-row" hidden style="padding-top: 4px; border-top: 1px solid rgba(216,176,101,0.14);">
@@ -2961,7 +2961,7 @@
         <div class="patreon-oauth-hero">
           <div style="max-width: 470px;">
             <strong style="color: #fff; font-size: 0.94rem; display: block;" id="vault-pat-hero-t">1-Klick-Anmeldung mit Patreon (@baalphemor)</strong>
-            <span style="font-size: 0.82rem; color: var(--text-muted);" id="vault-pat-hero-d">Erkennt deine Patreon-Stufe (<strong>ab 7 €</strong>) automatisch für <strong>+5 % Schmiedemünzen-Cashback</strong> und schaltet ab 4 € deine Rüstkammer frei.</span>
+            <span style="font-size: 0.82rem; color: var(--text-muted);" id="vault-pat-hero-d">Erkennt deine Patreon-Stufe (<strong>4 € / 7 € / 12 €</strong>) automatisch für <strong>+2 % / +5 % / +8 % Schmiedemünzen-Cashback</strong> auf <code>baalphemor-gaming.de</code> und schaltet deine Rüstkammer frei.</span>
           </div>
           <a href="https://baalphemor-gaming-vault.stahlschmidt-michael.workers.dev/api/gaming-vault/patreon/start" class="btn btn-ember btn-sm js-patreon-oauth-link" id="vault-pat-hero-btn">Mit Patreon anmelden</a>
         </div>
@@ -3077,7 +3077,7 @@
           <div class="vault-kpi-card">
             <span class="vault-kpi-label" id="vkpi-2-lbl">Patreon-Vergünstigung</span>
             <span class="vault-kpi-value" id="vault-kpi-patreon">Nicht verknüpft</span>
-            <span style="font-size: 0.78rem; color: var(--text-muted);" id="vault-kpi-patreon-sub">7-€-Tier = +5 % Münz-Cashback</span>
+            <span style="font-size: 0.78rem; color: var(--text-muted);" id="vault-kpi-patreon-sub">4 / 7 / 12 € = +2 / +5 / +8 % Münz-Cashback</span>
           </div>
           <div class="vault-kpi-card">
             <span class="vault-kpi-label" id="vkpi-3-lbl">Bestellungen &amp; Aufträge</span>
@@ -4385,7 +4385,13 @@
         descArea.value = urlSlots + '\n\nKurzbeschreibung / Motiv-Stichworte:\n';
         if (prefillBanner) prefillBanner.hidden = false;
       } else if (urlAsset && descArea && !descArea.value) {
-        descArea.value = 'Wunsch-Anpassung zu Shop-Asset: ' + urlAsset + '\n\nGewünschte Anpassung / Details:\n';
+        let wantEn = params.get('lang') === 'en';
+        try {
+          if (!params.get('lang') && localStorage.getItem('baalphemor_vtt_lang') === 'en') wantEn = true;
+        } catch (_) {}
+        descArea.value = wantEn
+          ? 'Custom modification for Shop Asset: ' + urlAsset + '\n\nDesired adjustments / details:\n'
+          : 'Wunsch-Anpassung zu Shop-Asset: ' + urlAsset + '\n\nGewünschte Anpassung / Details:\n';
         if (prefillBanner) prefillBanner.hidden = false;
       }
 
@@ -4518,7 +4524,7 @@
       });
     })();
   </script>
-  <script src="./i18n_and_nav.js?v=20261208_v17"></script>
-  <script src="./vault_ui.js?v=20261208_v17"></script>
+  <script src="./i18n_and_nav.js?v=20261210_shop2"></script>
+  <script src="./vault_ui.js?v=20261210_shop2"></script>
 </body>
 </html>

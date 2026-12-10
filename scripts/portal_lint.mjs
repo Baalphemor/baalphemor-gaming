@@ -25,6 +25,7 @@ function pass(msg) {
 // 1. JS Syntax Check (beide Domains)
 const jsTargets = [
   path.join(ROOT, 'script.js'),
+  path.join(ROOT, 'shop/shop_vault.js'),
   path.join(ROOT, 'vtt-schmiede/i18n_and_nav.js'),
   path.join(ROOT, 'vtt-schmiede/vault_ui.js'),
   path.join(ROOT, 'vtt/owlbear/baalphemor-vault/vault.js'),
@@ -209,6 +210,8 @@ if (parsedPages.has('index.html')) {
   }
   if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(activeHtml)) {
     fail('index.html: Auritan-Spiel darf auf der Startseite keinen Untertitel tragen');
+  } else if (/Gratis-Proben/i.test(activeHtml)) {
+    fail('index.html: Veraltetes Badge "Gratis-Proben" auf dem Startseiten-Shop-Panel gefunden');
   } else {
     pass('index.html: Kompaktes 5-Panel-Dashboard inkl. 5 Kachelbildern, VTT-Schmiede & sauberer Markenführung verifiziert');
   }
@@ -230,10 +233,21 @@ if (parsedPages.has('shop/index.html')) {
   const shopMain = (shopActiveHtml.match(/<main[\s\S]*?<\/main>/i) || [shopActiveHtml])[0];
   const shopCards = [...shopMain.matchAll(/<article\b[^>]*\bdata-dir-item\b[\s\S]*?<\/article>/gi)].map((m) => m[0]);
   const cardsWithBundle = shopCards.filter(
-    (c) => c.includes('https://baalphemor.itch.io/the-hogrur-5e') && /18,99\s*USD/i.test(c) && /Bundle/i.test(c)
+    (c) => c.includes('data-shop-buy="SHOP_HOGRUR_BUNDLE"') && /18,99\s*€/i.test(c) && /Bundle/i.test(c)
+  );
+  const cardsWithExternalDuplicateLinks = shopCards.filter(
+    (c) => /(?:itch\.io|patreon\.com|fantasygrounds\.com)/i.test(c)
   );
   if (!shopHtml.includes('data-directory-root="shop"')) {
     fail('shop/index.html: Kategorie-Wurzel (data-directory-root="shop") fehlt');
+  } else if (!shopHtml.includes('is-shop-wide') || !shopHtml.includes('shop-cat-tabs')) {
+    fail('shop/index.html: Breites 16:9-Layout (is-shop-wide) oder sichtbare Kategorie-Tabs (shop-cat-tabs) fehlen');
+  } else if (/Kategorien\s+öffnen/i.test(shopMain)) {
+    fail('shop/index.html: Überflüssiger gelber Hero-Button "Kategorien öffnen" muss entfernt sein');
+  } else if (/baalphemor-hogrur-5e-starter|Starter_2x2_v1|Starter_v1\.1\.0\.mod|Gratis-Proben/i.test(shopActiveHtml)) {
+    fail('shop/index.html: Alte mehrteilige Gratis-Starter-Pakete dürfen nicht mehr verlinkt sein (nur 1 einzelnes Hogrur-Demo-Token erlaubt)');
+  } else if (!shopHtml.includes('id="einzel-token-demo"') || !shopHtml.includes('hogrur_token_vp9_alpha_512.webm')) {
+    fail('shop/index.html: Kleiner 1-Token-Demo-Bereich (#einzel-token-demo) fehlt');
   } else if (!shopHtml.includes('data-dir-era="vtt-assets"') || !shopHtml.includes('data-dir-era="5e-module"')) {
     fail('shop/index.html: Pflicht-Kategorien ("vtt-assets" und "5e-module") fehlen');
   } else if (shopHtml.includes('data-dir-search')) {
@@ -241,15 +255,15 @@ if (parsedPages.has('shop/index.html')) {
   } else if (shopCards.length !== 2) {
     fail(`shop/index.html: Erwartet exakt 2 ehrliche Haupt-Kategoriekarten (Hogrur VTT-Assets + Hogrur 5E-Modul ohne Füllkarten), gefunden: ${shopCards.length}`);
   } else if (cardsWithBundle.length !== 2) {
-    fail(`shop/index.html: Beide Kategoriekarten müssen den Kombi-Bundle-Link (18,99 USD auf the-hogrur-5e) enthalten (gefunden in ${cardsWithBundle.length}/2 Karten)`);
+    fail(`shop/index.html: Beide Kategoriekarten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Karten)`);
+  } else if (cardsWithExternalDuplicateLinks.length > 0) {
+    fail(`shop/index.html: Doppelte Patreon-/Itch.io-/FG-Forge-Links direkt an den Asset-Karten gefunden (${cardsWithExternalDuplicateLinks.length} Karten) — gehören gebündelt in den Sammelbereich!`);
   } else if (/Gebrochene[ns]?\s+Joch/i.test(shopMain)) {
     fail('shop/index.html: Unveröffentlichtes Kickstarter-Projekt "Zum Gebrochenen Joch" darf noch nicht im Live-Shop gelistet sein!');
-  } else if (/drivethrurpg\.com/i.test(shopActiveHtml)) {
-    fail('shop/index.html: Entfernter Shop "DriveThruRPG" noch verlinkt');
-  } else if (!shopHtml.includes('Stripe Managed Payments') || !shopHtml.includes('baalphemor.itch.io')) {
-    fail('shop/index.html: Bezugswege (Stripe Managed Payments MoR / Itch.io) fehlen');
+  } else if (!shopHtml.includes('id="plattformen-und-patreon"') || !/\+2\s*%/.test(shopMain) || !/\+5\s*%/.test(shopMain) || !/\+8\s*%/.test(shopMain)) {
+    fail('shop/index.html: Sammelbereich (#plattformen-und-patreon) oder 2 % / 5 % / 8 % Schmiedemünzen-Cashback-Staffel fehlt');
   } else {
-    pass('shop/index.html: Tabletop- & VTT-Shop (2 Kategorien: VTT-Assets & 5E-Module + beidseitiger 18,99-USD-Bundle-Link + integrierte 0-EUR-Starter) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (sichtbare Kategorie-Tabs, Portal-Tresor-Checkout, 1-Token-Demo & gebündelter Plattform-/Patreon-Bereich mit 2/5/8 % Cashback) verifiziert');
   }
 }
 
@@ -565,8 +579,8 @@ if (!fs.existsSync(vttCatalogPath)) {
 } else {
   try {
     const rawCatalog = fs.readFileSync(vttCatalogPath, 'utf8');
-    if (/drivethrurpg|moulinette/i.test(rawCatalog)) {
-      fail('vtt/catalog.json: Veraltete Verweise auf gesperrte Marktplätze (DriveThruRPG / Moulinette) gefunden');
+    if (/drivethrurpg|moulinette|baalphemor-hogrur-5e-starter/i.test(rawCatalog)) {
+      fail('vtt/catalog.json: Veraltete Verweise auf gesperrte Marktplätze oder archiviertes Gratis-Starterpaket gefunden');
     }
     const catalog = JSON.parse(rawCatalog);
     pass(`vtt/catalog.json gültig (${(catalog.packages || []).length} registrierte VTT-Pakete)`);

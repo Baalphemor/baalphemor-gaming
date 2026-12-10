@@ -34,13 +34,13 @@
     de: {
       loginBtnOut: 'Kunden-Login',
       loginBtnIn: (coins) => `Mein Tresor (${coins} M.)`,
-      guestHint: 'Du bestellst aktuell <strong>als Gast ohne Login</strong> — kein Passwort nötig. Für <strong>+5 % Münz-Cashback (ab 7-€-Patreon)</strong> oder Münzguthaben kannst du dich jederzeit anmelden.',
+      guestHint: 'Du bestellst aktuell <strong>als Gast ohne Login</strong> — kein Passwort nötig. Für <strong>+2 % / +5 % / +8 % Münz-Cashback (ab 4-€-Patreon)</strong> oder Münzguthaben kannst du dich jederzeit anmelden.',
       loggedAsGuestOverride: (email) => `Du bist als <strong>${email}</strong> angemeldet, hast für diese Anfrage aber bewusst <strong>„Als Gast bestellen“</strong> gewählt.`,
       loggedStatus: (u) => `Angemeldet als <strong>${u.name}</strong> (<code>${u.email}</code>) · Tresor: <strong>${u.coinBalance} Schmiedemünzen (${u.coinEurFormatted} €)</strong>`,
-      patreon12Active: '12-€-Patreon aktiv: +5 % Cashback, Schmiedekammer, 280-px-Retina, 300-DPI-PDFs & Multi-VTT-Archive',
-      patreon7Active: '7-€-Patreon aktiv: +5 % Schmiedemünzen-Cashback greift automatisch',
-      patreon4Active: '4-€-Patreon aktiv: Rüstkammer im Tresor freigeschaltet',
-      patreonNone: 'Kein Patreon ab 7 € verknüpft',
+      patreon12Active: '12-€-Patreon aktiv: +8 % Cashback, Schmiedekammer, 280-px-Retina, 300-DPI-PDFs & Multi-VTT-Archive',
+      patreon7Active: '7-€-Patreon aktiv: +5 % Schmiedemünzen-Cashback & Schmiedekammer',
+      patreon4Active: '4-€-Patreon aktiv: +2 % Schmiedemünzen-Cashback & Rüstkammer im Tresor',
+      patreonNone: 'Kein Patreon ab 4 € verknüpft',
       codeValidVoucher: (coins, eur) => `Schmiedemünzen-Gutschein gültig: ${coins} Münzen (${eur} €) werden beim Absenden direkt verrechnet.`,
       codeValidPromo: '10 % Einführungs- & Weihnachtsrabatt (bis einschl. 20.12.2026) auf deinen Schmiedebrief aktiv.',
       codeOnlyOnGiftScroll: 'Hinweis: Der 10-%-Einführungs- & Weihnachtsvorteil (SCHMIEDE10, bis 20.12.2026) gilt für den Geschenk-Schmiedebrief.',
@@ -50,7 +50,7 @@
           return `Schmiedebrief: <strong>${coinsOut.toLocaleString('de-DE')} Schmiedemünzen</strong> (${gross} € Gegenwert) &rarr; <strong>Zu zahlen: ${payable} €</strong>`;
         }
         let s = `Kalkulation: Paketpreis ${gross} € &rarr; <strong>Zu zahlen: ${payable} €</strong>`;
-        if (cashback > 0) s += ` · <span style="color:#8bf0be;">+ ${cashback} Schmiedemünzen Cashback (ab 7-€-Patreon)</span>`;
+        if (cashback > 0) s += ` · <span style="color:#8bf0be;">+ ${cashback} Schmiedemünzen Cashback (Patreon-Vorteil)</span>`;
         return s;
       },
       orderSuccessHead: (id, mode) => `Bestellung / Anfrage gespeichert (${id} · ${mode === 'guest' ? 'Als Gast' : 'Kundenkonto'})`,
@@ -60,13 +60,13 @@
     en: {
       loginBtnOut: 'Account Login',
       loginBtnIn: (coins) => `My Vault (${coins} C.)`,
-      guestHint: 'You are currently ordering <strong>as a Guest without login</strong> — no password needed. Log in anytime for <strong>+5 % Coin Cashback (from 7 € Patreon)</strong> or to apply Forge Coins.',
+      guestHint: 'You are currently ordering <strong>as a Guest without login</strong> — no password needed. Log in anytime for <strong>+2 % / +5 % / +8 % Coin Cashback (from 4 € Patreon)</strong> or to apply Forge Coins.',
       loggedAsGuestOverride: (email) => `Signed in as <strong>${email}</strong>, currently switched to <strong>Guest Checkout</strong> for this request.`,
       loggedStatus: (u) => `Signed in as <strong>${u.name}</strong> (<code>${u.email}</code>) · Vault: <strong>${u.coinBalance} Forge Coins (${u.coinEurFormatted} €)</strong>`,
-      patreon12Active: '12 € Patreon active: +5 % Cashback, Full Vault, 280 px Retina, 300 DPI PDFs & Multi-VTT Bundles',
-      patreon7Active: '7 € Patreon active: +5 % Forge Coin Cashback applies automatically',
-      patreon4Active: '4 € Patreon active: Evergreen Armory unlocked in Vault',
-      patreonNone: 'No 7 €+ Patreon linked',
+      patreon12Active: '12 € Patreon active: +8 % Cashback, Full Vault, 280 px Retina, 300 DPI PDFs & Multi-VTT Bundles',
+      patreon7Active: '7 € Patreon active: +5 % Forge Coin Cashback & Full Vault',
+      patreon4Active: '4 € Patreon active: +2 % Forge Coin Cashback & Evergreen Armory',
+      patreonNone: 'No 4 €+ Patreon linked',
       codeValidVoucher: (coins, eur) => `Valid Forge Coin Voucher: ${coins} Coins (${eur} €) will be deducted upon submission.`,
       codeValidPromo: '10 % launch & Christmas discount (valid through Dec 20, 2026) active on your Forge Scroll.',
       codeOnlyOnGiftScroll: 'Note: The 10 % launch & Christmas discount (SCHMIEDE10, through Dec 20, 2026) applies to Gift Forge Scrolls.',
@@ -76,7 +76,7 @@
           return `Forge Scroll: <strong>${coinsOut.toLocaleString('en-US')} Forge Coins</strong> (${gross} € credit) &rarr; <strong>Payable: ${payable} €</strong>`;
         }
         let s = `Estimate: Package ${gross} € &rarr; <strong>Payable: ${payable} €</strong>`;
-        if (cashback > 0) s += ` · <span style="color:#8bf0be;">+ ${cashback} Forge Coins Cashback (7 €+ Patreon)</span>`;
+        if (cashback > 0) s += ` · <span style="color:#8bf0be;">+ ${cashback} Forge Coins Cashback (Patreon Perk)</span>`;
         return s;
       },
       orderSuccessHead: (id, mode) => `Order / Inquiry Saved (${id} · ${mode === 'guest' ? 'Guest' : 'Account'})`,
@@ -406,11 +406,11 @@
         const patBadge =
           pat.tierCents >= 1200
             ? `<span class="patreon-tier-pill">${esc(t.patreon12Active)}</span>`
-            : pat.cashbackPct > 0
+            : pat.tierCents >= 700
             ? `<span class="patreon-tier-pill">${esc(t.patreon7Active)}</span>`
-            : pat.armoryUnlocked
+            : pat.tierCents >= 400
             ? `<span class="patreon-tier-pill">${esc(t.patreon4Active)}</span>`
-            : `<a href="${API_BASE}/patreon/start?returnTo=${encodeURIComponent(window.location.pathname + '#wunschliste')}" class="btn-patreon-inline">${state.lang === 'en' ? 'Link Patreon (7 € Perk)' : 'Patreon verknüpfen (7-€-Vorteil)'}</a>`;
+            : `<a href="${API_BASE}/patreon/start?returnTo=${encodeURIComponent(window.location.pathname + '#wunschliste')}" class="btn-patreon-inline">${state.lang === 'en' ? 'Link Patreon (4 €+ Perk)' : 'Patreon verknüpfen (ab 4-€-Vorteil)'}</a>`;
         statusLine.innerHTML = `<span>${t.loggedStatus({
           name: esc(state.user.name),
           email: esc(state.user.email),
@@ -504,16 +504,16 @@
     if (kpiPat && kpiPatSub) {
       if (u.patreon?.tierCents >= 1200) {
         kpiPat.textContent = state.lang === 'en' ? '12 € Tier Active' : '12-€-Tier aktiv';
-        kpiPatSub.textContent = state.lang === 'en' ? '+5 % Cashback, 280px Retina, 300 DPI & Multi-VTT' : '+5 % Cashback, 280px Retina, 300 DPI & Multi-VTT';
-      } else if (u.patreon?.cashbackPct > 0) {
+        kpiPatSub.textContent = state.lang === 'en' ? '+8 % Cashback, 280px Retina, 300 DPI & Multi-VTT' : '+8 % Cashback, 280px Retina, 300 DPI & Multi-VTT';
+      } else if (u.patreon?.tierCents >= 700) {
         kpiPat.textContent = state.lang === 'en' ? '7 € Tier Active' : '7-€-Tier aktiv';
         kpiPatSub.textContent = state.lang === 'en' ? '+5 % Coin Cashback & Full Vault' : '+5 % Münz-Cashback & Schmiedekammer';
-      } else if (u.patreon?.armoryUnlocked) {
+      } else if (u.patreon?.tierCents >= 400) {
         kpiPat.textContent = state.lang === 'en' ? '4 € Tier Active' : '4-€-Tier aktiv';
-        kpiPatSub.textContent = state.lang === 'en' ? 'Evergreen Armory unlocked' : 'Dauerhafte Rüstkammer aktiv';
+        kpiPatSub.textContent = state.lang === 'en' ? '+2 % Coin Cashback & Evergreen Armory' : '+2 % Münz-Cashback & Rüstkammer aktiv';
       } else {
         kpiPat.textContent = state.lang === 'en' ? 'Not Linked' : 'Nicht verknüpft';
-        kpiPatSub.textContent = state.lang === 'en' ? 'Link Patreon for 7 €+ perk' : 'Mit Patreon verbinden (ab 7-€-Vorteil)';
+        kpiPatSub.textContent = state.lang === 'en' ? 'Link Patreon for 4 €+ perk' : 'Mit Patreon verbinden (ab 4-€-Vorteil)';
       }
     }
 
@@ -819,6 +819,7 @@
       const newPassword = document.getElementById('vault-reset-newpw')?.value || '';
       try {
         const data = await apiPost('/auth/password-reset/confirm', { email, code, newPassword });
+        if (data.sessionToken) setStoredToken(data.sessionToken);
         state.authenticated = true;
         state.user = data.user;
         state.checkoutMode = 'account';
@@ -944,9 +945,11 @@
             lines.push(`${en ? 'Total Payable' : 'Zu zahlender Endbetrag'}: ${fmtEur(ord.payableCents)} EUR`);
           }
           if (ord.pendingCashbackCoins > 0) {
+            const pct = ord.cashbackPctApplied || state.user?.patreon?.cashbackPct || 0;
+            const pctNote = pct > 0 ? ` (+${pct} % Cashback)` : '';
             lines.push(en
-              ? `7 EUR Patreon Perk Active: +${ord.pendingCashbackCoins} Forge Coins (+5 % Cashback credited after payment)`
-              : `7-EUR-Patreon-Vorteil aktiv: +${ord.pendingCashbackCoins} Schmiedemünzen (+5 % Cashback nach Zahlungseingang)`);
+              ? `Patreon Perk Active: +${ord.pendingCashbackCoins} Forge Coins${pctNote} credited after payment`
+              : `Patreon-Vorteil aktiv: +${ord.pendingCashbackCoins} Schmiedemünzen${pctNote} nach Zahlungseingang`);
           }
           if (ord.remainderVoucherIssued) {
             lines.push(en

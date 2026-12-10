@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 10.12.2026 (`?v=20261210_rsa1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 10.12.2026 (`?v=20261210_shop2`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -9,7 +9,7 @@
 
 1. **Visueller 4-Tore-Hub (`baalphemor-gaming.de/index.html`):**
    - Jedes der 4 Haupt-Panels trägt ein kontrastreiches `16:9`-Schlüsselmotiv (`assets/hub/tile_*.jpg`) ohne eingebrannte Text-Artefakte + Format-Badges + maximal 1 prägnante Unterzeile (`< 3.500` Zeichen Gesamttext in `<main>`):
-     1. **Tor 1 — Tabletop- & VTT-Shop (`/shop/`):** Ruhiger 2-Kategorien-Shop ohne Überfrachtung — **`VTT-Assets`** (animierte `.webm`- & statische Tokens, Sounds, künftige Karten + integrierte `0,00 €` Gratis-Starter) und **`5E-Module`** (mehrsprachige 5E-Quellenhefte `DE/EN/FR/ES`), jeweils mit beidseitigem Link zum vergünstigten Kombi-Bundle (`18,99 USD` statt `23,98 USD`). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
+     1. **Tor 1 — Tabletop- & VTT-Shop (`/shop/`):** Breiter `16:9`-Shop (`1560 px`) mit sofort sichtbaren Kategorie-Tabs — **`VTT-Assets`** (animierte `.webm`- & statische Tokens, Sounds, künftige Karten) und **`5E-Module`** (mehrsprachige 5E-Quellenhefte `DE/EN/FR/ES`), jeweils ohne doppelte Dritt-Shop-/Patreon-Buttons auf den Karten, mit Direktkauf & Schmiedemünzen-Einlösung im eigenen Portal-Tresor, gegenseitigem **`18,99 €` Kombi-Bundle**, separater `1-Token`-Technik-Demo sowie gebündeltem Sammelbereich für externe Shops (Standardpreis) & Patreon-Boni (`+2 % / +5 % / +8 %` Münz-Cashback exklusiv im Portal). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
      2. **Tor 2 — Gilden-Schatzkammer & Unterstützer-Rangliste (`/schatzkammer/`):** Gemeinsames Treuekonto (`1 € = 1 LP` ohne Jahresbonus über Patreon `1/4/7/12 €`, Direktkäufe im Portal & Kickstarter), kosmetische Spielbuch-Meilensteine (Würfelfarben/Rahmen) & 8 Ordensränge (`100 LP` = 1. Ehrenstufe, DSGVO-Opt-In).
      3. **Tor 3 — Hörbücher & Hörspiele (`/hoerbuecher/`):** 3 klar getrennte Reihen (*Auritan*, *RSA – Rohals Schwarzes Auge*, *World of Warcraft – AGC*) mit Charakter-Kompass, Stimmungs-/Themen-Pills, klickbaren Suchbegriffen & strenger **2-Zonen-Markenrechts-Quarantäne**.
      4. **Tor 4 — Spiele, 2W12-Regeln & VTT-Schmiede (`/auritan/`, `/regeln/`, `/vtt-schmiede/`):** Offizielle Vorstellung von **Auritan** (ohne Untertitel), umgezogener interaktiver **`2W12`-Proben-Simulator** unter `/regeln/`, vollständig ins Portal integrierte **VTT-Schmiede** unter `/vtt-schmiede/` (3D-Werkbank mit 3er-VTT-Split für Figuren & 4er-Split für Gegenstände/Gelände, Münzrechner `/vtt-schmiede/rechner.html` & Auftragsformular; alte Domain `miniaturen-schmiede.de` geschlossen und weitergeleitet) sowie kompakter Ausblick in die Ideenschmiede.
@@ -31,6 +31,11 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 10.12.2026 (`?v=20261210_shop2` — Breiter `16:9`-Shop, Portal-Tresor-Checkout, `1-Token`-Demo & `2 % / 5 % / 8 %` Patreon-Cashback exklusiv im Portal):**
+  1. **Breites `16:9`-Layout (`1560 px`) + große Kategorie-Tabs + `0` Doppel-Links (`shop/index.html`, `shop/shop_vault.js`, `style.css`):** Gelben Hero-Button `Kategorien öffnen` und sämtliche doppelten `Patreon`-/ `Itch.io`-/ `FG Forge`-Buttons an den Produktkarten entfernt; stattdessen große Kategorie-Tabs (`Alle Kategorien`, `VTT-Assets`, `5E-Module`), Direktkauf & Schmiedemünzen-Einlösung im eigenen Portal-Tresor (`14,99 €` VTT / `8,99 €` 5E-PDF / `18,99 €` Kombi-Bundle) sowie ein einziger Sammelbereich (`#plattformen-und-patreon`) unten.
+  2. **Archivierung alter Gratis-Starter & `1-Token`-Technik-Demo:** Mehrteilige Gratis-Starter (`Foundry`, `Owlbear`, `FGU`) verlustfrei nach `H:\Auritan\Baalphemor_Gaming\_archiv_hogrur_starter_20261210\` verschoben, `Gratis-Proben`-Badge von `index.html` entfernt und auf `/shop/` nur noch 1 einzelnes Hogrur-Demo-Token (`#einzel-token-demo`) bereitgestellt.
+  3. **Patreon-Cashback-Staffel (`4 € = +2 % · 7 € = +5 % · 12 € = +8 %`, exklusiv auf `baalphemor-gaming.de`):** Über `cloudflare-vault-worker`, `shop/`, `vtt-schmiede/` (DE/EN), `schatzkammer/` und `agb.html` (§ 3 & § 7) vereinheitlicht.
 
 - **Umgesetzt am 10.12.2026 (`?v=20261210_rsa1` — Warcraft-Button-/Disclaimer-Abgleich & 3-Kategorien-Umbau für `Rohals Schwarzes Auge`):**
   1. **`/hoerbuecher/warcraft/` auf gleiches Seitenleisten-Raster wie RSA gezogen:** Sprung-Button `Beide Hörspiel-Reihen wählen` entfernt, `← Zur Hörbücher-Übersicht` nach ganz links gestellt, `Zum YouTube-Kanal` mit YouTube-SVG-Icon versehen und den Blizzard-Fan-Disclaimer rechts in `.rsa-side-menu` neben die beiden Serien-Panels gesetzt.

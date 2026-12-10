@@ -753,8 +753,8 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       </div>
 
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io/the-hogrur-5e-foundry-vtt" target="_blank" rel="noopener noreferrer">🎞️ Zum VTT- &amp; Animations-Paket (Itch.io) ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">⭐ Animations-Stufen &amp; Gratis-Tokens (Patreon) ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Direkt im BAALPHEMOR GAMING Shop öffnen ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">Patreon-Rüstkammer &amp; Münz-Cashback ➔</a>
       </div>
     </article>
 
@@ -794,9 +794,9 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   <div class="baal-bg-grid">
     <article class="baal-bg-card">
       <div>
-        <span class="baal-bg-card-kicker">Einmalkauf ohne Abo &amp; ohne DRM</span>
+        <span class="baal-bg-card-kicker">Externe Marktplätze · Standardpreis</span>
         <h3>Itch.io Store &amp; FG Forge</h3>
-        <p>Alle 5E-Quellenhefte, kostenlose Starter, kompakte Einzel-Assets sowie Sammel-Bundles als direkter Download ohne Abo-Bindung (inkl. kostenfreien Versions-Updates).</p>
+        <p>Veröffentlichte 5E-Quellenhefte und Multi-VTT-Pakete zum regulären Standardpreis ohne Abo-Bindung (Hinweis: Schmiedemünzen &amp; Patreon-Cashback wirken exklusiv auf <code>baalphemor-gaming.de</code>).</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io" target="_blank" rel="noopener noreferrer">baalphemor.itch.io öffnen ➔</a>
@@ -805,9 +805,9 @@ PAGE_CONTENT = r"""<!-- wp:html -->
 
     <article class="baal-bg-card">
       <div>
-        <span class="baal-bg-card-kicker">Reine Projekt-Unterstützung &amp; Rangliste</span>
+        <span class="baal-bg-card-kicker">Rüstkammer, Rangliste &amp; Münz-Cashback</span>
         <h3>Patreon Support (Monatlich &amp; Einmalig)</h3>
-        <p>Freiwillige Förderung unserer unabhängigen Kreativ- und Spieleprojekte ohne gekoppelte Asset-Abos — wahlweise monatlich oder als Einmal-Support ab 5 €, inklusive <strong>1 € = 1 LP</strong> für unsere <a href="https://baalphemor-gaming.de/schatzkammer/#supporter-liste" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
+        <p>Mitwachsende Patreon-Rüstkammer (ab <code>4 €</code>), <strong>+2 % / +5 % / +8 % Schmiedemünzen-Cashback</strong> exklusiv im Shop &amp; in der VTT-Schmiede auf <code>baalphemor-gaming.de</code> sowie <strong>1 € = 1 LP</strong> für unsere <a href="https://baalphemor-gaming.de/schatzkammer/#supporter-liste" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">patreon.com/baalphemor ➔</a>
@@ -833,7 +833,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   <div class="baal-bg-cta">
     <div>
       <h3>Neugierig auf unsere Spielwelt oder die Tisch-Assets?</h3>
-      <p>Schau direkt auf unserem Spiele-Portal vorbei, teste die kostenlosen Starter-Tokens oder schreib mir bei Fragen und Rückmeldungen.</p>
+      <p>Schau direkt auf unserem Spiele-Portal vorbei, teste das einzelne Hogrur-Demo-Token im eigenen VTT oder schreib mir bei Fragen und Sonderwünschen.</p>
     </div>
     <div class="baal-bg-btns">
       <a class="baal-bg-btn baal-bg-btn-red" href="https://baalphemor-gaming.de" target="_blank" rel="noopener noreferrer">Zu baalphemor-gaming.de wechseln ➔</a>
