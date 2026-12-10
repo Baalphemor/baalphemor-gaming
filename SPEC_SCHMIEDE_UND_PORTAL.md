@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 10.12.2026 (`?v=20261210_shop1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 10.12.2026 (`?v=20261210_wow1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -31,6 +31,10 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 10.12.2026 (`?v=20261210_wow1` — Entspoilerung `/hoerbuecher/warcraft/`, 2 Serien-Unterseiten, Etappe-1-Reliefkarte & Premiere-Automation):**
+  1. **2 klare Bild-Panels mit eigenen chronologischen Unterseiten (`hoerbuecher/warcraft/`):** Alle 14 Vorab-/Spoiler-Folgen und die 4-Bände-Vorschau entfernt; stattdessen führen zwei gemäldeillustrierte Panels auf **`/hoerbuecher/warcraft/die-fuenf-vom-handelsweg/`** (chronologische Liste mit Folge 1 *In Endabnahme*, die 5 Gefährten & mitwachsende Relief-Karte `elwynn_etappe1_goldhain_nordhain.jpg` im Stil der Auritan-Kappland-Karte) sowie **`/hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/`** (Live-Folge #01 *Als Medivh zu Thrall kam* `youtu.be/T13lRpUDdFA`).
+  2. **Alte Spoiler-Karte `/azeroth-atlas/` stillgelegt + Premiere-Verknüpfung (`scripts/link_warcraft_premiere.py`):** `/azeroth-atlas/` leitet ohne Spoiler auf `#reisekarte` weiter; `script.js` schaltet `[data-premiere-card]` zum Startzeitpunkt automatisch im Browser von *Premiere* auf *Live auf YouTube* um; `portal_lint.mjs` blockiert künftige Spoiler-Rückfälle deterministisch.
 
 - **Umgesetzt am 10.12.2026 (`?v=20261210_shop1` — Umbau `/shop/` auf 2 ruhige Kategorien `VTT-Assets` & `5E-Module` + 3D-STL-Altlasten-Bereinigung):**
   1. **2 klare Kategorien statt 18-Button-Filterwand (`shop/index.html`):** Einführung der beiden Kategorien **`VTT-Assets`** (Die Hogrur animierte `2×2`-Tokens & Multi-VTT-Paket `v1.3.0` inkl. bewegter Loop-Vorschau und kompakt angedocktem `0,00 €`-Gratis-Starterstreifen) und **`5E-Module`** (*Die Hogrur 5E-Quellenheft* Dual-PDF `DE/EN/FR/ES`), jeweils mit weißer Überschrift samt Kicker oben über dem Bild, ruhigen Eisenrahmen und gegenseitigem Verweis auf das **`18,99 USD` Kombi-Bundle** (~20 % Preisnachlass auf `baalphemor.itch.io/the-hogrur-5e`).

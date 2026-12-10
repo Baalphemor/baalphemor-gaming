@@ -4385,3 +4385,180 @@ a:hover {
 .shop-cross-link:hover {
   color: #ffffff;
 }
+
+/* ========================================================
+   GESCHICHTEN AUS AZEROTH — SPOILERFREIE REIHEN, KARTE & 5 GEFÄHRTEN
+   ======================================================== */
+#reihen,
+#folgen,
+#reisekarte,
+#gefaehrten,
+.wow-episode-card {
+  scroll-margin-top: 92px;
+}
+
+.wow-episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wow-episode-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-iron);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.wow-episode-body {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 0;
+}
+
+@media (max-width: 860px) {
+  .wow-episode-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wow-episode-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0d0c0a;
+  border-right: 1px solid var(--border-iron);
+  overflow: hidden;
+}
+
+@media (max-width: 860px) {
+  .wow-episode-thumb {
+    border-right: none;
+    border-bottom: 1px solid var(--border-iron);
+  }
+}
+
+.wow-episode-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wow-episode-content {
+  padding: 18px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wow-map-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-iron);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.wow-map-head {
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--border-iron);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.wow-map-head h3 {
+  margin: 4px 0 0;
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.wow-map-media {
+  position: relative;
+  background: #0e110d;
+  border-bottom: 1px solid var(--border-iron);
+  cursor: zoom-in;
+}
+
+.wow-map-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wow-map-caption {
+  padding: 16px 22px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.wow-heroes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1120px) {
+  .wow-heroes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .wow-heroes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .wow-heroes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wow-hero-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-iron);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.wow-hero-head {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--border-iron);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.wow-hero-head h3 {
+  margin: 3px 0 0;
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.28;
+}
+
+.wow-hero-portrait {
+  aspect-ratio: 1 / 1;
+  background: #0d0c0a;
+  border-bottom: 1px solid var(--border-iron);
+  overflow: hidden;
+}
+
+.wow-hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wow-hero-body {
+  padding: 12px 14px 14px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}

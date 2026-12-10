@@ -30,21 +30,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  function activateModalTrigger(trigger, e) {
+    if (e) e.preventDefault();
+    const targetId = trigger.getAttribute('data-modal');
+    const lbSrc = trigger.getAttribute('data-lightbox-src');
+    const lbTitle = trigger.getAttribute('data-lightbox-title');
+    if (lbSrc && targetId) {
+      const modalEl = document.getElementById(targetId);
+      const imgEl = modalEl ? modalEl.querySelector('[data-lightbox-target-img]') : null;
+      const titleEl = modalEl ? modalEl.querySelector('[data-lightbox-target-title]') : null;
+      if (imgEl) imgEl.setAttribute('src', lbSrc);
+      if (titleEl && lbTitle) titleEl.textContent = lbTitle;
+    }
+    if (targetId) openModal(targetId);
+  }
+
   document.querySelectorAll('.modal-trigger').forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = trigger.getAttribute('data-modal');
-      const lbSrc = trigger.getAttribute('data-lightbox-src');
-      const lbTitle = trigger.getAttribute('data-lightbox-title');
-      if (lbSrc && targetId) {
-        const modalEl = document.getElementById(targetId);
-        const imgEl = modalEl ? modalEl.querySelector('[data-lightbox-target-img]') : null;
-        const titleEl = modalEl ? modalEl.querySelector('[data-lightbox-target-title]') : null;
-        if (imgEl) imgEl.setAttribute('src', lbSrc);
-        if (titleEl && lbTitle) titleEl.textContent = lbTitle;
-      }
-      if (targetId) openModal(targetId);
-    });
+    trigger.addEventListener('click', (e) => activateModalTrigger(trigger, e));
+    if (trigger.getAttribute('role') === 'button') {
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          activateModalTrigger(trigger, e);
+        }
+      });
+    }
   });
 
   document.querySelectorAll('.modal-overlay').forEach(modal => {
@@ -551,4 +560,24 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 520);
     });
   }
+
+  // ========================================================
+  // 8. AUTOMATISCHE YOUTUBE-PREMIERE -> LIVE UMSCHALTUNG
+  // ========================================================
+  document.querySelectorAll('[data-premiere-card]').forEach(card => {
+    const iso = card.getAttribute('data-release-iso') || '';
+    const label = card.getAttribute('data-release-label') || '';
+    if (!iso) return;
+    const releaseMs = Date.parse(iso);
+    if (Number.isNaN(releaseMs)) return;
+    const badgeEl = card.querySelector('[data-premiere-badge]');
+    const btnTextEl = card.querySelector('[data-premiere-btn-text]');
+    const isLiveNow = Date.now() >= releaseMs;
+    if (badgeEl) {
+      badgeEl.textContent = isLiveNow ? 'Live auf YouTube' : ('Premiere: ' + (label || iso));
+    }
+    if (btnTextEl) {
+      btnTextEl.textContent = isLiveNow ? 'Hörspiel auf YouTube anhören ↗' : 'Premiere auf YouTube vormerken ↗';
+    }
+  });
 });

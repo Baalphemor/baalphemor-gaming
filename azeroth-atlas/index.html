@@ -3,247 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Geschichten aus Azeroth (WoW) — Kartenwerk &amp; Reise-Wiki (Jahr 25 Classic) | BAALPHEMOR GAMING</title>
-  <meta name="description" content="Interaktives WoW-Classic-Kartenwerk (Jahr 25 n. d. D. P.) zu Geschichten aus Azeroth (WoW) auf BAALPHEMOR GAMING: Detailkarte Königreich Sturmwind (Elwynn, Westfall, Rotkamm, Dämmerwald), See- &amp; Inselkarte inkl. Kul Tiras, Tol Barad, Tol Dagor &amp; Insel Alcaz sowie Reisezeit- und Schifffahrts-Wiki.">
-
+  <meta http-equiv="refresh" content="0; url=../hoerbuecher/warcraft/die-fuenf-vom-handelsweg/#reisekarte">
+  <title>Weiterleitung zur spoilerfreien Reisekarte | Geschichten aus Azeroth · BAALPHEMOR GAMING</title>
+  <meta name="description" content="Weiterleitung auf die spoilerfreie, mitwachsende Etappen-Karte zu »Die Fünf vom Handelsweg« (Geschichten aus Azeroth).">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://baalphemor-gaming.de/hoerbuecher/warcraft/die-fuenf-vom-handelsweg/">
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="atlas.css?v=20261125_classic_v3">
+  <link rel="stylesheet" href="../style.css?v=20261210_wow1">
 </head>
-<body class="wow-atlas-body">
-
-  <!-- ========================================================
-       OBERER GESCHMIEDETER BRONZE-/ALTGOLD-KARTENRAHMEN
-       ======================================================== -->
-  <header class="wow-topbar">
-    <div class="wow-topbar-left">
-      <a href="../" class="wow-crest-medallion" title="Zurück zum BAALPHEMOR GAMING Hauptportal" style="text-decoration:none;">🧭</a>
-      <div class="wow-title-group">
-        <span class="wow-kicker">BAALPHEMOR GAMING · KARTENWERK &amp; REISE-WIKI</span>
-        <span class="wow-main-title">Geschichten aus Azeroth (WoW)</span>
+<body data-fan-quarantine="true">
+  <main>
+    <section class="subpage-section">
+      <div class="subpage-container" style="max-width: 720px;">
+        <article class="info-card" style="text-align: center; align-items: center; padding: 36px 28px;">
+          <span class="panel-status-badge is-live">SPOILERFREIE ETAPPEN-KARTE</span>
+          <h1 class="subpage-title" style="margin-top: 6px;">Die Reisekarte wächst jetzt Folge für Folge mit</h1>
+          <p>
+            Damit spätere Reiseziele unserer Fünfergruppe nicht vorweggenommen werden, findest du unsere aktuelle Relief-Karte (<strong>Etappe 1: Goldhain bis Nordhain</strong>) direkt auf der Serien-Unterseite von <strong>»Die Fünf vom Handelsweg«</strong>.
+          </p>
+          <div style="margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+            <a href="../hoerbuecher/warcraft/die-fuenf-vom-handelsweg/#reisekarte" class="btn-primary">Zur Reisekarte (Etappe 1) wechseln ➔</a>
+            <a href="../hoerbuecher/warcraft/" class="btn-secondary">Geschichten aus Azeroth (Übersicht) ➔</a>
+          </div>
+          <p style="margin-top: 18px; font-size: 0.8rem; color: var(--text-dim);">
+            Inoffizielles, nicht-kommerzielles Fan-Projekt (0 % Monetarisierung). Alle Rechte an „World of Warcraft“ und „Warcraft“ liegen bei Blizzard Entertainment, Inc.
+          </p>
+        </article>
       </div>
-    </div>
-
-    <!-- Kartenwerk-Blätter & Hintergrund-Wiki Umschalter (OHNE Zeitstrahl!) -->
-    <div class="wow-world-tabs" role="tablist" aria-label="Kartenblatt-Auswahl">
-      <button type="button" id="btn-sheet-region" class="wow-red-btn active">🗺️ Regionskarte: Sturmwind &amp; Elwynn</button>
-      <button type="button" id="btn-sheet-sea" class="wow-red-btn">⚓ See- &amp; Inselkarte Azeroth</button>
-      <button type="button" id="btn-sheet-wiki" class="wow-red-btn">📖 Reise-, Schiffs- &amp; Insel-Wiki</button>
-    </div>
-
-    <!-- Schnellsuche & Deep-Link -->
-    <div class="wow-topbar-right">
-      <div class="wow-search-wrap">
-        <input type="search" id="agc-search-input" placeholder="Ort, Gefängnisinsel, Hafen oder Figur suchen…" autocomplete="off">
-        <div id="agc-search-results" class="wow-search-dropdown" hidden></div>
-      </div>
-      <a href="../" class="wow-red-btn wow-btn-sm" style="text-decoration:none;">← Portal</a>
-      <button type="button" id="btn-copy-deeplink" class="wow-gold-btn" title="Aktuellen Kartenausschnitt als Direktlink kopieren">🔗 Link</button>
-    </div>
-  </header>
-
-  <!-- ========================================================
-       FESTER KANON-ANKER (WOW CLASSIC / JAHR 25) & WEGE-LAYER
-       ======================================================== -->
-  <section class="wow-chronos-bar" aria-label="Fester Weltzustand und Kartenebenen">
-    <div class="wow-canon-fixed-banner">
-      <span class="wow-year-pill">FESTER STAND: JAHR 25 (WOW CLASSIC)</span>
-      <span class="wow-canon-summary">
-        König Varian Wrynn verschollen <em>(Insel Alcaz)</em> · König Anduin (10 J.) · Regenten <strong>Hochlord Bolvar Fordragon</strong> &amp; <strong>Lady Katrana Prestor</strong> in Burg Sturmwind
-      </span>
-    </div>
-
-    <div class="wow-filter-toggles" id="map-layer-toggles">
-      <label class="wow-chk" title="Befestigte Königsstraßen, Gebirgspässe und Waldwege">
-        <input type="checkbox" id="chk-layer-roads" checked>
-        <span>🛤️ Straßen, Pässe &amp; Flusskähne</span>
-      </label>
-      <label class="wow-chk" title="Großschiff-Linien, Küstenkutter, Schmuggler- und Gefängnisinsel-Routen">
-        <input type="checkbox" id="chk-layer-ships" checked>
-        <span>⛵ Schiffslinien &amp; Kutter</span>
-      </label>
-      <label class="wow-chk" title="Etappenpfad unserer 5er-Heldengruppe (Elwynn → Todesminen → Rotkamm → Dämmerwald → Schwarzfels)">
-        <input type="checkbox" id="chk-layer-novel" checked>
-        <span>⚔️ 5er-Heldenroute</span>
-      </label>
-    </div>
-  </section>
-
-  <!-- ========================================================
-       HAUPTBEREICH: KARTENFENSTER (ODER WIKI-ANSICHT) + SIDEBAR
-       ======================================================== -->
-  <main class="wow-workspace">
-
-    <!-- Linkes Hauptfenster -->
-    <div class="wow-map-frame" id="agc-map-stage">
-      <span class="wow-corner tl" aria-hidden="true"></span>
-      <span class="wow-corner tr" aria-hidden="true"></span>
-      <span class="wow-corner bl" aria-hidden="true"></span>
-      <span class="wow-corner br" aria-hidden="true"></span>
-
-      <!-- Zentriertes Kartenblatt-Banner -->
-      <div class="wow-zone-banner" id="wow-floating-banner">
-        <div class="wow-zone-banner-name" id="banner-zone-name">Königreich Sturmwind – Startregion</div>
-        <div class="wow-zone-banner-sub" id="banner-zone-sub">Wald von Elwynn · Westfall · Rotkammgebirge · Dämmerwald (Rechtsklick zum Herauszoomen)</div>
-      </div>
-
-      <svg id="agc-map-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-label="Interaktives Pergament-Kartenwerk">
-        <defs>
-          <radialGradient id="parchmentOcean" cx="50%" cy="50%" r="68%">
-            <stop offset="0%" stop-color="#d5bf93" />
-            <stop offset="58%" stop-color="#bea271" />
-            <stop offset="88%" stop-color="#9b7d4e" />
-            <stop offset="100%" stop-color="#6e5430" />
-          </radialGradient>
-          <linearGradient id="continentVellum" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f2e4c4" />
-            <stop offset="50%" stop-color="#e3cda2" />
-            <stop offset="100%" stop-color="#cfb27c" />
-          </linearGradient>
-          <linearGradient id="elwynnGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#dce3b8" />
-            <stop offset="100%" stop-color="#c3cf97" />
-          </linearGradient>
-          <linearGradient id="westfallGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#f2dfa8" />
-            <stop offset="100%" stop-color="#dfbf78" />
-          </linearGradient>
-          <linearGradient id="redridgeochre" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e4bfa1" />
-            <stop offset="100%" stop-color="#c99572" />
-          </linearGradient>
-          <linearGradient id="duskwoodShade" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#b9b5ab" />
-            <stop offset="100%" stop-color="#948f88" />
-          </linearGradient>
-          <linearGradient id="steppesAsh" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#b59e90" />
-            <stop offset="100%" stop-color="#8d7265" />
-          </linearGradient>
-          <filter id="coastalHalo" x="-12%" y="-12%" width="124%" height="124%">
-            <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#f8eed6" flood-opacity="0.65" />
-            <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.2" flood-color="#473016" flood-opacity="0.55" />
-          </filter>
-          <filter id="glowGold" x="-35%" y="-35%" width="170%" height="170%">
-            <feGaussianBlur stdDeviation="3.0" result="blur" />
-            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-
-        <g id="agc-viewport">
-          <rect id="agc-ocean-rect" x="0" y="0" width="1600" height="1000" fill="url(#parchmentOcean)" />
-          <image id="agc-parchment-tex" href="img/parchment_ocean_canvas.png" x="0" y="0" width="1600" height="1000" preserveAspectRatio="none" opacity="0.44" />
-          <!-- Gradnetz, Kompassrose & Meeresnamen -->
-          <g id="agc-grid-layer"></g>
-          <!-- Kontinente / Regional-Provinzen, Flüsse, Seen, Wälder & Gebirge -->
-          <g id="agc-terrain-layer"></g>
-          <!-- Straßen, Flusskähne, Schiffslinien & 5er-Heldenroute -->
-          <g id="agc-routes-layer"></g>
-          <!-- Benutzerdefinierter Marschzeit-Rechner Pfad -->
-          <g id="agc-planner-layer"></g>
-          <!-- Interaktive Schauplatz-, Hafen- & Gefängnisinsel-Pins -->
-          <g id="agc-nodes-layer"></g>
-        </g>
-      </svg>
-
-      <!-- Integriertes Reise-, Schiffs- & Insel-Hintergrundwiki (wird bei Reiter 3 eingeblendet) -->
-      <div id="agc-wiki-overlay" class="wow-wiki-overlay" hidden></div>
-
-      <!-- Hover-Tooltip -->
-      <div id="wow-map-tooltip" class="wow-tooltip" hidden></div>
-
-      <!-- Schwebende Karten-Steuerung rechts unten -->
-      <div class="wow-map-controls" id="wow-map-controls">
-        <button type="button" id="btn-zoom-in" class="wow-ctrl-btn" title="Hineinzoomen">+</button>
-        <button type="button" id="btn-zoom-out" class="wow-ctrl-btn" title="Herauszoomen (oder Rechtsklick)">&minus;</button>
-        <button type="button" id="btn-zoom-reset" class="wow-ctrl-btn" title="Ansicht zentrieren">🗺️</button>
-        <button type="button" id="btn-focus-elwynn" class="wow-red-btn wow-btn-sm" title="Direkt auf Goldhain &amp; Wald von Elwynn fokussieren">🌲 Fokus: Elwynn</button>
-        <button type="button" id="btn-focus-prisons" class="wow-red-btn wow-btn-sm" title="Alle 3 Gefängnisinseln (Alcaz, Tol Barad, Tol Dagor) &amp; Kul Tiras auf der Seekarte zeigen">⛓️ Inseln &amp; Seewege</button>
-      </div>
-
-      <!-- Legende & Koordinaten unten links -->
-      <div class="wow-coords-hud" id="agc-coords-hud">
-        Regionskarte Sturmwind · Koord. 39.1, 35.5 · Jahr 25 Classic
-      </div>
-    </div>
-
-    <!-- ========================================================
-         RECHTES PERGAMENT-DOSSIER & KALIBRIERTER REISEZEIT-RECHNER
-         ======================================================== -->
-    <aside class="wow-parchment-sidebar">
-      <div class="wow-scroll-card" id="agc-detail-panel">
-        <div class="wow-scroll-kicker" id="detail-region">Wald von Elwynn · Startregion</div>
-        <h1 class="wow-scroll-title" id="detail-title">Goldhain &amp; Stammlager</h1>
-        <div class="wow-faction-banner" id="detail-faction">Allianz (Königreich Sturmwind)</div>
-
-        <p class="wow-scroll-desc" id="detail-desc"></p>
-
-        <div class="wow-travel-note-box" id="detail-travel-box">
-          <strong>🧭 Anbindung &amp; Reisewege ab hier:</strong>
-          <div id="detail-travel-notes"></div>
-        </div>
-
-        <div class="wow-quick-route-btns">
-          <button type="button" id="btn-set-route-start" class="wow-parchment-btn">🚩 Als Start setzen</button>
-          <button type="button" id="btn-set-route-end" class="wow-parchment-btn">🏁 Als Ziel setzen</button>
-        </div>
-
-        <div class="wow-divider"></div>
-
-        <div class="wow-subblock">
-          <h3>👑 Personen, Fraktionen &amp; Gefahren vor Ort</h3>
-          <div id="detail-npcs" class="wow-tag-wrap"></div>
-        </div>
-
-        <div class="wow-subblock">
-          <h3>🎧 Verknüpfte Folgen unserer Romanserie</h3>
-          <div id="detail-episodes" class="wow-ep-list"></div>
-        </div>
-      </div>
-
-      <!-- Kalibrierter Reise-, Pferde-, Wagen-, Flusskahn- & Schiffsrechner -->
-      <div class="wow-scroll-card wow-planner-card">
-        <h3>🐎 Reisezeit- &amp; Schiffsrechner (Maßstab 1:30)</h3>
-        <div class="wow-planner-row">
-          <label for="sel-route-start">Start:</label>
-          <select id="sel-route-start"></select>
-        </div>
-        <div class="wow-planner-row">
-          <label for="sel-route-end">Ziel:</label>
-          <select id="sel-route-end"></select>
-        </div>
-        <div class="wow-planner-row">
-          <label for="sel-travel-mode">Reiseart:</label>
-          <select id="sel-travel-mode">
-            <option value="party_foot">🥾 Zu Fuß – 5er-Gruppe (~30 km/Tag)</option>
-            <option value="wagon">🛞 Händler-Fuhrwerk (~23 km/Tag)</option>
-            <option value="mount">🐎 Reitpferd / Widder (~60 km/Tag)</option>
-            <option value="courier_relay">📯 Eilkurier mit Pferdewechsel (~100 km/Tag)</option>
-            <option value="river_barge">🛶 Flusskahn / Treidelboot (Nazferiti)</option>
-            <option value="coastal_cutter">⛵ Küstenkutter / Gelegenheitsboot</option>
-            <option value="ocean_caravel">🚢 Hochseekaravelle / Tiefenbahn / Greif</option>
-          </select>
-        </div>
-        <div id="agc-route-output" class="wow-route-result"></div>
-      </div>
-    </aside>
+    </section>
   </main>
-
-  <!-- ========================================================
-       RECHTSSICHERER BLIZZARD-FAN-PROJEKT-FOOTER
-       ======================================================== -->
-  <footer class="wow-footer">
-    <div>
-      <strong>Inoffizielles, nicht-kommerzielles Fan-Kartenwerk zu Geschichten aus Azeroth (WoW) (Stand: Klassische Ära / Jahr 25):</strong>
-      100 % eigenständig gezeichnete Pergament-Kartografie (keine extrahierten Spieltexturen oder Logos). Alle Rechte an „World of Warcraft“, „Warcraft“ sowie den genannten Orten, Charakteren und Fraktionen liegen bei Blizzard Entertainment, Inc.
-    </div>
-    <div>
-      <a href="../impressum/" style="color:#f7dc88;text-decoration:none;">Impressum</a> ·
-      <a href="../datenschutz/" style="color:#f7dc88;text-decoration:none;">Datenschutz</a>
-    </div>
-  </footer>
-
-  <script src="atlas_data.js?v=20261125_classic_v3"></script>
-  <script src="atlas.js?v=20261125_classic_v3"></script>
 </body>
 </html>

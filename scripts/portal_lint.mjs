@@ -28,8 +28,6 @@ const jsTargets = [
   path.join(ROOT, 'vtt-schmiede/i18n_and_nav.js'),
   path.join(ROOT, 'vtt-schmiede/vault_ui.js'),
   path.join(ROOT, 'vtt/owlbear/baalphemor-vault/vault.js'),
-  path.join(ROOT, 'azeroth-atlas/atlas_data.js'),
-  path.join(ROOT, 'azeroth-atlas/atlas.js'),
   path.join(AURITAN_LANDING_ROOT, 'script.js')
 ];
 for (const fullJs of jsTargets) {
@@ -74,6 +72,8 @@ const ALL_HTML_PAGES = [
   'hoerbuecher/auritan/index.html',
   'hoerbuecher/rsa/index.html',
   'hoerbuecher/warcraft/index.html',
+  'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
+  'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html',
   'azeroth-atlas/index.html',
   'datenschutz/index.html',
   'impressum/index.html'
@@ -139,8 +139,8 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   if (/baalphemor\.de\/supporter-liste/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Verweis auf "baalphemor.de/supporter-liste/" gefunden (Pflicht: baalphemor-gaming.de/schatzkammer/#supporter-liste)`);
   }
-  if (/@azerothsgeschichten|@auritanlore/i.test(html)) {
-    fail(`${domainLabel}/${relHtml}: Veraltetes YouTube-Handle (@azerothsgeschichten / @auritanlore) gefunden (Pflicht: @geschichtenausazeroth bzw. @Baalphemorgaming)`);
+  if (/@azerothsgeschichten|@auritanlore|@geschichtenausazeroth\b/i.test(html)) {
+    fail(`${domainLabel}/${relHtml}: Veraltetes oder leeres Stufe-1-YouTube-Handle (@azerothsgeschichten / @auritanlore / @geschichtenausazeroth) gefunden (Pflicht: /channel/UCxRh8rHMJ96s-iXAKYZxcWQ bzw. @geschichten-aus-azeroth oder @Baalphemorgaming)`);
   }
   if (/Azeroths(?:\s+|%20)Geschichten/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Reihentitel "Azeroths Geschichten" gefunden (Pflicht: Geschichten aus Azeroth)`);
@@ -410,8 +410,7 @@ if (parsedPages.has('hoerbuecher/index.html')) {
 
 for (const dirPage of [
   'hoerbuecher/auritan/index.html',
-  'hoerbuecher/rsa/index.html',
-  'hoerbuecher/warcraft/index.html'
+  'hoerbuecher/rsa/index.html'
 ]) {
   if (!parsedPages.has(dirPage)) continue;
   const { html: content } = parsedPages.get(dirPage);
@@ -434,13 +433,19 @@ if (parsedPages.has('hoerbuecher/auritan/index.html')) {
 }
 
 // Zone B: Strikte 0%-Kommerz-Quarantäne für RSA (Ulisses) & Warcraft (Blizzard)
-for (const fanRel of ['hoerbuecher/rsa/index.html', 'hoerbuecher/warcraft/index.html']) {
+const WARCRAFT_FAN_PAGES = [
+  'hoerbuecher/warcraft/index.html',
+  'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
+  'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html'
+];
+
+for (const fanRel of ['hoerbuecher/rsa/index.html', ...WARCRAFT_FAN_PAGES, 'azeroth-atlas/index.html']) {
   if (!parsedPages.has(fanRel)) continue;
   const { activeHtml: fanHtml } = parsedPages.get(fanRel);
   if (!fanHtml.includes('data-fan-quarantine="true"')) {
     fail(`${fanRel}: Pflicht-Attribut data-fan-quarantine="true" fehlt`);
   }
-  if (!fanHtml.includes('data-dir-mood') || !fanHtml.includes('data-quick-query')) {
+  if (fanRel === 'hoerbuecher/rsa/index.html' && (!fanHtml.includes('data-dir-mood') || !fanHtml.includes('data-quick-query'))) {
     fail(`${fanRel}: Stimmungs-Filter (data-dir-mood) oder Schnell-Suchbegriffe (data-quick-query) fehlen`);
   }
   if (/(?:shop\/|vtt-shop\/|schatzkammer\/|supporter-liste|patreon\.com|stripe|warenkorb|ko-fi)/i.test(fanHtml)) {
@@ -457,30 +462,50 @@ if (parsedPages.has('hoerbuecher/rsa/index.html')) {
   }
 }
 
-for (const wowRel of ['azeroth-atlas/index.html', 'hoerbuecher/warcraft/index.html']) {
+const WOW_SPOILER_RE = /\b(Todesminen|Deadmines|VanCleef|Mor'ladim|Ladimore|Katrana\s+Prestor|Onyxia|Sektion\s+Graukamm|Gefährten\s+von\s+Nordhain|Teldrassil|Stratholme|Pforte\s+des\s+Zorns|Frostfeuergrat|Dunkelhain|Seenhain|Hexenmeister\s+Baalphemor)\b/i;
+
+for (const wowRel of [...WARCRAFT_FAN_PAGES, 'hoerbuecher/index.html', 'azeroth-atlas/index.html']) {
   if (!parsedPages.has(wowRel)) continue;
   const { activeHtml: wowHtml } = parsedPages.get(wowRel);
-  if (wowRel === 'hoerbuecher/warcraft/index.html' && !wowHtml.includes('Blizzard Entertainment')) {
+  if (WARCRAFT_FAN_PAGES.includes(wowRel) && !wowHtml.includes('Blizzard Entertainment')) {
     fail(`${wowRel}: Pflicht-Fan-Disclaimer für Blizzard Entertainment fehlt`);
   }
-  if (wowRel === 'hoerbuecher/warcraft/index.html' && !wowHtml.includes('https://www.youtube.com/@geschichtenausazeroth')) {
-    fail(`${wowRel}: YouTube-Kanal-Link auf https://www.youtube.com/@geschichtenausazeroth fehlt`);
+  if (wowRel === 'hoerbuecher/warcraft/index.html') {
+    if (!wowHtml.includes('https://www.youtube.com/channel/UCxRh8rHMJ96s-iXAKYZxcWQ') && !wowHtml.includes('https://www.youtube.com/@geschichten-aus-azeroth')) {
+      fail(`${wowRel}: YouTube-Kanal-Link auf den aktiven Trägerkanal (UCxRh8rHMJ96s-iXAKYZxcWQ / @geschichten-aus-azeroth) fehlt`);
+    }
+    if (!wowHtml.includes('die-fuenf-vom-handelsweg/') || !wowHtml.includes('wendepunkte-und-einzelschicksale/')) {
+      fail(`${wowRel}: Beide Serien-Panels (die-fuenf-vom-handelsweg/ & wendepunkte-und-einzelschicksale/) müssen verlinkt sein`);
+    }
   }
-  if (/\b(patreon|stripe|warenkorb|ko-fi)\b/i.test(wowHtml)) {
-    fail(`${wowRel}: Verbotenes Monetarisierungs-Element auf Warcraft-Fanseite gefunden`);
+  if (wowRel === 'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html' && !wowHtml.includes('elwynn_etappe1_goldhain_nordhain.jpg')) {
+    fail(`${wowRel}: Mitwachsende Relief-Karte (elwynn_etappe1_goldhain_nordhain.jpg) fehlt`);
+  }
+  if (wowRel === 'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html' && !wowHtml.includes('https://youtu.be/T13lRpUDdFA')) {
+    fail(`${wowRel}: Veröffentlichte Folge #01 (Medivh & Thrall, https://youtu.be/T13lRpUDdFA) fehlt`);
+  }
+  if (WOW_SPOILER_RE.test(wowHtml)) {
+    const hit = wowHtml.match(WOW_SPOILER_RE)?.[0] || '';
+    fail(`${wowRel}: Unveröffentlichter Warcraft-Spoiler oder Alt-Reihenname gefunden ("${hit}")!`);
+  } else if (WARCRAFT_FAN_PAGES.includes(wowRel)) {
+    pass(`${wowRel}: Spoilerfreiheit, Blizzard-Disclaimer & Serienstruktur verifiziert`);
   }
 }
 
-// 6. DOM-ID Check für azeroth-atlas/
-const atlasHtml = fs.readFileSync(path.join(ROOT, 'azeroth-atlas/index.html'), 'utf8');
-const atlasJs = fs.readFileSync(path.join(ROOT, 'azeroth-atlas/atlas.js'), 'utf8');
-const atlasHtmlIds = new Set([...atlasHtml.matchAll(/id=["']([^"']+)["']/g)].map((m) => m[1]));
-const atlasJsIds = [...new Set([...atlasJs.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map((m) => m[1]))];
-const missingAtlasIds = atlasJsIds.filter((id) => !atlasHtmlIds.has(id));
-if (missingAtlasIds.length > 0) {
-  fail(`atlas.js referenziert fehlende DOM-IDs: ${missingAtlasIds.join(', ')}`);
-} else {
-  pass(`atlas.js: alle ${atlasJsIds.length} DOM-IDs in azeroth-atlas/index.html verifiziert`);
+// 6. Stilllegung des alten Spoiler-Atlas (/azeroth-atlas/ -> Weiterleitung auf spoilerfreie Etappe-1-Karte, 0 verwaiste Spoiler-JS im Webroot)
+const leftoverAtlasFiles = fs.existsSync(path.join(ROOT, 'azeroth-atlas'))
+  ? fs.readdirSync(path.join(ROOT, 'azeroth-atlas')).filter((n) => n !== 'index.html')
+  : [];
+if (leftoverAtlasFiles.length > 0) {
+  fail(`azeroth-atlas/: Verwaiste Spoiler-Altdateien im öffentlichen Webroot gefunden (${leftoverAtlasFiles.join(', ')})`);
+}
+if (parsedPages.has('azeroth-atlas/index.html')) {
+  const { html: atlasRedir } = parsedPages.get('azeroth-atlas/index.html');
+  if (!atlasRedir.includes('../hoerbuecher/warcraft/die-fuenf-vom-handelsweg/#reisekarte')) {
+    fail('azeroth-atlas/index.html: Weiterleitung auf ../hoerbuecher/warcraft/die-fuenf-vom-handelsweg/#reisekarte fehlt');
+  } else {
+    pass('azeroth-atlas/index.html: Alte Spoiler-Karte sauber auf spoilerfreie Etappe-1-Reliefkarte weitergeleitet');
+  }
 }
 
 // 7. auritan.de (landingpage/) — Reine Fluff- & Weltkartenseite prüfen!
