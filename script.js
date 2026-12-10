@@ -562,22 +562,31 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ========================================================
-  // 8. AUTOMATISCHE YOUTUBE-PREMIERE -> LIVE UMSCHALTUNG
+  // 8. ZEITGESTEUERTE HÖRSPIEL-ANKÜNDIGUNG -> DIREKTLINK AB RELEASE
+  //    Vor Release-Termin: Nur Ankündigung ("Wird veröffentlicht am ...") + Playlist-Link (kein privater Video-Link!).
+  //    Ab Release-Termin:  Aktiviert automatisch den direkten YouTube-Videolink.
   // ========================================================
   document.querySelectorAll('[data-premiere-card]').forEach(card => {
     const iso = card.getAttribute('data-release-iso') || '';
     const label = card.getAttribute('data-release-label') || '';
+    const videoUrl = card.getAttribute('data-video-url') || '';
     if (!iso) return;
     const releaseMs = Date.parse(iso);
     if (Number.isNaN(releaseMs)) return;
     const badgeEl = card.querySelector('[data-premiere-badge]');
+    const primaryLinkEl = card.querySelector('[data-release-primary-link]');
     const btnTextEl = card.querySelector('[data-premiere-btn-text]');
+    const thumbLinkEl = card.querySelector('a.wow-episode-thumb');
     const isLiveNow = Date.now() >= releaseMs;
-    if (badgeEl) {
-      badgeEl.textContent = isLiveNow ? 'Live auf YouTube' : ('Premiere: ' + (label || iso));
-    }
-    if (btnTextEl) {
-      btnTextEl.textContent = isLiveNow ? 'Hörspiel auf YouTube anhören ↗' : 'Premiere auf YouTube vormerken ↗';
+
+    if (isLiveNow) {
+      if (badgeEl) badgeEl.textContent = 'Live auf YouTube';
+      if (primaryLinkEl && videoUrl) primaryLinkEl.setAttribute('href', videoUrl);
+      if (thumbLinkEl && videoUrl) thumbLinkEl.setAttribute('href', videoUrl);
+      if (btnTextEl) btnTextEl.textContent = 'Hörspiel auf YouTube anhören ↗';
+    } else {
+      if (badgeEl) badgeEl.textContent = 'Wird veröffentlicht am ' + (label || iso);
+      if (btnTextEl) btnTextEl.textContent = 'Playlist auf YouTube öffnen ↗';
     }
   });
 });

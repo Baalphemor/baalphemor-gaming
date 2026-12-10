@@ -1,23 +1,15 @@
 #!/usr/bin/env python3
 """
-Verknüpft eine von Michael freigegebene und auf YouTube hochgeladene Folge
-automatisch als Premiere- oder Live-Karte in der chronologischen Liste auf:
+Trägt eine von Michael freigegebene Folge in die chronologische Liste auf
   - hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html (--series fuenf)
   - hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html (--series einzel)
-
-Beispiel nach Michaels Freigabe & Upload von Folge 1:
-  python scripts/link_warcraft_premiere.py ^
-    --series fuenf ^
-    --ep 1 ^
-    --video-id <YOUTUBE_VIDEO_ID> ^
-    --kicker "FOLGE #01 · AUFTAKT AM HANDELSWEG" ^
-    --title "Folge 1: Ruf nach Nordhain — Rote Tücher in den Weinbergen" ^
-    --location "Schauplätze: Stammlager bei Goldhain · Königsstraße nach Norden · Klostertal & Weinberge von Nordhain" ^
-    --summary "Ein dringender Botenruf von Stellvertreter Willem erreicht das kleine Wagenlager der Fünf am Waldsaum vor Goldhain: Rund um die Weinberge und Nachschubwege der Abtei von Nordhain treiben ungewöhnlich straff organisierte Wegelagerer mit roten Halstüchern ihr Unwesen." ^
-    --duration "35:44 Min. Voll-Hörspiel" ^
-    --release-iso "2026-12-13T17:00:00+01:00" ^
-    --release-label "So, 13.12.2026 · 17:00 Uhr" ^
-    --push
+ein (ohne YouTube-Premiere!):
+  1. Modus 'scheduled' (vor Release-Uhrzeit):
+     Zeigt "Wird veröffentlicht am [Datum] um [Uhrzeit]" und verlinkt vorerst nur auf die
+     öffentliche Playlist (kein Klick ins private Video!). Sobald die Uhrzeit erreicht ist
+     (oder --mode live übergeben wird), erscheint der direkte YouTube-Videolink.
+  2. Modus 'live' (sobald die Folge online ist):
+     Setzt den direkten YouTube-Videolink (https://youtu.be/<ID>) fest ins statische HTML.
 """
 
 from __future__ import annotations
@@ -50,22 +42,48 @@ SERIES_CFG = {
 
 def render_episode_card(args: argparse.Namespace, cfg: dict) -> str:
     ep_id = f"ep-{args.ep:02d}"
-    yt_url = f"https://youtu.be/{args.video_id.strip()}"
+    yt_url = f"https://youtu.be/{args.video_id.strip()}" if args.video_id.strip() else ""
     img_src = args.image or cfg["default_img"]
     esc = lambda s: html.escape(s, quote=True)
-    return f"""          <article class="wow-episode-card" id="{ep_id}" data-ep-num="{args.ep}" data-premiere-card data-release-iso="{esc(args.release_iso)}" data-release-label="{esc(args.release_label)}">
+
+    is_live = args.mode == "live" and bool(yt_url)
+    badge_text = "Live auf YouTube" if is_live else f"Wird veröffentlicht am {args.release_label}"
+    primary_href = yt_url if is_live else cfg["playlist_url"]
+    btn_label = "Hörspiel auf YouTube anhören ↗" if is_live else "Playlist auf YouTube öffnen ↗"
+    data_video_attr = f' data-video-url="{esc(yt_url)}"' if yt_url else ""
+
+    if is_live:
+        thumb_block = f"""              <a href="{esc(yt_url)}" target="_blank" rel="noopener" class="wow-episode-thumb" aria-label="{esc(args.title)} auf YouTube öffnen">
+                <img src="{esc(img_src)}" alt="{esc(args.title)}">
+              </a>"""
+    else:
+        thumb_block = f"""              <a href="{esc(cfg['playlist_url'])}" target="_blank" rel="noopener" class="wow-episode-thumb" aria-label="{esc(args.title)} — Playlist auf YouTube öffnen">
+                <img src="{esc(img_src)}" alt="{esc(args.title)}">
+              </a>"""
+
+    secondary_btn = (
+        f"""
+                    <a href="{esc(cfg['playlist_url'])}" target="_blank" rel="noopener" class="btn-secondary btn-sm">
+                      <span>Playlist ↗</span>
+                    </a>"""
+        if is_live
+        else """
+                    <a href="https://www.youtube.com/channel/UCxRh8rHMJ96s-iXAKYZxcWQ" target="_blank" rel="noopener" class="btn-secondary btn-sm">
+                      <span>Kanal öffnen ↗</span>
+                    </a>"""
+    )
+
+    return f"""          <article class="wow-episode-card" id="{ep_id}" data-ep-num="{args.ep}" data-premiere-card data-release-iso="{esc(args.release_iso)}" data-release-label="{esc(args.release_label)}"{data_video_attr}>
             <div class="shop-card-head">
               <div class="episode-meta-row" style="margin-bottom: 6px;">
                 <span class="episode-era-tag">{esc(args.kicker)}</span>
-                <span class="episode-status-tag" data-premiere-badge>Premiere: {esc(args.release_label)}</span>
+                <span class="episode-status-tag" data-premiere-badge>{esc(badge_text)}</span>
               </div>
               <h3>{esc(args.title)}</h3>
             </div>
 
             <div class="wow-episode-body">
-              <a href="{esc(yt_url)}" target="_blank" rel="noopener" class="wow-episode-thumb" aria-label="{esc(args.title)} auf YouTube öffnen">
-                <img src="{esc(img_src)}" alt="{esc(args.title)}">
-              </a>
+{thumb_block}
 
               <div class="wow-episode-content">
                 <div>
@@ -81,12 +99,9 @@ def render_episode_card(args: argparse.Namespace, cfg: dict) -> str:
                     <span class="shop-price-sub">{esc(args.subnote)}</span>
                   </div>
                   <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <a href="{esc(yt_url)}" target="_blank" rel="noopener" class="btn-primary btn-sm">
-                      <span data-premiere-btn-text>Premiere auf YouTube vormerken ↗</span>
-                    </a>
-                    <a href="{esc(cfg['playlist_url'])}" target="_blank" rel="noopener" class="btn-secondary btn-sm">
-                      <span>Playlist ↗</span>
-                    </a>
+                    <a href="{esc(primary_href)}" target="_blank" rel="noopener" class="btn-primary btn-sm" data-release-primary-link>
+                      <span data-premiere-btn-text>{esc(btn_label)}</span>
+                    </a>{secondary_btn}
                   </div>
                 </div>
               </div>
@@ -97,8 +112,9 @@ def render_episode_card(args: argparse.Namespace, cfg: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--series", choices=["fuenf", "einzel"], required=True)
+    ap.add_argument("--mode", choices=["scheduled", "live"], default="scheduled")
     ap.add_argument("--ep", type=int, required=True)
-    ap.add_argument("--video-id", required=True)
+    ap.add_argument("--video-id", default="")
     ap.add_argument("--kicker", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--location", required=True)
@@ -135,7 +151,7 @@ def main() -> int:
 
     updated = raw[:s_idx + len(cfg["start_marker"])] + updated_inner + raw[e_idx:]
     html_path.write_text(updated, encoding="utf-8")
-    print(f"[OK] Folge #{args.ep:02d} ({args.video_id}) in {html_path.relative_to(ROOT)} verknüpft.")
+    print(f"[OK] Folge #{args.ep:02d} (mode={args.mode}) in {html_path.relative_to(ROOT)} aktualisiert.")
 
     lint_res = subprocess.run(["node", str(ROOT / "scripts" / "lint_portal.js")], cwd=str(ROOT))
     if lint_res.returncode != 0:
@@ -146,7 +162,7 @@ def main() -> int:
         rel = str(html_path.relative_to(ROOT)).replace("\\", "/")
         subprocess.run(["git", "add", rel], cwd=str(ROOT), check=True)
         subprocess.run(
-            ["git", "commit", "-m", f"[deploy] feat(warcraft): link approved episode #{args.ep:02d} ({args.series}) premiere ({args.video_id})"],
+            ["git", "commit", "-m", f"[deploy] feat(warcraft): update episode #{args.ep:02d} ({args.series}) release state ({args.mode})"],
             cwd=str(ROOT),
             check=True,
         )
