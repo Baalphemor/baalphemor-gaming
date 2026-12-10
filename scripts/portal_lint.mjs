@@ -59,6 +59,7 @@ const ALL_HTML_PAGES = [
   'shop/index.html',
   'vtt-shop/index.html',
   'schatzkammer/index.html',
+  'supporter-liste/index.html',
   'regeln/index.html',
   'vtt-schmiede/index.html',
   'vtt-schmiede/paket-einheiten-und-zauber.html',
@@ -134,6 +135,9 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   }
   if (/miniaturen-schmiede\.de/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Verweis auf die geschlossene Alt-Domain "miniaturen-schmiede.de" gefunden (Pflicht: /vtt-schmiede/)`);
+  }
+  if (/baalphemor\.de\/supporter-liste/i.test(html)) {
+    fail(`${domainLabel}/${relHtml}: Veralteter Verweis auf "baalphemor.de/supporter-liste/" gefunden (Pflicht: baalphemor-gaming.de/schatzkammer/#supporter-liste)`);
   }
   if (/@azerothsgeschichten|@auritanlore/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veraltetes YouTube-Handle (@azerothsgeschichten / @auritanlore) gefunden (Pflicht: @geschichtenausazeroth bzw. @Baalphemorgaming)`);
@@ -251,11 +255,22 @@ if (parsedPages.has('schatzkammer/index.html')) {
     fail('schatzkammer/index.html: Kickstarter-Anbindung an das gemeinsame LP-Konto fehlt');
   } else if (!skHtml.includes('Ewige Garde') || !skHtml.includes('Ordensmeister')) {
     fail('schatzkammer/index.html: 8-Stufen-Ordensrang-Tafel unvollständig');
+  } else if (!skHtml.includes('id="supporter-liste"') || !['272 LP', '68 LP', '60 LP', '56 LP', '45 LP', '11 LP'].every((lp) => skHtml.includes(lp))) {
+    fail('schatzkammer/index.html: Öffentliche Supporter-Liste (#supporter-liste inkl. bestehender LP-Einträge) fehlt');
   } else {
-    pass('schatzkammer/index.html: Vereinigte LP-Rangliste (Patreon, Direktkäufe & Kickstarter, ohne Jahresbonus) & 8 Ordensränge verifiziert');
+    pass('schatzkammer/index.html: Öffentliche Supporter-Liste (#supporter-liste), vereinigte LP-Zählung & 8 Ordensränge verifiziert');
   }
   if (/Hausrabatt|LP-Booster|Zusatz-Booster|gegen freie Patreon-LP/i.test(skActive)) {
     fail('schatzkammer/index.html: Entfernte Rabatt-/Booster-Zusagen noch im aktiven HTML enthalten');
+  }
+}
+
+if (parsedPages.has('supporter-liste/index.html')) {
+  const { html: slRedirect } = parsedPages.get('supporter-liste/index.html');
+  if (!slRedirect.includes('../schatzkammer/#supporter-liste')) {
+    fail('supporter-liste/index.html: Weiterleitung auf ../schatzkammer/#supporter-liste fehlt');
+  } else {
+    pass('supporter-liste/index.html: Saubere Weiterleitung auf ../schatzkammer/#supporter-liste aktiv');
   }
 }
 
@@ -513,6 +528,8 @@ if (fs.existsSync(wpSyncPath)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Unzulässiger Spiel-Untertitel (Seuchenwacht/Vanguard etc.) gefunden');
   } else if (/Azeroths\s+Geschichten|Grenzchroniken|@azerothsgeschichten/i.test(wpSyncSrc)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Warcraft-Reihenname gefunden (Pflicht: Geschichten aus Azeroth)');
+  } else if (/baalphemor\.de\/supporter-liste/i.test(wpSyncSrc)) {
+    fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Supporter-Link auf baalphemor.de gefunden (Pflicht: baalphemor-gaming.de/schatzkammer/#supporter-liste)');
   } else {
     pass('sync_baalphemor_de_gaming_subpage.py: Dachmarken-Brücke (Routen, Auritan-Kanon & Geschichten aus Azeroth) verifiziert');
   }

@@ -807,7 +807,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       <div>
         <span class="baal-bg-card-kicker">Reine Projekt-Unterstützung &amp; Rangliste</span>
         <h3>Patreon Support (Monatlich &amp; Einmalig)</h3>
-        <p>Freiwillige Förderung unserer unabhängigen Kreativ- und Spieleprojekte ohne gekoppelte Asset-Abos — wahlweise monatlich oder als Einmal-Support ab 5 €, inklusive <strong>1 € = 1 LP</strong> für unsere <a href="https://www.baalphemor.de/supporter-liste/" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
+        <p>Freiwillige Förderung unserer unabhängigen Kreativ- und Spieleprojekte ohne gekoppelte Asset-Abos — wahlweise monatlich oder als Einmal-Support ab 5 €, inklusive <strong>1 € = 1 LP</strong> für unsere <a href="https://baalphemor-gaming.de/schatzkammer/#supporter-liste" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">patreon.com/baalphemor ➔</a>

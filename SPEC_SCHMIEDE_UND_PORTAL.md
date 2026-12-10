@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 08.12.2026 (`?v=20261208_lp2`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 10.12.2026 (`?v=20261210_sl1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -31,6 +31,10 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 10.12.2026 (`?v=20261210_sl1` — Umzug der öffentlichen Supporter-Liste von `baalphemor.de` nach `baalphemor-gaming.de/schatzkammer/`):**
+  1. **Öffentliche LP-Ehrentafel direkt in `/schatzkammer/#supporter-liste`:** Alle bestehenden Unterstützer-Einträge (`272 / 68 / 60 / 56 / 45 / 11 LP`) als eigenständige Sektion `#supporter-liste` direkt unter dem Hero von `schatzkammer/index.html` eingebettet (inkl. Alias-Weiterleitung `/supporter-liste/` -> `../schatzkammer/#supporter-liste`).
+  2. **100 % Bereinigung alter `baalphemor.de/supporter-liste/`-Verweise:** Alle Verweise in `baalphemor-gaming.de`, `auritan.de` (`../landingpage/`) und den `baalphemor.de`-Brückenseiten (`ID 9219` Redirect, `ID 9248`, `ID 9284`, `ID 427`) auf `baalphemor-gaming.de/schatzkammer/#supporter-liste` umgestellt, doppelte Mobile-Menü-Links entfernt und als harte Sperrregel in `scripts/portal_lint.mjs` abgesichert.
 
 - **Umgesetzt am 08.12.2026 (`?v=20261208_lp2` — Shop-Konsolidierung, Wegfall `+12` Jahresbonus & Vereinigung von Patreon-, Shop- & Kickstarter-LP):**
   1. **`+12 Bonus-LP / Jahr` entfernt:** Über alle Portalseiten (`index.html`, `schatzkammer/index.html`, `shop/index.html`, `vtt-schmiede/index.html`, `vtt-schmiede/i18n_and_nav.js`, `vtt-schmiede/agb.html`, `script.js?v=20261208_lp2` & `scripts/sync_baalphemor_de_supporter_liste.py`) auf reine `1 € = 1 LP`-Zählung ohne Jahresbonus umgestellt.
