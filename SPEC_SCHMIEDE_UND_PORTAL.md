@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 10.12.2026 (`?v=20261210_wow1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 10.12.2026 (`?v=20261210_rsa1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -31,6 +31,10 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 10.12.2026 (`?v=20261210_rsa1` — Warcraft-Button-/Disclaimer-Abgleich & 3-Kategorien-Umbau für `Rohals Schwarzes Auge`):**
+  1. **`/hoerbuecher/warcraft/` auf gleiches Seitenleisten-Raster wie RSA gezogen:** Sprung-Button `Beide Hörspiel-Reihen wählen` entfernt, `← Zur Hörbücher-Übersicht` nach ganz links gestellt, `Zum YouTube-Kanal` mit YouTube-SVG-Icon versehen und den Blizzard-Fan-Disclaimer rechts in `.rsa-side-menu` neben die beiden Serien-Panels gesetzt.
+  2. **`/hoerbuecher/rsa/` in 3 bebilderte Hauptpanels mit eigenen Unterseiten gegliedert:** **`Die Sieben Gezeichneten`** (`/hoerbuecher/rsa/die-sieben-gezeichneten/`, 4 Folgen `1006–1020 BF` + 7 Zeichen-Porträts & Rohal der Weise), **`Einzelschicksale & Historische Begebenheiten`** (`/hoerbuecher/rsa/einzelschicksale-und-historie/`, 2 Folgen `1012–1019 BF`) und **`Geschichten aus den Dunklen Zeiten`** (`/hoerbuecher/rsa/dunkle-zeiten/`, 1 Folge `384 v. BF`), jeweils streng in Zone-B-Quarantäne (`0 % Kommerz`) und in `scripts/portal_lint.mjs` abgesichert.
 
 - **Umgesetzt am 10.12.2026 (`?v=20261210_wow1` — Entspoilerung `/hoerbuecher/warcraft/`, 2 Serien-Unterseiten, Etappe-1-Reliefkarte & Premiere-Automation):**
   1. **2 klare Bild-Panels mit eigenen chronologischen Unterseiten (`hoerbuecher/warcraft/`):** Alle 14 Vorab-/Spoiler-Folgen und die 4-Bände-Vorschau entfernt; stattdessen führen zwei gemäldeillustrierte Panels auf **`/hoerbuecher/warcraft/die-fuenf-vom-handelsweg/`** (chronologische Liste mit Folge 1 *In Endabnahme*, die 5 Gefährten & mitwachsende Relief-Karte `elwynn_etappe1_goldhain_nordhain.jpg` im Stil der Auritan-Kappland-Karte) sowie **`/hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/`** (Live-Folge #01 *Als Medivh zu Thrall kam* `youtu.be/T13lRpUDdFA`).

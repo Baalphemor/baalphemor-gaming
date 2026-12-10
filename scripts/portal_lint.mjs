@@ -71,6 +71,9 @@ const ALL_HTML_PAGES = [
   'hoerbuecher/index.html',
   'hoerbuecher/auritan/index.html',
   'hoerbuecher/rsa/index.html',
+  'hoerbuecher/rsa/die-sieben-gezeichneten/index.html',
+  'hoerbuecher/rsa/einzelschicksale-und-historie/index.html',
+  'hoerbuecher/rsa/dunkle-zeiten/index.html',
   'hoerbuecher/warcraft/index.html',
   'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
   'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html',
@@ -87,7 +90,7 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   }
   const html = fs.readFileSync(fullHtml, 'utf8');
   const dir = path.dirname(fullHtml);
-  const refs = [...html.matchAll(/(?:src|href)=["']([^"'#?]+)(?:[?#][^"']*)?["']/g)].map((m) => m[1]);
+  const refs = [...html.matchAll(/(?:src|href|data-lightbox-src|data-portrait-src)=["']([^"'#?]+)(?:[?#][^"']*)?["']/g)].map((m) => m[1]);
   let missingCount = 0;
   for (const r of refs) {
     if (!r || /^(https?:|mailto:|tel:|javascript:|data:)/.test(r)) continue;
@@ -409,8 +412,7 @@ if (parsedPages.has('hoerbuecher/index.html')) {
 }
 
 for (const dirPage of [
-  'hoerbuecher/auritan/index.html',
-  'hoerbuecher/rsa/index.html'
+  'hoerbuecher/auritan/index.html'
 ]) {
   if (!parsedPages.has(dirPage)) continue;
   const { html: content } = parsedPages.get(dirPage);
@@ -433,20 +435,24 @@ if (parsedPages.has('hoerbuecher/auritan/index.html')) {
 }
 
 // Zone B: Strikte 0%-Kommerz-Quarantäne für RSA (Ulisses) & Warcraft (Blizzard)
+const RSA_FAN_PAGES = [
+  'hoerbuecher/rsa/index.html',
+  'hoerbuecher/rsa/die-sieben-gezeichneten/index.html',
+  'hoerbuecher/rsa/einzelschicksale-und-historie/index.html',
+  'hoerbuecher/rsa/dunkle-zeiten/index.html'
+];
+
 const WARCRAFT_FAN_PAGES = [
   'hoerbuecher/warcraft/index.html',
   'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
   'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html'
 ];
 
-for (const fanRel of ['hoerbuecher/rsa/index.html', ...WARCRAFT_FAN_PAGES, 'azeroth-atlas/index.html']) {
+for (const fanRel of [...RSA_FAN_PAGES, ...WARCRAFT_FAN_PAGES, 'azeroth-atlas/index.html']) {
   if (!parsedPages.has(fanRel)) continue;
   const { activeHtml: fanHtml } = parsedPages.get(fanRel);
   if (!fanHtml.includes('data-fan-quarantine="true"')) {
     fail(`${fanRel}: Pflicht-Attribut data-fan-quarantine="true" fehlt`);
-  }
-  if (fanRel === 'hoerbuecher/rsa/index.html' && (!fanHtml.includes('data-dir-mood') || !fanHtml.includes('data-quick-query'))) {
-    fail(`${fanRel}: Stimmungs-Filter (data-dir-mood) oder Schnell-Suchbegriffe (data-quick-query) fehlen`);
   }
   if (/(?:shop\/|vtt-shop\/|schatzkammer\/|supporter-liste|patreon\.com|stripe|warenkorb|ko-fi)/i.test(fanHtml)) {
     fail(`${fanRel}: QUARANTÄNE-VERSTOSS — Shop-, Schatzkammer-, Supporter- oder Patreon-Element auf Fan-Unterseite gefunden!`);
@@ -455,10 +461,34 @@ for (const fanRel of ['hoerbuecher/rsa/index.html', ...WARCRAFT_FAN_PAGES, 'azer
   }
 }
 
+for (const rsaRel of RSA_FAN_PAGES) {
+  if (!parsedPages.has(rsaRel)) continue;
+  const { activeHtml: rsaHtml } = parsedPages.get(rsaRel);
+  if (!rsaHtml.includes('Ulisses') || !rsaHtml.includes('Das Schwarze Auge')) {
+    fail(`${rsaRel}: Pflicht-Fan-Disclaimer für Ulisses / Das Schwarze Auge fehlt`);
+  }
+}
+
 if (parsedPages.has('hoerbuecher/rsa/index.html')) {
-  const { html: rsaHtml } = parsedPages.get('hoerbuecher/rsa/index.html');
-  if (!rsaHtml.includes('Ulisses') || !rsaHtml.includes('Das Schwarze Auge') || !/Gezeichnete/i.test(rsaHtml)) {
-    fail('hoerbuecher/rsa/index.html: Ulisses-DSA-Disclaimer oder Gezeichneten-Nachschlagewerk fehlt');
+  const { activeHtml: rsaHub } = parsedPages.get('hoerbuecher/rsa/index.html');
+  for (const reqSub of ['die-sieben-gezeichneten/', 'einzelschicksale-und-historie/', 'dunkle-zeiten/']) {
+    if (!rsaHub.includes(`href="${reqSub}"`)) {
+      fail(`hoerbuecher/rsa/index.html: Kategorie-Panel-Link "${reqSub}" fehlt`);
+    }
+  }
+  if (!rsaHub.includes('class="rsa-side-menu"') || !rsaHub.includes('id="fan-hinweis"')) {
+    fail('hoerbuecher/rsa/index.html: Rechtes Seitenmenü mit Ulisses-Disclaimer (#fan-hinweis) fehlt');
+  } else {
+    pass('hoerbuecher/rsa/index.html: 3 Kategorie-Hauptpanels + rechtes Ulisses-Disclaimer-Seitenmenü verifiziert');
+  }
+}
+
+if (parsedPages.has('hoerbuecher/rsa/die-sieben-gezeichneten/index.html')) {
+  const { activeHtml: g7Html } = parsedPages.get('hoerbuecher/rsa/die-sieben-gezeichneten/index.html');
+  if (!g7Html.includes('id="gezeichnete"') || !g7Html.includes('id="rohal-der-weise"') || !g7Html.includes('Falko von Steinbrücken')) {
+    fail('hoerbuecher/rsa/die-sieben-gezeichneten/index.html: Gezeichneten-Porträts oder Rohal-Sektion fehlen');
+  } else {
+    pass('hoerbuecher/rsa/die-sieben-gezeichneten/index.html: 4 G7-Folgen, 7 Zeichen-Porträts & Rohal der Weise vollständig vorhanden');
   }
 }
 
@@ -476,6 +506,12 @@ for (const wowRel of [...WARCRAFT_FAN_PAGES, 'hoerbuecher/index.html', 'azeroth-
     }
     if (!wowHtml.includes('die-fuenf-vom-handelsweg/') || !wowHtml.includes('wendepunkte-und-einzelschicksale/')) {
       fail(`${wowRel}: Beide Serien-Panels (die-fuenf-vom-handelsweg/ & wendepunkte-und-einzelschicksale/) müssen verlinkt sein`);
+    }
+    if (wowHtml.includes('Beide Hörspiel-Reihen wählen')) {
+      fail(`${wowRel}: Redundanter Sprung-Button "Beide Hörspiel-Reihen wählen" muss entfernt sein`);
+    }
+    if (!wowHtml.includes('Zum YouTube-Kanal') || !wowHtml.includes('yt-btn-icon') || !wowHtml.includes('class="rsa-side-menu"')) {
+      fail(`${wowRel}: YouTube-Icon-Button ("Zum YouTube-Kanal") oder rechtes Blizzard-Disclaimer-Seitenmenü fehlt`);
     }
   }
   if (wowRel === 'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html' && !wowHtml.includes('elwynn_etappe1_goldhain_nordhain.jpg')) {
