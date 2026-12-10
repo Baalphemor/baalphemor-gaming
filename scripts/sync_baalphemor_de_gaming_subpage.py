@@ -552,7 +552,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
 <div class="baal-bg">
   <div class="baal-bg-hero">
     <div class="baal-bg-tags">
-      <span class="baal-bg-tag">2D- &amp; 3D-Shop &amp; VTT-Schmiede</span>
+      <span class="baal-bg-tag">Shop &amp; VTT-Schmiede</span>
       <span class="baal-bg-tag">Hörspiele &amp; RSA-Chroniken</span>
       <span class="baal-bg-tag">PC-Spiel Auritan (in Planung)</span>
       <span class="baal-bg-tag">D&amp;D-5E &amp; VTT-Assets</span>
@@ -560,12 +560,12 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     <h1>BAALPHEMOR GAMING – Tabletop-Shop, VTT-Schmiede, Hörspiele &amp; Spiele</h1>
     <p class="baal-bg-lead">
       Neben Konzert-, Festival- und Videoproduktion entsteht unter <strong>BAALPHEMOR GAMING</strong> (<strong>baalphemor-gaming.de</strong>) meine unabhängige Spiele-, Tabletop- und Hörspiel-Schmiede.
-      Hier findest du gebündelt unseren <strong>2D- &amp; 3D-Shop samt VTT-Schmiede</strong>, alle drei kostenfreien <strong>Hörspiel-Welten inklusive der RSA-Chroniken</strong>, unsere <strong>Gilden-Schatzkammer</strong> sowie das <strong>PC-Spiel in Planung (Auritan)</strong>.
+      Hier findest du gebündelt unseren <strong>Tabletop- &amp; VTT-Shop samt VTT-Schmiede</strong>, alle drei kostenfreien <strong>Hörspiel-Welten inklusive der RSA-Chroniken</strong>, unsere <strong>Gilden-Schatzkammer</strong> sowie das <strong>PC-Spiel in Planung (Auritan)</strong>.
     </p>
     <div class="baal-bg-btns">
       <a class="baal-bg-btn baal-bg-btn-red" href="https://baalphemor-gaming.de" target="_blank" rel="noopener noreferrer">Zum Spiele-Portal (baalphemor-gaming.de) ➔</a>
       <a class="baal-bg-btn baal-bg-btn-dark" href="https://baalphemor-gaming.de/hoerbuecher/rsa/" target="_blank" rel="noopener noreferrer">RSA-Chroniken &amp; Hörspiele ➔</a>
-      <a class="baal-bg-btn baal-bg-btn-dark" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">2D- &amp; 3D-Shop &amp; VTT-Schmiede ➔</a>
+      <a class="baal-bg-btn baal-bg-btn-dark" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Shop &amp; VTT-Schmiede ➔</a>
     </div>
   </div>
 
@@ -646,7 +646,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       </ul>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io/the-hogrur-5e" target="_blank" rel="noopener noreferrer">📖 Zur 5E-Spielerweiterung (Itch.io) ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Im 2D- &amp; 3D-Shop ansehen ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Im Tabletop- &amp; VTT-Shop ansehen ➔</a>
       </div>
     </div>
 
@@ -821,7 +821,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
         <p>Das vollständige Spiele-Portal mit Einblicken in <em>Auritan</em>, den 1-Klick-Manifesten für <strong>Foundry VTT</strong> und unserer <strong>Owlbear Rodeo 2.0 Vault-Extension</strong>.</p>
       </div>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Direkt zum 2D- &amp; 3D-Shop ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Direkt zum Tabletop- &amp; VTT-Shop ➔</a>
       </div>
     </article>
   </div>

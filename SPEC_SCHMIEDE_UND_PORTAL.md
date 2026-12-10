@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, 2D/3D-Shop, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 10.12.2026 (`?v=20261210_sl1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 10.12.2026 (`?v=20261210_shop1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -9,7 +9,7 @@
 
 1. **Visueller 4-Tore-Hub (`baalphemor-gaming.de/index.html`):**
    - Jedes der 4 Haupt-Panels trägt ein kontrastreiches `16:9`-Schlüsselmotiv (`assets/hub/tile_*.jpg`) ohne eingebrannte Text-Artefakte + Format-Badges + maximal 1 prägnante Unterzeile (`< 3.500` Zeichen Gesamttext in `<main>`):
-     1. **Tor 1 — 2D- & 3D-Tabletop-Shop (`/shop/`):** 90°-Battlemaps, animierte `.webm`-Props/Tiere, stützfreie `28mm` LockGrid-Gebäude-STLs (`<= 180×180 mm`, `0 % Supports`, Grauer-PLA-Beweis-Umschalter) & mehrsprachige 5E-Quellenhefte (`DE/EN/FR/ES`). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
+     1. **Tor 1 — Tabletop- & VTT-Shop (`/shop/`):** Ruhiger 2-Kategorien-Shop ohne Überfrachtung — **`VTT-Assets`** (animierte `.webm`- & statische Tokens, Sounds, künftige Karten + integrierte `0,00 €` Gratis-Starter) und **`5E-Module`** (mehrsprachige 5E-Quellenhefte `DE/EN/FR/ES`), jeweils mit beidseitigem Link zum vergünstigten Kombi-Bundle (`18,99 USD` statt `23,98 USD`). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
      2. **Tor 2 — Gilden-Schatzkammer & Unterstützer-Rangliste (`/schatzkammer/`):** Gemeinsames Treuekonto (`1 € = 1 LP` ohne Jahresbonus über Patreon `1/4/7/12 €`, Direktkäufe im Portal & Kickstarter), kosmetische Spielbuch-Meilensteine (Würfelfarben/Rahmen) & 8 Ordensränge (`100 LP` = 1. Ehrenstufe, DSGVO-Opt-In).
      3. **Tor 3 — Hörbücher & Hörspiele (`/hoerbuecher/`):** 3 klar getrennte Reihen (*Auritan*, *RSA – Rohals Schwarzes Auge*, *World of Warcraft – AGC*) mit Charakter-Kompass, Stimmungs-/Themen-Pills, klickbaren Suchbegriffen & strenger **2-Zonen-Markenrechts-Quarantäne**.
      4. **Tor 4 — Spiele, 2W12-Regeln & VTT-Schmiede (`/auritan/`, `/regeln/`, `/vtt-schmiede/`):** Offizielle Vorstellung von **Auritan** (ohne Untertitel), umgezogener interaktiver **`2W12`-Proben-Simulator** unter `/regeln/`, vollständig ins Portal integrierte **VTT-Schmiede** unter `/vtt-schmiede/` (3D-Werkbank mit 3er-VTT-Split für Figuren & 4er-Split für Gegenstände/Gelände, Münzrechner `/vtt-schmiede/rechner.html` & Auftragsformular; alte Domain `miniaturen-schmiede.de` geschlossen und weitergeleitet) sowie kompakter Ausblick in die Ideenschmiede.
@@ -31,6 +31,10 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 10.12.2026 (`?v=20261210_shop1` — Umbau `/shop/` auf 2 ruhige Kategorien `VTT-Assets` & `5E-Module` + 3D-STL-Altlasten-Bereinigung):**
+  1. **2 klare Kategorien statt 18-Button-Filterwand (`shop/index.html`):** Einführung der beiden Kategorien **`VTT-Assets`** (Die Hogrur animierte `2×2`-Tokens & Multi-VTT-Paket `v1.3.0` inkl. bewegter Loop-Vorschau und kompakt angedocktem `0,00 €`-Gratis-Starterstreifen) und **`5E-Module`** (*Die Hogrur 5E-Quellenheft* Dual-PDF `DE/EN/FR/ES`), jeweils mit weißer Überschrift samt Kicker oben über dem Bild, ruhigen Eisenrahmen und gegenseitigem Verweis auf das **`18,99 USD` Kombi-Bundle** (~20 % Preisnachlass auf `baalphemor.itch.io/the-hogrur-5e`).
+  2. **Portalweite Bereinigung alter `2D- & 3D-Shop`- / `28mm .STL`-Bezeichnungen:** Menüs auf schlicht `Shop` (Desktop) bzw. `Tabletop- & VTT-Shop` (Mobil/Footer) vereinheitlicht, alle `28mm LockGrid .STL`- / `Steckgebäude`-Versprechen auf `baalphemor-gaming.de`, `auritan.de` und `sync_baalphemor_de_gaming_subpage.py` sowie veraltete `DriveThruRPG`/`Moulinette`-Einträge in `vtt/catalog.json` entfernt und als Sperrregel in `scripts/portal_lint.mjs` verankert.
 
 - **Umgesetzt am 10.12.2026 (`?v=20261210_sl1` — Umzug der öffentlichen Supporter-Liste von `baalphemor.de` nach `baalphemor-gaming.de/schatzkammer/`):**
   1. **Öffentliche LP-Ehrentafel direkt in `/schatzkammer/#supporter-liste`:** Alle bestehenden Unterstützer-Einträge (`272 / 68 / 60 / 56 / 45 / 11 LP`) als eigenständige Sektion `#supporter-liste` direkt unter dem Hero von `schatzkammer/index.html` eingebettet (inkl. Alias-Weiterleitung `/supporter-liste/` -> `../schatzkammer/#supporter-liste`).

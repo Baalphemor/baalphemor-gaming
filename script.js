@@ -197,8 +197,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       let visibleCount = 0;
-      sorted.forEach(card => {
-        listContainer.appendChild(card);
+      sorted.forEach((card, idx) => {
+        if (sortSelect && listContainer.children[idx] !== card) {
+          listContainer.appendChild(card);
+        }
         const eras = (' ' + (card.getAttribute('data-era') || '') + ' ').toLowerCase();
         const moods = (' ' + (card.getAttribute('data-mood') || '') + ' ').toLowerCase();
         const chars = (' ' + (card.getAttribute('data-chars') || '') + ' ').toLowerCase();
@@ -246,6 +248,17 @@ document.addEventListener('DOMContentLoaded', () => {
         activeEra = pill.getAttribute('data-dir-era') || 'all';
         eraPills.forEach(p => p.classList.toggle('is-active', p === pill));
         applyFilters();
+      });
+    });
+
+    root.querySelectorAll('[data-switch-era]').forEach(link => {
+      link.addEventListener('click', () => {
+        const targetEra = link.getAttribute('data-switch-era') || 'all';
+        if (activeEra !== 'all' && activeEra !== targetEra) {
+          activeEra = 'all';
+          eraPills.forEach(p => p.classList.toggle('is-active', (p.getAttribute('data-dir-era') || '') === 'all'));
+          applyFilters();
+        }
       });
     });
 

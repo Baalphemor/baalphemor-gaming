@@ -154,6 +154,9 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   if (/(?:drivethrurpg\.com|gumroad\.com|makerworld\.com|printables\.com|myminifactory\.com|moulinette\.cloud)/i.test(activeHtml)) {
     fail(`${domainLabel}/${relHtml}: Ausgeklinkter oder gesperrter Dritt-Marktplatz verlinkt (nur eigener Shop, Patreon, Kickstarter, Itch.io & FG Forge erlaubt)`);
   }
+  if (/2D(?:-|\s)*&(?:amp;)?\s*3D|2D\/3D-Shop|28\s*mm|LockGrid|Steckgebäude|Steckgebaeude|Gebäudebausätze/i.test(activeHtml)) {
+    fail(`${domainLabel}/${relHtml}: Veraltete 3D-Druck-/28mm-STL-Bezeichnung gefunden (Pflicht: schlicht "Shop" bzw. "Tabletop- & VTT-Shop")`);
+  }
   if (/\+12\s*(?:Bonus-)?LP|Jahresbonus|Jahres-Treuebonus|annual bonus/i.test(activeHtml)) {
     fail(`${domainLabel}/${relHtml}: Gestrichener +12 Jahresbonus noch im aktiven HTML enthalten`);
   }
@@ -222,8 +225,20 @@ if (parsedPages.has('index.html')) {
 if (parsedPages.has('shop/index.html')) {
   const { html: shopHtml, activeHtml: shopActiveHtml } = parsedPages.get('shop/index.html');
   const shopMain = (shopActiveHtml.match(/<main[\s\S]*?<\/main>/i) || [shopActiveHtml])[0];
+  const shopCards = [...shopMain.matchAll(/<article\b[^>]*\bdata-dir-item\b[\s\S]*?<\/article>/gi)].map((m) => m[0]);
+  const cardsWithBundle = shopCards.filter(
+    (c) => c.includes('https://baalphemor.itch.io/the-hogrur-5e') && /18,99\s*USD/i.test(c) && /Bundle/i.test(c)
+  );
   if (!shopHtml.includes('data-directory-root="shop"')) {
-    fail('shop/index.html: Interaktive Shop-Filter (data-directory-root="shop") fehlen');
+    fail('shop/index.html: Kategorie-Wurzel (data-directory-root="shop") fehlt');
+  } else if (!shopHtml.includes('data-dir-era="vtt-assets"') || !shopHtml.includes('data-dir-era="5e-module"')) {
+    fail('shop/index.html: Pflicht-Kategorien ("vtt-assets" und "5e-module") fehlen');
+  } else if (shopHtml.includes('data-dir-search')) {
+    fail('shop/index.html: Überdimensionierte Such-/18-Button-Filterwand darf bei kompaktem 2-Kategorien-Shop nicht mehr aktiv sein');
+  } else if (shopCards.length !== 2) {
+    fail(`shop/index.html: Erwartet exakt 2 ehrliche Haupt-Kategoriekarten (Hogrur VTT-Assets + Hogrur 5E-Modul ohne Füllkarten), gefunden: ${shopCards.length}`);
+  } else if (cardsWithBundle.length !== 2) {
+    fail(`shop/index.html: Beide Kategoriekarten müssen den Kombi-Bundle-Link (18,99 USD auf the-hogrur-5e) enthalten (gefunden in ${cardsWithBundle.length}/2 Karten)`);
   } else if (/Gebrochene[ns]?\s+Joch/i.test(shopMain)) {
     fail('shop/index.html: Unveröffentlichtes Kickstarter-Projekt "Zum Gebrochenen Joch" darf noch nicht im Live-Shop gelistet sein!');
   } else if (/drivethrurpg\.com/i.test(shopActiveHtml)) {
@@ -231,7 +246,7 @@ if (parsedPages.has('shop/index.html')) {
   } else if (!shopHtml.includes('Stripe Managed Payments') || !shopHtml.includes('baalphemor.itch.io')) {
     fail('shop/index.html: Bezugswege (Stripe Managed Payments MoR / Itch.io) fehlen');
   } else {
-    pass('shop/index.html: 2D- & 3D-Shop (ohne Vorab-Kickstarter-Releases & ohne DriveThruRPG) verifiziert');
+    pass('shop/index.html: Tabletop- & VTT-Shop (2 Kategorien: VTT-Assets & 5E-Module + beidseitiger 18,99-USD-Bundle-Link + integrierte 0-EUR-Starter) verifiziert');
   }
 }
 
@@ -394,7 +409,6 @@ if (parsedPages.has('hoerbuecher/index.html')) {
 }
 
 for (const dirPage of [
-  'shop/index.html',
   'hoerbuecher/auritan/index.html',
   'hoerbuecher/rsa/index.html',
   'hoerbuecher/warcraft/index.html'
@@ -489,7 +503,11 @@ if (!fs.existsSync(vttCatalogPath)) {
   fail('vtt/catalog.json fehlt (VTT-Asset-Hub nicht initialisiert)');
 } else {
   try {
-    const catalog = JSON.parse(fs.readFileSync(vttCatalogPath, 'utf8'));
+    const rawCatalog = fs.readFileSync(vttCatalogPath, 'utf8');
+    if (/drivethrurpg|moulinette/i.test(rawCatalog)) {
+      fail('vtt/catalog.json: Veraltete Verweise auf gesperrte Marktplätze (DriveThruRPG / Moulinette) gefunden');
+    }
+    const catalog = JSON.parse(rawCatalog);
     pass(`vtt/catalog.json gültig (${(catalog.packages || []).length} registrierte VTT-Pakete)`);
     for (const pkg of catalog.packages || []) {
       const modJsonPath = path.join(ROOT, 'vtt/foundry/modules', pkg.id, 'module.json');
@@ -530,6 +548,8 @@ if (fs.existsSync(wpSyncPath)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Warcraft-Reihenname gefunden (Pflicht: Geschichten aus Azeroth)');
   } else if (/baalphemor\.de\/supporter-liste/i.test(wpSyncSrc)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Supporter-Link auf baalphemor.de gefunden (Pflicht: baalphemor-gaming.de/schatzkammer/#supporter-liste)');
+  } else if (/2D(?:-|\s)*&(?:amp;)?\s*3D|28\s*mm|LockGrid|Steckgebäude/i.test(wpSyncSrc)) {
+    fail('sync_baalphemor_de_gaming_subpage.py: Veraltete 2D/3D-Shop- oder 28mm-STL-Bezeichnung gefunden');
   } else {
     pass('sync_baalphemor_de_gaming_subpage.py: Dachmarken-Brücke (Routen, Auritan-Kanon & Geschichten aus Azeroth) verifiziert');
   }

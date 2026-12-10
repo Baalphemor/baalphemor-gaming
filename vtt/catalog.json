@@ -5,8 +5,8 @@
   "contact": "info@baalphemor.de",
   "patreon": "https://www.patreon.com/baalphemor",
   "itch": "https://baalphemor.itch.io",
-  "drivethrurpgPublisherId": 36807,
-  "updatedAt": "2026-11-19",
+  "fantasyGroundsForge": "https://forge.fantasygrounds.com/crafter/771056/view-profile",
+  "updatedAt": "2026-12-10",
   "owlbearVaultExtension": {
     "name": "BAALPHEMOR GAMING — 5E Vault",
     "manifestUrl": "https://baalphemor-gaming.de/vtt/owlbear/baalphemor-vault/manifest.json",
@@ -51,7 +51,6 @@
       ],
       "vttPlatforms": [
         "foundry-vtt",
-        "moulinette-cloud",
         "fantasy-grounds-forge",
         "owlbear-rodeo",
         "roll20-manual-import"
@@ -60,10 +59,10 @@
       "protected": true,
       "storeLinks": {
         "itchPdf": "https://baalphemor.itch.io/the-hogrur-5e",
+        "itchBundleAllIn": "https://baalphemor.itch.io/the-hogrur-5e",
         "itchVtt": "https://baalphemor.itch.io/the-hogrur-5e-foundry-vtt",
-        "patreon": "https://www.patreon.com/baalphemor",
-        "drivethrurpgPdf": "https://www.drivethrurpg.com/en/product/594592",
-        "drivethrurpgVtt": "https://www.drivethrurpg.com/en/product/594593"
+        "fantasyGroundsForge": "https://forge.fantasygrounds.com/crafter/771056/view-profile",
+        "patreon": "https://www.patreon.com/baalphemor"
       },
       "status": "live"
     }
