@@ -19,8 +19,8 @@
        100 % lokale Assets, 0 Dritt-Tracker, 0 Listen-Emojis
        ======================================================== */
     :root {
-      --bg-obsidian: #090807;
-      --bg-deep: #110e0b;
+      --bg-obsidian: #070607;
+      --bg-deep: #0d0a0c;
       --bg-panel: #16120e;
       --bg-card: #1b1712;
       --bg-card-lit: #231d16;
@@ -80,9 +80,10 @@
 
     body {
       background:
-        radial-gradient(circle at 15% 0%, rgba(216, 176, 101, 0.09), transparent 42%),
-        radial-gradient(circle at 85% 6%, rgba(217, 72, 38, 0.08), transparent 36%),
-        var(--bg-obsidian);
+        radial-gradient(ellipse 95% 460px at 50% 0%, rgba(220, 38, 38, 0.17) 0%, rgba(156, 24, 20, 0.07) 48%, transparent 100%),
+        linear-gradient(180deg, #160d10 0%, #090708 420px, #070607 100%);
+      background-color: #070607;
+      background-repeat: no-repeat;
       color: var(--text-primary);
       overflow-x: hidden;
     }
@@ -291,7 +292,7 @@
 
     /* Schlanke VTT-Schmiede-Werkzeugleiste unter dem festen Hauptmenü */
     .vtt-subtoolbar {
-      background: rgba(16, 13, 10, 0.94);
+      background: rgba(14, 9, 10, 0.76);
       border-bottom: 1px solid var(--border-iron);
       padding: 9px 24px;
     }
@@ -399,6 +400,8 @@
     /* Hero Section */
     .hero-section {
       padding: 54px 0 48px;
+      background:
+        radial-gradient(ellipse 85% 360px at 50% 0%, rgba(220, 38, 38, 0.16) 0%, rgba(148, 22, 18, 0.06) 55%, transparent 100%);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -536,7 +539,7 @@
 
     /* Compact Top Traffic Light Strip (Auftrags-Ampel ganz oben) */
     .top-ampel-strip {
-      background: linear-gradient(180deg, rgba(22, 18, 14, 0.96) 0%, rgba(15, 12, 9, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(24, 11, 13, 0.72) 0%, rgba(12, 9, 10, 0.76) 100%);
       border-bottom: 1px solid var(--border-iron);
       padding: 12px 0;
     }
@@ -698,7 +701,7 @@
     }
 
     .page-section.alt-bg {
-      background: rgba(17, 14, 11, 0.72);
+      background: rgba(12, 9, 11, 0.56);
     }
 
     .section-head {

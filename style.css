@@ -4,10 +4,10 @@
    ======================================================== */
 
 :root {
-  --bg-deep: #090807;
-  --bg-surface: #12100d;
-  --bg-card: #181511;
-  --bg-card-lit: #221d17;
+  --bg-deep: #070607;
+  --bg-surface: #110e0d;
+  --bg-card: #191511;
+  --bg-card-lit: #231d17;
   --gold: #d8b065;
   --gold-bright: #ffd700;
   --gold-dim: #8f7442;
@@ -46,6 +46,10 @@ html {
 
 body {
   background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 95% 460px at 50% 0%, rgba(220, 38, 38, 0.17) 0%, rgba(156, 24, 20, 0.07) 48%, transparent 100%),
+    linear-gradient(180deg, #160d10 0%, #090708 420px, var(--bg-deep) 100%);
+  background-repeat: no-repeat;
   color: var(--text-primary);
   font-family: var(--font-inter);
   line-height: 1.65;
@@ -2089,8 +2093,8 @@ a:hover {
   position: relative;
   padding: 44px 24px 28px;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(216, 176, 101, 0.14) 0%, transparent 62%),
-    linear-gradient(180deg, rgba(18, 15, 12, 0.96) 0%, var(--bg-deep) 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(220, 38, 38, 0.18) 0%, rgba(156, 24, 20, 0.06) 46%, transparent 70%),
+    linear-gradient(180deg, #170e11 0%, rgba(9, 7, 8, 0.92) 100%);
   border-bottom: 1px solid var(--border-iron);
 }
 
@@ -2164,7 +2168,7 @@ a:hover {
 /* 2. Haupt-Panel-Raster auf der Startseite (~30 % kompaktere 3+2 Karten) */
 .portal-panels-section {
   padding: 24px 20px 34px;
-  background: var(--bg-deep);
+  background: linear-gradient(180deg, rgba(15, 10, 12, 0.55) 0%, var(--bg-deep) 240px);
 }
 
 .portal-panels-container {
@@ -2543,21 +2547,21 @@ a:hover {
 .subpage-hero {
   padding: 36px 24px 32px;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(216, 176, 101, 0.13) 0%, transparent 65%),
-    linear-gradient(180deg, #14110d 0%, var(--bg-deep) 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(220, 38, 38, 0.17) 0%, rgba(156, 24, 20, 0.06) 46%, transparent 68%),
+    linear-gradient(180deg, #170e11 0%, var(--bg-deep) 100%);
   border-bottom: 1px solid var(--border-iron);
 }
 
 .subpage-hero.theme-dsa {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 65%),
-    linear-gradient(180deg, #151012 0%, var(--bg-deep) 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(220, 38, 38, 0.18) 0%, rgba(156, 24, 20, 0.06) 46%, transparent 68%),
+    linear-gradient(180deg, #170e11 0%, var(--bg-deep) 100%);
 }
 
 .subpage-hero.theme-wow {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.13) 0%, transparent 65%),
-    linear-gradient(180deg, #0e141d 0%, var(--bg-deep) 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(220, 38, 38, 0.17) 0%, rgba(156, 24, 20, 0.06) 46%, transparent 68%),
+    linear-gradient(180deg, #170e11 0%, var(--bg-deep) 100%);
 }
 
 .subpage-container {
@@ -3295,8 +3299,9 @@ a:hover {
 
 .shop-visual-media {
   position: relative;
-  aspect-ratio: 16 / 9;
-  background-color: #0e0c0a;
+  aspect-ratio: 16 / 8.2;
+  max-height: 248px;
+  background-color: #0b0a0c;
   background-image:
     linear-gradient(to right, rgba(216, 176, 101, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(216, 176, 101, 0.08) 1px, transparent 1px);
@@ -5659,14 +5664,189 @@ a:hover {
 .shop-visual-media,
 .showcase-stage,
 .panel-visual-wrap,
+.pack-demo-stage,
 .shop-visual-media img,
 .shop-visual-media video,
 .panel-visual-wrap img,
 .showcase-stage canvas,
 .showcase-stage img,
-.showcase-stage video {
+.showcase-stage video,
+.pack-demo-stage img,
+.pack-demo-stage video {
   -webkit-user-select: none;
   user-select: none;
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
+}
+
+/* ========================================================
+   INTERAKTIVE EINZEL-EFFEKTVORSCHAU (UNTERSEITEN ZAUBER & WAFFEN)
+   10 Einzel-Kacheln mit Play-Button, 48-kHz-Sound & Tisch-Kontext
+   ======================================================== */
+.pack-demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-iron);
+}
+
+.pack-demo-toolbar-left,
+.pack-demo-toolbar-right,
+.pack-demo-toolbar-meta,
+.pack-demo-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pack-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1180px) {
+  .pack-demo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pack-demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pack-demo-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-iron);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pack-demo-head {
+  padding: 14px 16px 11px;
+  border-bottom: 1px solid var(--border-iron);
+}
+
+.pack-demo-meta,
+.pack-demo-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-family: var(--font-oswald);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.pack-demo-grid-badge {
+  font-family: var(--font-oswald);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-iron);
+  color: var(--text-secondary);
+}
+
+.pack-demo-head h3 {
+  margin: 0;
+  font-family: var(--font-cinzel);
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.pack-demo-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #0a090b;
+  overflow: hidden;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-iron);
+}
+
+.pack-demo-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pack-demo-controls {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.pack-play-btn,
+.pack-sfx-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(216, 176, 101, 0.48);
+  background: rgba(12, 10, 12, 0.88);
+  color: #ffffff;
+  font-family: var(--font-oswald);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.pack-play-btn svg,
+.pack-sfx-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.pack-play-btn svg {
+  fill: currentColor;
+}
+
+.pack-play-btn:hover,
+.pack-sfx-btn:hover {
+  background: rgba(217, 45, 33, 0.85);
+  border-color: var(--gold-bright);
+}
+
+.pack-demo-card.is-playing .pack-play-btn {
+  background: rgba(34, 28, 22, 0.92);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.pack-demo-body {
+  padding: 12px 16px 15px;
+  font-size: 0.87rem;
+  line-height: 1.54;
+  color: var(--text-secondary);
 }

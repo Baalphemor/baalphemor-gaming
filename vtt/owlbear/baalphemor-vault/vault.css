@@ -1,7 +1,7 @@
 :root {
-  --bg-deep: #12100e;
-  --bg-card: #1c1815;
-  --bg-card-hover: #25201b;
+  --bg-deep: #080708;
+  --bg-card: #191511;
+  --bg-card-hover: #221c16;
   --border-bronze: #5a4328;
   --gold: #d8a85b;
   --gold-bright: #f0c97d;
@@ -18,7 +18,9 @@
 
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg-deep);
+  background:
+    radial-gradient(ellipse 100% 240px at 50% 0%, rgba(220, 38, 38, 0.16) 0%, transparent 100%),
+    var(--bg-deep);
   color: var(--text-main);
   font-size: 13px;
   line-height: 1.42;
@@ -30,7 +32,7 @@ body {
 
 .vault-header {
   padding: 10px 12px 0;
-  background: linear-gradient(180deg, #1f1914 0%, #14110f 100%);
+  background: linear-gradient(180deg, #240c10 0%, #110b0d 100%);
   border-bottom: 1px solid var(--border-bronze);
 }
 

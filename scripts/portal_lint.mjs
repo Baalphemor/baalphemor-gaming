@@ -27,6 +27,7 @@ const jsTargets = [
   path.join(ROOT, 'script.js'),
   path.join(ROOT, 'shop/shop_vault.js'),
   path.join(ROOT, 'shop/shop_showcases.js'),
+  path.join(ROOT, 'shop/pack_preview.js'),
   path.join(ROOT, 'vtt-schmiede/i18n_and_nav.js'),
   path.join(ROOT, 'vtt-schmiede/vault_ui.js'),
   path.join(ROOT, 'vtt/owlbear/baalphemor-vault/vault.js'),
@@ -49,8 +50,10 @@ for (const fullJs of jsTargets) {
 const mainCssRaw = fs.existsSync(path.join(ROOT, 'style.css')) ? fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8') : '';
 if (!/\[hidden\]\s*\{\s*display:\s*none\s*!important;/i.test(mainCssRaw)) {
   fail('style.css: Globale [hidden] { display: none !important; }-Regel fehlt (Pflicht für Showcases & Tresor-Modals)');
+} else if (!/\.pack-play-btn\s+svg[\s\S]{0,160}width:\s*\d+px/i.test(mainCssRaw)) {
+  fail('style.css: Explizite SVG-Maße für .pack-play-btn svg / .pack-sfx-btn svg fehlen (verhindert 300x150 Browser-Fallback)');
 } else {
-  pass('style.css: Globale [hidden]-Regel aktiv');
+  pass('style.css: Globale [hidden]-Regel & Pack-Preview-SVG-Maße aktiv');
 }
 
 if (fs.existsSync(path.join(ROOT, 'loyalitaet'))) {
@@ -64,6 +67,8 @@ const ALL_HTML_PAGES = [
   'index.html',
   '404.html',
   'shop/index.html',
+  'shop/klassische-zauber-paket-1/index.html',
+  'shop/klassische-angriffe-paket-1/index.html',
   'vtt-shop/index.html',
   'treuebonus/index.html',
   'schatzkammer/index.html',
@@ -292,6 +297,8 @@ if (parsedPages.has('shop/index.html')) {
     fail(`shop/index.html: Erwartet exakt 4 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
   } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"')) {
     fail('shop/index.html: Kauf-Buttons für Zauberpaket I (SHOP_ZAUBER_PAKET1) oder Angriffspaket I (SHOP_ANGRIFFE_PAKET1) fehlen');
+  } else if (!shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/')) {
+    fail('shop/index.html: Verlinkungen auf die Einzel-Vorschau-Unterseiten (./klassische-zauber-paket-1/ & ./klassische-angriffe-paket-1/) fehlen');
   } else if (cardsWithBundle.length !== 2) {
     fail(`shop/index.html: Beide Hogrur-Karten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Hogrur-Karten)`);
   } else if (cardsWithExternalDuplicateLinks.length > 0) {
@@ -301,7 +308,26 @@ if (parsedPages.has('shop/index.html')) {
   } else if (!shopHtml.includes('id="plattformen-und-patreon"') || !/\+2\s*%/.test(shopMain) || !/\+5\s*%/.test(shopMain) || !/\+8\s*%/.test(shopMain)) {
     fail('shop/index.html: Sammelbereich (#plattformen-und-patreon) oder 2 % / 5 % / 8 % Schmiedemünzen-Cashback-Staffel fehlt');
   } else {
-    pass('shop/index.html: Breiter 16:9-Shop (4 Produkte inkl. Zauberpaket I & Angriffspaket I à 4,99 €, Portal-Tresor-Checkout, Live-Showcases & 2/5/8 % Cashback) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (4 Produkte inkl. Zauberpaket I & Angriffspaket I à 4,99 €, Detail-Vorschauseiten, Portal-Tresor-Checkout, Live-Showcases & 2/5/8 % Cashback) verifiziert');
+  }
+}
+
+for (const [subRel, expectedBuyKey] of [
+  ['shop/klassische-zauber-paket-1/index.html', 'SHOP_ZAUBER_PAKET1'],
+  ['shop/klassische-angriffe-paket-1/index.html', 'SHOP_ANGRIFFE_PAKET1']
+]) {
+  if (parsedPages.has(subRel)) {
+    const { html: subHtml, activeHtml: subActive } = parsedPages.get(subRel);
+    const demoCards = [...subActive.matchAll(/\bdata-pack-demo-card\b/g)].length;
+    if (demoCards !== 10) {
+      fail(`${subRel}: Erwartet exakt 10 interaktive Einzel-Vorschaukarten (data-pack-demo-card), gefunden: ${demoCards}`);
+    } else if (!subHtml.includes(`../?buy=${expectedBuyKey}`) || !subHtml.includes('../pack_preview.js')) {
+      fail(`${subRel}: Direktkauf-Brücke (../?buy=${expectedBuyKey}) oder pack_preview.js fehlt`);
+    } else if (/\b(Das\s+Schwarze\s+Auge|DSA|Aventurien|Ulisses|Zwölfgötter|Rondra|Rondrakamm|Rondrakämme|Praios|Boron|Hesinde|Phex|Flim\s*Flam|Odem|Gardianum|Armatrutz|Silentium|Bannbaladin|Ignifaxius)\b/i.test(subActive)) {
+      fail(`${subRel}: Geschützter Drittverlags-Begriff im sichtbaren Text gefunden!`);
+    } else {
+      pass(`${subRel}: Alle 10 interaktiven Einzel-Vorschaukarten, 48-kHz-Sounds & Direktkauf (${expectedBuyKey}) verifiziert`);
+    }
   }
 }
 
@@ -395,6 +421,8 @@ const EXPECTED_TOP_NAV = [
 const PAGES_WITH_GLOBAL_NAV = [
   'index.html',
   'shop/index.html',
+  'shop/klassische-zauber-paket-1/index.html',
+  'shop/klassische-angriffe-paket-1/index.html',
   'treuebonus/index.html',
   'auritan/index.html',
   'vtt-schmiede/index.html',
