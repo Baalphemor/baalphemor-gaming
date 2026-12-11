@@ -8,9 +8,9 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://baalphemor-gaming.de/vtt-schmiede/">
 
-  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./vault_ui.css?v=20261210_shop2">
+  <link rel="stylesheet" href="./vault_ui.css?v=20261211_nav1">
 
   <style>
     /* ========================================================
@@ -136,58 +136,58 @@
       margin-right: 6px;
     }
 
-    /* Sticky Header */
+    /* Sticky Global Portal Header (identisch auf allen Unterseiten) */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 900;
-      background: rgba(9, 8, 7, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 8, 7, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-iron);
+      padding: 10px 24px;
     }
 
-    .nav-inner {
-      max-width: 1320px;
+    .nav-container {
+      max-width: 1560px;
+      width: min(94vw, 1560px);
       margin: 0 auto;
-      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .brand-crest {
-      width: 40px;
-      height: 40px;
+    .brand-shield-nav {
+      width: 38px;
+      height: 38px;
       object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(216, 176, 101, 0.4));
+      filter: drop-shadow(0 0 8px rgba(216, 176, 101, 0.45));
     }
 
-    .brand-text {
+    .brand-text-wrap {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
-    .brand-main {
+    .brand-title-main {
       font-family: var(--font-cinzel);
-      font-size: 1.14rem;
-      font-weight: 800;
+      font-size: 1.15rem;
+      font-weight: 900;
       letter-spacing: 0.08em;
       color: #ffffff;
     }
 
-    .brand-sub {
+    .brand-title-sub {
       font-family: var(--font-oswald);
-      font-size: 0.69rem;
-      letter-spacing: 0.13em;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
     }
@@ -195,20 +195,124 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 15px;
+      flex-wrap: nowrap;
     }
 
     .nav-links a {
       font-family: var(--font-oswald);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.is-nav-active,
+    .nav-links a[aria-current="page"] {
       color: var(--gold-bright);
+    }
+
+    .nav-links a.is-nav-active,
+    .nav-links a[aria-current="page"] {
+      font-weight: 600;
+    }
+
+    .nav-balphemor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 24, 18, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 4px 12px;
+      color: var(--gold-bright) !important;
+    }
+
+    .nav-balphemor-pill:hover {
+      background: rgba(216, 176, 101, 0.15);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      margin: 5px 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-panel);
+      border-bottom: 2px solid var(--border-iron);
+      padding: 20px 24px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-link {
+      font-family: var(--font-oswald);
+      font-size: 1.02rem;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(45, 38, 30, 0.6);
+    }
+
+    .mobile-link.text-gold {
+      color: var(--gold-bright);
+    }
+
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Schlanke VTT-Schmiede-Werkzeugleiste unter dem festen Hauptmenü */
+    .vtt-subtoolbar {
+      background: rgba(16, 13, 10, 0.94);
+      border-bottom: 1px solid var(--border-iron);
+      padding: 9px 24px;
+    }
+
+    .vtt-subtoolbar-inner {
+      max-width: 1560px;
+      width: min(94vw, 1560px);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-sub {
+      font-family: var(--font-oswald);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
     .capacity-pill {
@@ -888,21 +992,52 @@
       box-shadow: 0 2px 10px rgba(216, 176, 101, 0.35);
     }
 
-    /* Schwebendes Seitenmenü (Sticky Side-Nav zum Durchscrollen) */
+    /* Einheitliches zweispaltiges Layout mit linkem Seitenmenü (analog /shop/) */
+    .vtt-workspace-shell {
+      max-width: 1560px;
+      width: min(94vw, 1560px);
+      margin: 0 auto;
+      padding: 24px 0 44px;
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .vtt-main-column {
+      min-width: 0;
+    }
+
+    .vtt-main-column .container {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .vtt-main-column .top-ampel-strip {
+      border: 1px solid var(--border-iron);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+    }
+
+    .vtt-main-column .page-section.alt-bg {
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding-left: 24px;
+      padding-right: 24px;
+      margin: 14px 0;
+    }
+
     .vtt-side-nav {
-      position: fixed;
-      right: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 880;
-      background: rgba(12, 10, 8, 0.93);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 10px 11px;
-      width: 184px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
-      transition: transform 0.2s ease, width 0.2s ease;
+      position: sticky;
+      top: 86px;
+      z-index: 20;
+      background: rgba(15, 13, 11, 0.94);
+      border: 1px solid var(--border-iron);
+      border-radius: 12px;
+      padding: 14px 12px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     .vtt-side-nav-head {
@@ -910,17 +1045,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding-bottom: 7px;
-      margin-bottom: 7px;
-      border-bottom: 1px solid rgba(216, 176, 101, 0.2);
+      padding: 2px 10px 8px;
+      margin: 0 0 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font-family: var(--font-oswald);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
     .sidenav-toggle-btn {
+      display: none;
       background: #1f1913;
       border: 1px solid var(--border-iron);
       color: var(--gold-bright);
@@ -939,50 +1075,75 @@
     }
 
     .vtt-side-nav-list a {
-      display: block;
-      padding: 5px 8px;
-      border-radius: 5px;
-      border-left: 2px solid transparent;
-      font-family: var(--font-oswald);
-      font-size: 0.76rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      border-left: 3px solid transparent;
+      font-family: var(--font-inter);
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.3;
       color: var(--text-muted);
-      transition: all 0.14s ease;
+      transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
     .vtt-side-nav-list a:hover {
       color: #ffffff;
-      background: rgba(216, 176, 101, 0.1);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .vtt-side-nav-list a.is-active {
       color: var(--gold-bright);
-      border-left-color: var(--ember);
-      background: rgba(216, 176, 101, 0.15);
+      font-weight: 600;
+      border-left-color: var(--gold-bright);
+      background: rgba(216, 176, 101, 0.11);
     }
 
-    .vtt-side-nav.is-collapsed {
-      width: auto;
-      padding: 7px 9px;
+    .vtt-side-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.06);
+      margin: 12px 6px 10px;
     }
 
-    .vtt-side-nav.is-collapsed .vtt-side-nav-list,
-    .vtt-side-nav.is-collapsed #sidenav-header-title {
-      display: none;
+    .vtt-side-subheading {
+      display: block;
+      font-family: var(--font-oswald);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 2px 10px 8px;
+      margin: 0 0 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .vtt-side-nav.is-collapsed .vtt-side-nav-head {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
+    @media (max-width: 1060px) {
+      .vtt-workspace-shell {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
 
-    @media (max-width: 1460px) {
       .vtt-side-nav {
-        top: auto;
-        bottom: 16px;
-        transform: none;
+        position: static;
+      }
+
+      .sidenav-toggle-btn {
+        display: inline-block;
+      }
+
+      .vtt-side-nav.is-collapsed .vtt-side-nav-list,
+      .vtt-side-nav.is-collapsed .vtt-side-divider,
+      .vtt-side-nav.is-collapsed .vtt-side-subheading {
+        display: none;
+      }
+
+      .vtt-side-nav.is-collapsed .vtt-side-nav-head {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
       }
     }
 
@@ -1956,20 +2117,53 @@
   </style>
 </head>
 <body>
-<!-- ========================================================
-       STICKY HEADER (AUFGERÄUMT + DE/EN SPRACHWAHL) & SCHWEBENDES SEITENMENÜ
+  <!-- ========================================================
+       FESTGESCHRIEBENES OBERES HAUPTMENÜ (PORTALWEIT IDENTISCH)
        ======================================================== -->
   <header class="site-header no-print">
-    <div class="nav-inner">
-      <a href="#top" class="brand-logo">
-        <img src="../assets/brand/emblem_512.webp" alt="BAALPHEMOR GAMING Wappen" class="brand-crest" onerror="this.style.display='none'">
-        <div class="brand-text">
-          <span class="brand-main">BAALPHEMOR GAMING</span>
-          <span class="brand-sub">VTT-Schmiede · Einzelanfertigung &amp; VTT-Veredelung</span>
+    <div class="nav-container">
+      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Übersicht">
+        <img src="../assets/balphemor_shield.png" alt="BAALPHEMOR Schild" class="brand-shield-nav">
+        <div class="brand-text-wrap">
+          <span class="brand-title-main">BAALPHEMOR</span>
+          <span class="brand-title-sub">GAMING · OFFIZIELLES PORTAL</span>
         </div>
       </a>
 
-      <a href="../" class="btn btn-iron btn-sm" id="header-back-portal">&larr; Hauptportal</a>
+      <nav class="nav-links" id="desktop-nav" aria-label="Hauptnavigation">
+        <a href="../">Übersicht</a>
+        <a href="../shop/">Shop</a>
+        <a href="../vtt-schmiede/" aria-current="page" class="is-nav-active">VTT-Schmiede</a>
+        <a href="../hoerbuecher/">Hörspiele</a>
+        <a href="../schatzkammer/">Schatzkammer</a>
+        <a href="../auritan/">PC-Spiel</a>
+        <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="nav-balphemor-pill" title="Zur Dachmarke www.baalphemor.de">
+          <span>BAALPHEMOR.DE</span>
+        </a>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer no-print" id="mobile-drawer">
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="../" class="mobile-link">Übersicht ➔</a>
+      <a href="../shop/" class="mobile-link">Shop ➔</a>
+      <a href="../vtt-schmiede/" class="mobile-link text-gold">VTT-Schmiede ➔</a>
+      <a href="../hoerbuecher/" class="mobile-link">Hörspiele ➔</a>
+      <a href="../schatzkammer/" class="mobile-link">Schatzkammer ➔</a>
+      <a href="../auritan/" class="mobile-link">PC-Spiel ➔</a>
+      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">BAALPHEMOR.DE ↗</a>
+    </nav>
+  </div>
+
+  <!-- Lokale VTT-Schmiede-Werkzeugleiste (Sprachwahl, Tresor & Direkt-Anfrage) -->
+  <div class="vtt-subtoolbar no-print">
+    <div class="vtt-subtoolbar-inner">
+      <span class="brand-sub">VTT-Schmiede · Einzelanfertigung &amp; VTT-Veredelung</span>
 
       <div class="header-right-actions">
         <div class="lang-switch-pill" role="group" aria-label="Sprache wählen / Select language">
@@ -1985,31 +2179,40 @@
         <a href="#wunschliste" class="btn btn-ember btn-sm" id="header-cta-btn">Wunsch anfragen</a>
       </div>
     </div>
-  </header>
+  </div>
 
-  <!-- Schwebendes Seitenmenü zum Durchscrollen aller Sektionen (8 klare Punkte ohne Doppel-Anker) -->
-  <aside class="vtt-side-nav no-print" id="vtt-side-nav" aria-label="Abschnitts-Seitenmenü">
-    <div class="vtt-side-nav-head">
-      <span id="sidenav-header-title">Seiten-Navigation</span>
-      <button type="button" class="sidenav-toggle-btn" id="sidenav-toggle-btn" aria-expanded="true" title="Seitenmenü ein-/ausklappen">&times;</button>
-    </div>
-    <ul class="vtt-side-nav-list">
-      <li><a href="#top" class="is-active" data-sidenav="top">00 · Ampel &amp; Gutscheine</a></li>
-      <li><a href="#werkstatt" data-sidenav="werkstatt">01 · Werkstatt</a></li>
-      <li><a href="#leistungen" data-sidenav="leistungen">02 · 4 Leistungen</a></li>
-      <li><a href="#showcase-hogrur" data-sidenav="showcase-hogrur">03 · Einheit &amp; HUD</a></li>
-      <li><a href="#showcase-lager" data-sidenav="showcase-lager">04 · Lagerszene</a></li>
-      <li><a href="#showcase-oktart" data-sidenav="showcase-oktart">05 · Phasenzauber</a></li>
-      <li><a href="#tarife-und-patreon" data-sidenav="tarife-und-patreon">06 · Preise &amp; Tarife</a></li>
-      <li><a href="#wunschliste" data-sidenav="wunschliste">07 · Bestellen</a></li>
-    </ul>
-  </aside>
+  <main>
+    <div class="vtt-workspace-shell">
+      <!-- Linkes Seitenmenü zum Durchscrollen aller Sektionen (einheitlich wie im Shop links angeordnet) -->
+      <aside class="vtt-side-nav no-print" id="vtt-side-nav" aria-label="Abschnitts-Seitenmenü">
+        <div class="vtt-side-nav-head">
+          <span id="sidenav-header-title">Seiten-Navigation</span>
+          <button type="button" class="sidenav-toggle-btn" id="sidenav-toggle-btn" aria-expanded="true" title="Seitenmenü ein-/ausklappen">&times;</button>
+        </div>
+        <ul class="vtt-side-nav-list">
+          <li><a href="#top" class="is-active" data-sidenav="top">00 · Ampel &amp; Gutscheine</a></li>
+          <li><a href="#werkstatt" data-sidenav="werkstatt">01 · Werkstatt</a></li>
+          <li><a href="#leistungen" data-sidenav="leistungen">02 · 4 Leistungen</a></li>
+          <li><a href="#showcase-hogrur" data-sidenav="showcase-hogrur">03 · Einheit &amp; HUD</a></li>
+          <li><a href="#showcase-lager" data-sidenav="showcase-lager">04 · Lagerszene</a></li>
+          <li><a href="#showcase-oktart" data-sidenav="showcase-oktart">05 · Phasenzauber</a></li>
+          <li><a href="#tarife-und-patreon" data-sidenav="tarife-und-patreon">06 · Preise &amp; Tarife</a></li>
+          <li><a href="#wunschliste" data-sidenav="wunschliste">07 · Bestellen</a></li>
+        </ul>
 
-  <main id="top">
-    <!-- ========================================================
-         0A. KOMPAKTE AUFTRAGS-AMPEL GANZ OBEN (SOFORT SICHTBAR, 0 PSEUDO-SLOTS)
-         ======================================================== -->
-    <section class="top-ampel-strip" aria-label="Aktuelle Auftrags-Ampel">
+        <div class="vtt-side-divider" role="separator"></div>
+        <span class="vtt-side-subheading" id="sidenav-sub-heading">Paket-Details</span>
+        <ul class="vtt-side-nav-list">
+          <li><a href="./paket-einheiten-und-zauber.html" id="sidenav-link-4slot">4-Slot Baukasten (39 €) ➔</a></li>
+          <li><a href="./paket-karten-und-schauplaetze.html" id="sidenav-link-maps">Karten-Pakete (49–129 €) ➔</a></li>
+        </ul>
+      </aside>
+
+      <div class="vtt-main-column">
+        <!-- ========================================================
+             0A. KOMPAKTE AUFTRAGS-AMPEL GANZ OBEN (SOFORT SICHTBAR, 0 PSEUDO-SLOTS)
+             ======================================================== -->
+        <section class="top-ampel-strip" id="top" aria-label="Aktuelle Auftrags-Ampel">
       <div class="container top-ampel-inner">
         <div class="top-ampel-head">
           <span class="kicker-tag" id="ampel-kicker" style="margin: 0;">AUFTRAGS-AMPEL</span>
@@ -2901,6 +3104,8 @@
         </div>
       </div>
     </section>
+      </div><!-- /.vtt-main-column -->
+    </div><!-- /.vtt-workspace-shell -->
   </main>
 
   <!-- ========================================================
@@ -4381,14 +4586,14 @@
       selectByKey(params.get('paket'), params.get('cat'));
       const urlSlots = params.get('slots');
       const urlAsset = params.get('asset');
+      let wantEn = params.get('lang') === 'en';
+      try {
+        if (!params.get('lang') && localStorage.getItem('baalphemor_vtt_lang') === 'en') wantEn = true;
+      } catch (_) {}
       if (urlSlots && descArea) {
-        descArea.value = urlSlots + '\n\nKurzbeschreibung / Motiv-Stichworte:\n';
+        descArea.value = urlSlots + (wantEn ? '\n\nShort brief / style notes:\n' : '\n\nKurzbeschreibung / Motiv-Stichworte:\n');
         if (prefillBanner) prefillBanner.hidden = false;
       } else if (urlAsset && descArea && !descArea.value) {
-        let wantEn = params.get('lang') === 'en';
-        try {
-          if (!params.get('lang') && localStorage.getItem('baalphemor_vtt_lang') === 'en') wantEn = true;
-        } catch (_) {}
         descArea.value = wantEn
           ? 'Custom modification for Shop Asset: ' + urlAsset + '\n\nDesired adjustments / details:\n'
           : 'Wunsch-Anpassung zu Shop-Asset: ' + urlAsset + '\n\nGewünschte Anpassung / Details:\n';
@@ -4524,7 +4729,7 @@
       });
     })();
   </script>
-  <script src="./i18n_and_nav.js?v=20261210_shop2"></script>
-  <script src="./vault_ui.js?v=20261210_shop2"></script>
+  <script src="./i18n_and_nav.js?v=20261211_nav1"></script>
+  <script src="./vault_ui.js?v=20261211_nav1"></script>
 </body>
 </html>

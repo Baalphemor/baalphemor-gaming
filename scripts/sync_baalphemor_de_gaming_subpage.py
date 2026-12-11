@@ -589,7 +589,6 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     </div>
     <div class="baal-bg-btns">
       <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/auritan/" target="_blank" rel="noopener noreferrer">Auritan im Spiele-Portal entdecken ➔</a>
-      <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/regeln/" target="_blank" rel="noopener noreferrer">Interaktiver 2W12-Simulator &amp; Regeln ➔</a>
       <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://auritan.de" target="_blank" rel="noopener noreferrer">Weltatlas auf auritan.de ➔</a>
     </div>
   </div>

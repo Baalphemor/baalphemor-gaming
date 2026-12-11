@@ -263,9 +263,9 @@ document.addEventListener('DOMContentLoaded', () => {
     root.querySelectorAll('[data-switch-era]').forEach(link => {
       link.addEventListener('click', () => {
         const targetEra = link.getAttribute('data-switch-era') || 'all';
-        if (activeEra !== 'all' && activeEra !== targetEra) {
-          activeEra = 'all';
-          eraPills.forEach(p => p.classList.toggle('is-active', (p.getAttribute('data-dir-era') || '') === 'all'));
+        if (eraPills.some(p => (p.getAttribute('data-dir-era') || '') === targetEra)) {
+          activeEra = targetEra;
+          eraPills.forEach(p => p.classList.toggle('is-active', (p.getAttribute('data-dir-era') || '') === targetEra));
           applyFilters();
         }
       });
@@ -471,94 +471,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (oneTimeSel) oneTimeSel.addEventListener('change', updateSim);
     if (directSel) directSel.addEventListener('change', updateSim);
     updateSim();
-  }
-
-  // ========================================================
-  // 8. INTERAKTIVE 2W12-WÜRFEL-APP AUF /REGELN/
-  // ========================================================
-  const rollBtn = document.getElementById('roll-action-btn');
-  const die1Box = document.getElementById('die-1');
-  const die2Box = document.getElementById('die-2');
-  const die1Val = document.getElementById('die-1-val');
-  const die2Val = document.getElementById('die-2-val');
-  const totalVal = document.getElementById('dice-total-val');
-  const outcome8 = document.getElementById('outcome-8');
-  const outcome12 = document.getElementById('outcome-12');
-  const outcome14 = document.getElementById('outcome-14');
-
-  function rollDie(sides) {
-    return Math.floor(Math.random() * sides) + 1;
-  }
-
-  function evaluateDefense(sum, vt, isCrit, isFumble) {
-    const hit = sum >= vt;
-    const margin = sum - vt;
-    const eg = hit ? Math.floor(Math.max(0, margin) / 4) : 0;
-
-    let statusText = hit ? '✅ Probe gelingt' : '❌ Abgewehrt';
-    let statusClass = hit ? 'is-hit' : 'is-miss';
-    let hint = '';
-
-    if (isFumble) {
-      statusText = '☠️ Patzer (Doppel-1)';
-      statusClass = 'is-miss';
-      hint = 'Blöße (EG -3) — dramatischer Fehlschlag!';
-    } else if (isCrit) {
-      statusText = '💥 Kritischer Erfolg (Doppel-12)';
-      statusClass = 'is-hit';
-      hint = 'Meister-Meilenstein & maximale Durchschlagswirkung!';
-    } else if (hit) {
-      if (eg >= 2) hint = '⚔️ Waffen-Meilenstein (+2 EG Bonusschaden)!';
-      else if (eg === 1) hint = '⚔️ Starker Treffer (+1 EG Zusatzwirkung)';
-      else hint = '🗡️ Regulärer Volltreffer (100 % Grundwirkung)';
-    } else {
-      if (margin >= -2) hint = '🛡️ Knappe Parade / Streifzone';
-      else hint = '🛡️ Klinge gleitet am gehärteten Stahl ab';
-    }
-
-    const marginDisplay = margin >= 0 ? `+${margin}` : `${margin}`;
-    return `
-      <div class="outcome-status ${statusClass}">${statusText}</div>
-      <div class="outcome-margin">Wurf <strong>${sum}</strong> vs VT ${vt} (Differenz: ${marginDisplay})</div>
-      <div class="outcome-eg">
-        <span class="eg-number">${hit ? (eg > 0 ? '+' + eg : '0') : '0'}</span>
-        <span class="eg-text">Erfolgsgrad${eg === 1 ? '' : 'e'} (EG)</span>
-      </div>
-      <div class="outcome-hint">${hint}</div>
-    `;
-  }
-
-  if (rollBtn && die1Box && die2Box && die1Val && die2Val && totalVal) {
-    rollBtn.addEventListener('click', () => {
-      rollBtn.disabled = true;
-      die1Box.classList.add('is-rolling');
-      die2Box.classList.add('is-rolling');
-
-      const rollInterval = setInterval(() => {
-        die1Val.textContent = String(rollDie(12));
-        die2Val.textContent = String(rollDie(12));
-      }, 60);
-
-      setTimeout(() => {
-        clearInterval(rollInterval);
-        const d1 = rollDie(12);
-        const d2 = rollDie(12);
-        const sum = d1 + d2;
-        const isCrit = d1 === 12 && d2 === 12;
-        const isFumble = d1 === 1 && d2 === 1;
-
-        die1Val.textContent = String(d1);
-        die2Val.textContent = String(d2);
-        totalVal.textContent = String(sum);
-        die1Box.classList.remove('is-rolling');
-        die2Box.classList.remove('is-rolling');
-
-        if (outcome8) outcome8.innerHTML = evaluateDefense(sum, 8, isCrit, isFumble);
-        if (outcome12) outcome12.innerHTML = evaluateDefense(sum, 12, isCrit, isFumble);
-        if (outcome14) outcome14.innerHTML = evaluateDefense(sum, 14, isCrit, isFumble);
-        rollBtn.disabled = false;
-      }, 520);
-    });
   }
 
   // ========================================================

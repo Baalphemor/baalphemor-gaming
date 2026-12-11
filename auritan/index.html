@@ -17,16 +17,16 @@
 
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261202_hub7">
+  <link rel="stylesheet" href="../style.css?v=20261211_nav1">
 </head>
 <body>
 
   <!-- ========================================================
        STICKY HEADER NAVIGATION
        ======================================================== -->
-  <header class="site-header">
+    <header class="site-header">
     <div class="nav-container">
-      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Startseite">
+      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Übersicht">
         <img src="../assets/balphemor_shield.png" alt="BAALPHEMOR Schild" class="brand-shield-nav">
         <div class="brand-text-wrap">
           <span class="brand-title-main">BAALPHEMOR</span>
@@ -35,18 +35,18 @@
       </a>
 
       <nav class="nav-links" id="desktop-nav" aria-label="Hauptnavigation">
+        <a href="../">Übersicht</a>
         <a href="../shop/">Shop</a>
+        <a href="../vtt-schmiede/">VTT-Schmiede</a>
+        <a href="../hoerbuecher/">Hörspiele</a>
         <a href="../schatzkammer/">Schatzkammer</a>
-        <a href="../hoerbuecher/">Hörbücher</a>
-        <a href="../auritan/" aria-current="page" class="text-gold">Auritan</a>
-        <a href="../regeln/">2W12 &amp; Regeln</a>
-        <a href="../vtt-schmiede/" class="nav-forge-pill">VTT-Schmiede <span class="badge-beta-live">BETA</span></a>
+        <a href="../auritan/" aria-current="page" class="is-nav-active">PC-Spiel</a>
         <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="nav-balphemor-pill" title="Zur Dachmarke www.baalphemor.de">
           <span>BAALPHEMOR.DE</span>
         </a>
       </nav>
 
-      <button class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Menü öffnen">
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -55,17 +55,13 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer">
     <nav class="mobile-nav-links" aria-label="Mobile Navigation">
-      <a href="../" class="mobile-link">← Startseite (Portal-Übersicht)</a>
-      <a href="../shop/" class="mobile-link">Tabletop- &amp; VTT-Shop ➔</a>
-      <a href="../schatzkammer/" class="mobile-link">Gilden-Schatzkammer &amp; Ordensränge ➔</a>
-      <a href="../hoerbuecher/" class="mobile-link">Hörbücher &amp; Hörspiele (Alle 3 Reihen) ➔</a>
-      <a href="../hoerbuecher/auritan/" class="mobile-link">↳ Hörbücher: Auritan</a>
-      <a href="../hoerbuecher/rsa/" class="mobile-link">↳ Hörspiele: Rohals Schwarzes Auge (DSA)</a>
-      <a href="../hoerbuecher/warcraft/" class="mobile-link">↳ Hörspiele: Geschichten aus Azeroth (WoW)</a>
-      <a href="../auritan/" class="mobile-link text-gold">Auritan — Spiel-Ankündigung ➔</a>
-      <a href="../regeln/" class="mobile-link">2W12-Proben-Simulator &amp; 5E-Regeln ➔</a>
-      <a href="../vtt-schmiede/" class="mobile-link balphemor-special">VTT-Schmiede (Beta) ➔</a>
-      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">Dachmarke www.baalphemor.de ➔</a>
+      <a href="../" class="mobile-link">Übersicht ➔</a>
+      <a href="../shop/" class="mobile-link">Shop ➔</a>
+      <a href="../vtt-schmiede/" class="mobile-link">VTT-Schmiede ➔</a>
+      <a href="../hoerbuecher/" class="mobile-link">Hörspiele ➔</a>
+      <a href="../schatzkammer/" class="mobile-link">Schatzkammer ➔</a>
+      <a href="../auritan/" class="mobile-link text-gold">PC-Spiel ➔</a>
+      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">BAALPHEMOR.DE ↗</a>
     </nav>
   </div>
 
@@ -92,18 +88,14 @@
         </p>
 
         <div class="subpage-hero-actions">
-          <a href="../regeln/" class="btn-primary btn-sm">
-            <span>2W12-Proben-Simulator &amp; Kampfsystem</span>
-            <span class="btn-arrow">➔</span>
-          </a>
-          <a href="../shop/" class="btn-secondary btn-sm">
-            <span>VTT-Assets &amp; 5E-Module im Shop ➔</span>
-          </a>
-          <a href="https://auritan.de" target="_blank" rel="noopener" class="btn-outline-gold btn-sm">
+          <a href="https://auritan.de" target="_blank" rel="noopener" class="btn-primary btn-sm">
             <span>Lore &amp; Weltkarte auf auritan.de ↗</span>
           </a>
           <a href="../hoerbuecher/auritan/" class="btn-secondary btn-sm">
-            <span>Auritan-Hörbücher ➔</span>
+            <span>Auritan-Hörspiele ➔</span>
+          </a>
+          <a href="../shop/" class="btn-secondary btn-sm">
+            <span>VTT-Assets &amp; 5E-Module im Shop ➔</span>
           </a>
         </div>
 
@@ -190,7 +182,7 @@
             </div>
             <ul>
               <li><strong>Lesbare Gefechtslage:</strong> Klare Rückmeldung zu Deckung, Reichweiten, Licht und Gefahrenzonen.</li>
-              <li><strong>2W12-Glockenkurve:</strong> <a href="../regeln/">Live im 2W12-Proben-Simulator testen ➔</a></li>
+              <li><strong>Verlässliche Wahrscheinlichkeiten:</strong> Saubere Vorbereitung und Teamspiel schlagen chaotische Extremwürfe.</li>
             </ul>
           </article>
 
@@ -264,19 +256,14 @@
                 <td><a href="https://auritan.de" target="_blank" rel="noopener">Weltatlas https://auritan.de öffnen ↗</a></td>
               </tr>
               <tr>
-                <td><strong>Kampfsystem &amp; Würfel-App</strong></td>
-                <td>Interaktiver 2W12-Proben-Simulator (Glockenkurve 2–24, Erfolgsgrade, flache Rüstung) &amp; offene 5E-Tischregeln</td>
-                <td><a href="../regeln/">Zum 2W12-Simulator &amp; Regel-Portal ➔</a></td>
-              </tr>
-              <tr>
                 <td><strong>VTT-Assets &amp; 5E-Module</strong></td>
-                <td>Animierte Multi-VTT-Tokens, künftige Karten, viersprachige 5E-Module (<em>Die Hogrur</em>), Kombi-Bundles &amp; 0,00-€-Starter</td>
+                <td>Animierte Multi-VTT-Tokens, künftige Karten, viersprachige 5E-Module (<em>Die Hogrur</em>) &amp; Kombi-Bundles</td>
                 <td><a href="../shop/">Zum Tabletop- &amp; VTT-Shop ➔</a></td>
               </tr>
               <tr>
-                <td><strong>Hörbuch-Reihe zur Welt</strong></td>
-                <td>Mehrsprecher-Hörbücher &amp; Romane aus Balurea (Auftaktband <em>„Das Gebrochene Joch“</em> + Regionen-Chroniken)</td>
-                <td><a href="../hoerbuecher/auritan/">Zur Auritan-Hörbuchseite &amp; Charakter-Suche ➔</a></td>
+                <td><strong>Hörspiel-Reihen zur Welt</strong></td>
+                <td>Mehrsprecher-Hörspiele aus Balurea (Hauptchronik <em>„Das Gebrochene Joch“</em> &amp; <em>„Einzelchroniken aus Balurea“</em>)</td>
+                <td><a href="../hoerbuecher/auritan/">Zu den Auritan-Hörspielen (Chroniken aus Balurea) ➔</a></td>
               </tr>
               <tr>
                 <td><strong>Schatzkammer &amp; Ehrentafel</strong></td>
@@ -374,7 +361,6 @@
           <li><a href="../shop/">Tabletop- &amp; VTT-Shop</a></li>
           <li><a href="../schatzkammer/">Gilden-Schatzkammer &amp; Ränge</a></li>
           <li><a href="../auritan/">Auritan (Spiel-Ankündigung)</a></li>
-          <li><a href="../regeln/">2W12-Simulator &amp; 5E-Regeln</a></li>
           <li><a href="../vtt-schmiede/">VTT-Schmiede (Beta)</a></li>
           <li><a href="../hoerbuecher/">Hörbücher &amp; Hörspiele (Übersicht)</a></li>
           <li><a href="../hoerbuecher/auritan/">↳ Chroniken aus Balurea (Auritan)</a></li>
@@ -511,6 +497,6 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261202_hub7"></script>
+  <script src="../script.js?v=20261211_nav1"></script>
 </body>
 </html>

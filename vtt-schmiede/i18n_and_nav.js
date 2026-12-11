@@ -8,7 +8,6 @@
   const TRANSLATIONS = {
     en: {
       '.brand-sub': 'VTT Forge · Bespoke Craft &amp; VTT Enhancement',
-      '#header-back-portal': '&larr; Main Portal',
       '#header-cta-btn': 'Request Commission',
       '#sidenav-header-title': 'Page Navigation',
       '[data-sidenav="top"]': '00 · Status &amp; Gifts',
@@ -19,6 +18,9 @@
       '[data-sidenav="showcase-oktart"]': '05 · Phase Magic',
       '[data-sidenav="tarife-und-patreon"]': '06 · Pricing &amp; Tariffs',
       '[data-sidenav="wunschliste"]': '07 · Order / Request',
+      '#sidenav-sub-heading': 'Package Guides',
+      '#sidenav-link-4slot': '4-Slot Builder (39 €) &rarr;',
+      '#sidenav-link-maps': 'Map Grid Guide (49–129 €) &rarr;',
 
       /* Top Traffic Light & Hero */
       '#ampel-kicker': 'WORKSHOP STATUS',
@@ -254,6 +256,7 @@
     '#inq-name': 'e.g. Tobias / Greywatch Party',
     '#inq-email': 'name@example.com',
     '#inq-code': 'e.g. SCHMIEDE10 or SM-XXXX-XXXX-XXXX',
+    '#inq-desc': 'Example: For our campaign finale in February, I need a rainy river ford with a watchfire, collapsible wooden footbridge, and a siege cannoneer boss for Foundry VTT...',
     '#vault-login-email': 'name@example.com',
     '#vault-login-pw': 'At least 8 characters',
     '#vault-reg-name': 'e.g. Markus / Greywatch',
@@ -409,6 +412,15 @@
       } catch (e) {}
     }
     if (startLang === 'en') applyLanguage('en');
+
+    const mobBtn = document.getElementById('mobile-menu-btn');
+    const mobDrawer = document.getElementById('mobile-drawer');
+    if (mobBtn && mobDrawer) {
+      mobBtn.addEventListener('click', () => mobDrawer.classList.toggle('is-open'));
+      mobDrawer.querySelectorAll('.mobile-link').forEach((l) => {
+        l.addEventListener('click', () => mobDrawer.classList.remove('is-open'));
+      });
+    }
 
     const sideNav = document.getElementById('vtt-side-nav');
     const sideToggle = document.getElementById('sidenav-toggle-btn');

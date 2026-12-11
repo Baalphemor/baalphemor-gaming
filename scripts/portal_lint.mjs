@@ -71,6 +71,8 @@ const ALL_HTML_PAGES = [
   'auritan/index.html',
   'hoerbuecher/index.html',
   'hoerbuecher/auritan/index.html',
+  'hoerbuecher/auritan/das-gebrochene-joch/index.html',
+  'hoerbuecher/auritan/einzelchroniken-aus-balurea/index.html',
   'hoerbuecher/rsa/index.html',
   'hoerbuecher/rsa/die-sieben-gezeichneten/index.html',
   'hoerbuecher/rsa/einzelschicksale-und-historie/index.html',
@@ -187,7 +189,6 @@ if (parsedPages.has('index.html')) {
     'hoerbuecher/rsa/',
     'hoerbuecher/warcraft/',
     'auritan/',
-    'regeln/',
     'vtt-schmiede/'
   ]) {
     if (!idxHtml.includes(`href="${reqHref}"`)) {
@@ -240,8 +241,8 @@ if (parsedPages.has('shop/index.html')) {
   );
   if (!shopHtml.includes('data-directory-root="shop"')) {
     fail('shop/index.html: Kategorie-Wurzel (data-directory-root="shop") fehlt');
-  } else if (!shopHtml.includes('is-shop-wide') || !shopHtml.includes('shop-cat-tabs')) {
-    fail('shop/index.html: Breites 16:9-Layout (is-shop-wide) oder sichtbare Kategorie-Tabs (shop-cat-tabs) fehlen');
+  } else if (!shopHtml.includes('is-shop-wide') || !shopHtml.includes('portal-side-list')) {
+    fail('shop/index.html: Breites 16:9-Layout (is-shop-wide) oder linkes Kategorie-Seitenmenü (portal-side-list) fehlen');
   } else if (/Kategorien\s+öffnen/i.test(shopMain)) {
     fail('shop/index.html: Überflüssiger gelber Hero-Button "Kategorien öffnen" muss entfernt sein');
   } else if (/baalphemor-hogrur-5e-starter|Starter_2x2_v1|Starter_v1\.1\.0\.mod|Gratis-Proben/i.test(shopActiveHtml)) {
@@ -312,15 +313,73 @@ for (const [relPage, { activeHtml: pActive }] of parsedPages.entries()) {
   }
 }
 
-// Regeln & 2W12-Würfel-App (/regeln/)
+// Stillgelegte 2W12-Regelseite (/regeln/ -> Weiterleitung auf ../auritan/, 0 Menü-/Seiten-Links auf regeln/)
 if (parsedPages.has('regeln/index.html')) {
-  const { html: regHtml } = parsedPages.get('regeln/index.html');
-  for (const reqId of ['roll-action-btn', 'die-1-val', 'die-2-val', 'dice-total-val', 'outcome-8', 'outcome-12', 'outcome-14']) {
-    if (!regHtml.includes(`id="${reqId}"`)) {
-      fail(`regeln/index.html: 2W12-Simulator-Element #${reqId} fehlt`);
-    }
+  const { html: regRedir } = parsedPages.get('regeln/index.html');
+  if (!regRedir.includes('../auritan/')) {
+    fail('regeln/index.html: Weiterleitung auf ../auritan/ fehlt');
+  } else {
+    pass('regeln/index.html: Stillgelegte 2W12-Regelseite leitet sauber auf ../auritan/ weiter');
   }
-  pass('regeln/index.html: Umgezogener interaktiver 2W12-Proben-Simulator vollständig vorhanden');
+}
+
+for (const [relPage, { activeHtml: pActive }] of parsedPages.entries()) {
+  if (relPage === 'regeln/index.html') continue;
+  if (/(?:href=["'][^"']*regeln\/|2W12\s*&(?:amp;)?\s*Regeln|2W12-Würfel-App|2W12-App)/i.test(pActive)) {
+    fail(`${relPage}: Veralteter Link oder Menüpunkt auf die herausgenommene 2W12-Regelseite gefunden`);
+  }
+}
+
+// Festgeschriebenes oberes Hauptmenü über alle Inhalts-Unterseiten (identische Reihenfolge & Benennung)
+const EXPECTED_TOP_NAV = [
+  'Übersicht',
+  'Shop',
+  'VTT-Schmiede',
+  'Hörspiele',
+  'Schatzkammer',
+  'PC-Spiel',
+  'BAALPHEMOR.DE'
+];
+const PAGES_WITH_GLOBAL_NAV = [
+  'index.html',
+  'shop/index.html',
+  'schatzkammer/index.html',
+  'auritan/index.html',
+  'vtt-schmiede/index.html',
+  'vtt-schmiede/paket-einheiten-und-zauber.html',
+  'vtt-schmiede/paket-karten-und-schauplaetze.html',
+  'hoerbuecher/index.html',
+  'hoerbuecher/auritan/index.html',
+  'hoerbuecher/auritan/das-gebrochene-joch/index.html',
+  'hoerbuecher/auritan/einzelchroniken-aus-balurea/index.html',
+  'hoerbuecher/rsa/index.html',
+  'hoerbuecher/rsa/die-sieben-gezeichneten/index.html',
+  'hoerbuecher/rsa/einzelschicksale-und-historie/index.html',
+  'hoerbuecher/rsa/dunkle-zeiten/index.html',
+  'hoerbuecher/warcraft/index.html',
+  'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
+  'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html'
+];
+let navErrors = 0;
+for (const navPage of PAGES_WITH_GLOBAL_NAV) {
+  if (!parsedPages.has(navPage)) continue;
+  const { activeHtml: pHtml } = parsedPages.get(navPage);
+  const navMatch = pHtml.match(/<nav\b[^>]*\bid=["']desktop-nav["'][^>]*>([\s\S]*?)<\/nav>/i);
+  if (!navMatch) {
+    fail(`${navPage}: Einheitliches oberes Hauptmenü (#desktop-nav) fehlt`);
+    navErrors++;
+    continue;
+  }
+  const labels = [...navMatch[1].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((m) =>
+    m[1].replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
+  );
+  if (JSON.stringify(labels) !== JSON.stringify(EXPECTED_TOP_NAV)) {
+    fail(`${navPage}: Oberes Menü weicht ab! Gefunden: [${labels.join(' | ')}], Erwartet: [${EXPECTED_TOP_NAV.join(' | ')}]`);
+    navErrors++;
+  }
+}
+if (navErrors === 0) {
+  pass(`Festgeschriebenes oberes Menü (${EXPECTED_TOP_NAV.join(' · ')}) auf allen ${PAGES_WITH_GLOBAL_NAV.length} Seiten identisch verifiziert`);
 }
 
 if (parsedPages.has('auritan/index.html')) {
@@ -344,7 +403,8 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
     'paket-einheiten-und-zauber.html',
     'paket-karten-und-schauplaetze.html',
     'vault_ui.js',
-    'baalphemor_vtt_schmiede_lager_demo_foundry.zip'
+    'baalphemor_vtt_schmiede_lager_demo_foundry.zip',
+    'vtt-workspace-shell'
   ]) {
     if (!schHtml.includes(reqToken)) {
       fail(`vtt-schmiede/index.html: Pflicht-Element der neuen VTT-Schmiede "${reqToken}" fehlt`);
@@ -425,26 +485,33 @@ if (parsedPages.has('hoerbuecher/index.html')) {
   }
 }
 
-for (const dirPage of [
-  'hoerbuecher/auritan/index.html'
-]) {
-  if (!parsedPages.has(dirPage)) continue;
-  const { html: content } = parsedPages.get(dirPage);
-  if (!content.includes('data-directory-root') || !content.includes('data-dir-search') || !content.includes('data-dir-item')) {
-    fail(`${dirPage}: Interaktive Such- & Filter-Attribute (data-directory-root / data-dir-search / data-dir-item) fehlen`);
-  } else {
-    const itemCount = [...content.matchAll(/\bdata-dir-item\b/g)].length;
-    pass(`${dirPage}: Interaktive Suche & Themen-Filter aktiv (${itemCount} Einträge)`);
+// Zone A: Auritan Hörspiele — Spoilerfreie Reihen-Verzeichnisse analog RSA & Warcraft (Einträge erst bei Release!)
+const AURITAN_AUDIO_PAGES = [
+  'hoerbuecher/auritan/index.html',
+  'hoerbuecher/auritan/das-gebrochene-joch/index.html',
+  'hoerbuecher/auritan/einzelchroniken-aus-balurea/index.html'
+];
+const AURITAN_AUDIO_SPOILER_RE = /(?:Ankunft\s+am\s+Kr[äa]hensporn|Nebel\s+[üu]ber\s+Altenstein|Der\s+Legat\s+kommt\s+nach\s+Runtla|Die\s+versiegelte\s+Ader|Pacht\s+auf\s+eine\s+Kraftlinie|Drei\s+Auftraggeber|Br[üu]ckenbruch|Severin\s+Karell|Hinnerk|Maren\s+Brander|sp[äa]terer\s+Einsatz|20\s+Kapitel|10\s+Std)/i;
+
+for (const aurRel of ['hoerbuecher/index.html', ...AURITAN_AUDIO_PAGES]) {
+  if (!parsedPages.has(aurRel)) continue;
+  const { activeHtml: aurHtml } = parsedPages.get(aurRel);
+  if (AURITAN_AUDIO_SPOILER_RE.test(aurHtml)) {
+    const hit = aurHtml.match(AURITAN_AUDIO_SPOILER_RE)?.[0] || '';
+    fail(`${aurRel}: Unveröffentlichter Auritan-Hörspiel-Spoiler gefunden ("${hit}") — Folgen erst bei Release eintragen!`);
+  } else if (AURITAN_AUDIO_PAGES.includes(aurRel)) {
+    pass(`${aurRel}: Spoilerfreiheit für Auritan-Hörspiele verifiziert`);
   }
 }
 
-// Zone A: Auritan Hörbuch darf (und soll!) auf den eigenen Shop verweisen
 if (parsedPages.has('hoerbuecher/auritan/index.html')) {
-  const { html: aurAudio } = parsedPages.get('hoerbuecher/auritan/index.html');
-  if (!aurAudio.includes('../../shop/') || !aurAudio.includes('data-dir-mood')) {
-    fail('hoerbuecher/auritan/index.html: Spieltisch-Brücke zu ../../shop/ oder Stimmungs-Filter (data-dir-mood) fehlt');
+  const { activeHtml: aurAudio } = parsedPages.get('hoerbuecher/auritan/index.html');
+  if (!aurAudio.includes('das-gebrochene-joch/') || !aurAudio.includes('einzelchroniken-aus-balurea/')) {
+    fail('hoerbuecher/auritan/index.html: Beide Reihen-Panels (das-gebrochene-joch/ & einzelchroniken-aus-balurea/) müssen verlinkt sein');
+  } else if (!aurAudio.includes('../../shop/') || !aurAudio.includes('class="rsa-side-menu"') || !aurAudio.includes('yt-btn-icon')) {
+    fail('hoerbuecher/auritan/index.html: Spieltisch-Brücke zu ../../shop/, rechtes Seitenmenü (rsa-side-menu) oder YouTube-Icon-Button fehlt');
   } else {
-    pass('hoerbuecher/auritan/index.html: Zone A (Original-IP) mit Stimmungs-Pills & Shop-Brücke verifiziert');
+    pass('hoerbuecher/auritan/index.html: Zone A (Original-IP) als spoilerfreie 2-Reihen-Übersicht analog RSA/Warcraft verifiziert');
   }
 }
 
@@ -468,10 +535,15 @@ for (const fanRel of [...RSA_FAN_PAGES, ...WARCRAFT_FAN_PAGES, 'azeroth-atlas/in
   if (!fanHtml.includes('data-fan-quarantine="true"')) {
     fail(`${fanRel}: Pflicht-Attribut data-fan-quarantine="true" fehlt`);
   }
-  if (/(?:shop\/|vtt-shop\/|schatzkammer\/|supporter-liste|patreon\.com|stripe|warenkorb|ko-fi)/i.test(fanHtml)) {
-    fail(`${fanRel}: QUARANTÄNE-VERSTOSS — Shop-, Schatzkammer-, Supporter- oder Patreon-Element auf Fan-Unterseite gefunden!`);
+  // Globale Standort-Menüleiste oben (<header> + #mobile-drawer) läuft portalweit einheitlich;
+  // Seiteninhalt (<main>) & Footer bleiben auf Fan-Seiten strikt zu 100 % frei von Shop/Patreon/Schatzkammer!
+  const fanContentAndFooter = fanHtml
+    .replace(/<header\b[\s\S]*?<\/header>/gi, '')
+    .replace(/<div\b[^>]*\bid=["']mobile-drawer["'][^>]*>[\s\S]*?<\/nav>\s*<\/div>/gi, '');
+  if (/(?:shop\/|vtt-shop\/|vtt-schmiede\/|schatzkammer\/|supporter-liste|patreon\.com|stripe|warenkorb|ko-fi)/i.test(fanContentAndFooter)) {
+    fail(`${fanRel}: QUARANTÄNE-VERSTOSS — Shop-, Schmiede-, Schatzkammer-, Supporter- oder Patreon-Element im Inhalt/Footer der Fan-Unterseite gefunden!`);
   } else {
-    pass(`${fanRel}: Zone B (2-Zonen-Quarantäne) zu 100 % frei von Shop-, Warenkorb- & Patreon-Links`);
+    pass(`${fanRel}: Zone B (Inhalt & Footer zu 100 % frei von Shop-, Warenkorb- & Patreon-Links)`);
   }
 }
 
@@ -562,13 +634,15 @@ if (parsedPages.has('azeroth-atlas/index.html')) {
 const aurLanding = checkHtmlIntegrity(AURITAN_LANDING_ROOT, 'index.html', 'auritan.de');
 if (aurLanding) {
   if (aurLanding.activeHtml.includes('id="simulator"') || aurLanding.activeHtml.includes('roll-action-btn')) {
-    fail('auritan.de/index.html: Alter 2W12-Würfelsimulator ist noch auf der Fluff-Seite eingebaut (gehört auf baalphemor-gaming.de/regeln/)');
+    fail('auritan.de/index.html: Alter 2W12-Würfelsimulator ist noch auf der Fluff-Seite eingebaut');
   } else if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(aurLanding.activeHtml)) {
     fail('auritan.de/index.html: Veralteter Spiel-Untertitel gefunden (Pflicht: nur "Auritan")');
-  } else if (!aurLanding.activeHtml.includes('https://baalphemor-gaming.de/regeln/') || !aurLanding.activeHtml.includes('https://baalphemor-gaming.de/shop/')) {
-    fail('auritan.de/index.html: Brücken-Verweise auf baalphemor-gaming.de/regeln/ oder /shop/ fehlen');
+  } else if (aurLanding.activeHtml.includes('baalphemor-gaming.de/regeln/')) {
+    fail('auritan.de/index.html: Verweist noch auf die herausgenommene Seite baalphemor-gaming.de/regeln/');
+  } else if (!aurLanding.activeHtml.includes('https://baalphemor-gaming.de/auritan/') || !aurLanding.activeHtml.includes('https://baalphemor-gaming.de/shop/')) {
+    fail('auritan.de/index.html: Brücken-Verweise auf baalphemor-gaming.de/auritan/ oder /shop/ fehlen');
   } else {
-    pass('auritan.de/index.html: Reine Fluff- & Weltkartenseite verifiziert (Simulator ausgelagert & Brückenlinks aktiv)');
+    pass('auritan.de/index.html: Reine Fluff- & Weltkartenseite verifiziert (Brückenlinks auf /auritan/ & /shop/ aktiv)');
   }
 }
 

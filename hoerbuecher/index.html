@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hörbücher &amp; Hörspiele — Auritan, RSA &amp; World of Warcraft | BAALPHEMOR GAMING</title>
-  <meta name="description" content="Zentrale Übersicht aller drei Hörbuch- und Hörspiel-Reihen auf BAALPHEMOR GAMING: eigene Dark-Fantasy-Welt Auritan (@Baalphemorgaming), Rohals Schwarzes Auge (DSA) und Geschichten aus Azeroth (WoW) mit Stimmungs-, Themen- &amp; Zeitlinien-Suche.">
+  <meta name="description" content="Zentrale Übersicht aller drei Hörbuch- und Hörspiel-Reihen auf BAALPHEMOR GAMING: eigene Dark-Fantasy-Welt Auritan (@Baalphemorgaming), Rohals Schwarzes Auge (DSA) und Geschichten aus Azeroth (WoW) mit chronologischen Reihen, Reisekarten und Figuren-Übersichten.">
   <meta name="keywords" content="Hörbücher, Hörspiele, Auritan, Balurea, Rohals Schwarzes Auge, DSA Hörspiel, Geschichten aus Azeroth, BAALPHEMOR GAMING">
 
   <meta property="og:type" content="website">
@@ -16,16 +16,16 @@
 
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261210_rsa1">
+  <link rel="stylesheet" href="../style.css?v=20261211_nav1">
 </head>
 <body>
 
   <!-- ========================================================
        STICKY HEADER NAVIGATION
        ======================================================== -->
-  <header class="site-header">
+    <header class="site-header">
     <div class="nav-container">
-      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Startseite">
+      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Übersicht">
         <img src="../assets/balphemor_shield.png" alt="BAALPHEMOR Schild" class="brand-shield-nav">
         <div class="brand-text-wrap">
           <span class="brand-title-main">BAALPHEMOR</span>
@@ -34,12 +34,12 @@
       </a>
 
       <nav class="nav-links" id="desktop-nav" aria-label="Hauptnavigation">
+        <a href="../">Übersicht</a>
         <a href="../shop/">Shop</a>
-        <a href="../schatzkammer/">Schatzkammer &amp; Ränge</a>
-        <a href="./" aria-current="page" class="text-gold">Hörbücher</a>
-        <a href="../auritan/">Auritan</a>
-        <a href="../regeln/">2W12 &amp; Regeln</a>
-        <a href="../vtt-schmiede/" class="nav-forge-pill">VTT-Schmiede <span class="badge-beta-live">BETA</span></a>
+        <a href="../vtt-schmiede/">VTT-Schmiede</a>
+        <a href="../hoerbuecher/" aria-current="page" class="is-nav-active">Hörspiele</a>
+        <a href="../schatzkammer/">Schatzkammer</a>
+        <a href="../auritan/">PC-Spiel</a>
         <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="nav-balphemor-pill" title="Zur Dachmarke www.baalphemor.de">
           <span>BAALPHEMOR.DE</span>
         </a>
@@ -54,17 +54,13 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer">
     <nav class="mobile-nav-links" aria-label="Mobile Navigation">
-      <a href="../" class="mobile-link">← Startseite (Portal-Übersicht)</a>
-      <a href="../shop/" class="mobile-link">Tabletop- &amp; VTT-Shop ➔</a>
-      <a href="../schatzkammer/" class="mobile-link">Gilden-Schatzkammer &amp; Ränge ➔</a>
-      <a href="./" class="mobile-link text-gold">Hörbücher &amp; Hörspiele (Alle 3 Reihen) ➔</a>
-      <a href="auritan/" class="mobile-link">↳ 1. Chroniken aus Balurea (Auritan)</a>
-      <a href="rsa/" class="mobile-link">↳ 2. Rohals Schwarzes Auge (DSA)</a>
-      <a href="warcraft/" class="mobile-link">↳ 3. Geschichten aus Azeroth (WoW)</a>
-      <a href="../auritan/" class="mobile-link">Auritan — Spiel-Ankündigung ➔</a>
-      <a href="../regeln/" class="mobile-link">2W12-Würfel-App &amp; Regeln ➔</a>
-      <a href="../vtt-schmiede/" class="mobile-link balphemor-special">VTT-Schmiede (Beta) ➔</a>
-      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">Dachmarke www.baalphemor.de ➔</a>
+      <a href="../" class="mobile-link">Übersicht ➔</a>
+      <a href="../shop/" class="mobile-link">Shop ➔</a>
+      <a href="../vtt-schmiede/" class="mobile-link">VTT-Schmiede ➔</a>
+      <a href="../hoerbuecher/" class="mobile-link text-gold">Hörspiele ➔</a>
+      <a href="../schatzkammer/" class="mobile-link">Schatzkammer ➔</a>
+      <a href="../auritan/" class="mobile-link">PC-Spiel ➔</a>
+      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">BAALPHEMOR.DE ↗</a>
     </nav>
   </div>
 
@@ -87,7 +83,7 @@
 
         <h1 class="subpage-title">Hörbücher &amp; Hörspiele</h1>
         <p class="subpage-lead">
-          Wähle direkt an den Bildern deine Welt aus: Auf <strong>Auritan</strong> durchsuchst du alle Kapitel über Charakter-Filter und Stimmungs-Pills; unter <strong>Rohals Schwarzes Auge</strong> und <strong>Geschichten aus Azeroth</strong> führen dich bebilderte Hauptpanels direkt in die jeweiligen Serien- und Epochen-Unterseiten.
+          Wähle direkt an den Bildern deine Welt aus: Alle drei Hörspiel-Welten führen dich über klare, spoilerfreie Reihen-Panels in chronologische Folgen-Verzeichnisse — jedes Ereignis und jeder Ort wird erst mit dem tatsächlichen Release einer Folge gelistet.
         </p>
 
         <div class="subpage-hero-actions">
@@ -113,7 +109,7 @@
         <div class="subpage-section-head">
           <h2>Wähle dein Hörbuch-Universum</h2>
           <p>
-            Klare 2-Zonen-Trennung: Auf <strong>Auritan</strong> (100 % eigene Original-IP) gelangst du von den Kapiteln direkt zu den spielbaren 2D/3D-Schauplätzen — unsere reinen Hobby- &amp; Fan-Chroniken (<strong>Rohals Schwarzes Auge (DSA)</strong> &amp; <strong>Geschichten aus Azeroth (WoW)</strong>) öffnen hingegen im komplett shop- und werbefreien Chronik-Modus.
+            Klare 2-Zonen-Trennung: Auf <strong>Auritan</strong> (100 % eigene Original-IP) gelangst du von den Chroniken direkt zu unseren spielbaren VTT-Assets &amp; 5E-Modulen — unsere reinen Hobby- &amp; Fan-Chroniken (<strong>Rohals Schwarzes Auge (DSA)</strong> &amp; <strong>Geschichten aus Azeroth (WoW)</strong>) öffnen hingegen im komplett shop- und werbefreien Chronik-Modus.
           </p>
         </div>
 
@@ -138,7 +134,7 @@
                   <a href="auritan/">Chroniken aus Balurea (Auritan)</a>
                 </h3>
                 <p class="panel-summary">
-                  Düstere Romane und Grenzland-Chroniken rund um Band I <strong>„Das Gebrochene Joch“</strong> (Gideon, Morwenna, Growan &amp; Limbu) — mit Regionen-Suche, Stimmungs-Pills und direkter Verknüpfung zu unseren VTT-Assets &amp; 5E-Modulen.
+                  Düstere Mehrsprecher-Hörspiele aus unserer eigenen Welt — spoilerfrei gegliedert in die fortlaufende Hauptchronik <strong>„Das Gebrochene Joch“</strong> (Gideon, Morwenna, Growan &amp; Limbu) und eigenständige <strong>„Einzelchroniken aus Balurea“</strong>.
                 </p>
 
                 <div class="disclaimer-banner is-own-ip" role="note">
@@ -149,7 +145,7 @@
 
               <div class="panel-footer">
                 <a href="auritan/" class="panel-cta-link">
-                  <span>Hörbuch-Katalog &amp; Suche</span>
+                  <span>Beide Reihen öffnen</span>
                   <span>➔</span>
                 </a>
                 <a href="https://auritan.de" target="_blank" rel="noopener" class="panel-secondary-link">
@@ -168,7 +164,7 @@
                 <span class="hud-pill">0 % Shop / 100 % Frei</span>
               </div>
               <div class="hud-overlay-bottom">
-                <span class="hud-pill">@Rohals-schwarzes-Auge · BF-Suche</span>
+                <span class="hud-pill">@Rohals-schwarzes-Auge · 3 Kategorien</span>
               </div>
             </a>
 
@@ -249,9 +245,9 @@
     <section class="subpage-section alt-bg" id="vergleich">
       <div class="subpage-container">
         <div class="subpage-section-head">
-          <h2>Vergleichs-Überblick &amp; Suchwerkzeuge der drei Welten</h2>
+          <h2>Vergleichs-Überblick der drei Hörspiel-Welten</h2>
           <p>
-            Rechtsstatus, erzählerischer Fokus und die interaktiven Filter jeder Unterseite auf einen Blick.
+            Rechtsstatus, erzählerischer Fokus und Reihen-Aufbau jeder Unterseite auf einen Blick.
           </p>
         </div>
 
@@ -262,7 +258,7 @@
                 <th scope="col">Welt &amp; Marke</th>
                 <th scope="col">Zone &amp; Rechtsstatus</th>
                 <th scope="col">Erzählerischer Schwerpunkt</th>
-                <th scope="col">Filter, Suchbegriffe &amp; Verknüpfung</th>
+                <th scope="col">Reihen-Aufbau, Karten &amp; Verknüpfung</th>
               </tr>
             </thead>
             <tbody>
@@ -272,8 +268,8 @@
                   <span style="font-size: 0.82rem; color: var(--text-dim);">Kanal: @Baalphemorgaming</span>
                 </td>
                 <td><strong>Zone A · 100 % Eigene Original-IP</strong> (Michael Stahlschmidt / BAALPHEMOR)</td>
-                <td>Düstere Mehrsprecher-Romane (Band I <em>„Das Gebrochene Joch“</em>) &amp; regionale Chroniken aus Balurea</td>
-                <td>Charakter-Filter, Regionen- &amp; Stimmungs-Pills, Schnell-Suchbegriffe + direkte Brücke in den <a href="../shop/">Tabletop- &amp; VTT-Shop</a></td>
+                <td>Hauptchronik <em>„Das Gebrochene Joch“</em> &amp; abgeschlossene <em>„Einzelchroniken aus Balurea“</em></td>
+                <td>Zwei spoilerfreie Unterseiten (Einträge erst ab Release) + <a href="auritan/das-gebrochene-joch/#reisekarte">Regionskarte Kappland</a> &amp; Brücke in den <a href="../shop/">Tabletop- &amp; VTT-Shop</a></td>
               </tr>
               <tr>
                 <td>
@@ -328,7 +324,6 @@
           <li><a href="rsa/">↳ Rohals Schwarzes Auge (DSA)</a></li>
           <li><a href="warcraft/">↳ Geschichten aus Azeroth (WoW)</a></li>
           <li><a href="../auritan/">Auritan (Spiel-Ankündigung)</a></li>
-          <li><a href="../regeln/">2W12-Würfel-App &amp; Regeln</a></li>
           <li><a href="../vtt-schmiede/">VTT-Schmiede (Beta)</a></li>
         </ul>
       </div>
@@ -400,6 +395,6 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261210_rsa1"></script>
+  <script src="../script.js?v=20261211_nav1"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://baalphemor-gaming.de/vtt-schmiede/paket-karten-und-schauplaetze.html">
 
-  <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
+  <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
 
   <style>
@@ -99,15 +99,164 @@
       position: sticky;
       top: 0;
       z-index: 900;
-      background: rgba(9, 8, 7, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 8, 7, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-iron);
+      padding: 10px 24px;
     }
 
-    .nav-inner {
-      max-width: 1240px;
+    .nav-container {
+      max-width: 1560px;
+      width: min(94vw, 1560px);
       margin: 0 auto;
-      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-shield-nav {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(216, 176, 101, 0.45));
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.08;
+    }
+
+    .brand-title-main {
+      font-family: var(--font-cinzel);
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .brand-title-sub {
+      font-family: var(--font-oswald);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: nowrap;
+    }
+
+    .nav-links a {
+      font-family: var(--font-oswald);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-nav-active,
+    .nav-links a[aria-current="page"] {
+      color: var(--gold-bright);
+    }
+
+    .nav-links a.is-nav-active,
+    .nav-links a[aria-current="page"] {
+      font-weight: 600;
+    }
+
+    .nav-balphemor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(30, 24, 18, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 4px 12px;
+      color: var(--gold-bright) !important;
+    }
+
+    .nav-balphemor-pill:hover {
+      background: rgba(216, 176, 101, 0.15);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .mobile-menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      margin: 5px 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-panel);
+      border-bottom: 2px solid var(--border-iron);
+      padding: 20px 24px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-link {
+      font-family: var(--font-oswald);
+      font-size: 1.02rem;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(45, 38, 30, 0.6);
+    }
+
+    .mobile-link.text-gold {
+      color: var(--gold-bright);
+    }
+
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-toggle {
+        display: block;
+      }
+    }
+
+    .vtt-subtoolbar {
+      background: rgba(16, 13, 10, 0.94);
+      border-bottom: 1px solid var(--border-iron);
+      padding: 9px 24px;
+    }
+
+    .vtt-subtoolbar-inner {
+      max-width: 1560px;
+      width: min(94vw, 1560px);
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -115,32 +264,11 @@
       flex-wrap: wrap;
     }
 
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-crest {
-      width: 38px;
-      height: 38px;
-      object-fit: contain;
-    }
-
-    .brand-main {
-      display: block;
-      font-family: var(--font-cinzel);
-      font-size: 1.08rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #ffffff;
-    }
-
     .brand-sub {
       display: block;
       font-family: var(--font-oswald);
-      font-size: 0.68rem;
-      letter-spacing: 0.13em;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--gold);
     }
@@ -423,16 +551,49 @@
   </style>
 </head>
 <body>
-<header class="site-header">
-    <div class="nav-inner">
-      <a href="./index.html" class="brand-logo">
-        <img src="../assets/brand/emblem_512.webp" alt="BAALPHEMOR GAMING Wappen" class="brand-crest" onerror="this.style.display='none'">
-        <div>
-          <span class="brand-main">BAALPHEMOR GAMING</span>
-          <span class="brand-sub" id="map-brand-sub">VTT-Schmiede · Karten-Pakete &amp; Felder-Spannen</span>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Übersicht">
+        <img src="../assets/balphemor_shield.png" alt="BAALPHEMOR Schild" class="brand-shield-nav">
+        <div class="brand-text-wrap">
+          <span class="brand-title-main">BAALPHEMOR</span>
+          <span class="brand-title-sub">GAMING · OFFIZIELLES PORTAL</span>
         </div>
       </a>
 
+      <nav class="nav-links" id="desktop-nav" aria-label="Hauptnavigation">
+        <a href="../">Übersicht</a>
+        <a href="../shop/">Shop</a>
+        <a href="../vtt-schmiede/" aria-current="page" class="is-nav-active">VTT-Schmiede</a>
+        <a href="../hoerbuecher/">Hörspiele</a>
+        <a href="../schatzkammer/">Schatzkammer</a>
+        <a href="../auritan/">PC-Spiel</a>
+        <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="nav-balphemor-pill" title="Zur Dachmarke www.baalphemor.de">
+          <span>BAALPHEMOR.DE</span>
+        </a>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+      <a href="../" class="mobile-link">Übersicht ➔</a>
+      <a href="../shop/" class="mobile-link">Shop ➔</a>
+      <a href="../vtt-schmiede/" class="mobile-link text-gold">VTT-Schmiede ➔</a>
+      <a href="../hoerbuecher/" class="mobile-link">Hörspiele ➔</a>
+      <a href="../schatzkammer/" class="mobile-link">Schatzkammer ➔</a>
+      <a href="../auritan/" class="mobile-link">PC-Spiel ➔</a>
+      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">BAALPHEMOR.DE ↗</a>
+    </nav>
+  </div>
+
+  <div class="vtt-subtoolbar">
+    <div class="vtt-subtoolbar-inner">
+      <span class="brand-sub" id="map-brand-sub">VTT-Schmiede · Karten-Pakete &amp; Felder-Spannen</span>
       <div class="header-actions">
         <div class="lang-switch-pill" role="group" aria-label="Sprache">
           <button type="button" class="lang-btn is-active" id="lang-btn-de">DE · Deutsch</button>
@@ -442,7 +603,7 @@
         <a href="./index.html#tarife-und-patreon" class="btn btn-gold btn-sm" id="nav-back-main">Zurück zur Preisübersicht</a>
       </div>
     </div>
-  </header>
+  </div>
 
   <main>
     <!-- 1. ANSicht RASTER- & FELDER-SPANNEN (DIN A4 BIS >1.400 FELDER) -->
@@ -664,6 +825,15 @@
         document.getElementById('lang-btn-de').classList.toggle('is-active', lang === 'de');
         document.getElementById('lang-btn-en').classList.toggle('is-active', lang === 'en');
         try { localStorage.setItem('baalphemor_vtt_lang', lang); } catch (e) {}
+      }
+
+      const mobBtn = document.getElementById('mobile-menu-btn');
+      const mobDrawer = document.getElementById('mobile-drawer');
+      if (mobBtn && mobDrawer) {
+        mobBtn.addEventListener('click', () => mobDrawer.classList.toggle('is-open'));
+        mobDrawer.querySelectorAll('.mobile-link').forEach((l) => {
+          l.addEventListener('click', () => mobDrawer.classList.remove('is-open'));
+        });
       }
 
       document.getElementById('lang-btn-de').addEventListener('click', () => setLanguage('de'));

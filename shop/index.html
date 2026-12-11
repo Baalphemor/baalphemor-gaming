@@ -17,16 +17,16 @@
 
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261210_shop2">
+  <link rel="stylesheet" href="../style.css?v=20261211_nav1">
 </head>
 <body>
 
   <!-- ========================================================
        EINHEITLICHE HAUPTNAVIGATION (ZONE A · BREITES 16:9-RASTER)
        ======================================================== -->
-  <header class="site-header">
-    <div class="nav-container is-shop-wide">
-      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Startseite">
+    <header class="site-header">
+    <div class="nav-container">
+      <a href="../" class="brand-logo" title="BAALPHEMOR GAMING Übersicht">
         <img src="../assets/balphemor_shield.png" alt="BAALPHEMOR Schild" class="brand-shield-nav">
         <div class="brand-text-wrap">
           <span class="brand-title-main">BAALPHEMOR</span>
@@ -35,12 +35,12 @@
       </a>
 
       <nav class="nav-links" id="desktop-nav" aria-label="Hauptnavigation">
-        <a href="../shop/" aria-current="page" style="color: var(--gold-bright);">Shop</a>
-        <a href="../schatzkammer/">Schatzkammer &amp; Ränge</a>
-        <a href="../hoerbuecher/">Hörbücher</a>
-        <a href="../auritan/">Auritan</a>
-        <a href="../regeln/">2W12 &amp; Regeln</a>
-        <a href="../vtt-schmiede/" class="nav-forge-pill">VTT-Schmiede <span class="badge-beta-live">BETA</span></a>
+        <a href="../">Übersicht</a>
+        <a href="../shop/" aria-current="page" class="is-nav-active">Shop</a>
+        <a href="../vtt-schmiede/">VTT-Schmiede</a>
+        <a href="../hoerbuecher/">Hörspiele</a>
+        <a href="../schatzkammer/">Schatzkammer</a>
+        <a href="../auritan/">PC-Spiel</a>
         <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="nav-balphemor-pill" title="Zur Dachmarke www.baalphemor.de">
           <span>BAALPHEMOR.DE</span>
         </a>
@@ -55,17 +55,13 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer">
     <nav class="mobile-nav-links" aria-label="Mobile Navigation">
-      <a href="../" class="mobile-link">← Startseite (BAALPHEMOR GAMING)</a>
-      <a href="../shop/" class="mobile-link" aria-current="page">Tabletop- &amp; VTT-Shop ➔</a>
-      <a href="../schatzkammer/" class="mobile-link">Schatzkammer &amp; Ränge ➔</a>
-      <a href="../hoerbuecher/" class="mobile-link">Hörbücher (Alle 3 Welten) ➔</a>
-      <a href="../hoerbuecher/auritan/" class="mobile-link">↳ Hörbücher: Auritan</a>
-      <a href="../hoerbuecher/rsa/" class="mobile-link">↳ Hörspiele: Rohals Schwarzes Auge (DSA)</a>
-      <a href="../hoerbuecher/warcraft/" class="mobile-link">↳ Hörspiele: Geschichten aus Azeroth (WoW)</a>
-      <a href="../auritan/" class="mobile-link">Auritan — Spiel-Vorstellung ➔</a>
-      <a href="../regeln/" class="mobile-link">2W12 &amp; Regeln ➔</a>
-      <a href="../vtt-schmiede/" class="mobile-link balphemor-special">VTT-Schmiede [BETA] ➔</a>
-      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">BAALPHEMOR.DE ➔</a>
+      <a href="../" class="mobile-link">Übersicht ➔</a>
+      <a href="../shop/" class="mobile-link text-gold">Shop ➔</a>
+      <a href="../vtt-schmiede/" class="mobile-link">VTT-Schmiede ➔</a>
+      <a href="../hoerbuecher/" class="mobile-link">Hörspiele ➔</a>
+      <a href="../schatzkammer/" class="mobile-link">Schatzkammer ➔</a>
+      <a href="../auritan/" class="mobile-link">PC-Spiel ➔</a>
+      <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">BAALPHEMOR.DE ↗</a>
     </nav>
   </div>
 
@@ -109,43 +105,63 @@
     </section>
 
     <!-- ========================================================
-         SEKTION 1: BREITER 16:9-KATALOG MIT GROSSEN KATEGORIE-TABS
+         SEKTION 1: BREITER 16:9-KATALOG MIT LINKEM SEITENMENÜ
          ======================================================== -->
     <section class="subpage-section" id="katalog" data-directory-root="shop" style="padding-top: 26px;">
       <div class="subpage-container is-shop-wide">
 
-        <!-- Sofort sichtbare, große Kategorie-Auswahl -->
-        <div class="shop-cat-tabs" role="group" aria-label="Shop-Kategorien wählen">
-          <button type="button" class="shop-cat-tab is-active" data-dir-era="all">
-            <span class="shop-cat-tab-top">
-              <span class="shop-cat-kicker">Gesamtübersicht</span>
-              <span class="shop-cat-count">2 Pakete + Bundle</span>
-            </span>
-            <span class="shop-cat-title">Alle Kategorien</span>
-            <span class="shop-cat-desc">Beide Bereiche nebeneinander inkl. vergünstigtem Kombi-Bundle</span>
-          </button>
+        <div class="shop-workspace-layout">
+          <!-- Linkes Kategorie- & Bereichs-Seitenmenü (skalierbar als ruhige Liste) -->
+          <aside class="portal-side-list" aria-label="Shop-Kategorien und Bereiche">
+            <span class="portal-side-heading">Kategorien</span>
+            <ul class="portal-side-items" role="group" aria-label="Shop-Kategorien wählen">
+              <li>
+                <button type="button" class="portal-side-btn is-active" data-dir-era="all">
+                  <span>Alle Kategorien</span>
+                  <span class="portal-side-count">2</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="portal-side-btn" data-dir-era="vtt-assets">
+                  <span>VTT-Assets</span>
+                  <span class="portal-side-count">1</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="portal-side-btn" data-dir-era="5e-module">
+                  <span>5E-Module</span>
+                  <span class="portal-side-count">1</span>
+                </button>
+              </li>
+            </ul>
 
-          <button type="button" class="shop-cat-tab" data-dir-era="vtt-assets">
-            <span class="shop-cat-tab-top">
-              <span class="shop-cat-kicker">Kategorie 1</span>
-              <span class="shop-cat-count">Tokens · Sounds · Karten</span>
-            </span>
-            <span class="shop-cat-title">VTT-Assets</span>
-            <span class="shop-cat-desc">Animierte &amp; bewegte Tokens, 44,1-kHz-Sounds sowie künftige Karten</span>
-          </button>
+            <div class="portal-side-divider" role="separator"></div>
+            <span class="portal-side-heading">Im Shop</span>
+            <ul class="portal-side-items">
+              <li>
+                <a href="#einzel-token-demo" class="portal-side-link">
+                  <span>1-Token Technik-Demo</span>
+                  <span>↓</span>
+                </a>
+              </li>
+              <li>
+                <a href="#plattformen-und-patreon" class="portal-side-link">
+                  <span>Weitere Shops &amp; Patreon</span>
+                  <span>↓</span>
+                </a>
+              </li>
+              <li>
+                <a href="../vtt-schmiede/" class="portal-side-link">
+                  <span>VTT-Schmiede</span>
+                  <span>➔</span>
+                </a>
+              </li>
+            </ul>
+          </aside>
 
-          <button type="button" class="shop-cat-tab" data-dir-era="5e-module">
-            <span class="shop-cat-tab-top">
-              <span class="shop-cat-kicker">Kategorie 2</span>
-              <span class="shop-cat-count">PDF-Quellenhefte</span>
-            </span>
-            <span class="shop-cat-title">5E-Module</span>
-            <span class="shop-cat-desc">Voll ausgearbeitete 5E-Quellenhefte (DE / EN / FR / ES · Pergament &amp; Druck)</span>
-          </button>
-        </div>
-
-        <!-- Produkt-Grid auf voller 16:9-Breite (0 doppelte Dritt-Shop-/Patreon-Buttons an den Karten) -->
-        <div class="shop-cards-grid is-wide-grid" data-dir-list data-dir-results-anchor>
+          <div class="shop-main-column">
+            <!-- Produkt-Grid (0 doppelte Dritt-Shop-/Patreon-Buttons an den Karten) -->
+            <div class="shop-cards-grid is-wide-grid" data-dir-list data-dir-results-anchor>
 
           <!-- KATEGORIE 1: VTT-ASSETS — Die Hogrur Tokens & Multi-VTT-Paket -->
           <article class="shop-visual-card" id="vtt-hogrur" data-dir-item data-order="1" data-era="vtt-assets">
@@ -288,6 +304,8 @@
             </a>
           </div>
         </div>
+          </div><!-- /.shop-main-column -->
+        </div><!-- /.shop-workspace-layout -->
 
       </div>
     </section>
@@ -436,7 +454,6 @@
           <li><a href="../schatzkammer/">Schatzkammer &amp; Ränge</a></li>
           <li><a href="../hoerbuecher/">Hörbücher (Übersicht)</a></li>
           <li><a href="../auritan/">Auritan (Spiel-Vorstellung)</a></li>
-          <li><a href="../regeln/">2W12 &amp; Regeln</a></li>
         </ul>
       </div>
 
@@ -781,7 +798,7 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261210_shop2"></script>
-  <script src="./shop_vault.js?v=20261210_shop2"></script>
+  <script src="../script.js?v=20261211_nav1"></script>
+  <script src="./shop_vault.js?v=20261211_nav1"></script>
 </body>
 </html>
