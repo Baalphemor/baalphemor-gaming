@@ -125,5 +125,36 @@
         });
       }
     });
+
+    // PDF-Buchseiten-Leseprobe (Vergrößerte Ansicht der 2–3 wasserzeichengeschützten Seiten)
+    const pdfCards = Array.from(document.querySelectorAll('[data-pdf-sample-card]'));
+    const zoomDialog = document.getElementById('pdf-zoom-dialog');
+    const zoomImg = document.getElementById('pdf-zoom-img');
+    const zoomTitle = document.getElementById('pdf-zoom-title');
+    const zoomClose = document.getElementById('pdf-zoom-close');
+
+    if (pdfCards.length > 0 && zoomDialog && zoomImg) {
+      pdfCards.forEach((pCard) => {
+        const src = pCard.getAttribute('data-zoom-src') || '';
+        const title = pCard.getAttribute('data-zoom-title') || 'Leseprobe';
+        const stage = pCard.querySelector('.pdf-sample-stage');
+        const btn = pCard.querySelector('[data-pdf-zoom-btn]');
+        function openZoom(e) {
+          if (e) e.stopPropagation();
+          if (!src) return;
+          zoomImg.src = src;
+          if (zoomTitle) zoomTitle.textContent = title;
+          if (typeof zoomDialog.showModal === 'function') zoomDialog.showModal();
+        }
+        if (stage) stage.addEventListener('click', openZoom);
+        if (btn) btn.addEventListener('click', openZoom);
+      });
+      if (zoomClose) {
+        zoomClose.addEventListener('click', () => zoomDialog.close());
+      }
+      zoomDialog.addEventListener('click', (e) => {
+        if (e.target === zoomDialog) zoomDialog.close();
+      });
+    }
   });
 })();

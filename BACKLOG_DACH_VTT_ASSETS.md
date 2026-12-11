@@ -133,3 +133,22 @@
    - Strauchdiebe & Wegelagerer, pelzgerüstete Schwarzpelz-Orks, kleine Rotpelz-Goblins (`1×1`), maskierte Kultisten in Purpur-Gold samt Opferaltar sowie Wölfe, Wildschweine & Waldschrate (inkl. `0-TP-Am-Boden`-Zuständen).
 6. **4 Wiederverwendbare Mitteleuropa-Schauplätze (mit 1-Klick Tag/Nacht/Regen/Überfall):**
    - *Fachwerk-Wirtshaus mit Stallhof (EG + OG)*, *Wald-Hohlweg mit Hinterhalt-Baum*, *Steinerne Flussbrücke mit Zollhaus* und *Kleiner Marktplatz mit Tempelvorhof*.
+
+---
+
+## 4. Next-Gen VTT-Inszenierung ohne Fremdmodul-Zwang (Technik-Blaupause `11.12.2026`)
+Vollständige Referenz-Auswertung & Umsetzungsregeln: `H:\Rollenspiel_Codex\docs\KONZEPT_VTT_NEXTGEN_BOSS_FAHRT_VFX.md`
+- **Boss-Modelle (`50 LP` Untoter Riese, `100 LP` Boss-Drache & Shop-Riese):** 4-Akt-Inszenierung über modulfreies Foundry-Core-Boss-Pult + Dual-Alpha-WebMs für alle 4 VTTs — (1) Auftritts-Krater & Kamera-Beben, (2) obere Boss-Lebensleiste & Umschaltung `Phase 1 -> Phase 2 (Entfesselte Glut/Seelenfeuer)` ab `50 % TP`, (3) gerichtete Boss-Spezialangriffe (`6-Zoll-Feueratem-Kegel`, `3×3-Stampfer-Druckwelle`, `Brüllen mit 48-kHz-Ton`), (4) eigene `0-TP`-Niedergangs-Animation.
+- **3-Takt-Zauber & Treffer-Physik (*Zauber II–IV*, *Angriffe II–III*):** Angreifer-Vorstoß (*Micro-Lunge*) + Ziel-Erschütterung (*Hit-Shake*) direkt im Foundry-Core-Waffenpult (`0` Module nötig), Zonen-Zauber mit Aufbau-Phase sowie Token-Klon-Makro für *Spiegelbilder / Trugbilder*.
+- **Rasterfeste Parallax-Kutschenfahrt (`24×14` Felder, `< 9 MB`):** Bei der *Reisekutsche* und der *Untoten Schwarzen Kutsche* bleibt die Kutsche samt Wänden, Türen, abnehmbarem Overhead-Dach und trabenden Pferden **fest auf dem 1-Zoll-Raster verankert** (`0 px` Versatz für Spieler-Tokens im Wagen), während Straße, Staub und Räder darunter durchlaufen — umschaltbar zwischen `Während der Fahrt` und `Halt / Überfall` sowie `Laternen An / Aus` (zusätzlich zum frei verschiebbaren `6×2`-Fahrzeug-Token).
+- **Shop-Vorschau-Disziplin:** VTT-Unterseiten bei größeren Paketen strikt auf **max. `16` Kacheln** begrenzen; PDF-Quellenhefte ausschließlich mit **`2–3` wasserzeichengeschützten Beispielseiten** präsentieren.
+- **Eigene Geplante Kategorie — „Kampfmanöver & Spezial-Effekte“ (`4,99 €`-Reihe, getrennt von den reinen Waffenpaketen):**
+  - Damit *Angriffspaket I* (`13` reine Waffen- & Schildaktionen inkl. 1H/2H Schwert, 1H/2H Axt, 1H/2H Hammer, Kampfstab, Dolch, Speer, Schildblock & 3 Fern-/Wurfwaffen) bodenständig bleibt, werden dramatische Boden- und Treffer-Spezialeffekte in einer eigenen Manöver-/Spezialeffekt-Kategorie gebündelt (*geparkte Master-Vorlagen in `H:\Rollenspiel_Codex\scripts\_parked_special_maneuver_fx.py`*):
+    1. *Steinbruch-Wuchtschlag-Krater mit Druckwelle* (bereits als Master vorhanden)
+    2. *Kritischer Treffer / Meisterstreich-Durchschlagsimpuls* (bereits als Master vorhanden)
+    3. *Niederwerfen & Zu-Boden-Stoßen* (Staub- & Schockring)
+    4. *Schildspalter & Rüstungsbruch* (berstende Holz-/Stahlsplitter)
+    5. *Entwaffnen* (wegfliegender Klingenfunken-Impuls)
+    6. *Rundumschlag / Wirbelhieb* (`3×3`-Klingenkreis rund um den Kämpfer)
+    7. *Sturmangriff-Schneise* (`3×1` Vorstürm-Druckspur)
+    8. *Betäubungs- & Wund-Overlays* (`1×1` Status-Effekte)
