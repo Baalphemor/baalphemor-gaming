@@ -231,9 +231,24 @@
     const armoryList = document.getElementById('shop-vault-armory-list');
     if (armoryBox && armoryList) {
       const items = u.armory || [];
-      if (items.length > 0) {
+      const lpItems = (u.loyaltyRewards || []).filter((lr) => lr.unlocked || lr.lpReached);
+      if (items.length > 0 || lpItems.length > 0) {
         armoryBox.hidden = false;
-        armoryList.innerHTML = items
+        const lpHtml = lpItems
+          .map((lr) => {
+            if (lr.unlocked) {
+              return `<div class="shop-store-row" style="padding:10px 13px;">
+                <div><strong>${esc(lr.titleDe)}</strong><span>Patreon-Treuebonus freigeschaltet (aktive Mitgliedschaft)</span></div>
+                <button type="button" class="btn-secondary btn-sm" data-vault-download="${esc(lr.key)}">ZIP laden</button>
+              </div>`;
+            }
+            return `<div class="shop-store-row" style="padding:10px 13px;">
+              <div><strong>${esc(lr.titleDe)}</strong><span>LP erreicht — ruht bis zur Wiederaufnahme einer aktiven Patreon-Stufe (ab 1 €/Monat)</span></div>
+              <span style="color:var(--text-muted); font-size:0.82rem;">Pausiert</span>
+            </div>`;
+          })
+          .join('');
+        const armoryHtml = items
           .map((it) => {
             const rawPath = String(it.downloadPath || '');
             const cleanPath = rawPath.startsWith('./assets/')
@@ -245,6 +260,7 @@
             </div>`;
           })
           .join('');
+        armoryList.innerHTML = lpHtml + armoryHtml;
       } else {
         armoryBox.hidden = true;
         armoryList.innerHTML = '';
@@ -483,10 +499,11 @@
       });
     }
 
-    // Protected R2 ZIP Download from Orders List
-    const ordListEl = document.getElementById('shop-vault-orders-list');
-    if (ordListEl) {
-      ordListEl.addEventListener('click', async (e) => {
+    // Protected R2 ZIP Download from Orders & Loyalty/Armory Lists
+    ['shop-vault-orders-list', 'shop-vault-armory-list'].forEach((listId) => {
+      const listEl = document.getElementById(listId);
+      if (!listEl) return;
+      listEl.addEventListener('click', async (e) => {
         const btn = e.target && e.target.closest ? e.target.closest('[data-vault-download]') : null;
         if (!btn) return;
         const packageKey = btn.getAttribute('data-vault-download');
@@ -504,7 +521,7 @@
           btn.disabled = false;
         }
       });
-    }
+    });
 
     // Logout
     const logoutBtn = document.getElementById('shop-logout-btn');

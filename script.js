@@ -431,12 +431,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resolveUnlocks(lp) {
-      if (lp >= 100) return '1. Ehrenstern, Untoter Riese (3×3) + 4×4 Boss-Drache (Stampfen, Gebrüll & Feuerkegel)';
-      if (lp >= 60)  return 'Untoter Riese (3×3 Boss-Token), Smaragd- & Blutgold-Würfel + Rahmen';
-      if (lp >= 50)  return 'Untoter Riese (3×3 VTT-Großmodell mit Sound) + Smaragd-Würfel & Rahmen';
-      if (lp >= 30)  return 'Smaragd-Würfel + Inquisitions-Charakterrahmen';
-      if (lp >= 12)  return 'Smaragd-Würfel im Hör- & Abenteuerbuch';
-      return 'Ab 12 LP: Bonus-Würfel · Ab 50 LP: Untoter Riese · Ab 100 LP: Boss-Drache';
+      if (lp >= 100) return '1. Ehrenstern, Lagerfeuer (10 LP), Untoter Riese (3×3) + 4×4 Boss-Drache';
+      if (lp >= 60)  return 'Lagerfeuer (10 LP), Untoter Riese (3×3), Smaragd- & Blutgold-Würfel + Rahmen';
+      if (lp >= 50)  return 'Lagerfeuer (10 LP), Untoter Riese (3×3 Großmodell mit Sound) + Würfel & Rahmen';
+      if (lp >= 30)  return 'Animiertes Lagerfeuer (10 LP), Smaragd-Würfel + Inquisitions-Charakterrahmen';
+      if (lp >= 12)  return 'Animiertes Lagerfeuer (Knistern & Licht) + Smaragd-Würfel im Hör- & Abenteuerbuch';
+      if (lp >= 10)  return 'Animiertes Lagerfeuer (3 Phasen, 48-kHz-Knistern & 1-Klick-VTT-Licht)';
+      return 'Ab 10 LP: Lagerfeuer · Ab 50 LP: Untoter Riese · Ab 100 LP: Boss-Drache';
     }
 
     function updateSim() {

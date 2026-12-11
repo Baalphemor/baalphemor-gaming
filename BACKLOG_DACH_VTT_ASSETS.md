@@ -56,8 +56,11 @@
 
 ---
 
-### Exklusive Patreon-LP-Treuemodelle (Unverkäuflich im Shop · Abruf per Patreon-Login im Tresor)
-- **`50 LP` (Rang 4 · Schildwache · Einzellizenz-Referenzwert `39,00 €`):** **Untoter Riese (`3×3`)** — animiertes Großmodell mit 48-kHz-Soundeffekten.
+### Exklusive Patreon-LP-Treuemodelle (Unverkäuflich im Shop · Abruf & aktive Tisch-Lizenz während aktiver Patreon-Mitgliedschaft ab `1 €/Monat`)
+*Wachsende Treue-Treppe von klein nach groß:* Einmal gesammelte Lifetime-LP verfallen nie; Download-Abruf und aktive Spieltisch-Nutzung setzen eine laufende aktive Patreon-Mitgliedschaft voraus (schon ab der `1 €`-Basisstufe aktiv, siehe AGB § 7 Abs. 4).
+- **`10 LP` (Rang 2 · Eingeweihter · Einzellizenz-Referenzwert `9,99 €` · FERTIG GEBAUT & LIVE IM TRESOR unter `H:\Rollenspiel_Codex\exports\LP10_LAGERFEUER_PAKET\`):** **Animiertes Lagerfeuer (`1×1`)** — 3 schaltbare Phasen (*Prasselnd*, *Nachtwachen-Glut*, *Erloschen & Rauchfaden*), `48-kHz`-Knisterloop + 1-Klick-Foundry-Core-Steuerpult für echtes flackerndes VTT-Fackellicht & räumlichen AmbientSound.
+- *Geplante weitere LP-Zwischenstufen (von klein nach groß):* z. B. `20–25 LP` (belebter Wachposten-/Laternen- oder Schatztruhen-Mechanismus mit Sound), `35 LP`, `75 LP`, `150 LP` usw.
+- **`50 LP` (Rang 4 · Schildwache · Einzellizenz-Referenzwert `39,00 €`):** **Untoter / Skelett-Riese (`3×3`)** — animiertes Großmodell mit schwerem Stampf-Marsch & 48-kHz-Soundeffekten (teilt das `3×3`-Skelett-Rig mit dem lebenden Shop-Riesen).
 - **`100 LP` (Rang 5 · Ordensmeister · Einzellizenz-Referenzwert `52,00 €`):** **Interaktiver `4×4` Boss-Drache** (Blender 5.3 Top-Down-Ortho + Dual-Alpha + 48-kHz-Audio):
   - Schweres, eigenständig atmendes Großmodell mit 4 per Rechtsklick / 1-Klick-HUD auslösbaren Aktionen: *1. Lebendiges Atem- & Flügel-Idle*, *2. Schwerer Stampf-Marsch (mit Bodenerschütterung)*, *3. Drachengebrüll (Druckwelle + 48-kHz-Schrei)* und *4. Brennender Feuerkegel (inkl. echtem dynamischem VTT-Feuerschein an den Sichtwänden)*.
 
@@ -119,8 +122,11 @@
    - Als eigenes Naturmagie-Gegenstück zum Gildenmagier-Paket: *Kräuterhexe / Waldfrau* (inkl. `1×1` Vertrautentieren: Katze, Rabe, Kröte, Eule + Besen-Variante) und *Wald-/Steinkreis-Druide* (mit Vulkanglas-/Obsidiandolch und Sichel statt Eisen).
 2. **Lebendige Schenke, Stadtgarde & Reichsstraße (Alltags-NSCs):**
    - Schankwirt & Wirtin, Büttel & Stadtwache (mit Hellebarde + echter VTT-Nachtlaterne!), Torzöllner, fahrender Kiepenkerl/Krämer, Barde/Gaukler, Kutscher, Bauer/Magd und Patrizierpaar.
-3. **Reisekutsche, Planwagen, Reittiere & Lager-Tross (Mehrphasen-Props):**
-   - Zweispänner-Kutsche & Handels-Planwagen (`intakt` vs. `Achsbruch / geplündert`), Reit- & Packpferde/Maultiere, Zelte (geschlossen/offen) und Lagerfeuer mit echtem VTT-Licht (brennend -> Glut -> erloschen).
+3. **Tierpaket I — Klassische Reit-, Jagd-, Hof- & Wildtiere (Atem-Idle, Geh-Bewegung & 48-kHz-Sounds · langfristiges Shop-Paket):**
+   - Bodenständige europäische Tierwelt mit lebendigem *Atem-Idle*, *Geh-Animation* und *48-kHz-Tierlauten / Huf- & Pfotenschritten*: Reitpferd, Packpferd/Maultier, Jagd-/Wachhund, grauer Waldwolf, Wildschwein, Braunbär, Rabe/Späh-Adler und Riesenratte (das Vierbeiner-Geh-Rig der Pferde dient zugleich als direkte Vorstufe für die Zweispänner-Kutsche!).
+4. **Späteres To-Do (nach Tierpaket I): Animierte Zweispänner-Reisekutsche & Schwarze Untoten-Kutsche (`1× Fahrwerks- & Gespann-Kinematik = 2 Pakete`):**
+   - **Variante A — Klassische Reisekutsche mit 2 gehenden Zugpferden:** Schaltbare Kutscher-Laternen (*An / Aus* mit echtem dynamischem VTT-Lichtkegel) + zuschaltbarer *„Auf-Fahrt“-Modus* (leichtes Federn/Wiegen der Gesamtkonstruktion mit zwei gehenden Pferden, drehendem Fahrwerk und dezentem `48-kHz`-Wagenrollen & Hufgetrappel im Hintergrund für Straßen- und Überfall-Begegnungen während der Fahrt).
+   - **Variante B — Schwarze Untoten-Kutsche mit 2 gehenden Skelett- oder Zombie-Pferden:** Dieselbe Gespann- und Wiege-Kinematik als düsterer Gothic-/Nekromanten-Leichenwagen mit schaltbaren Geisterlaternen, knarrendem Holz/Eisen und hohlem Knochen-Hufgetrappel.
 4. **Bodenständige Helden- & Söldner-Professionen (Spätmittelalter statt US-High-Fantasy):**
    - Landsknecht/Doppelsöldner (Bidenhänder), Ritter, Nordländer-Seefahrer (Rundschild & Bartaxt), Wüsten-Säbelkämpfer, städtischer Fechter/Duellant (Rapier & Linkhanddolch) und zwergischer Stollenkämpfer.
 5. **Klassische Wegelagerer, Wildnis-Plünderer & Geheimkult (Spielleiter-Grundstock):**
