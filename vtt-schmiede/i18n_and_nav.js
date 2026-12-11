@@ -7,6 +7,19 @@
 
   const TRANSLATIONS = {
     en: {
+      '.brand-title-sub': 'GAMING · OFFICIAL PORTAL',
+      '#desktop-nav > a:nth-child(1)': 'Overview',
+      '#desktop-nav > a:nth-child(2)': 'Shop',
+      '#desktop-nav > a:nth-child(3)': 'VTT Forge',
+      '#desktop-nav > a:nth-child(4)': 'Audio Dramas',
+      '#desktop-nav > a:nth-child(5)': 'Loyalty Bonus',
+      '#desktop-nav > a:nth-child(6)': 'PC Game',
+      '#mobile-drawer .mobile-nav-links > a:nth-child(1)': 'Overview ➔',
+      '#mobile-drawer .mobile-nav-links > a:nth-child(2)': 'Shop ➔',
+      '#mobile-drawer .mobile-nav-links > a:nth-child(3)': 'VTT Forge ➔',
+      '#mobile-drawer .mobile-nav-links > a:nth-child(4)': 'Audio Dramas ➔',
+      '#mobile-drawer .mobile-nav-links > a:nth-child(5)': 'Loyalty Bonus ➔',
+      '#mobile-drawer .mobile-nav-links > a:nth-child(6)': 'PC Game ➔',
       '.brand-sub': 'VTT Forge · Bespoke Craft &amp; VTT Enhancement',
       '#header-cta-btn': 'Request Commission',
       '#sidenav-header-title': 'Page Navigation',
@@ -143,7 +156,7 @@
       '#p3-pat-kick': 'PATREON · AT A GLANCE',
       '#p3-pat-title': 'Patreon Perks',
       '#p3-pat-desc': 'Optional support with our growing Patreon Armory and Coin Cashback exclusively on <code>baalphemor-gaming.de</code> (<a href="./agb.html">see Terms</a>):',
-      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; Loyalty Points (<code>1 € = 1 LP</code> shared across Patreon, Shop &amp; Kickstarter).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> (mini &amp; FX assets while active) + <strong>+2 % Forge Coin Cashback</strong> on the portal.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>+5 % Forge Coin Cashback</strong> on the portal.</li><li><strong>From 12 € / month:</strong> All 7 € perks plus <code>280 px</code> Retina UHD, <code>300 DPI</code> tabletop PDFs &amp; Multi-VTT bundles + <strong>+8 % Forge Coin Cashback</strong> on the portal.</li>',
+      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; exclusive Patreon Loyalty Points (<code>1 € = 1 LP</code>; shop purchases &amp; commissions do not grant LP).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> (mini &amp; FX assets while active) + <strong>+2 % Forge Coin Cashback</strong> on the portal.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>+5 % Forge Coin Cashback</strong> on the portal.</li><li><strong>From 12 € / month:</strong> All 7 € perks plus <code>280 px</code> Retina UHD, <code>300 DPI</code> tabletop PDFs &amp; Multi-VTT bundles + <strong>+8 % Forge Coin Cashback</strong> on the portal.</li>',
       '#p3-pat-btn': 'Visit Patreon (@baalphemor)',
 
       /* Unified Gift Forge Scroll (Custom Amount from 10 EUR) */
@@ -179,7 +192,7 @@
       '#ft-brand': 'BAALPHEMOR GAMING · VTT Forge',
       '#ft-sub': 'Michael Stahlschmidt · Limbecker Straße 13 · 44388 Dortmund, Germany · Small Business (§ 19 UStG) · 0 Ad Trackers',
       '#ft-portal': 'Main Portal',
-      '#ft-ranks': 'Supporter Leaderboard (LP)',
+      '#ft-ranks': 'Loyalty Bonus &amp; Supporter List',
       '#ft-agb': 'Terms &amp; Withdrawal',
       '#btn-open-legal': 'Imprint &amp; Legal',
       '#legal-modal-title': 'Imprint (§ 5 DDG) &amp; Legal Summary',

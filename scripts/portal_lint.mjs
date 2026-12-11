@@ -54,9 +54,9 @@ if (!/\[hidden\]\s*\{\s*display:\s*none\s*!important;/i.test(mainCssRaw)) {
 }
 
 if (fs.existsSync(path.join(ROOT, 'loyalitaet'))) {
-  fail('Veralteter Ordner "loyalitaet/" existiert noch auf baalphemor-gaming (Pflicht: schatzkammer/)');
+  fail('Veralteter Ordner "loyalitaet/" existiert noch auf baalphemor-gaming (Pflicht: treuebonus/)');
 } else {
-  pass('Veralteter Pfad loyalitaet/ existiert nicht (ersetzt durch schatzkammer/)');
+  pass('Veralteter Pfad loyalitaet/ existiert nicht (ersetzt durch treuebonus/)');
 }
 
 // 3. HTML Asset- & Link-Integrität + Markenkanon über alle Portalseiten
@@ -65,6 +65,7 @@ const ALL_HTML_PAGES = [
   '404.html',
   'shop/index.html',
   'vtt-shop/index.html',
+  'treuebonus/index.html',
   'schatzkammer/index.html',
   'supporter-liste/index.html',
   'regeln/index.html',
@@ -151,7 +152,15 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
     fail(`${domainLabel}/${relHtml}: Verweis auf die geschlossene Alt-Domain "miniaturen-schmiede.de" gefunden (Pflicht: /vtt-schmiede/)`);
   }
   if (/baalphemor\.de\/supporter-liste/i.test(html)) {
-    fail(`${domainLabel}/${relHtml}: Veralteter Verweis auf "baalphemor.de/supporter-liste/" gefunden (Pflicht: baalphemor-gaming.de/schatzkammer/#supporter-liste)`);
+    fail(`${domainLabel}/${relHtml}: Veralteter Verweis auf "baalphemor.de/supporter-liste/" gefunden (Pflicht: baalphemor-gaming.de/treuebonus/#supporter-liste)`);
+  }
+  if (!['schatzkammer/index.html', '404.html'].includes(relHtml)) {
+    if (/\bSchatzkammer\b/i.test(visibleText)) {
+      fail(`${domainLabel}/${relHtml}: Veraltete Bezeichnung "Schatzkammer" im sichtbaren Text gefunden (Pflicht: "Treuebonus")`);
+    }
+    if (/href=["'][^"']*schatzkammer\//i.test(activeHtml)) {
+      fail(`${domainLabel}/${relHtml}: Veralteter Link auf "schatzkammer/" gefunden (Pflicht: "treuebonus/")`);
+    }
   }
   if (/@azerothsgeschichten|@auritanlore|@geschichtenausazeroth\b/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veraltetes oder leeres Stufe-1-YouTube-Handle (@azerothsgeschichten / @auritanlore / @geschichtenausazeroth) gefunden (Pflicht: /channel/UCxRh8rHMJ96s-iXAKYZxcWQ bzw. @geschichten-aus-azeroth oder @Baalphemorgaming)`);
@@ -191,7 +200,7 @@ if (parsedPages.has('index.html')) {
   const { html: idxHtml, activeHtml } = parsedPages.get('index.html');
   for (const reqHref of [
     'shop/',
-    'schatzkammer/',
+    'treuebonus/',
     'hoerbuecher/',
     'hoerbuecher/auritan/',
     'hoerbuecher/rsa/',
@@ -294,39 +303,54 @@ if (parsedPages.has('vtt-shop/index.html')) {
   }
 }
 
-// Schatzkammer & Rangliste (/schatzkammer/) — Vereinigtes LP-Modell (Patreon + Direktkäufe + Kickstarter, 1 € = 1 LP ohne Jahresbonus)
-if (parsedPages.has('schatzkammer/index.html')) {
-  const { html: skHtml, activeHtml: skActive } = parsedPages.get('schatzkammer/index.html');
-  if (!skHtml.includes('id="loyalty-simulator"') || !skHtml.includes('id="sim-direct-select"')) {
-    fail('schatzkammer/index.html: Interaktiver LP-Simulator (#loyalty-simulator) oder Direktkauf-/Kickstarter-Auswahl (#sim-direct-select) fehlt');
-  } else if (!skHtml.includes('id="sim-onetime-select"')) {
-    fail('schatzkammer/index.html: Einmal-Support-Auswahl (#sim-onetime-select) fehlt im LP-Simulator');
-  } else if (!/Kickstarter/i.test(skActive)) {
-    fail('schatzkammer/index.html: Kickstarter-Anbindung an das gemeinsame LP-Konto fehlt');
-  } else if (!skHtml.includes('Ewige Garde') || !skHtml.includes('Ordensmeister')) {
-    fail('schatzkammer/index.html: 8-Stufen-Ordensrang-Tafel unvollständig');
-  } else if (!skHtml.includes('id="supporter-liste"') || !['272 LP', '68 LP', '60 LP', '56 LP', '45 LP', '11 LP'].every((lp) => skHtml.includes(lp))) {
-    fail('schatzkammer/index.html: Öffentliche Supporter-Liste (#supporter-liste inkl. bestehender LP-Einträge) fehlt');
+// Treuebonus (/treuebonus/) — Patreon + Supporter-Liste + Exklusives Patreon-LP-Modell (1 € = 1 LP ohne Jahresbonus, 0 LP für Shop-Käufe)
+if (parsedPages.has('treuebonus/index.html')) {
+  const { html: tbHtml, activeHtml: tbActive } = parsedPages.get('treuebonus/index.html');
+  if (!tbHtml.includes('id="loyalty-simulator"') || !tbHtml.includes('id="sim-tier-select"') || !tbHtml.includes('id="sim-months-range"')) {
+    fail('treuebonus/index.html: Interaktiver Patreon-LP-Simulator (#loyalty-simulator / #sim-tier-select / #sim-months-range) fehlt');
+  } else if (tbHtml.includes('id="sim-direct-select"') || tbHtml.includes('id="sim-direct-lp"')) {
+    fail('treuebonus/index.html: Veraltete Direktkauf-/Shop-LP-Auswahl (#sim-direct-select / #sim-direct-lp) noch vorhanden — LP gibt es exklusiv über Patreon!');
+  } else if (!tbHtml.includes('id="sim-onetime-select"')) {
+    fail('treuebonus/index.html: Einmal-Support-Auswahl (#sim-onetime-select) fehlt im LP-Simulator');
+  } else if (!tbHtml.includes('id="patreon"') || !tbHtml.includes('patreon.com/baalphemor') || !/\+2\s*%/.test(tbActive) || !/\+5\s*%/.test(tbActive) || !/\+8\s*%/.test(tbActive)) {
+    fail('treuebonus/index.html: Eingebundener Patreon-Bereich (#patreon inkl. +2 % / +5 % / +8 % Cashback) fehlt');
+  } else if (!tbHtml.includes('Ewige Garde') || !tbHtml.includes('Ordensmeister')) {
+    fail('treuebonus/index.html: 8-Stufen-Ordensrang-Tafel unvollständig');
+  } else if (!tbHtml.includes('id="supporter-liste"') || !['272 LP', '68 LP', '60 LP', '56 LP', '45 LP', '11 LP'].every((lp) => tbHtml.includes(lp))) {
+    fail('treuebonus/index.html: Öffentliche Supporter-Liste (#supporter-liste inkl. bestehender LP-Einträge) fehlt');
   } else {
-    pass('schatzkammer/index.html: Öffentliche Supporter-Liste (#supporter-liste), vereinigte LP-Zählung & 8 Ordensränge verifiziert');
+    pass('treuebonus/index.html: Patreon-Einbindung (+2/5/8 % Cashback), öffentliche Supporter-Liste (#supporter-liste), exklusive Patreon-LP-Zählung (0 LP für Shop-Käufe) & 8 Ordensränge verifiziert');
   }
-  if (/Hausrabatt|LP-Booster|Zusatz-Booster|gegen freie Patreon-LP/i.test(skActive)) {
-    fail('schatzkammer/index.html: Entfernte Rabatt-/Booster-Zusagen noch im aktiven HTML enthalten');
+  if (/Hausrabatt|LP-Booster|Zusatz-Booster|gegen freie Patreon-LP/i.test(tbActive)) {
+    fail('treuebonus/index.html: Entfernte Rabatt-/Booster-Zusagen noch im aktiven HTML enthalten');
+  }
+}
+
+if (parsedPages.has('schatzkammer/index.html')) {
+  const { html: skRedirect } = parsedPages.get('schatzkammer/index.html');
+  if (!skRedirect.includes('../treuebonus/')) {
+    fail('schatzkammer/index.html: Weiterleitung auf ../treuebonus/ fehlt');
+  } else {
+    pass('schatzkammer/index.html: Saubere Weiterleitung auf ../treuebonus/ aktiv');
   }
 }
 
 if (parsedPages.has('supporter-liste/index.html')) {
   const { html: slRedirect } = parsedPages.get('supporter-liste/index.html');
-  if (!slRedirect.includes('../schatzkammer/#supporter-liste')) {
-    fail('supporter-liste/index.html: Weiterleitung auf ../schatzkammer/#supporter-liste fehlt');
+  if (!slRedirect.includes('../treuebonus/#supporter-liste')) {
+    fail('supporter-liste/index.html: Weiterleitung auf ../treuebonus/#supporter-liste fehlt');
   } else {
-    pass('supporter-liste/index.html: Saubere Weiterleitung auf ../schatzkammer/#supporter-liste aktiv');
+    pass('supporter-liste/index.html: Saubere Weiterleitung auf ../treuebonus/#supporter-liste aktiv');
   }
 }
 
+const STALE_SHOP_LP_RE = /1\s*€\s*=\s*1\s*LP\s*·\s*Patreon\s*·\s*Shop|Patreon\s*·\s*Shop\s*·\s*Kickstarter|Ein\s+gemeinsames\s+Treuekonto|Wunschname\s+für\s+die\s+Supporter-Liste|gemeinsame[ns]\s+Konto\s+mit\s+Shop|shared\s+across\s+Patreon,\s*Shop|gemeinsam\s+mit\s+Direktkäufen|Auch\s+Direktkäufe\s+hier\s+auf[^<]{0,120}als\s+LP|Jeder\s+Euro\s+aus\s+Patreon,\s*Direktkäufen/i;
 for (const [relPage, { activeHtml: pActive }] of parsedPages.entries()) {
   if (/Hausrabatt|LP-Booster|gegen freie Patreon-LP/i.test(pActive)) {
-    fail(`${relPage}: Veraltete Hausrabatt- oder LP-Booster-Zusage gefunden (LP-System ist aktuell reine Rangliste)`);
+    fail(`${relPage}: Veraltete Hausrabatt- oder LP-Booster-Zusage gefunden (LP-System ist aktuell reine Rangliste & Treue-Freischaltung)`);
+  }
+  if (STALE_SHOP_LP_RE.test(pActive)) {
+    fail(`${relPage}: Veraltete Zusage für Loyalitätspunkte (LP) auf Shop-Direktkäufe gefunden — nur Patreons verdienen LP!`);
   }
 }
 
@@ -353,14 +377,14 @@ const EXPECTED_TOP_NAV = [
   'Shop',
   'VTT-Schmiede',
   'Hörspiele',
-  'Schatzkammer',
+  'Treuebonus',
   'PC-Spiel',
   'BAALPHEMOR.DE'
 ];
 const PAGES_WITH_GLOBAL_NAV = [
   'index.html',
   'shop/index.html',
-  'schatzkammer/index.html',
+  'treuebonus/index.html',
   'auritan/index.html',
   'vtt-schmiede/index.html',
   'vtt-schmiede/paket-einheiten-und-zauber.html',
@@ -433,14 +457,17 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
   const vaultUiRaw = fs.existsSync(path.join(ROOT, 'vtt-schmiede/vault_ui.js'))
     ? fs.readFileSync(path.join(ROOT, 'vtt-schmiede/vault_ui.js'), 'utf8')
     : '';
-  const schatzRaw = parsedPages.has('schatzkammer/index.html') ? parsedPages.get('schatzkammer/index.html').html : '';
+  const schatzRaw = parsedPages.has('treuebonus/index.html') ? parsedPages.get('treuebonus/index.html').html : '';
   const agbRaw = parsedPages.has('vtt-schmiede/agb.html') ? parsedPages.get('vtt-schmiede/agb.html').html : '';
   const phRe = /bald freigeschaltet|unlocked soon|baldiger Benefit|upcoming benefit/i;
   if (phRe.test(schHtml) || phRe.test(i18nRaw) || phRe.test(vaultUiRaw) || phRe.test(schatzRaw)) {
-    fail('vtt-schmiede / schatzkammer: Unfertiger Patreon-Platzhalter ("bald freigeschaltet" / "baldiger Benefit") gefunden');
+    fail('vtt-schmiede / treuebonus: Unfertiger Patreon-Platzhalter ("bald freigeschaltet" / "baldiger Benefit") gefunden');
   }
   if (/annual bonus|Jahresbonus|\+12\s*(?:Bonus-)?LP/i.test(i18nRaw)) {
     fail('vtt-schmiede/i18n_and_nav.js: Gestrichener Jahresbonus noch in Übersetzung enthalten');
+  }
+  if (STALE_SHOP_LP_RE.test(i18nRaw)) {
+    fail('vtt-schmiede/i18n_and_nav.js: Veraltete Shop-LP-Zusage noch in EN-Übersetzung enthalten');
   }
   if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('ab <code>10,00 €</code>')) {
     fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder einheitliche Schmiedebrief-Regelung ab 10 EUR (§ 3 Abs. 3/4) fehlt');
@@ -557,8 +584,8 @@ for (const fanRel of [...RSA_FAN_PAGES, ...WARCRAFT_FAN_PAGES, 'azeroth-atlas/in
   const fanContentAndFooter = fanHtml
     .replace(/<header\b[\s\S]*?<\/header>/gi, '')
     .replace(/<div\b[^>]*\bid=["']mobile-drawer["'][^>]*>[\s\S]*?<\/nav>\s*<\/div>/gi, '');
-  if (/(?:shop\/|vtt-shop\/|vtt-schmiede\/|schatzkammer\/|supporter-liste|patreon\.com|stripe|warenkorb|ko-fi)/i.test(fanContentAndFooter)) {
-    fail(`${fanRel}: QUARANTÄNE-VERSTOSS — Shop-, Schmiede-, Schatzkammer-, Supporter- oder Patreon-Element im Inhalt/Footer der Fan-Unterseite gefunden!`);
+  if (/(?:shop\/|vtt-shop\/|vtt-schmiede\/|treuebonus\/|schatzkammer\/|supporter-liste|patreon\.com|stripe|warenkorb|ko-fi)/i.test(fanContentAndFooter)) {
+    fail(`${fanRel}: QUARANTÄNE-VERSTOSS — Shop-, Schmiede-, Treuebonus-, Supporter- oder Patreon-Element im Inhalt/Footer der Fan-Unterseite gefunden!`);
   } else {
     pass(`${fanRel}: Zone B (Inhalt & Footer zu 100 % frei von Shop-, Warenkorb- & Patreon-Links)`);
   }
@@ -713,7 +740,9 @@ if (fs.existsSync(wpSyncPath)) {
   } else if (/Azeroths\s+Geschichten|Grenzchroniken|@azerothsgeschichten/i.test(wpSyncSrc)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Warcraft-Reihenname gefunden (Pflicht: Geschichten aus Azeroth)');
   } else if (/baalphemor\.de\/supporter-liste/i.test(wpSyncSrc)) {
-    fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Supporter-Link auf baalphemor.de gefunden (Pflicht: baalphemor-gaming.de/schatzkammer/#supporter-liste)');
+    fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Supporter-Link auf baalphemor.de gefunden (Pflicht: baalphemor-gaming.de/treuebonus/#supporter-liste)');
+  } else if (/schatzkammer|Starter-Token-Set|Gratis-Starter-Tokens|\.STL\b/i.test(wpSyncSrc)) {
+    fail('sync_baalphemor_de_gaming_subpage.py: Veralteter Schatzkammer-, Gratis-Starter-Set- oder .STL-Verweis gefunden (Pflicht: /treuebonus/ & 1-Token-Demo)');
   } else if (/2D(?:-|\s)*&(?:amp;)?\s*3D|28\s*mm|LockGrid|Steckgebäude/i.test(wpSyncSrc)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Veraltete 2D/3D-Shop- oder 28mm-STL-Bezeichnung gefunden');
   } else {

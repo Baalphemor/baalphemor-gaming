@@ -1,7 +1,7 @@
 # Produkt-Backlog: Bodenständige VTT-Assets für deutsche Rollenspielrunden (`baalphemor-gaming.de/shop/`)
 
-> **Stand:** 10.12.2026 | **Zielgruppe:** Deutschsprachige Pen-&-Paper-Runden (insb. *DSA 4.1 / DSA 5*, *Midgard*, *Splittermond*, *D&D 5E* & *Auritan*)  
-> **Vertrieb:** Priorisiert über `baalphemor-gaming.de/shop/` (inkl. Schmiedemünzen & `+2 % / +5 % / +8 %` Patreon-Cashback), flankiert von `Itch.io` & `Fantasy Grounds Forge` zum Standardpreis.
+> **Stand:** 11.12.2026 | **Zielgruppe:** Deutschsprachige Pen-&-Paper-Runden (insb. *DSA 4.1 / DSA 5*, *Midgard*, *Splittermond*, *D&D 5E* & *Auritan*)  
+> **Vertrieb & Treue-Logik:** Priorisiert über `baalphemor-gaming.de/shop/` (inkl. Schmiedemünzen & `+2 % / +5 % / +8 %` Patreon-Cashback; **Direktkäufe im Shop vergeben 0 LP — Loyalitätspunkte `1 € = 1 LP` gibt es exklusiv über Patreon!**), flankiert von `Itch.io` & `Fantasy Grounds Forge`.
 
 ---
 
@@ -22,10 +22,10 @@
 
 ## 2. Fest eingeplante Reihen (in `aufgaben.json` hinterlegt)
 
-### Reihe A — Klassische Rollenspiel-Zauber (Pakete I–III + Trilogie-Bundle)
-*Alleinstellungsmerkmal gegenüber US-Bibliotheken (wie JB2A):* Bodenständige europäische Optik, **inklusive 48-kHz-REAPER-Sounds (`.ogg`)**, **Dual-Alpha (`VP9` + FGU `VP8`)** und **nativen 1-Klick-Foundry-Core-Makros ohne Fremdmodul-Zwang**.
+### Reihe A — Klassische Rollenspiel-Zauber (Pakete I–III je `4,99 €` + Trilogie-Bundle `11,99 €`)
+*Alleinstellungsmerkmal gegenüber US-Bibliotheken:* Bodenständige europäische Optik, **inklusive 48-kHz-Sounds (`.ogg`)**, **Dual-Alpha (`VP9` + FGU `VP8`)** und **nativen 1-Klick-Foundry-Core-Makros ohne Fremdmodul-Zwang**.
 
-- **Paket I — Licht, Erkenntnis & Schutz (Start-Priorität 1):**
+- **Paket I — Licht, Erkenntnis & Schutz (`4,99 €` · FERTIG GEBAUT & 5-GATE-QA PASS unter `H:\Rollenspiel_Codex\exports\KLASSISCHE_ZAUBER_PAKET_1\`):**
   1. *Schwebende Magierkugel* (5 wählbare Farben per 1-Klick-Makro + **echter dynamischer VTT-Fackellicht-Radius** hell/gedimmt/aus)
   2. *Arkane Magiesicht* (pulsierender Spür-Impuls für magische Auren)
   3. *Runen-Schutzkuppel* (`2×2` / `3×3` Magieschild)
@@ -43,7 +43,23 @@
   3. *Unsichtbarer Kraft- & Geistesschlag* (verzerrte Impulswelle direkt am Ziel)
   4. *Blitzbogen / Donnerschlag*
   5. *Alchemistischer Säure- & Vitriolzirkel*
-- **Kombi-Bundle:** Alle 3 Zauberpakete zusammen mit ~20–25 % Preisvorteil im Portal.
+- **Kombi-Bundle:** Alle 3 Zauberpakete zusammen für **`11,99 €` statt `14,97 €`** (~20 % Preisvorteil im Portal).
+
+---
+
+### Reihe A2 — Klassische Waffen- & Angriffsanimationen (Pakete I & II je `4,99 €` + Doppel-Bundle `7,99 €` — bewusst KEIN Paket III)
+- **Angriffspaket I — Nahkampf, Parade & Fernkampf-Grundstock (`4,99 €` · 10 Dual-Alpha-Effekte + 48-kHz-Waffensounds + 1-Klick-Foundry-Makro):**
+  1. Einhändiger Schwert- & Säbelhieb · 2. Schwerer Zweihänder- & Streitaxt-Spalthieb · 3. Speer- & Hellebarden-Spitzenstoß (`1×2`) · 4. Schneller Dolch- & Meuchelstich · 5. Kriegshammer- & Streitkolben-Wuchtschlag · 6. Schildblock & Klingenparade mit Funkenblitz · 7. Pfeil- & Armbrustbolzen-Schussbahn (`1×4`) · 8. Rotierende Zwergische Bart-Wurfaxt (`1×4`) · 9. Wurfdolch (`1×4`) · 10. Kritischer Treffer-Impuls (`1×1`).
+- **Angriffspaket II — Kampfmanöver, Schwarzpulver & Elementarklingen (`4,99 €` · 10 Effekte, nach Live-Start von Paket I):**
+  1. Finte & Benommenheits-Sterne · 2. Sakraler Buch- & Reliquienschlag · 3. Steinschlosspistole & Muskete (Mündungsblitz + Pulverdampf) · 4. Niederwerfen / Fußfeger-Bodenwelle · 5. Rundumschlag (`2×2` Klingenwirbel) · 6. Schildspalter / Rüstungsbruch · 7. Brennender Klingenhieb · 8. Giftklingen-Schnitt · 9. Silberner / Geweihter Bannhieb · 10. Monster-Klauen- & Biss-Attacke.
+- **Doppel-Bundle (Angriff I + II):** **`7,99 €` statt `9,98 €`**.
+
+---
+
+### Exklusives Patreon-LP-Treuemodell (Unverkäuflich im Shop · Freischaltung ab `150 LP`)
+- **Interaktiver `4×4` Boss-Drache (Blender 5.3 Top-Down-Ortho + Dual-Alpha + 48-kHz-Audio):**
+  - Schweres, eigenständig atmendes Großmodell mit 4 per Rechtsklick / 1-Klick-HUD auslösbaren Aktionen: *1. Lebendiges Atem- & Flügel-Idle*, *2. Schwerer Stampf-Marsch (mit Bodenerschütterung)*, *3. Drachengebrüll (Druckwelle + 48-kHz-Schrei)* und *4. Brennender Feuerkegel (inkl. echtem dynamischem VTT-Feuerschein an den Sichtwänden)*.
+  - Dient gezielt als langfristiger Treue-Magnet für aktive Patreons (da LP ausschließlich über Patreon verdient werden).
 
 ---
 

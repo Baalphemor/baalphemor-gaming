@@ -403,17 +403,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ========================================================
-  // 7. RANGLISTE: LIVE PATREON-LP, DIREKTKÄUFE & KICKSTARTER RECHNER (1 € = 1 LP)
+  // 7. RANGLISTE: LIVE PATREON-LP RECHNER (EXKLUSIV PATREON · 1 € = 1 LP)
   // ========================================================
   const simRoot = document.getElementById('loyalty-simulator');
   if (simRoot) {
     const tierSel = document.getElementById('sim-tier-select');
     const monthsRange = document.getElementById('sim-months-range');
     const oneTimeSel = document.getElementById('sim-onetime-select');
-    const directSel = document.getElementById('sim-direct-select');
     const monthsLabel = document.getElementById('sim-months-label');
     const baseLpEl = document.getElementById('sim-base-lp');
-    const directLpEl = document.getElementById('sim-direct-lp');
     const oneTimeLpEl = document.getElementById('sim-onetime-lp');
     const totalLpEl = document.getElementById('sim-total-lp');
     const rankNameEl = document.getElementById('sim-rank-name');
@@ -433,6 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resolveUnlocks(lp) {
+      if (lp >= 150) return 'Alle Kosmetik-Extras, 1. Ehrenstern + 4×4 Boss-Drache (VTT-Treuemodell in Vorbereitung)';
       if (lp >= 100) return 'Smaragd- & Blutgold-Würfel, Rahmen + 1. Ehrenstern';
       if (lp >= 60)  return 'Smaragd- & Blutgold-Würfel + Charakterrahmen';
       if (lp >= 30)  return 'Smaragd-Würfel + Inquisitions-Charakterrahmen';
@@ -444,10 +443,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const eurPerMonth = Number(tierSel ? tierSel.value : 4);
       const months = Number(monthsRange ? monthsRange.value : 12);
       const oneTimeLp = Number(oneTimeSel ? oneTimeSel.value : 0);
-      const directLp = Number(directSel ? directSel.value : 19);
       const activeMonths = eurPerMonth > 0 ? months : 0;
       const baseLp = eurPerMonth * activeMonths;
-      const totalLp = baseLp + oneTimeLp + directLp;
+      const totalLp = baseLp + oneTimeLp;
       const rank = resolveRank(totalLp);
 
       if (monthsLabel) {
@@ -458,7 +456,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
       if (baseLpEl) baseLpEl.textContent = `${baseLp} LP`;
-      if (directLpEl) directLpEl.textContent = `+${directLp} LP`;
       if (oneTimeLpEl) oneTimeLpEl.textContent = `+${oneTimeLp} LP`;
       if (totalLpEl) totalLpEl.textContent = `${totalLp} LP`;
       if (rankNameEl) rankNameEl.textContent = rank.name;
@@ -469,7 +466,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tierSel) tierSel.addEventListener('change', updateSim);
     if (monthsRange) monthsRange.addEventListener('input', updateSim);
     if (oneTimeSel) oneTimeSel.addEventListener('change', updateSim);
-    if (directSel) directSel.addEventListener('change', updateSim);
     updateSim();
   }
 

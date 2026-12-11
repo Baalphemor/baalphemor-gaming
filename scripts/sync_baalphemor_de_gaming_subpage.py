@@ -560,7 +560,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     <h1>BAALPHEMOR GAMING – Tabletop-Shop, VTT-Schmiede, Hörspiele &amp; Spiele</h1>
     <p class="baal-bg-lead">
       Neben Konzert-, Festival- und Videoproduktion entsteht unter <strong>BAALPHEMOR GAMING</strong> (<strong>baalphemor-gaming.de</strong>) meine unabhängige Spiele-, Tabletop- und Hörspiel-Schmiede.
-      Hier findest du gebündelt unseren <strong>Tabletop- &amp; VTT-Shop samt VTT-Schmiede</strong>, alle drei kostenfreien <strong>Hörspiel-Welten inklusive der RSA-Chroniken</strong>, unsere <strong>Gilden-Schatzkammer</strong> sowie das <strong>PC-Spiel in Planung (Auritan)</strong>.
+      Hier findest du gebündelt unseren <strong>Tabletop- &amp; VTT-Shop samt VTT-Schmiede</strong>, alle drei kostenfreien <strong>Hörspiel-Welten inklusive der RSA-Chroniken</strong>, unseren <strong>Treuebonus (Patreon &amp; Supporter-Liste)</strong> sowie das <strong>PC-Spiel in Planung (Auritan)</strong>.
     </p>
     <div class="baal-bg-btns">
       <a class="baal-bg-btn baal-bg-btn-red" href="https://baalphemor-gaming.de" target="_blank" rel="noopener noreferrer">Zum Spiele-Portal (baalphemor-gaming.de) ➔</a>
@@ -575,7 +575,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   </div>
 
   <div class="baal-bg-spotlight">
-    <h3>⚔️ Taktisches Echtzeitspiel in der Welt Auritan</h3>
+    <h3>Taktisches Echtzeitspiel in der Welt Auritan</h3>
     <p>
       Das Herzstück unserer Spiele-Entwicklung ist unser düsteres Taktik-Rollenspiel <strong>Auritan</strong> in einer zu 100 % eigenen Dark-Fantasy- und Steampunk-Welt.
       Du führst einen handverlesenen Einsatztrupp und benannte Helden in <strong>Echtzeit-Gefechte mit jederzeit zuschaltbarer taktischer Zeitlupe und Pause</strong>:
@@ -597,7 +597,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     <article class="baal-bg-card">
       <div>
         <span class="baal-bg-card-kicker">Eigenständige Spiele &amp; Ideenwerkstatt</span>
-        <h3>⚓ Maritime Flottenschlachten &amp; Zwischendurch-Projekte</h3>
+        <h3>Maritime Flottenschlachten &amp; Zwischendurch-Projekte</h3>
         <p>
           Neben dem großen Langzeitprojekt rund um <em>Auritan</em> entstehen eigenständige, kompakte Taktikspiele für direkte Runden am Feierabend – darunter unsere <strong>Maritimen Flottenschlachten</strong> mit Breitseiten, Wind-Manövern und Kaperkommandos sowie kleine digitale Spielleiter-Werkzeuge.
         </p>
@@ -609,15 +609,15 @@ PAGE_CONTENT = r"""<!-- wp:html -->
 
     <article class="baal-bg-card">
       <div>
-        <span class="baal-bg-card-kicker">Digitaler 3D-Umbau &amp; Konvertierung</span>
-        <h3>VTT-Schmiede (Virtueller Spieltisch &amp; 3D-Druck-Items)</h3>
+        <span class="baal-bg-card-kicker">Individuelle VTT-Werkstatt</span>
+        <h3>VTT-Schmiede (Wunsch-Szenen, Einheiten &amp; Karten-Veredelung)</h3>
         <p>
-          In unserer <strong>VTT-Schmiede</strong> direkt auf <strong>baalphemor-gaming.de/vtt-schmiede/</strong> bereiten wir Helden und Kreaturen gezielt für <strong>Tabletop Simulator</strong> und <strong>Foundry VTT</strong> auf (inkl. Wunschfarben, Waffen-/Posen-Umbau &amp; Living-Miniatures) und liefern individuelle Tisch-Items, Marker und Gelände zusätzlich druckfertig als <code>.STL</code>.
+          In unserer <strong>VTT-Schmiede</strong> direkt auf <strong>baalphemor-gaming.de/vtt-schmiede/</strong> entstehen spielfertige Gefechtskarten mit Sichtwänden, Licht, Wetter und 48-kHz-Raumklang sowie animierte Einheiten und mehrstufige Phasen-Zauber für <strong>Foundry VTT</strong>, <strong>Fantasy Grounds Unity</strong>, <strong>Owlbear Rodeo 2.0</strong> und <strong>Roll20</strong>.
         </p>
       </div>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/" target="_blank" rel="noopener noreferrer">3D-Werkbank öffnen ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/rechner.html" target="_blank" rel="noopener noreferrer">Münzrechner ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/" target="_blank" rel="noopener noreferrer">VTT-Schmiede öffnen ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/#tarife-und-patreon" target="_blank" rel="noopener noreferrer">Festpreise &amp; Pakete ➔</a>
       </div>
     </article>
   </div>
@@ -634,7 +634,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   <article class="baal-bg-hogrur-spotlight">
     <div class="baal-bg-hogrur-copy">
       <span class="baal-bg-card-kicker">Die Spielerweiterung · Quellenheft &amp; Regeln (DE · EN · FR · ES)</span>
-      <h3>📖 5E-Spielerweiterung: Die Hogrur / The Hogrur</h3>
+      <h3>5E-Spielerweiterung: Die Hogrur / The Hogrur</h3>
       <p>
         Unsere mehrsprachige Rollenspiel-Erweiterung (<strong>Deutsch, Englisch, Französisch &amp; Spanisch</strong>) bringt die <strong>Hogrur</strong> – wandernde Feldschmiede, Schwarzpulver-Kanoniere und Hüter schwer gepanzerter Wagenburgen – an jeden 5E-kompatiblen Spieltisch:
       </p>
@@ -644,8 +644,8 @@ PAGE_CONTENT = r"""<!-- wp:html -->
         <li><strong>8 PDFs im Paket:</strong> Pro Sprache jeweils als <strong>Illustrierte Pergament-Edition</strong> und als tintensparende <strong>Druckfreundliche Edition</strong>.</li>
       </ul>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io/the-hogrur-5e" target="_blank" rel="noopener noreferrer">📖 Zur 5E-Spielerweiterung (Itch.io) ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Im Tabletop- &amp; VTT-Shop ansehen ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Im Tabletop- &amp; VTT-Shop öffnen ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor.itch.io/the-hogrur-5e" target="_blank" rel="noopener noreferrer">Auch auf Itch.io ➔</a>
       </div>
     </div>
 
@@ -674,18 +674,18 @@ PAGE_CONTENT = r"""<!-- wp:html -->
             <span class="baal-bg-subpill">Unterpunkt 2.1 · 5E-Assets</span>
             <span class="baal-bg-card-kicker" style="margin:0;">Statische Grafik-Sets, Porträts &amp; Tokens</span>
           </div>
-          <h3>🎨 5E-Assets: Freigestellte Top-Down-Figuren, Porträts &amp; Farbsets</h3>
+          <h3>5E-Assets: Freigestellte Top-Down-Figuren, Porträts &amp; Farbsets</h3>
           <p>
             Passend zur Erweiterung – oder frei nutzbar für eigene 5E- und Fantasy-Kampagnen – erhältst du umfangreiche <strong>statische 2D-Grafikpakete</strong> für deinen analogen oder digitalen Spieltisch:
           </p>
           <ul class="baal-bg-list">
             <li><strong>Freigestellte 90°-Top-Down-Figuren (2×2 &amp; 1×1):</strong> Transparente PNGs kampfbereit stehend sowie als eigene <em>Am-Boden-/Gefallen</em>-Variante.</li>
-            <li><strong>Porträts &amp; Rahmen in 6 Rüstungsfarben:</strong> Hochauflösende Charakter-Porträts sowie runde und eckige Token-Rahmen (<em>Bronze-Schwur, Eisenwacht, Blutrot, Gold, Smaragd &amp; Kobalt</em>) – inkl. <strong>kostenlosem Starter-Token-Set</strong>.</li>
+            <li><strong>Porträts &amp; Rahmen in 6 Rüstungsfarben:</strong> Hochauflösende Charakter-Porträts sowie runde und eckige Token-Rahmen (<em>Bronze-Schwur, Eisenwacht, Blutrot, Gold, Smaragd &amp; Kobalt</em>) – im Portal steht vorab ein einzelnes Hogrur-Demo-Token zum Technik-Test bereit.</li>
             <li><strong>Fertige VTT-Anbindung:</strong> Spielfertige Pakete und Direkt-Manifeste für <strong>Foundry VTT</strong>, <strong>Owlbear Rodeo 2.0</strong> (inkl. eigener Live-Extension) und <strong>Fantasy Grounds Unity</strong>.</li>
           </ul>
           <div class="baal-bg-card-actions">
-            <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io/the-hogrur-5e" target="_blank" rel="noopener noreferrer">🎨 Zu den 5E-Assets (Itch.io) ➔</a>
-            <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">⭐ Gratis-Starter-Tokens (Patreon) ➔</a>
+            <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/#einzel-token-demo" target="_blank" rel="noopener noreferrer">Live-Demo &amp; 1-Token-Test im Shop ➔</a>
+            <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor.itch.io/the-hogrur-5e" target="_blank" rel="noopener noreferrer">Auf Itch.io ansehen ➔</a>
           </div>
         </div>
 
@@ -716,7 +716,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
         <span class="baal-bg-subpill">Unterpunkt 2.2 · Bewegte Assets</span>
         <span class="baal-bg-card-kicker" style="margin:0;">Animierte VP9-Alpha-WebM-Figuren &amp; Sound</span>
       </div>
-      <h3>🎞️ Bewegte Assets: Animierte &amp; Vertonte VTT-Tokens</h3>
+      <h3>Bewegte Assets: Animierte &amp; Vertonte VTT-Tokens</h3>
       <p>
         Direkt aufbauend auf den Grafik-Sets erwecken unsere <strong>bewegten VTT-Assets</strong> deine Gefechtskarte zum Leben: flüssige <strong>VP9-Alpha-WebM-Animationen</strong> mit echtem transparentem Hintergrund (<em>Atmen/Idle, Marschieren, Nahkampf-Hieb, Kanonen-Salve &amp; Niedergehen</em>) samt abgestimmten <code>.ogg</code>-Sounds für <strong>Foundry VTT</strong> und <strong>Owlbear Rodeo 2.0</strong>.
       </p>
@@ -804,12 +804,13 @@ PAGE_CONTENT = r"""<!-- wp:html -->
 
     <article class="baal-bg-card">
       <div>
-        <span class="baal-bg-card-kicker">Rüstkammer, Rangliste &amp; Münz-Cashback</span>
-        <h3>Patreon Support (Monatlich &amp; Einmalig)</h3>
-        <p>Mitwachsende Patreon-Rüstkammer (ab <code>4 €</code>), <strong>+2 % / +5 % / +8 % Schmiedemünzen-Cashback</strong> exklusiv im Shop &amp; in der VTT-Schmiede auf <code>baalphemor-gaming.de</code> sowie <strong>1 € = 1 LP</strong> für unsere <a href="https://baalphemor-gaming.de/schatzkammer/#supporter-liste" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
+        <span class="baal-bg-card-kicker">Treuebonus · Patreon &amp; Supporter-Liste</span>
+        <h3>Patreon Support &amp; Treuebonus</h3>
+        <p>Mitwachsende Patreon-Rüstkammer (ab <code>4 €</code>), <strong>+2 % / +5 % / +8 % Schmiedemünzen-Cashback</strong> exklusiv im Shop &amp; in der VTT-Schmiede auf <code>baalphemor-gaming.de</code> sowie <strong>1 € = 1 LP</strong> (exklusiv über Patreon, <code>0 LP</code> bei Shop-Käufen) für unsere <a href="https://baalphemor-gaming.de/treuebonus/#supporter-liste" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
       </div>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">patreon.com/baalphemor ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/treuebonus/" target="_blank" rel="noopener noreferrer">Treuebonus &amp; Supporter-Liste ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">patreon.com/baalphemor ➔</a>
       </div>
     </article>
 

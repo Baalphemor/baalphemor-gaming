@@ -2246,6 +2246,13 @@ a:hover {
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.68), 0 0 22px rgba(216, 176, 101, 0.14);
 }
 
+.subpage-hero .portal-panel-card:hover {
+  transform: none;
+  border-color: var(--border-iron);
+  border-top-color: var(--gold-dim);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
 .portal-panel-card.accent-forge {
   border-top-color: #d94826;
 }
@@ -4179,7 +4186,7 @@ a:hover {
   display: block;
 }
 
-/* Öffentliche Supporter-Liste (Ehrentafel nach Lifetime-LP in /schatzkammer/) */
+/* Öffentliche Supporter-Liste (Ehrentafel nach Lifetime-LP in /treuebonus/) */
 .supporter-board {
   background: var(--bg-card);
   border: 1px solid var(--border-iron);
@@ -4287,6 +4294,13 @@ a:hover {
 #patreon-treuebonus,
 #externe-shops,
 #bezugswege,
+#patreon,
+#supporter-liste,
+#modell,
+#rechner,
+#loyalty-simulator,
+#ordensraenge,
+#transparenz,
 .shop-visual-card {
   scroll-margin-top: 92px;
 }

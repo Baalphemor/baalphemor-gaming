@@ -1,6 +1,6 @@
-# SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, Shop, VTT-Schmiede, Schatzkammer & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
+# SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, Shop, VTT-Schmiede, Treuebonus & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 11.12.2026 (`?v=20261211_shop4`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 11.12.2026 (`?v=20261211_tb1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -8,16 +8,16 @@
 ## 1. Zielbild & Visuelle Hub-Architektur („Bild schlägt Text“)
 
 1. **Visueller 5-Panel-Hub & festgeschriebenes oberes Hauptmenü (`baalphemor-gaming.de`):**
-   - Portalweit identische 7er-Hauptnavigation (`1560 px`): **`Übersicht · Shop · VTT-Schmiede · Hörspiele · Schatzkammer · PC-Spiel · BAALPHEMOR.DE`**.
+   - Portalweit identische 7er-Hauptnavigation (`1560 px`): **`Übersicht · Shop · VTT-Schmiede · Hörspiele · Treuebonus · PC-Spiel · BAALPHEMOR.DE`**.
    - Jedes der Haupt-Panels auf `index.html` trägt ein kontrastreiches `16:9`-Schlüsselmotiv (`assets/hub/tile_*.jpg`) ohne eingebrannte Text-Artefakte + Format-Badges + maximal 1 prägnante Unterzeile (`< 3.500` Zeichen Gesamttext in `<main>`):
-     1. **Tor 1 — Tabletop- & VTT-Shop (`/shop/`):** Breiter `16:9`-Shop (`1560 px`) mit ruhigem linkem Kategorie-Seitenmenü (`.portal-side-list`: `Alle Kategorien`, `VTT-Assets`, `5E-Module`), Direktkauf & Schmiedemünzen-Einlösung im eigenen Portal-Tresor, gegenseitigem **`18,99 €` Kombi-Bundle**, separater `1-Token`-Technik-Demo sowie gebündeltem Sammelbereich für externe Shops (Standardpreis) & Patreon-Boni (`+2 % / +5 % / +8 %` Münz-Cashback exklusiv im Portal). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
-     2. **Tor 2 — Gilden-Schatzkammer & Unterstützer-Rangliste (`/schatzkammer/`):** Gemeinsames Treuekonto (`1 € = 1 LP` ohne Jahresbonus über Patreon `1/4/7/12 €`, Direktkäufe im Portal & Kickstarter) & 8 Ordensränge (`100 LP` = 1. Ehrenstufe, DSGVO-Opt-In).
+     1. **Tor 1 — Tabletop- & VTT-Shop (`/shop/`):** Breiter `16:9`-Shop (`1560 px`) mit ruhigem linkem Kategorie-Seitenmenü (`.portal-side-list`: `Alle Kategorien`, `VTT-Assets`, `5E-Module`), Direktkauf & Schmiedemünzen-Einlösung im eigenen Portal-Tresor, gegenseitigem **`18,99 €` Kombi-Bundle**, den beiden interaktiven Live-Showcases aus der VTT-Schmiede (`Hogrur 2×2-Token` + `Waldlichtung 24×16`) sowie gebündeltem Sammelbereich für Patreon-Boni (`+2 % / +5 % / +8 %` Münz-Cashback exklusiv im Portal) & externe Shops (Standardpreis). *(Alte URL `/vtt-shop/` leitet nahtlos auf `/shop/` weiter).*
+     2. **Tor 2 — Treuebonus — Patreon & Supporter-Liste (`/treuebonus/`):** Bündelt die Patreon-Stufen (`1 / 4 / 7 / 12 €` inkl. Rüstkammer, `+2 % / +5 % / +8 %` Schmiedemünzen-Cashback & Einmal-Support `5–50 €`), die öffentliche **Supporter-Liste** (`#supporter-liste`), das exklusive Patreon-Treuekonto (`1 € = 1 LP` ohne Jahresbonus; **`0 LP` für Direktkäufe im Shop & VTT-Schmiede**) & 8 Ordensränge (`100 LP` = 1. Ehrenstufe, ab `150 LP` exklusive VTT-Treuemodelle wie `4×4`-Boss-Drache, DSGVO-Opt-In). *(Alte URLs `/schatzkammer/` und `/supporter-liste/` leiten nahtlos auf `/treuebonus/` bzw. `/treuebonus/#supporter-liste` weiter).*
      3. **Tor 3 — Hörbücher & Hörspiele (`/hoerbuecher/`):** 3 klar getrennte, spoilerfreie Welten (*Auritan*, *RSA – Rohals Schwarzes Auge*, *Geschichten aus Azeroth – WoW*) mit bebilderten Reihen-Panels, chronologischen Unterseiten (Einträge erst ab Release) & strenger **2-Zonen-Markenrechts-Quarantäne**.
      4. **Tor 4 — PC-Spiel & VTT-Schmiede (`/auritan/`, `/vtt-schmiede/`):** Offizielle Vorstellung von **Auritan** (ohne Untertitel; frühere Seite `/regeln/` ist stillgelegt und leitet auf `/auritan/` weiter) sowie die **VTT-Schmiede** unter `/vtt-schmiede/` mit linkem Sticky-Seitenmenü (`#vtt-side-nav` in `.vtt-workspace-shell`), 3 Live-Showcases, Festpreistabelle und Baukasten-Unterseiten.
 2. **Klare Zwei-Domains-Rollenverteilung (`auritan.de` ➔ `baalphemor-gaming.de`):**
    - **`auritan.de` = 100 % Fluff, Lore & Interaktiver Weltatlas von Balurea:** Werbe- und warenkorbfrei (Avesmaps-Reliefkarten von *Balurea* & *Kappland*, Regionen, Völker & Schauplätze ohne geheimes Meisterwissen). Dezente Brückenboxen verweisen für das Spiel und VTT-/5E-Tisch-Assets gezielt auf `baalphemor-gaming.de/auritan/` und `baalphemor-gaming.de/shop/`.
 3. **Shop-Zahlungsarchitektur (Vorbereitung Etappe 2/3):**
-   - Eigener Cloudflare-Tresor (`Workers + D1 + R2`) + **Stripe Managed Payments (Merchant of Record)** für Echtgeld-Käufe ab `7,99 €` (`1` Sammelbeleg/Monat in FastBill, `0` UK-VAT/EU-OSS-Einzelmeldungen), flankiert von `Itch.io` & `Fantasy Grounds Forge` als Zweit-Bezugswegen sowie gebührenfreier `0 €`-LP-Einlösung für Kleinteile.
+   - Eigener Cloudflare-Tresor (`Workers + D1 + R2`) + **Stripe Managed Payments (Merchant of Record)** für Echtgeld-Käufe (`1` Sammelbeleg/Monat in FastBill, `0` UK-VAT/EU-OSS-Einzelmeldungen), flankiert von `Itch.io` & `Fantasy Grounds Forge` als Zweit-Bezugswegen sowie gebührenfreier Schmiedemünzen-Einlösung im Portal.
 
 ---
 
@@ -27,11 +27,18 @@
 2. **Markenkanon & Untertitel-Sperre:** Kanonisch **`BAALPHEMOR`**, **`BAALPHEMOR GAMING`**, **`VTT-Schmiede`**, **`Foundry VTT`**. Auf `index.html`, `auritan/index.html` und `auritan.de` erscheint das Hauptspiel strikt als **`Auritan`** ohne Untertitel (*kein* „Vanguard“, „Grid of Fate“, „Broadside“, „Empires“ oder „Seuchenwacht“). Kein veralteter Pfad `loyalitaet/`.
 3. **2-Zonen-Markenrechts-Quarantäne für Fan-Hörspiele (`data-fan-quarantine="true"`):**
    - **Zone A (`/hoerbuecher/auritan/`):** 100 % eigene IP — Kapitel dürfen direkt auf passende 2D/3D-Schauplätze in `/shop/` verlinken.
-   - **Zone B (`/hoerbuecher/rsa/`, `/hoerbuecher/warcraft/`, `/azeroth-atlas/`):** Strikter `0 %-Kommerz-Modus` — weder Header noch Seiteninhalt noch Footer dürfen auf `shop/`, `vtt-shop/`, `schatzkammer/`, `supporter-liste`, `patreon`, `stripe` oder `warenkorb` verweisen; offizielle Ulisses- bzw. Blizzard-Fan-Disclaimer sind Pflicht.
+   - **Zone B (`/hoerbuecher/rsa/`, `/hoerbuecher/warcraft/`, `/azeroth-atlas/`):** Strikter `0 %-Kommerz-Modus` — weder Seiteninhalt (`<main>`) noch Footer dürfen auf `shop/`, `vtt-shop/`, `treuebonus/`, `schatzkammer/`, `supporter-liste`, `patreon`, `stripe` oder `warenkorb` verweisen; offizielle Ulisses- bzw. Blizzard-Fan-Disclaimer sind Pflicht.
 
 ---
 
 ## Handoff
+
+- **Umgesetzt am 11.12.2026 (`?v=20261211_tb1` — Umbenennung `Schatzkammer` ➔ `Treuebonus` (`/treuebonus/`) & Bündelung von Patreon + Supporter-Liste):**
+  1. **Portalweite Umbenennung auf `Treuebonus`:** Im festgeschriebenen 7er-Hauptmenü (`Übersicht · Shop · VTT-Schmiede · Hörspiele · Treuebonus · PC-Spiel · BAALPHEMOR.DE`), auf allen Hub-/Unterseiten, auf `auritan.de` und in den `baalphemor.de`-Sync-Skripten wurde `Schatzkammer` vollständig durch **`Treuebonus`** ersetzt (`portal_lint.mjs` prüft auf `0` sichtbare `Schatzkammer`-Altbegriffe).
+  2. **Gebündelte Seite `/treuebonus/` (`treuebonus/index.html`):** Vereint `#patreon` (`1 / 4 / 7 / 12 €`-Stufen, mitwachsende Rüstkammer, `+2 % / +5 % / +8 %` Schmiedemünzen-Cashback, `5–50 €` Einmal-Support & `0 LP`-Abgrenzung zum Shop), die öffentliche **Supporter-Liste** (`#supporter-liste`), die redundanzfreien Treue-Freischaltungen (`#modell`), den Patreon-LP-Rechner (`#loyalty-simulator`) und die 8 Ordensränge; `/schatzkammer/` und `/supporter-liste/` leiten nahtlos weiter.
+
+- **Umgesetzt am 11.12.2026 (`?v=20261211_lp3` — Loyalitätspunkte exklusiv für Patreons, `0 LP` bei Shop-Käufen & `4,99 €` Effekt-Paketpreis):**
+  1. **Strikte Patreon-Exklusivität für LP (`1 € = 1 LP`):** Auf `index.html`, `schatzkammer/index.html`, `script.js`, `shop/index.html`, `vtt-schmiede/index.html`, `vtt-schmiede/i18n_and_nav.js` und `vtt-schmiede/agb.html` (§ 7 Abs. 1) umgestellt; `#sim-direct-select` aus dem LP-Simulator entfernt, `0 LP` für Shop-/Schmiede-Käufe transparent ausgewiesen und den interaktiven `4×4`-Boss-Drachen als exklusives LP-Treuemodell (ab `150 LP`) verankert (`scripts/portal_lint.mjs` `Exit Code 0`).
 
 - **Umgesetzt am 10.12.2026 (`?v=20261210_shop2` — Breiter `16:9`-Shop, Portal-Tresor-Checkout, `1-Token`-Demo & `2 % / 5 % / 8 %` Patreon-Cashback exklusiv im Portal):**
   1. **Breites `16:9`-Layout (`1560 px`) + große Kategorie-Tabs + `0` Doppel-Links (`shop/index.html`, `shop/shop_vault.js`, `style.css`):** Gelben Hero-Button `Kategorien öffnen` und sämtliche doppelten `Patreon`-/ `Itch.io`-/ `FG Forge`-Buttons an den Produktkarten entfernt; stattdessen große Kategorie-Tabs (`Alle Kategorien`, `VTT-Assets`, `5E-Module`), Direktkauf & Schmiedemünzen-Einlösung im eigenen Portal-Tresor (`14,99 €` VTT / `8,99 €` 5E-PDF / `18,99 €` Kombi-Bundle) sowie ein einziger Sammelbereich (`#plattformen-und-patreon`) unten.

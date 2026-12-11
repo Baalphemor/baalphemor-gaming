@@ -13,6 +13,7 @@
         '/heldenschmiede',
         '/shop',
         '/vtt-shop',
+        '/treuebonus',
         '/schatzkammer',
         '/supporter-liste',
         '/regeln',
@@ -24,6 +25,10 @@
       ];
       if (lower === '/heldenschmiede' || lower.indexOf('/heldenschmiede/') === 0) {
         window.location.replace('/vtt-schmiede/' + (window.location.search || '') + (window.location.hash || ''));
+        return;
+      }
+      if (lower === '/schatzkammer' || lower.indexOf('/schatzkammer/') === 0) {
+        window.location.replace('/treuebonus/' + (window.location.search || '') + (window.location.hash || ''));
         return;
       }
       if (p !== lower) {
@@ -49,7 +54,7 @@
   <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/png" href="assets/balphemor_shield.png">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="style.css?v=20261210_shop1">
+  <link rel="stylesheet" href="style.css?v=20261211_tb1">
 </head>
 <body>
   <main>
