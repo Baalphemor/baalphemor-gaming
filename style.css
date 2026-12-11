@@ -5882,7 +5882,12 @@ a:hover {
   border-bottom: 1px solid var(--border-iron);
 }
 
-.pack-demo-stage video {
+.pack-demo-stage.is-static {
+  cursor: default;
+}
+
+.pack-demo-stage video,
+.pack-demo-stage img {
   width: 100%;
   height: 100%;
   object-fit: cover;

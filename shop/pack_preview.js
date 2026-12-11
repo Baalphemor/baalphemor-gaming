@@ -62,6 +62,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const cards = Array.from(document.querySelectorAll('[data-pack-demo-card]'));
+    const videoCards = cards.filter((c) => Boolean(c.querySelector('video')));
     const soundToggleBtn = document.getElementById('pack-sound-toggle');
     const playAllBtn = document.getElementById('pack-play-all-toggle');
     let allPlaying = false;
@@ -79,12 +80,12 @@
       playAllBtn.addEventListener('click', () => {
         allPlaying = !allPlaying;
         if (!allPlaying) stopAudio();
-        cards.forEach((c) => setCardPlaying(c, allPlaying, false));
+        videoCards.forEach((c) => setCardPlaying(c, allPlaying, false));
         const span = playAllBtn.querySelector('[data-playall-state]');
         if (span) {
           span.textContent = allPlaying
-            ? `Alle ${cards.length} Animationen pausieren`
-            : `Alle ${cards.length} Animationen gleichzeitig zeigen`;
+            ? `Alle ${videoCards.length} Animationen pausieren`
+            : `Alle ${videoCards.length} Animationen gleichzeitig zeigen`;
         }
       });
     }

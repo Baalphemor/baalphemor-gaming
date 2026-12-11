@@ -67,6 +67,7 @@ const ALL_HTML_PAGES = [
   'index.html',
   '404.html',
   'shop/index.html',
+  'shop/die-hogrur-vtt-paket/index.html',
   'shop/klassische-zauber-paket-1/index.html',
   'shop/klassische-angriffe-paket-1/index.html',
   'vtt-shop/index.html',
@@ -297,8 +298,8 @@ if (parsedPages.has('shop/index.html')) {
     fail(`shop/index.html: Erwartet exakt 4 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
   } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"')) {
     fail('shop/index.html: Kauf-Buttons für Zauberpaket I (SHOP_ZAUBER_PAKET1) oder Angriffspaket I (SHOP_ANGRIFFE_PAKET1) fehlen');
-  } else if (!shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/')) {
-    fail('shop/index.html: Verlinkungen auf die Einzel-Vorschau-Unterseiten (./klassische-zauber-paket-1/ & ./klassische-angriffe-paket-1/) fehlen');
+  } else if (!shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/')) {
+    fail('shop/index.html: Verlinkungen auf die VTT-Detail-Unterseiten (./die-hogrur-vtt-paket/, ./klassische-zauber-paket-1/ & ./klassische-angriffe-paket-1/) fehlen');
   } else if (cardsWithBundle.length !== 2) {
     fail(`shop/index.html: Beide Hogrur-Karten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Hogrur-Karten)`);
   } else if (cardsWithExternalDuplicateLinks.length > 0) {
@@ -313,6 +314,7 @@ if (parsedPages.has('shop/index.html')) {
 }
 
 for (const [subRel, expectedBuyKey, expectedCount] of [
+  ['shop/die-hogrur-vtt-paket/index.html', 'SHOP_HOGRUR_VTT', 15],
   ['shop/klassische-zauber-paket-1/index.html', 'SHOP_ZAUBER_PAKET1', 14],
   ['shop/klassische-angriffe-paket-1/index.html', 'SHOP_ANGRIFFE_PAKET1', 10]
 ]) {
@@ -321,8 +323,8 @@ for (const [subRel, expectedBuyKey, expectedCount] of [
     const demoCards = [...subActive.matchAll(/\bdata-pack-demo-card\b/g)].length;
     if (demoCards !== expectedCount) {
       fail(`${subRel}: Erwartet exakt ${expectedCount} interaktive Einzel-Vorschaukarten (data-pack-demo-card), gefunden: ${demoCards}`);
-    } else if (!subHtml.includes(`../?buy=${expectedBuyKey}`) || !subHtml.includes('../pack_preview.js')) {
-      fail(`${subRel}: Direktkauf-Brücke (../?buy=${expectedBuyKey}) oder pack_preview.js fehlt`);
+    } else if (!subHtml.includes(`../?buy=${expectedBuyKey}`) || !subHtml.includes('../pack_preview.js') || !subHtml.includes('class="btn-breadcrumb-back"') || !subHtml.includes('class="pack-hero-list"')) {
+      fail(`${subRel}: Verbindliche VTT-Unterseiten-Struktur (btn-breadcrumb-back, pack-hero-list, ../?buy=${expectedBuyKey} oder pack_preview.js) unvollständig`);
     } else if (/\b(Das\s+Schwarze\s+Auge|DSA|Aventurien|Ulisses|Zwölfgötter|Rondra|Rondrakamm|Rondrakämme|Praios|Boron|Hesinde|Phex|Flim\s*Flam|Odem|Gardianum|Armatrutz|Silentium|Bannbaladin|Ignifaxius)\b/i.test(subActive)) {
       fail(`${subRel}: Geschützter Drittverlags-Begriff im sichtbaren Text gefunden!`);
     } else {
@@ -421,6 +423,7 @@ const EXPECTED_TOP_NAV = [
 const PAGES_WITH_GLOBAL_NAV = [
   'index.html',
   'shop/index.html',
+  'shop/die-hogrur-vtt-paket/index.html',
   'shop/klassische-zauber-paket-1/index.html',
   'shop/klassische-angriffe-paket-1/index.html',
   'treuebonus/index.html',
