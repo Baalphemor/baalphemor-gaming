@@ -5654,3 +5654,19 @@ a:hover {
   color: #d6cbb9;
   line-height: 1.5;
 }
+
+/* Medienschutz gegen Rechtsklick-/Drag-Speichern auf Shop- & Showcase-Grafiken */
+.shop-visual-media,
+.showcase-stage,
+.panel-visual-wrap,
+.shop-visual-media img,
+.shop-visual-media video,
+.panel-visual-wrap img,
+.showcase-stage canvas,
+.showcase-stage img,
+.showcase-stage video {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}

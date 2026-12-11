@@ -32,6 +32,16 @@
       label: 'Kombi-Bundle: Hogrur Multi-VTT-Tokens + alle 8 5E-PDFs (18,99 € statt 23,98 €)',
       priceCents: 1899,
     },
+    SHOP_ZAUBER_PAKET1: {
+      key: 'SHOP_ZAUBER_PAKET1',
+      label: 'Klassische Rollenspiel-Zauber — Paket I: Licht, Erkenntnis & Schutz (4,99 €)',
+      priceCents: 499,
+    },
+    SHOP_ANGRIFFE_PAKET1: {
+      key: 'SHOP_ANGRIFFE_PAKET1',
+      label: 'Klassische Waffen- & Angriffsanimationen — Paket I: Nahkampf, Parade & Fernkampf (4,99 €)',
+      priceCents: 499,
+    },
   };
 
   let state = {
@@ -244,23 +254,51 @@
     const ordList = document.getElementById('shop-vault-orders-list');
     if (ordList) {
       const orders = u.orders || [];
-      if (orders.length === 0) {
-        ordList.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Noch keine Bestellungen in diesem Konto gespeichert.</p>';
-      } else {
-        ordList.innerHTML = orders
+      const shownPaidDlKeys = new Set();
+      let rowsHtml = '';
+      if (orders.length > 0) {
+        rowsHtml += orders
           .slice(0, 6)
           .map((o) => {
             const pCents = o.payableCents != null ? o.payableCents : o.payable_cents;
             const ordId = o.orderId || o.order_id || '';
+            const pkgKey = o.packageKey || o.package_key || '';
             const pkgLbl = o.packageLabelDe || o.package_label_de || '';
             const eur = pCents != null ? `${fmtEur(pCents)} €` : 'Angebot';
             const statusDe = o.status === 'paid_active' ? 'Bezahlt / Freigeschaltet' : 'Eingegangen · Zahlung/Freigabe folgt';
+            const canDirectDownload = o.status === 'paid_active' && (pkgKey === 'SHOP_ZAUBER_PAKET1' || pkgKey === 'SHOP_ANGRIFFE_PAKET1');
+            if (canDirectDownload) shownPaidDlKeys.add(pkgKey);
+            const actionHtml = canDirectDownload
+              ? `<button type="button" class="btn-secondary btn-sm" data-vault-download="${esc(pkgKey)}">ZIP laden</button>`
+              : `<strong style="color:var(--gold-bright);">${esc(eur)}</strong>`;
             return `<div class="shop-store-row" style="padding:10px 13px;">
               <div><strong>${esc(ordId)} · ${esc(pkgLbl)}</strong><span>${esc(statusDe)}</span></div>
-              <strong style="color:var(--gold-bright);">${esc(eur)}</strong>
+              ${actionHtml}
             </div>`;
           })
           .join('');
+      }
+      const extraEnts = (u.entitlements || []).filter((e) => {
+        const k = e.entitlement_key || e.entitlementKey || '';
+        return (k === 'SHOP_ZAUBER_PAKET1' || k === 'SHOP_ANGRIFFE_PAKET1') && !shownPaidDlKeys.has(k);
+      });
+      if (extraEnts.length > 0) {
+        rowsHtml += extraEnts
+          .map((e) => {
+            const k = e.entitlement_key || e.entitlementKey || '';
+            const pkg = SHOP_PACKAGES[k];
+            const lbl = pkg ? pkg.label : k;
+            return `<div class="shop-store-row" style="padding:10px 13px;">
+              <div><strong>${esc(lbl)}</strong><span>Dauerhaft freigeschaltet in deinem Tresor</span></div>
+              <button type="button" class="btn-secondary btn-sm" data-vault-download="${esc(k)}">ZIP laden</button>
+            </div>`;
+          })
+          .join('');
+      }
+      if (!rowsHtml) {
+        ordList.innerHTML = '<p style="font-size:0.84rem; color:var(--text-muted);">Noch keine Bestellungen in diesem Konto gespeichert.</p>';
+      } else {
+        ordList.innerHTML = rowsHtml;
       }
     }
   }
@@ -441,6 +479,29 @@
           renderAll();
         } catch (err) {
           setFeedback('shop-auth-feedback', err.message, true);
+        }
+      });
+    }
+
+    // Protected R2 ZIP Download from Orders List
+    const ordListEl = document.getElementById('shop-vault-orders-list');
+    if (ordListEl) {
+      ordListEl.addEventListener('click', async (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-vault-download]') : null;
+        if (!btn) return;
+        const packageKey = btn.getAttribute('data-vault-download');
+        if (!packageKey) return;
+        setFeedback('shop-dash-feedback', '');
+        btn.disabled = true;
+        try {
+          const data = await apiPost('/downloads/ticket', { packageKey });
+          if (data.downloadUrl) {
+            window.location.assign(data.downloadUrl);
+          }
+        } catch (err) {
+          setFeedback('shop-dash-feedback', err.message, true);
+        } finally {
+          btn.disabled = false;
         }
       });
     }

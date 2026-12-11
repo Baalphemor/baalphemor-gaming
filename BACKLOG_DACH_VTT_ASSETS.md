@@ -56,10 +56,10 @@
 
 ---
 
-### Exklusives Patreon-LP-Treuemodell (Unverkäuflich im Shop · Freischaltung ab `150 LP`)
-- **Interaktiver `4×4` Boss-Drache (Blender 5.3 Top-Down-Ortho + Dual-Alpha + 48-kHz-Audio):**
+### Exklusive Patreon-LP-Treuemodelle (Unverkäuflich im Shop · Abruf per Patreon-Login im Tresor)
+- **`50 LP` (Rang 4 · Schildwache · Einzellizenz-Referenzwert `39,00 €`):** **Untoter Riese (`3×3`)** — animiertes Großmodell mit 48-kHz-Soundeffekten.
+- **`100 LP` (Rang 5 · Ordensmeister · Einzellizenz-Referenzwert `52,00 €`):** **Interaktiver `4×4` Boss-Drache** (Blender 5.3 Top-Down-Ortho + Dual-Alpha + 48-kHz-Audio):
   - Schweres, eigenständig atmendes Großmodell mit 4 per Rechtsklick / 1-Klick-HUD auslösbaren Aktionen: *1. Lebendiges Atem- & Flügel-Idle*, *2. Schwerer Stampf-Marsch (mit Bodenerschütterung)*, *3. Drachengebrüll (Druckwelle + 48-kHz-Schrei)* und *4. Brennender Feuerkegel (inkl. echtem dynamischem VTT-Feuerschein an den Sichtwänden)*.
-  - Dient gezielt als langfristiger Treue-Magnet für aktive Patreons (da LP ausschließlich über Patreon verdient werden).
 
 ---
 

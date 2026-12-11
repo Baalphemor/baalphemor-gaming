@@ -431,12 +431,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resolveUnlocks(lp) {
-      if (lp >= 150) return 'Alle Kosmetik-Extras, 1. Ehrenstern + 4×4 Boss-Drache (VTT-Treuemodell in Vorbereitung)';
-      if (lp >= 100) return 'Smaragd- & Blutgold-Würfel, Rahmen + 1. Ehrenstern';
-      if (lp >= 60)  return 'Smaragd- & Blutgold-Würfel + Charakterrahmen';
+      if (lp >= 100) return '1. Ehrenstern, Untoter Riese (3×3) + 4×4 Boss-Drache (Stampfen, Gebrüll & Feuerkegel)';
+      if (lp >= 60)  return 'Untoter Riese (3×3 Boss-Token), Smaragd- & Blutgold-Würfel + Rahmen';
+      if (lp >= 50)  return 'Untoter Riese (3×3 VTT-Großmodell mit Sound) + Smaragd-Würfel & Rahmen';
       if (lp >= 30)  return 'Smaragd-Würfel + Inquisitions-Charakterrahmen';
       if (lp >= 12)  return 'Smaragd-Würfel im Hör- & Abenteuerbuch';
-      return 'Ab 12 LP: Erste Bonus-Würfelfarbe im Abenteuerbuch';
+      return 'Ab 12 LP: Bonus-Würfel · Ab 50 LP: Untoter Riese · Ab 100 LP: Boss-Drache';
     }
 
     function updateSim() {
@@ -495,6 +495,21 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       if (badgeEl) badgeEl.textContent = 'Wird veröffentlicht am ' + (label || iso);
       if (btnTextEl) btnTextEl.textContent = 'Playlist auf YouTube öffnen ↗';
+    }
+  });
+
+  // ========================================================
+  // 9. MEDIENSCHUTZ GEGEN GELEGENHEITS-ABGREIFER (RECHTSKLICK & DRAG)
+  // ========================================================
+  const protectedMediaSelector = '.shop-visual-media, .showcase-stage, .panel-visual-wrap';
+  document.addEventListener('contextmenu', (ev) => {
+    if (ev.target && ev.target.closest && ev.target.closest(protectedMediaSelector)) {
+      ev.preventDefault();
+    }
+  });
+  document.addEventListener('dragstart', (ev) => {
+    if (ev.target && ev.target.closest && ev.target.closest(protectedMediaSelector)) {
+      ev.preventDefault();
     }
   });
 });

@@ -253,6 +253,15 @@ if (parsedPages.has('shop/index.html')) {
   const cardsWithBundle = shopCards.filter(
     (c) => c.includes('data-shop-buy="SHOP_HOGRUR_BUNDLE"') && /18,99\s*€/i.test(c) && /Bundle/i.test(c)
   );
+  const buyKeys = [...new Set([...shopHtml.matchAll(/data-shop-buy="([A-Z0-9_]+)"/g)].map((m) => m[1]))];
+  const pkgSelectBlock = (shopHtml.match(/<select[^>]*id="shop-pkg-select"[\s\S]*?<\/select>/i) || [''])[0];
+  const shopVaultRaw = fs.existsSync(path.join(ROOT, 'shop/shop_vault.js'))
+    ? fs.readFileSync(path.join(ROOT, 'shop/shop_vault.js'), 'utf8')
+    : '';
+  const missingSelectKeys = buyKeys.filter((k) => !pkgSelectBlock.includes(`value="${k}"`) || !shopVaultRaw.includes(`${k}:`));
+  if (missingSelectKeys.length > 0) {
+    fail(`shop/index.html / shop_vault.js: data-shop-buy Keys fehlen in #shop-pkg-select oder SHOP_PACKAGES: ${missingSelectKeys.join(', ')}`);
+  }
   const cardsWithExternalDuplicateLinks = shopCards.filter(
     (c) => /(?:itch\.io|patreon\.com|fantasygrounds\.com)/i.test(c)
   );
@@ -279,10 +288,12 @@ if (parsedPages.has('shop/index.html')) {
     fail('shop/index.html: Pflicht-Kategorien ("vtt-assets" und "5e-module") fehlen');
   } else if (shopHtml.includes('data-dir-search')) {
     fail('shop/index.html: Überdimensionierte Such-/18-Button-Filterwand darf bei kompaktem 2-Kategorien-Shop nicht mehr aktiv sein');
-  } else if (shopCards.length !== 2) {
-    fail(`shop/index.html: Erwartet exakt 2 ehrliche Haupt-Kategoriekarten (Hogrur VTT-Assets + Hogrur 5E-Modul ohne Füllkarten), gefunden: ${shopCards.length}`);
+  } else if (shopCards.length !== 4) {
+    fail(`shop/index.html: Erwartet exakt 4 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
+  } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"')) {
+    fail('shop/index.html: Kauf-Buttons für Zauberpaket I (SHOP_ZAUBER_PAKET1) oder Angriffspaket I (SHOP_ANGRIFFE_PAKET1) fehlen');
   } else if (cardsWithBundle.length !== 2) {
-    fail(`shop/index.html: Beide Kategoriekarten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Karten)`);
+    fail(`shop/index.html: Beide Hogrur-Karten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Hogrur-Karten)`);
   } else if (cardsWithExternalDuplicateLinks.length > 0) {
     fail(`shop/index.html: Doppelte Patreon-/Itch.io-/FG-Forge-Links direkt an den Asset-Karten gefunden (${cardsWithExternalDuplicateLinks.length} Karten) — gehören gebündelt in den Sammelbereich!`);
   } else if (/Gebrochene[ns]?\s+Joch/i.test(shopMain)) {
@@ -290,7 +301,7 @@ if (parsedPages.has('shop/index.html')) {
   } else if (!shopHtml.includes('id="plattformen-und-patreon"') || !/\+2\s*%/.test(shopMain) || !/\+5\s*%/.test(shopMain) || !/\+8\s*%/.test(shopMain)) {
     fail('shop/index.html: Sammelbereich (#plattformen-und-patreon) oder 2 % / 5 % / 8 % Schmiedemünzen-Cashback-Staffel fehlt');
   } else {
-    pass('shop/index.html: Breiter 16:9-Shop (sichtbare Kategorie-Tabs, Portal-Tresor-Checkout, 1-Token-Demo & gebündelter Plattform-/Patreon-Bereich mit 2/5/8 % Cashback) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (4 Produkte inkl. Zauberpaket I & Angriffspaket I à 4,99 €, Portal-Tresor-Checkout, Live-Showcases & 2/5/8 % Cashback) verifiziert');
   }
 }
 
