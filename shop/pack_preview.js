@@ -8,6 +8,7 @@
 
   let soundEnabled = true;
   let activeAudio = null;
+  let activeCard = null;
 
   function stopAudio() {
     if (activeAudio) {
@@ -17,15 +18,18 @@
       } catch (_) {}
       activeAudio = null;
     }
+    activeCard = null;
   }
 
-  function playPreviewAudio(src) {
+  function playPreviewAudio(card, src, isLoop) {
     if (!soundEnabled || !src) return;
     stopAudio();
     try {
       const a = new Audio(src);
-      a.volume = 0.72;
+      a.loop = Boolean(isLoop);
+      a.volume = isLoop ? 0.38 : 0.68;
       activeAudio = a;
+      activeCard = card;
       a.play().catch(() => {});
     } catch (_) {}
   }
@@ -35,19 +39,24 @@
     const playBtn = card.querySelector('[data-pack-play]');
     const lbl = playBtn ? playBtn.querySelector('[data-play-label]') : null;
     const sfxSrc = card.getAttribute('data-sfx-src') || '';
+    const isLoop = card.getAttribute('data-sfx-loop') === 'true';
     if (!vid) return;
 
     if (shouldPlay) {
       card.classList.add('is-playing');
       if (lbl) lbl.textContent = 'Pause';
       vid.play().catch(() => {});
-      if (withAudio && sfxSrc) playPreviewAudio(sfxSrc);
+      if (withAudio) {
+        if (sfxSrc) playPreviewAudio(card, sfxSrc, isLoop);
+        else stopAudio();
+      }
     } else {
       card.classList.remove('is-playing');
       if (lbl) lbl.textContent = 'Abspielen';
       try {
         vid.pause();
       } catch (_) {}
+      if (activeCard === card) stopAudio();
     }
   }
 
@@ -83,6 +92,7 @@
       const playBtn = card.querySelector('[data-pack-play]');
       const sfxBtn = card.querySelector('[data-pack-sfx]');
       const sfxSrc = card.getAttribute('data-sfx-src') || '';
+      const isLoop = card.getAttribute('data-sfx-loop') === 'true';
 
       function toggleCard(e) {
         if (e) e.stopPropagation();
@@ -108,7 +118,7 @@
           if (!card.classList.contains('is-playing')) {
             setCardPlaying(card, true, false);
           }
-          playPreviewAudio(sfxSrc);
+          playPreviewAudio(card, sfxSrc, isLoop);
         });
       }
     });
