@@ -312,21 +312,21 @@ if (parsedPages.has('shop/index.html')) {
   }
 }
 
-for (const [subRel, expectedBuyKey] of [
-  ['shop/klassische-zauber-paket-1/index.html', 'SHOP_ZAUBER_PAKET1'],
-  ['shop/klassische-angriffe-paket-1/index.html', 'SHOP_ANGRIFFE_PAKET1']
+for (const [subRel, expectedBuyKey, expectedCount] of [
+  ['shop/klassische-zauber-paket-1/index.html', 'SHOP_ZAUBER_PAKET1', 14],
+  ['shop/klassische-angriffe-paket-1/index.html', 'SHOP_ANGRIFFE_PAKET1', 10]
 ]) {
   if (parsedPages.has(subRel)) {
     const { html: subHtml, activeHtml: subActive } = parsedPages.get(subRel);
     const demoCards = [...subActive.matchAll(/\bdata-pack-demo-card\b/g)].length;
-    if (demoCards !== 10) {
-      fail(`${subRel}: Erwartet exakt 10 interaktive Einzel-Vorschaukarten (data-pack-demo-card), gefunden: ${demoCards}`);
+    if (demoCards !== expectedCount) {
+      fail(`${subRel}: Erwartet exakt ${expectedCount} interaktive Einzel-Vorschaukarten (data-pack-demo-card), gefunden: ${demoCards}`);
     } else if (!subHtml.includes(`../?buy=${expectedBuyKey}`) || !subHtml.includes('../pack_preview.js')) {
       fail(`${subRel}: Direktkauf-Brücke (../?buy=${expectedBuyKey}) oder pack_preview.js fehlt`);
     } else if (/\b(Das\s+Schwarze\s+Auge|DSA|Aventurien|Ulisses|Zwölfgötter|Rondra|Rondrakamm|Rondrakämme|Praios|Boron|Hesinde|Phex|Flim\s*Flam|Odem|Gardianum|Armatrutz|Silentium|Bannbaladin|Ignifaxius)\b/i.test(subActive)) {
       fail(`${subRel}: Geschützter Drittverlags-Begriff im sichtbaren Text gefunden!`);
     } else {
-      pass(`${subRel}: Alle 10 interaktiven Einzel-Vorschaukarten, 48-kHz-Sounds & Direktkauf (${expectedBuyKey}) verifiziert`);
+      pass(`${subRel}: Alle ${expectedCount} interaktiven Einzel-Vorschaukarten & Direktkauf (${expectedBuyKey}) verifiziert`);
     }
   }
 }

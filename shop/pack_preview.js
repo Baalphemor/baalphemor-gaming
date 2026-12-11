@@ -82,7 +82,9 @@
         cards.forEach((c) => setCardPlaying(c, allPlaying, false));
         const span = playAllBtn.querySelector('[data-playall-state]');
         if (span) {
-          span.textContent = allPlaying ? 'Alle 10 Animationen pausieren' : 'Alle 10 Animationen gleichzeitig zeigen';
+          span.textContent = allPlaying
+            ? `Alle ${cards.length} Animationen pausieren`
+            : `Alle ${cards.length} Animationen gleichzeitig zeigen`;
         }
       });
     }
