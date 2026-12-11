@@ -26,6 +26,7 @@ function pass(msg) {
 const jsTargets = [
   path.join(ROOT, 'script.js'),
   path.join(ROOT, 'shop/shop_vault.js'),
+  path.join(ROOT, 'shop/shop_showcases.js'),
   path.join(ROOT, 'vtt-schmiede/i18n_and_nav.js'),
   path.join(ROOT, 'vtt-schmiede/vault_ui.js'),
   path.join(ROOT, 'vtt/owlbear/baalphemor-vault/vault.js'),
@@ -44,7 +45,14 @@ for (const fullJs of jsTargets) {
   }
 }
 
-// 2. Kein veralteter Ordner loyalitaet/
+// 2. Kein veralteter Ordner loyalitaet/ & globale [hidden]-Sperrregel in style.css
+const mainCssRaw = fs.existsSync(path.join(ROOT, 'style.css')) ? fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8') : '';
+if (!/\[hidden\]\s*\{\s*display:\s*none\s*!important;/i.test(mainCssRaw)) {
+  fail('style.css: Globale [hidden] { display: none !important; }-Regel fehlt (Pflicht für Showcases & Tresor-Modals)');
+} else {
+  pass('style.css: Globale [hidden]-Regel aktiv');
+}
+
 if (fs.existsSync(path.join(ROOT, 'loyalitaet'))) {
   fail('Veralteter Ordner "loyalitaet/" existiert noch auf baalphemor-gaming (Pflicht: schatzkammer/)');
 } else {
@@ -247,8 +255,17 @@ if (parsedPages.has('shop/index.html')) {
     fail('shop/index.html: Überflüssiger gelber Hero-Button "Kategorien öffnen" muss entfernt sein');
   } else if (/baalphemor-hogrur-5e-starter|Starter_2x2_v1|Starter_v1\.1\.0\.mod|Gratis-Proben/i.test(shopActiveHtml)) {
     fail('shop/index.html: Alte mehrteilige Gratis-Starter-Pakete dürfen nicht mehr verlinkt sein (nur 1 einzelnes Hogrur-Demo-Token erlaubt)');
-  } else if (!shopHtml.includes('id="einzel-token-demo"') || !shopHtml.includes('hogrur_token_vp9_alpha_512.webm')) {
-    fail('shop/index.html: Kleiner 1-Token-Demo-Bereich (#einzel-token-demo) fehlt');
+  } else if (!shopHtml.includes('id="einzel-token-demo"') || !shopHtml.includes('id="sc1-vtt-canvas"') || !shopHtml.includes('hogrur_token_vp9_alpha_512.webm')) {
+    fail('shop/index.html: Interaktiver Hogrur-Token-Showcase (#einzel-token-demo / #sc1-vtt-canvas) fehlt');
+  } else if (!shopHtml.includes('id="beispiel-waldlichtung"') || !shopHtml.includes('id="sc2-stage-wrap"') || !shopHtml.includes('baalphemor_vtt_schmiede_lager_demo_foundry.zip')) {
+    fail('shop/index.html: Interaktiver Waldlichtung-Lager-Showcase (#beispiel-waldlichtung / #sc2-stage-wrap) fehlt');
+  } else if (
+    !shopHtml.includes('Patreon (+ Treuebonus)') ||
+    !shopHtml.includes('Weitere externe Shops') ||
+    !(shopHtml.indexOf('Patreon (+ Treuebonus)') < shopHtml.indexOf('>VTT-Schmiede<') || shopHtml.indexOf('Patreon (+ Treuebonus)') < shopHtml.indexOf('<span>VTT-Schmiede</span>')) ||
+    !(shopHtml.indexOf('<span>VTT-Schmiede</span>') < shopHtml.indexOf('Weitere externe Shops'))
+  ) {
+    fail('shop/index.html: Linkes Seitenmenü muss in exakter Reihenfolge "Patreon (+ Treuebonus)", "VTT-Schmiede" und "Weitere externe Shops" führen');
   } else if (!shopHtml.includes('data-dir-era="vtt-assets"') || !shopHtml.includes('data-dir-era="5e-module"')) {
     fail('shop/index.html: Pflicht-Kategorien ("vtt-assets" und "5e-module") fehlen');
   } else if (shopHtml.includes('data-dir-search')) {

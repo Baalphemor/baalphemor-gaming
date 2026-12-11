@@ -17,7 +17,7 @@
 
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261211_nav1">
+  <link rel="stylesheet" href="../style.css?v=20261211_shop4">
 </head>
 <body>
 
@@ -136,17 +136,28 @@
             </ul>
 
             <div class="portal-side-divider" role="separator"></div>
-            <span class="portal-side-heading">Im Shop</span>
+            <span class="portal-side-heading">Live-Beispiele</span>
             <ul class="portal-side-items">
               <li>
                 <a href="#einzel-token-demo" class="portal-side-link">
-                  <span>1-Token Technik-Demo</span>
+                  <span>Beispiel-Token (Hogrur)</span>
                   <span>↓</span>
                 </a>
               </li>
               <li>
-                <a href="#plattformen-und-patreon" class="portal-side-link">
-                  <span>Weitere Shops &amp; Patreon</span>
+                <a href="#beispiel-waldlichtung" class="portal-side-link">
+                  <span>Beispiel-Karte (Waldlichtung)</span>
+                  <span>↓</span>
+                </a>
+              </li>
+            </ul>
+
+            <div class="portal-side-divider" role="separator"></div>
+            <span class="portal-side-heading">Boni &amp; Plattformen</span>
+            <ul class="portal-side-items">
+              <li>
+                <a href="#patreon-treuebonus" class="portal-side-link">
+                  <span>Patreon (+ Treuebonus)</span>
                   <span>↓</span>
                 </a>
               </li>
@@ -154,6 +165,12 @@
                 <a href="../vtt-schmiede/" class="portal-side-link">
                   <span>VTT-Schmiede</span>
                   <span>➔</span>
+                </a>
+              </li>
+              <li>
+                <a href="#externe-shops" class="portal-side-link">
+                  <span>Weitere externe Shops</span>
+                  <span>↓</span>
                 </a>
               </li>
             </ul>
@@ -282,26 +299,275 @@
         </div>
 
         <!-- ========================================================
-             KLEINER 1-TOKEN-DEMO-BEREICH (KEIN GRATIS-KOMPLETTPAKET)
+             LIVE-BEISPIEL 1: INTERAKTIVER HOGRUR-TOKEN-SHOWCASE + 1-TOKEN-DOWNLOAD
              ======================================================== -->
-        <div class="shop-single-demo-bar" id="einzel-token-demo" role="region" aria-label="Einzelnes Hogrur-Demo-Token zum Technik-Test">
-          <div class="shop-demo-thumb">
-            <img src="../vtt-schmiede/assets/showcase1_hogrur/hogrur_token_freigestellt_512.png" alt="Einzelnes 2x2 Hogrur-Kanonier Demo-Token">
-          </div>
-          <div class="shop-demo-copy">
-            <span class="shop-cat-kicker">Technik-Probe für deinen Spieltisch</span>
-            <h3>1 einzelnes Hogrur-Token vorab im eigenen VTT testen</h3>
+        <div class="shop-showcase-block" id="einzel-token-demo" role="region" aria-label="Interaktives Hogrur-Beispiel-Token und 1-Token-Testdownload">
+          <div class="shop-showcase-intro">
+            <span class="shop-cat-kicker">Live-Technik-Probe &amp; 1-Token-Testdownload · Was kann das Paket?</span>
+            <h3>Beispiel-Token live ausprobieren: Hogrur-Belagerungskanonier (5 Zustände auf dem 4×4-Raster)</h3>
             <p>
-              Lade dir hier ein einzelnes freigestelltes <code>2×2</code>-Token (<code>512 × 512 px</code>) herunter, um Transparenz, Rastermaß und flüssige Bewegung in Foundry VTT, Roll20, Owlbear Rodeo oder Fantasy Grounds selbst auszuprobieren. Das komplette Hogrur-Paket ist regulär oben im Shop erhältlich.
+              Teste hier direkt im Browser, was unsere animierten VTT-Einheiten können: Schalte über die Icons links im Bild zwischen Standbild, Atem-Idle, Raster-Marsch, Dreilauf-Salve (mit <code>48-kHz</code>-Kanonenschlag) und <code>0-TP</code>-Knockdown um — oder klicke auf ein freies Pflasterfeld, um den Hogrur dorthin marschieren zu lassen. Darunter kannst du dieses einzelne <code>2×2</code>-Token vorab kostenlos fürs eigene VTT herunterladen.
             </p>
           </div>
-          <div class="shop-single-demo-actions">
-            <a href="../vtt-schmiede/assets/showcase1_hogrur/hogrur_token_vp9_alpha_512.webm" download="Hogrur_Demo_Token_2x2_Animiert.webm" class="btn-secondary btn-sm">
-              <span>1× Animiertes Token (.WEBM)</span>
-            </a>
-            <a href="../vtt-schmiede/assets/showcase1_hogrur/hogrur_token_freigestellt_512.png" download="Hogrur_Demo_Token_2x2_Statisch.png" class="btn-secondary btn-sm">
-              <span>1× Statisches Token (.PNG)</span>
-            </a>
+
+          <div class="showcase-shell">
+            <div class="showcase-topbar">
+              <div>
+                <strong style="font-family: var(--font-cinzel); color: #fff; font-size: 1.04rem;">Einheiten-Vergleich · 2×2 Zoll Belagerungs-Token</strong>
+                <span style="color: var(--text-dim); font-size: 0.84rem; margin-left: 10px;">Proportionale 1:1-Skalierung auf einheitlichem 4×4-Steinpflaster</span>
+              </div>
+              <button type="button" class="btn-primary btn-sm" data-shop-buy="SHOP_HOGRUR_VTT">
+                <span>Komplettes Hogrur-Paket kaufen (14,99 €)</span>
+              </button>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-stage" id="sc1-stage-wrap" oncontextmenu="return false;">
+                <span class="stage-hud-badge" id="sc1-stage-hud">2. Atem-Idle · Nutze links die Icons oder klicke aufs Spielfeld!</span>
+
+                <div class="vtt-left-tools" aria-label="Einheiten-Zustände durchschalten">
+                  <button type="button" class="fvtt-icon-btn" data-sc1-mode="static" title="1 · Statisches Vorher-Standbild">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn is-active" data-sc1-mode="idle" title="2 · Atem-Idle vor Ort (Live)">
+                    <svg viewBox="0 0 24 24"><path d="M12 3c2.5 3.5 5 6.2 5 9.5a5 5 0 0 1-10 0C7 9.2 9.5 6.5 12 3z"/><path d="M12 14v3"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn" data-sc1-mode="walk" title="3 · Raster-Marsch (oder Feld anklicken)">
+                    <svg viewBox="0 0 24 24"><path d="M5 19h14"/><path d="M7 15l4-5 3 3 4-6"/><path d="M15 7h3v3"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn" data-sc1-mode="full" title="4 · Hogrur schießt! (Mündungsblitz + 48-kHz-Sound)">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l2.4 5.6L20 8.5l-4.2 3.9 1.2 5.6-5-2.9-5 2.9 1.2-5.6L4 8.5l5.6-.9L12 2z"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn" id="sc1-left-reload" title="Trommel nachladen (48-kHz-Sound)">
+                    <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn is-danger" data-sc1-mode="down" title="5 · Knockdown / Am Boden (0 TP)">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 16v4h6v-4"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="10" r="1"/></svg>
+                  </button>
+                </div>
+
+                <div class="stage-media-box" id="sc1-box">
+                  <canvas id="sc1-vtt-canvas" class="vtt-canvas-el" width="720" height="720" aria-label="Interaktives 4x4 VTT-Spielfeld mit Hogrur-Kanonier"></canvas>
+
+                  <div class="fvtt-token-hud" id="sc1-token-hud" style="left: 50%; top: 50%;" hidden>
+                    <div class="fvtt-hp-bar" title="Trefferpunkte">
+                      <div class="fvtt-hp-fill" id="sc1-hp-fill"></div>
+                      <span class="fvtt-hp-text" id="sc1-hp-text">42 / 42 TP</span>
+                    </div>
+
+                    <div class="fvtt-hud-col is-left">
+                      <button type="button" class="fvtt-icon-btn" data-sc1-hud="static" title="Statisches Vorher-Standbild">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                      <button type="button" class="fvtt-icon-btn is-active" data-sc1-hud="idle" title="Atem-Idle vor Ort">
+                        <svg viewBox="0 0 24 24"><path d="M12 3c2.5 3.5 5 6.2 5 9.5a5 5 0 0 1-10 0C7 9.2 9.5 6.5 12 3z"/><path d="M12 14v3"/></svg>
+                      </button>
+                      <button type="button" class="fvtt-icon-btn" data-sc1-hud="walk" title="Raster-Marsch">
+                        <svg viewBox="0 0 24 24"><path d="M5 19h14"/><path d="M7 15l4-5 3 3 4-6"/><path d="M15 7h3v3"/></svg>
+                      </button>
+                    </div>
+
+                    <div class="fvtt-hud-col is-right">
+                      <button type="button" class="fvtt-icon-btn" data-sc1-hud="shoot" title="Hogrur schießt! (48 kHz)">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 5.6L20 8.5l-4.2 3.9 1.2 5.6-5-2.9-5 2.9 1.2-5.6L4 8.5l5.6-.9L12 2z"/></svg>
+                      </button>
+                      <button type="button" class="fvtt-icon-btn" data-sc1-hud="reload" title="Trommel nachladen (48 kHz)">
+                        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+                      </button>
+                      <button type="button" class="fvtt-icon-btn is-danger" data-sc1-hud="toggle-down" title="Knockdown / Am Boden (0 TP)">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 16v4h6v-4"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="10" r="1"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <span class="stage-audio-pill" id="sc1-audio-indicator" hidden></span>
+              </div>
+            </div>
+
+            <div class="vtt-audio-deck">
+              <div class="vtt-audio-deck-left">
+                <span class="vtt-audio-label">
+                  <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                  <span>Einheiten-Ton (48 kHz .ogg · über Icons im Bild):</span>
+                  <strong id="sc1-audio-live" style="color: var(--text-primary); font-weight: 600; margin-left: 4px;">Bereit</strong>
+                </span>
+                <button type="button" class="vtt-sound-chip" id="sc1-mute-btn">Ton aus</button>
+                <audio id="sc1-ogg-player" src="../vtt-schmiede/assets/showcase1_hogrur/hogrur_kanonenschlag_loop.ogg" preload="none" loop></audio>
+              </div>
+              <div class="volume-row" style="min-width: 190px;">
+                <label for="sc1-volume">Pegel:</label>
+                <input type="range" id="sc1-volume" min="0" max="1" step="0.05" value="0.8">
+                <span id="sc1-volume-label">80 %</span>
+              </div>
+            </div>
+
+            <div class="vtt-proof-strip">
+              <div class="vtt-proof-actions">
+                <div>
+                  <strong style="font-family: var(--font-oswald); text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-bright); font-size: 0.85rem;">1 einzelnes Demo-Token zum Selbsttesten:</strong>
+                  <span style="font-size: 0.84rem; color: var(--text-muted); margin-left: 8px;">Freigestellte <code>512×512</code> RGBA-PNGs und echtes <code>VP9-Alpha</code> WebM für Foundry, Roll20, Owlbear &amp; FG.</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <a href="../vtt-schmiede/assets/showcase1_hogrur/hogrur_token_freigestellt_512.png" download="Hogrur_Demo_Token_2x2_Stehend.png" class="btn-secondary btn-sm">Stehend (.png)</a>
+                  <a href="../vtt-schmiede/assets/showcase1_hogrur/hogrur_token_downed_512.png" download="Hogrur_Demo_Token_2x2_AmBoden.png" class="btn-secondary btn-sm">Am Boden (.png)</a>
+                  <a href="../vtt-schmiede/assets/showcase1_hogrur/hogrur_token_vp9_alpha_512.webm" download="Hogrur_Demo_Token_2x2_Animiert.webm" class="btn-outline-gold btn-sm">VP9-Alpha (.webm)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================
+             LIVE-BEISPIEL 2: INTERAKTIVE VTT-SZENE „LAGER AUF DER WALDLICHTUNG“
+             ======================================================== -->
+        <div class="shop-showcase-block" id="beispiel-waldlichtung" role="region" aria-label="Interaktives VTT-Kartenbeispiel Lager auf der Waldlichtung">
+          <div class="shop-showcase-intro">
+            <span class="shop-cat-kicker">Live-Kartenbeispiel · Ausblick auf kommende VTT-Karten &amp; VTT-Schmiede</span>
+            <h3>Beispiel-Szene „Lager auf der Waldlichtung“ (24×16 Felder · Licht, Wetter, Türen &amp; Raumklang)</h3>
+            <p>
+              So spielfertig bereiten wir künftige Karten-Releases in der Kategorie <strong>VTT-Assets</strong> sowie individuelle Wunsch-Schauplätze in unserer <a href="../vtt-schmiede/">VTT-Schmiede</a> auf: Schalte links über die Icons Taglicht, Mondnacht, flackerndes Lagerfeuer, Regen und den Phasenwechsel zum geplünderten Lagerplatz — oder klicke direkt auf die Zelt-Türen und Raumklang-Pins auf der Karte.
+            </p>
+          </div>
+
+          <div class="showcase-shell">
+            <div class="showcase-topbar">
+              <div>
+                <strong style="font-family: var(--font-cinzel); color: #fff; font-size: 1.04rem;">Schauplatz-Veredelung · Waldlichtung (24×16 Felder / 3360×2240 px · 140 px UHD)</strong>
+                <span style="color: var(--text-dim); font-size: 0.84rem; margin-left: 10px;">172 Sichtwände · 3 Zelt-Türen · Flackerlicht · Geplündert-Phase &amp; Klang-Pins</span>
+              </div>
+              <a href="../vtt-schmiede/#wunschliste" class="btn-secondary btn-sm">
+                <span>Eigene Szene in der VTT-Schmiede anfragen ➔</span>
+              </a>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-stage" id="sc2-stage-wrap" oncontextmenu="return false;">
+                <span class="stage-hud-badge" id="sc2-stage-hud">Lager bei Tag · Schalte links über die Icons Licht, Regen &amp; Überfall-Phase oder klicke die Pins auf der Karte!</span>
+
+                <div class="vtt-left-tools" aria-label="VTT-Szenenwerkzeuge">
+                  <button type="button" class="fvtt-icon-btn is-active" data-sc2-quick="day" title="Taglicht (Klare Sichtlinien)">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn" data-sc2-quick="moon" title="Mondnacht (Reduzierte Sicht)">
+                    <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn" data-sc2-quick="fire" title="Intaktes Lager: Nacht + Flackerndes Lagerfeuer">
+                    <svg viewBox="0 0 24 24"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3.2 2-6 4-8 0 2.5 2 3.5 2 3.5S11 5.5 12 2z"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn" data-sc2-quick="rain" title="Regen-Wetter-Overlay &amp; Regengeprassel an / aus">
+                    <svg viewBox="0 0 24 24"><path d="M16 13a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.5 3.5 0 0 0 6 13h10z"/><path d="M8 16l-1.5 4M12 16l-1.5 4M16 16l-1.5 4"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn is-danger" data-sc2-quick="ransacked" title="Phasenwechsel: Geplünderter &amp; verwüsteter Lagerplatz an / aus">
+                    <svg viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-icon-btn is-active" id="sc2-toggle-radii" title="Verknüpfte Raumklang-Radien (AmbientSounds) auf der Karte ein-/ausblenden">
+                    <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  </button>
+                </div>
+
+                <div class="stage-media-box is-landscape" id="sc2-media-box">
+                  <img id="sc2-img-base" src="../vtt-schmiede/assets/showcase2_lager/01_lager_tag.jpg?v=20261207_v8" alt="Dynamische Mini-Map Lagersituation auf der Waldlichtung">
+
+                  <video id="sc2-video-fire" loop muted playsinline preload="none" hidden>
+                    <source src="../vtt-schmiede/assets/showcase2_lager/03_lager_nacht_lagerfeuer_loop.webm?v=20261207_v8" type="video/webm">
+                    <source src="../vtt-schmiede/assets/showcase2_lager/03_lager_nacht_lagerfeuer_loop.mp4?v=20261207_v8" type="video/mp4">
+                  </video>
+
+                  <video id="sc2-video-fire-rain" loop muted playsinline preload="none" hidden>
+                    <source src="../vtt-schmiede/assets/showcase2_lager/04_lager_nacht_feuer_regen_loop.webm?v=20261207_v8" type="video/webm">
+                    <source src="../vtt-schmiede/assets/showcase2_lager/04_lager_nacht_feuer_regen_loop.mp4?v=20261207_v8" type="video/mp4">
+                  </video>
+
+                  <video id="sc2-rain-overlay" class="rain-overlay-video" loop muted playsinline preload="none" hidden>
+                    <source src="../vtt-schmiede/assets/showcase2_lager/04_wetter_regen_overlay.webm?v=20261207_v8" type="video/webm">
+                  </video>
+
+                  <div class="vtt-map-shield" id="sc2-map-shield" title="Klick auf Symbole zum Schalten von Türen, Feuer und Raumklang"></div>
+
+                  <div class="fvtt-sound-radius" id="sc2-radius-rest" style="left: 49.8%; top: 50.2%; width: 32%; aspect-ratio: 1 / 1;"></div>
+                  <div class="fvtt-sound-radius" id="sc2-radius-threat" style="left: 82.0%; top: 24.0%; width: 28%; aspect-ratio: 1 / 1;"></div>
+
+                  <button type="button" class="fvtt-map-pin" style="left: 37.2%; top: 27.5%;" data-tent-door="1" title="Zelt 1 Tür öffnen / schließen">
+                    <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-map-pin" style="left: 59.2%; top: 27.8%;" data-tent-door="2" title="Zelt 2 Tür öffnen / schließen">
+                    <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1"/></svg>
+                  </button>
+                  <button type="button" class="fvtt-map-pin" style="left: 59.0%; top: 70.5%;" data-tent-door="3" title="Zelt 3 Tür öffnen / schließen">
+                    <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><circle cx="15" cy="12" r="1"/></svg>
+                  </button>
+
+                  <button type="button" class="fvtt-map-pin" id="sc2-fire-pin" style="left: 49.8%; top: 50.2%;" title="Lagerfeuer-Licht &amp; Rast-Klangquelle umschalten">
+                    <svg viewBox="0 0 24 24"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3.2 2-6 4-8 0 2.5 2 3.5 2 3.5S11 5.5 12 2z"/></svg>
+                  </button>
+
+                  <button type="button" class="fvtt-map-pin" id="sc2-sound-pin" style="left: 82.0%; top: 24.0%;" title="Verknüpfter Karten-Sound: Bedrohung im Gebüsch (48 kHz)">
+                    <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+                  </button>
+
+                  <div class="fvtt-radial-ring" id="sc2-scene-hud" hidden>
+                    <button type="button" class="fvtt-icon-btn" data-sc2-ctx="day" title="Taglicht">
+                      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                    </button>
+                    <button type="button" class="fvtt-icon-btn" data-sc2-ctx="moon" title="Mondnacht">
+                      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    </button>
+                    <button type="button" class="fvtt-icon-btn" data-sc2-ctx="fire" title="Lagerfeuer + Rastklang">
+                      <svg viewBox="0 0 24 24"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3.2 2-6 4-8 0 2.5 2 3.5 2 3.5S11 5.5 12 2z"/></svg>
+                    </button>
+                    <button type="button" class="fvtt-icon-btn" data-sc2-ctx="toggle-rain" title="Regen-Wetter an / aus">
+                      <svg viewBox="0 0 24 24"><path d="M16 13a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.5A3.5 3.5 0 0 0 6 13h10z"/><path d="M9 16l-1 4M14 16l-1 4"/></svg>
+                    </button>
+                    <button type="button" class="fvtt-icon-btn is-danger" data-sc2-ctx="toggle-ransacked" title="Geplünderter &amp; verwüsteter Lagerplatz an / aus">
+                      <svg viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/></svg>
+                    </button>
+                    <button type="button" class="fvtt-icon-btn is-danger" data-sc2-ctx="audio-threat" title="Bedrohung im Gebüsch (48 kHz)">
+                      <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <span class="stage-audio-pill" id="sc2-audio-indicator" hidden></span>
+              </div>
+            </div>
+
+            <div class="vtt-audio-deck">
+              <div class="vtt-audio-deck-left">
+                <span class="vtt-audio-label">
+                  <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  <span>Karten-Raumklang (48 kHz .ogg · über Pins &amp; Icons im Bild):</span>
+                  <strong id="sc2-audio-live" style="color: var(--text-primary); font-weight: 600; margin-left: 4px;">Stumm</strong>
+                </span>
+                <button type="button" class="vtt-sound-chip" id="sc2-audio-stop">Ton aus</button>
+
+                <audio id="sc2-audio-rest" src="../vtt-schmiede/assets/showcase2_lager/audio_01_entspannte_rast.ogg" preload="none" loop></audio>
+                <audio id="sc2-audio-threat" src="../vtt-schmiede/assets/showcase2_lager/audio_02_bedrohung.ogg" preload="none" loop></audio>
+                <audio id="sc2-audio-rain" src="../vtt-schmiede/assets/showcase2_lager/audio_03_regen_sturm.ogg" preload="none" loop></audio>
+              </div>
+              <div class="volume-row" style="min-width: 190px;">
+                <label for="sc2-volume">Pegel:</label>
+                <input type="range" id="sc2-volume" min="0" max="1" step="0.05" value="0.8">
+                <span id="sc2-volume-label">80 %</span>
+              </div>
+            </div>
+
+            <div class="vtt-proof-strip">
+              <div class="vtt-proof-actions">
+                <div>
+                  <strong style="font-family: var(--font-oswald); text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-bright); font-size: 0.85rem;">Echter VTT-Szenenexport zum Testen (0 Fremdmodule):</strong>
+                  <span style="font-size: 0.84rem; color: var(--text-muted); margin-left: 8px;">Sichtlinien (<code>walls</code>), Feuerquelle (<code>lights</code>) und Audio-Anker (<code>sounds</code>) fertig enthalten.</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <a href="../vtt-schmiede/assets/showcase2_lager/baalphemor_vtt_schmiede_lager_demo_foundry.zip" download class="btn-primary btn-sm">Foundry Demo-Modul (.zip)</a>
+                  <button type="button" class="btn-outline-gold btn-sm" id="btn-inspect-foundry">Foundry scene.json einblenden</button>
+                  <button type="button" class="btn-secondary btn-sm" id="btn-inspect-uvtt">Universal .dd2vtt einblenden</button>
+                  <a href="../vtt-schmiede/assets/showcase2_lager/lagersituation_foundry_v12_scene.json" download class="btn-secondary btn-sm">scene.json laden</a>
+                  <a href="../vtt-schmiede/assets/showcase2_lager/lagersituation_universal.dd2vtt" download class="btn-secondary btn-sm">.dd2vtt laden</a>
+                </div>
+              </div>
+              <pre class="json-inspector-pre" id="vtt-file-inspector" hidden></pre>
+            </div>
           </div>
         </div>
           </div><!-- /.shop-main-column -->
@@ -311,59 +577,26 @@
     </section>
 
     <!-- ========================================================
-         SEKTION 2: EINZIGER SAMMELBEREICH FÜR WEITERE SHOPS & PATREON-BONI
+         SEKTION 2: PATREON (+ TREUEBONUS) & WEITERE EXTERNE SHOPS
          ======================================================== -->
     <section class="subpage-section alt-bg" id="plattformen-und-patreon">
       <div class="subpage-container is-shop-wide">
         <div class="subpage-section-head">
-          <h2>Weitere Plattformen &amp; exklusive Patreon-Boni</h2>
+          <h2>Patreon (+ Treuebonus) &amp; weitere externe Shops</h2>
           <p>
-            Alle externen Bezugswege gebündelt an einem Ort — mit klarem Heimvorteil für Direktkäufe hier auf <code>baalphemor-gaming.de</code>.
+            Treuepunkte (<code>1 € = 1 LP</code>), Schmiedemünzen-Cashback exklusiv auf <code>baalphemor-gaming.de</code> sowie unsere externen Standardpreis-Plattformen gebündelt an einem Ort.
           </p>
         </div>
 
         <div class="shop-channels-grid">
 
-          <!-- LINKS: EXTERNE SHOPS (NUR EINMAL AUFGELISTET, STANDARDPREIS) -->
-          <div class="shop-channel-panel">
+          <!-- LINKS: PATREON (+ TREUEBONUS), MITWACHSENDE RÜSTKAMMER & 2/5/8 % SCHMIEDEMÜNZEN-CASHBACK -->
+          <div class="shop-channel-panel" id="patreon-treuebonus">
             <div>
-              <span class="shop-cat-kicker">Externe Marktplätze · Standardpreis</span>
-              <h3>Unsere Assets gibt es auch in diesen Shops</h3>
+              <span class="shop-cat-kicker">Patreon (+ Treuebonus) · Exklusive Portal-Vorteile</span>
+              <h3>Patreon-Unterstützung: Mini-Assets, LP-Rang &amp; Schmiedemünzen-Cashback</h3>
               <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-                Falls du einzelne Pakete lieber über eine bestehende Drittplattform beziehen möchtest, findest du veröffentlichte Releases zum regulären Standardpreis auch hier:
-              </p>
-
-              <div class="shop-store-list">
-                <div class="shop-store-row">
-                  <div>
-                    <strong>Itch.io Store</strong>
-                    <span>VTT-Pakete &amp; 5E-Quellenhefte zum regulären Standardpreis ohne Abo</span>
-                  </div>
-                  <a href="https://baalphemor.itch.io" target="_blank" rel="noopener" class="btn-secondary btn-sm">baalphemor.itch.io ↗</a>
-                </div>
-
-                <div class="shop-store-row">
-                  <div>
-                    <strong>Fantasy Grounds Forge</strong>
-                    <span>Offizielle <code>.mod</code>-Module (Crafter #771056) zum regulären Standardpreis</span>
-                  </div>
-                  <a href="https://forge.fantasygrounds.com/crafter/771056/view-profile" target="_blank" rel="noopener" class="btn-secondary btn-sm">FG Forge öffnen ↗</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="shop-priority-note">
-              <strong>Vorteil direkt auf baalphemor-gaming.de:</strong> Schmiedemünzen, Gutschein-Urkunden und dein Patreon-Münz-Cashback wirken <strong>ausschließlich hier im eigenen Shop und in der VTT-Schmiede auf <code>baalphemor-gaming.de</code></strong>. Auf Itch.io und Fantasy Grounds Forge gelten die regulären Standardpreise ohne Münz-Anrechnung.
-            </div>
-          </div>
-
-          <!-- RECHTS: PATREON-BONI, MITWACHSENDE RÜSTKAMMER & 2/5/8 % SCHMIEDEMÜNZEN-CASHBACK -->
-          <div class="shop-channel-panel">
-            <div>
-              <span class="shop-cat-kicker">Werde Patron · Exklusive Portal-Vorteile</span>
-              <h3>Patreon-Unterstützung: Mini-Assets &amp; Schmiedemünzen-Cashback</h3>
-              <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-                Wenn du meine Arbeit auf Patreon begleitest, sicherst du dir neben deinem festen Rang in der <a href="../schatzkammer/#supporter-liste">Supporter-Liste</a> (<code>1 € = 1 LP</code>) zwei direkte Vorteile hier im Portal (<a href="../vtt-schmiede/agb.html">siehe AGB</a>):
+                Wenn du meine Arbeit auf Patreon begleitest, sicherst du dir neben deinem dauerhaften Treuebonus in der <a href="../schatzkammer/#supporter-liste">Supporter-Liste</a> (<code>1 € = 1 LP</code>) zwei direkte Vorteile hier im Portal (<a href="../vtt-schmiede/agb.html">siehe AGB</a>):
               </p>
 
               <div class="shop-cashback-tiers" aria-label="Patreon Schmiedemünzen-Cashback-Stufen">
@@ -400,6 +633,39 @@
                 <span>Mit Patreon im Tresor anmelden</span>
               </button>
               <a href="../schatzkammer/" class="shop-cross-link" style="margin-left: 4px;">Alle Ränge &amp; LP-Rechner ➔</a>
+            </div>
+          </div>
+
+          <!-- RECHTS: WEITERE EXTERNE SHOPS (NUR EINMAL AUFGELISTET, STANDARDPREIS) -->
+          <div class="shop-channel-panel" id="externe-shops">
+            <div>
+              <span class="shop-cat-kicker">Weitere externe Shops · Standardpreis</span>
+              <h3>Unsere Assets gibt es auch in diesen Shops</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                Falls du einzelne Pakete lieber über eine bestehende Drittplattform beziehen möchtest, findest du veröffentlichte Releases zum regulären Standardpreis auch hier:
+              </p>
+
+              <div class="shop-store-list">
+                <div class="shop-store-row">
+                  <div>
+                    <strong>Itch.io Store</strong>
+                    <span>VTT-Pakete &amp; 5E-Quellenhefte zum regulären Standardpreis ohne Abo</span>
+                  </div>
+                  <a href="https://baalphemor.itch.io" target="_blank" rel="noopener" class="btn-secondary btn-sm">baalphemor.itch.io ↗</a>
+                </div>
+
+                <div class="shop-store-row">
+                  <div>
+                    <strong>Fantasy Grounds Forge</strong>
+                    <span>Offizielle <code>.mod</code>-Module (Crafter #771056) zum regulären Standardpreis</span>
+                  </div>
+                  <a href="https://forge.fantasygrounds.com/crafter/771056/view-profile" target="_blank" rel="noopener" class="btn-secondary btn-sm">FG Forge öffnen ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="shop-priority-note">
+              <strong>Vorteil direkt auf baalphemor-gaming.de:</strong> Schmiedemünzen, Gutschein-Urkunden und dein Patreon-Münz-Cashback wirken <strong>ausschließlich hier im eigenen Shop und in der VTT-Schmiede auf <code>baalphemor-gaming.de</code></strong>. Auf Itch.io und Fantasy Grounds Forge gelten die regulären Standardpreise ohne Münz-Anrechnung.
             </div>
           </div>
 
@@ -798,7 +1064,8 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261211_nav1"></script>
-  <script src="./shop_vault.js?v=20261211_nav1"></script>
+  <script src="../script.js?v=20261211_shop4"></script>
+  <script src="./shop_vault.js?v=20261211_shop4"></script>
+  <script src="./shop_showcases.js?v=20261211_shop4"></script>
 </body>
 </html>
