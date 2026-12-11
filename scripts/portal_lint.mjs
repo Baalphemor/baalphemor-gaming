@@ -626,10 +626,19 @@ if (parsedPages.has('hoerbuecher/rsa/index.html')) {
 
 if (parsedPages.has('hoerbuecher/rsa/die-sieben-gezeichneten/index.html')) {
   const { activeHtml: g7Html } = parsedPages.get('hoerbuecher/rsa/die-sieben-gezeichneten/index.html');
-  if (!g7Html.includes('id="gezeichnete"') || !g7Html.includes('id="rohal-der-weise"') || !g7Html.includes('Falko von Steinbrücken')) {
-    fail('hoerbuecher/rsa/die-sieben-gezeichneten/index.html: Gezeichneten-Porträts oder Rohal-Sektion fehlen');
+  if (!g7Html.includes('id="gezeichnete"') || !g7Html.includes('id="rohal-der-weise"') || !g7Html.includes('Falko von Steinbrücken') || !g7Html.includes('kx9CqCIyyKk')) {
+    fail('hoerbuecher/rsa/die-sieben-gezeichneten/index.html: Gezeichneten-Porträts, Rohal-Sektion oder Winhall-Folge (kx9CqCIyyKk) fehlen');
   } else {
-    pass('hoerbuecher/rsa/die-sieben-gezeichneten/index.html: 4 G7-Folgen, 7 Zeichen-Porträts & Rohal der Weise vollständig vorhanden');
+    pass('hoerbuecher/rsa/die-sieben-gezeichneten/index.html: 5 G7-Folgen (inkl. Winhall 1003 BF), 7 Zeichen-Porträts & Rohal der Weise vollständig vorhanden');
+  }
+}
+
+if (parsedPages.has('hoerbuecher/rsa/einzelschicksale-und-historie/index.html')) {
+  const { activeHtml: singleHtml } = parsedPages.get('hoerbuecher/rsa/einzelschicksale-und-historie/index.html');
+  if (!singleHtml.includes('3oPS90-f-XQ')) {
+    fail('hoerbuecher/rsa/einzelschicksale-und-historie/index.html: Belagerung von Ilsur (3oPS90-f-XQ) fehlt');
+  } else {
+    pass('hoerbuecher/rsa/einzelschicksale-und-historie/index.html: 3 Einzel-Hörspiele (inkl. Belagerung von Ilsur 1020 BF) vollständig vorhanden');
   }
 }
 
