@@ -71,6 +71,7 @@ const ALL_HTML_PAGES = [
   'shop/die-hogrur-5e-quellenheft/index.html',
   'shop/klassische-zauber-paket-1/index.html',
   'shop/klassische-angriffe-paket-1/index.html',
+  'shop/kampfmanoever-spezialeffekte-paket-1/index.html',
   'vtt-shop/index.html',
   'treuebonus/index.html',
   'schatzkammer/index.html',
@@ -295,12 +296,12 @@ if (parsedPages.has('shop/index.html')) {
     fail('shop/index.html: Pflicht-Kategorien ("vtt-assets" und "5e-module") fehlen');
   } else if (shopHtml.includes('data-dir-search')) {
     fail('shop/index.html: Überdimensionierte Such-/18-Button-Filterwand darf bei kompaktem 2-Kategorien-Shop nicht mehr aktiv sein');
-  } else if (shopCards.length !== 4) {
-    fail(`shop/index.html: Erwartet exakt 4 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
-  } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"')) {
-    fail('shop/index.html: Kauf-Buttons für Zauberpaket I (SHOP_ZAUBER_PAKET1) oder Angriffspaket I (SHOP_ANGRIFFE_PAKET1) fehlen');
-  } else if (!shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/')) {
-    fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/ & ./klassische-angriffe-paket-1/) fehlen');
+  } else if (shopCards.length !== 5) {
+    fail(`shop/index.html: Erwartet exakt 5 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Kampfmanöver I, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
+  } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_MANOEVER_PAKET1"')) {
+    fail('shop/index.html: Kauf-Buttons für Zauberpaket I (SHOP_ZAUBER_PAKET1), Angriffspaket I (SHOP_ANGRIFFE_PAKET1) oder Kampfmanöver I (SHOP_MANOEVER_PAKET1) fehlen');
+  } else if (!shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/') || !shopHtml.includes('./kampfmanoever-spezialeffekte-paket-1/')) {
+    fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/, ./klassische-angriffe-paket-1/ & ./kampfmanoever-spezialeffekte-paket-1/) fehlen');
   } else if (cardsWithBundle.length !== 2) {
     fail(`shop/index.html: Beide Hogrur-Karten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Hogrur-Karten)`);
   } else if (cardsWithExternalDuplicateLinks.length > 0) {
@@ -310,7 +311,7 @@ if (parsedPages.has('shop/index.html')) {
   } else if (!shopHtml.includes('id="plattformen-und-patreon"') || !/\+2\s*%/.test(shopMain) || !/\+5\s*%/.test(shopMain) || !/\+8\s*%/.test(shopMain)) {
     fail('shop/index.html: Sammelbereich (#plattformen-und-patreon) oder 2 % / 5 % / 8 % Schmiedemünzen-Cashback-Staffel fehlt');
   } else {
-    pass('shop/index.html: Breiter 16:9-Shop (4 Produkte inkl. Zauberpaket I & Angriffspaket I à 4,99 €, Detail-Vorschauseiten, Portal-Tresor-Checkout, Live-Showcases & 2/5/8 % Cashback) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (5 Produkte inkl. Zauber I, Angriffe I & Kampfmanöver I à 4,99 €, Detail-Vorschauseiten, Portal-Tresor-Checkout, Live-Showcases & 2/5/8 % Cashback) verifiziert');
   }
 }
 
@@ -318,7 +319,8 @@ const MAX_VTT_PREVIEW_CARDS = 16;
 for (const [subRel, expectedBuyKey, expectedCount] of [
   ['shop/die-hogrur-vtt-paket/index.html', 'SHOP_HOGRUR_VTT', 15],
   ['shop/klassische-zauber-paket-1/index.html', 'SHOP_ZAUBER_PAKET1', 14],
-  ['shop/klassische-angriffe-paket-1/index.html', 'SHOP_ANGRIFFE_PAKET1', 13]
+  ['shop/klassische-angriffe-paket-1/index.html', 'SHOP_ANGRIFFE_PAKET1', 13],
+  ['shop/kampfmanoever-spezialeffekte-paket-1/index.html', 'SHOP_MANOEVER_PAKET1', 12]
 ]) {
   if (parsedPages.has(subRel)) {
     const { html: subHtml, activeHtml: subActive } = parsedPages.get(subRel);
@@ -329,7 +331,7 @@ for (const [subRel, expectedBuyKey, expectedCount] of [
       fail(`${subRel}: Erwartet exakt ${expectedCount} interaktive Einzel-Vorschaukarten (data-pack-demo-card), gefunden: ${demoCards}`);
     } else if (!subHtml.includes(`../?buy=${expectedBuyKey}`) || !subHtml.includes('../pack_preview.js') || !subHtml.includes('class="btn-breadcrumb-back"') || !subHtml.includes('class="pack-hero-list"')) {
       fail(`${subRel}: Verbindliche VTT-Unterseiten-Struktur (btn-breadcrumb-back, pack-hero-list, ../?buy=${expectedBuyKey} oder pack_preview.js) unvollständig`);
-    } else if (/\b(Das\s+Schwarze\s+Auge|DSA|Aventurien|Ulisses|Zwölfgötter|Rondra|Rondrakamm|Rondrakämme|Praios|Boron|Hesinde|Phex|Flim\s*Flam|Odem|Gardianum|Armatrutz|Silentium|Bannbaladin|Ignifaxius)\b/i.test(subActive)) {
+    } else if (/\b(Das\s+Schwarze\s+Auge|DSA|Aventurien|Ulisses|Zwölfgötter|Rondra|Rondrakamm|Rondrakämme|Praios|Boron|Hesinde|Phex|Flim\s*Flam|Odem|Gardianum|Armatrutz|Silentium|Bannbaladin|Ignifaxius|Hammerschlag|Todesstoß|Befreiungsschlag)\b/i.test(subActive)) {
       fail(`${subRel}: Geschützter Drittverlags-Begriff im sichtbaren Text gefunden!`);
     } else {
       pass(`${subRel}: Alle ${expectedCount} interaktiven Einzel-Vorschaukarten (<= ${MAX_VTT_PREVIEW_CARDS}) & Direktkauf (${expectedBuyKey}) verifiziert`);
@@ -452,6 +454,7 @@ const PAGES_WITH_GLOBAL_NAV = [
   'shop/die-hogrur-5e-quellenheft/index.html',
   'shop/klassische-zauber-paket-1/index.html',
   'shop/klassische-angriffe-paket-1/index.html',
+  'shop/kampfmanoever-spezialeffekte-paket-1/index.html',
   'treuebonus/index.html',
   'auritan/index.html',
   'vtt-schmiede/index.html',

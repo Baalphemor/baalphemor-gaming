@@ -42,7 +42,18 @@
       label: 'Klassische Waffen- & Angriffsanimationen — Paket I: Nahkampf, Parade & Fernkampf (4,99 €)',
       priceCents: 499,
     },
+    SHOP_MANOEVER_PAKET1: {
+      key: 'SHOP_MANOEVER_PAKET1',
+      label: 'Kampfmanöver & Spezial-Effekte — Paket I: Wucht, Taktik & Zustände (4,99 €)',
+      priceCents: 499,
+    },
   };
+
+  const DIRECT_DOWNLOAD_KEYS = new Set([
+    'SHOP_ZAUBER_PAKET1',
+    'SHOP_ANGRIFFE_PAKET1',
+    'SHOP_MANOEVER_PAKET1',
+  ]);
 
   let state = {
     authenticated: false,
@@ -282,7 +293,7 @@
             const pkgLbl = o.packageLabelDe || o.package_label_de || '';
             const eur = pCents != null ? `${fmtEur(pCents)} €` : 'Angebot';
             const statusDe = o.status === 'paid_active' ? 'Bezahlt / Freigeschaltet' : 'Eingegangen · Zahlung/Freigabe folgt';
-            const canDirectDownload = o.status === 'paid_active' && (pkgKey === 'SHOP_ZAUBER_PAKET1' || pkgKey === 'SHOP_ANGRIFFE_PAKET1');
+            const canDirectDownload = o.status === 'paid_active' && DIRECT_DOWNLOAD_KEYS.has(pkgKey);
             if (canDirectDownload) shownPaidDlKeys.add(pkgKey);
             const actionHtml = canDirectDownload
               ? `<button type="button" class="btn-secondary btn-sm" data-vault-download="${esc(pkgKey)}">ZIP laden</button>`
@@ -296,7 +307,7 @@
       }
       const extraEnts = (u.entitlements || []).filter((e) => {
         const k = e.entitlement_key || e.entitlementKey || '';
-        return (k === 'SHOP_ZAUBER_PAKET1' || k === 'SHOP_ANGRIFFE_PAKET1') && !shownPaidDlKeys.has(k);
+        return DIRECT_DOWNLOAD_KEYS.has(k) && !shownPaidDlKeys.has(k);
       });
       if (extraEnts.length > 0) {
         rowsHtml += extraEnts
