@@ -47,12 +47,18 @@
       label: 'Kampfmanöver & Spezial-Effekte — Paket I: Wucht, Taktik & Zustände (4,99 €)',
       priceCents: 499,
     },
+    SHOP_VTT_FX_BUNDLE1: {
+      key: 'SHOP_VTT_FX_BUNDLE1',
+      label: '3er-Starter-Bundle: Zauber I + Waffen I + Kampfmanöver I (39 Animationen · 11,99 € statt 14,97 €)',
+      priceCents: 1199,
+    },
   };
 
   const DIRECT_DOWNLOAD_KEYS = new Set([
     'SHOP_ZAUBER_PAKET1',
     'SHOP_ANGRIFFE_PAKET1',
     'SHOP_MANOEVER_PAKET1',
+    'SHOP_VTT_FX_BUNDLE1',
   ]);
 
   let state = {

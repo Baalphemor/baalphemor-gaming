@@ -298,8 +298,8 @@ if (parsedPages.has('shop/index.html')) {
     fail('shop/index.html: Überdimensionierte Such-/18-Button-Filterwand darf bei kompaktem 2-Kategorien-Shop nicht mehr aktiv sein');
   } else if (shopCards.length !== 5) {
     fail(`shop/index.html: Erwartet exakt 5 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Kampfmanöver I, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
-  } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_MANOEVER_PAKET1"')) {
-    fail('shop/index.html: Kauf-Buttons für Zauberpaket I (SHOP_ZAUBER_PAKET1), Angriffspaket I (SHOP_ANGRIFFE_PAKET1) oder Kampfmanöver I (SHOP_MANOEVER_PAKET1) fehlen');
+  } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_MANOEVER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_VTT_FX_BUNDLE1"')) {
+    fail('shop/index.html: Kauf-Buttons für Zauber I, Angriffe I, Kampfmanöver I oder das 11,99-€-Starter-Bundle (SHOP_VTT_FX_BUNDLE1) fehlen');
   } else if (!shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/') || !shopHtml.includes('./kampfmanoever-spezialeffekte-paket-1/')) {
     fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/, ./klassische-angriffe-paket-1/ & ./kampfmanoever-spezialeffekte-paket-1/) fehlen');
   } else if (cardsWithBundle.length !== 2) {

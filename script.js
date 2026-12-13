@@ -250,6 +250,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (emptyEl) {
         emptyEl.hidden = visibleCount > 0;
       }
+
+      root.querySelectorAll('[data-era-banner]').forEach(bannerEl => {
+        const bEra = (bannerEl.getAttribute('data-era-banner') || '').toLowerCase();
+        bannerEl.hidden = !(activeEra === 'all' || activeEra.toLowerCase() === bEra);
+      });
     }
 
     eraPills.forEach(pill => {
