@@ -194,7 +194,7 @@
       '#p3-comm-kick': '* -25 % TARIFF EXPLAINED',
       '#p3-comm-title': 'Community Forge',
       '#p3-comm-desc': 'For generic motifs free of third-party IP: pay less upfront because BAALPHEMOR GAMING may later reuse the anonymized asset (<a href="./agb.html">see Terms</a>).',
-      '#p3-comm-list': '<li><strong>25 % Direct Savings:</strong> Deducted right off the final price — no subscription required.</li><li><strong>+2 % / +5 % / +8 % Forge Coin Cashback via Patreon:</strong> Valid directly on <code>baalphemor-gaming.de</code> (see panel on the right).</li>',
+      '#p3-comm-list': '<li><strong>25 % Direct Savings:</strong> Deducted right off the final price — no subscription required.</li><li><strong>+2 % / +5 % / +8 % Forge Coin Cashback for active Patrons:</strong> Valid directly on <code>baalphemor-gaming.de</code> (see panel on the right).</li>',
       '#p3-comm-btn': 'Request Community Tariff',
       '#p3-pat-kick': 'PATREON · AT A GLANCE',
       '#p3-pat-title': 'Patreon Perks',
