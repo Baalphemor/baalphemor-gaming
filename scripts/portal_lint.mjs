@@ -72,6 +72,7 @@ const ALL_HTML_PAGES = [
   'shop/klassische-zauber-paket-1/index.html',
   'shop/klassische-angriffe-paket-1/index.html',
   'shop/kampfmanoever-spezialeffekte-paket-1/index.html',
+  'shop/nordland-barbaren-riese-3x3/index.html',
   'vtt-shop/index.html',
   'treuebonus/index.html',
   'schatzkammer/index.html',
@@ -296,12 +297,12 @@ if (parsedPages.has('shop/index.html')) {
     fail('shop/index.html: Pflicht-Kategorien ("vtt-assets" und "5e-module") fehlen');
   } else if (shopHtml.includes('data-dir-search')) {
     fail('shop/index.html: Überdimensionierte Such-/18-Button-Filterwand darf bei kompaktem 2-Kategorien-Shop nicht mehr aktiv sein');
-  } else if (shopCards.length !== 5) {
-    fail(`shop/index.html: Erwartet exakt 5 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Kampfmanöver I, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
-  } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_MANOEVER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_VTT_FX_BUNDLE1"')) {
-    fail('shop/index.html: Kauf-Buttons für Zauber I, Angriffe I, Kampfmanöver I oder das 11,99-€-Starter-Bundle (SHOP_VTT_FX_BUNDLE1) fehlen');
-  } else if (!shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/') || !shopHtml.includes('./kampfmanoever-spezialeffekte-paket-1/')) {
-    fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/, ./klassische-angriffe-paket-1/ & ./kampfmanoever-spezialeffekte-paket-1/) fehlen');
+  } else if (shopCards.length !== 6) {
+    fail(`shop/index.html: Erwartet exakt 6 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Kampfmanöver I, Nordland-Riese 3x3, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
+  } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_MANOEVER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_VTT_FX_BUNDLE1"') || !shopHtml.includes('data-shop-buy="SHOP_RIESE_3X3"')) {
+    fail('shop/index.html: Kauf-Buttons für Zauber I, Angriffe I, Kampfmanöver I, das 11,99-€-Starter-Bundle (SHOP_VTT_FX_BUNDLE1) oder den Nordland-Riesen 3x3 (SHOP_RIESE_3X3) fehlen');
+  } else if (!shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/') || !shopHtml.includes('./kampfmanoever-spezialeffekte-paket-1/') || !shopHtml.includes('./nordland-barbaren-riese-3x3/')) {
+    fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/, ./klassische-angriffe-paket-1/, ./kampfmanoever-spezialeffekte-paket-1/ & ./nordland-barbaren-riese-3x3/) fehlen');
   } else if (cardsWithBundle.length !== 2) {
     fail(`shop/index.html: Beide Hogrur-Karten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Hogrur-Karten)`);
   } else if (cardsWithExternalDuplicateLinks.length > 0) {
@@ -311,7 +312,7 @@ if (parsedPages.has('shop/index.html')) {
   } else if (!shopHtml.includes('id="plattformen-und-patreon"') || !/\+2\s*%/.test(shopMain) || !/\+5\s*%/.test(shopMain) || !/\+8\s*%/.test(shopMain)) {
     fail('shop/index.html: Sammelbereich (#plattformen-und-patreon) oder 2 % / 5 % / 8 % Schmiedemünzen-Cashback-Staffel fehlt');
   } else {
-    pass('shop/index.html: Breiter 16:9-Shop (5 Produkte inkl. Zauber I, Angriffe I & Kampfmanöver I à 4,99 €, Detail-Vorschauseiten, Portal-Tresor-Checkout, Live-Showcases & 2/5/8 % Cashback) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (6 Produkte inkl. Zauber I, Angriffe I, Kampfmanöver I & Nordland-Riese 3x3, Detail-Vorschauseiten, Portal-Tresor-Checkout & 2/5/8 % Cashback) verifiziert');
   }
 }
 
@@ -320,7 +321,8 @@ for (const [subRel, expectedBuyKey, expectedCount] of [
   ['shop/die-hogrur-vtt-paket/index.html', 'SHOP_HOGRUR_VTT', 15],
   ['shop/klassische-zauber-paket-1/index.html', 'SHOP_ZAUBER_PAKET1', 14],
   ['shop/klassische-angriffe-paket-1/index.html', 'SHOP_ANGRIFFE_PAKET1', 13],
-  ['shop/kampfmanoever-spezialeffekte-paket-1/index.html', 'SHOP_MANOEVER_PAKET1', 12]
+  ['shop/kampfmanoever-spezialeffekte-paket-1/index.html', 'SHOP_MANOEVER_PAKET1', 12],
+  ['shop/nordland-barbaren-riese-3x3/index.html', 'SHOP_RIESE_3X3', 8]
 ]) {
   if (parsedPages.has(subRel)) {
     const { html: subHtml, activeHtml: subActive } = parsedPages.get(subRel);
@@ -455,6 +457,7 @@ const PAGES_WITH_GLOBAL_NAV = [
   'shop/klassische-zauber-paket-1/index.html',
   'shop/klassische-angriffe-paket-1/index.html',
   'shop/kampfmanoever-spezialeffekte-paket-1/index.html',
+  'shop/nordland-barbaren-riese-3x3/index.html',
   'treuebonus/index.html',
   'auritan/index.html',
   'vtt-schmiede/index.html',

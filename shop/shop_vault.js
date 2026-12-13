@@ -52,6 +52,11 @@
       label: '3er-Starter-Bundle: Zauber I + Waffen I + Kampfmanöver I (39 Animationen · 11,99 € statt 14,97 €)',
       priceCents: 1199,
     },
+    SHOP_RIESE_3X3: {
+      key: 'SHOP_RIESE_3X3',
+      label: 'Hünenhafter Nordland- & Barbaren-Riese — Animiertes 3×3-Bossmodell + Handout (6,99 €)',
+      priceCents: 699,
+    },
   };
 
   const DIRECT_DOWNLOAD_KEYS = new Set([
@@ -59,6 +64,7 @@
     'SHOP_ANGRIFFE_PAKET1',
     'SHOP_MANOEVER_PAKET1',
     'SHOP_VTT_FX_BUNDLE1',
+    'SHOP_RIESE_3X3',
   ]);
 
   let state = {
