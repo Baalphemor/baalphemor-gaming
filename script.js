@@ -176,6 +176,22 @@ document.addEventListener('DOMContentLoaded', () => {
       if (qParam && searchInput) searchInput.value = qParam.replace(/-/g, ' ');
       if (eraParam && eraPills.some(p => p.getAttribute('data-dir-era') === eraParam)) {
         activeEra = eraParam;
+        const initPill = eraPills.find(p => p.getAttribute('data-dir-era') === activeEra);
+        if (initPill) {
+          const pSub = initPill.closest('.portal-side-sublist');
+          if (pSub && pSub.id) {
+            const tBtn = root.querySelector(`[data-subcat-toggle="${pSub.id}"]`);
+            pSub.hidden = false;
+            if (tBtn) tBtn.setAttribute('aria-expanded', 'true');
+          } else if (initPill.classList.contains('has-subtoggle')) {
+            const pGroup = initPill.closest('.portal-side-group');
+            const tBtn = pGroup ? pGroup.querySelector('[data-subcat-toggle]') : null;
+            const sId = tBtn ? tBtn.getAttribute('data-subcat-toggle') : '';
+            const sEl = sId ? document.getElementById(sId) : null;
+            if (sEl) sEl.hidden = false;
+            if (tBtn) tBtn.setAttribute('aria-expanded', 'true');
+          }
+        }
         eraPills.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-dir-era') === activeEra));
       }
       if (moodParam && moodPills.some(p => p.getAttribute('data-dir-mood') === moodParam)) {
@@ -257,9 +273,38 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    function setSubcatOpen(subListId, open) {
+      if (!subListId) return;
+      const subList = document.getElementById(subListId);
+      const toggleBtn = root.querySelector(`[data-subcat-toggle="${subListId}"]`);
+      if (subList) subList.hidden = !open;
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    root.querySelectorAll('[data-subcat-toggle]').forEach(toggleBtn => {
+      toggleBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const subId = toggleBtn.getAttribute('data-subcat-toggle') || '';
+        const isOpen = toggleBtn.getAttribute('aria-expanded') !== 'false';
+        setSubcatOpen(subId, !isOpen);
+      });
+    });
+
     eraPills.forEach(pill => {
       pill.addEventListener('click', () => {
-        activeEra = pill.getAttribute('data-dir-era') || 'all';
+        const clickedEra = pill.getAttribute('data-dir-era') || 'all';
+        const parentGroup = pill.closest('.portal-side-group');
+        if (parentGroup && pill.classList.contains('has-subtoggle')) {
+          const toggleBtn = parentGroup.querySelector('[data-subcat-toggle]');
+          const subId = toggleBtn ? toggleBtn.getAttribute('data-subcat-toggle') : '';
+          const isOpen = toggleBtn ? toggleBtn.getAttribute('aria-expanded') !== 'false' : true;
+          if (activeEra === clickedEra) {
+            setSubcatOpen(subId, !isOpen);
+          } else if (!isOpen) {
+            setSubcatOpen(subId, true);
+          }
+        }
+        activeEra = clickedEra;
         eraPills.forEach(p => p.classList.toggle('is-active', p === pill));
         applyFilters();
       });
@@ -268,9 +313,19 @@ document.addEventListener('DOMContentLoaded', () => {
     root.querySelectorAll('[data-switch-era]').forEach(link => {
       link.addEventListener('click', () => {
         const targetEra = link.getAttribute('data-switch-era') || 'all';
-        if (eraPills.some(p => (p.getAttribute('data-dir-era') || '') === targetEra)) {
+        const targetPill = eraPills.find(p => (p.getAttribute('data-dir-era') || '') === targetEra);
+        if (targetPill) {
+          const parentSub = targetPill.closest('.portal-side-sublist');
+          if (parentSub && parentSub.id) {
+            setSubcatOpen(parentSub.id, true);
+          } else if (targetPill.classList.contains('has-subtoggle')) {
+            const parentGroup = targetPill.closest('.portal-side-group');
+            const toggleBtn = parentGroup ? parentGroup.querySelector('[data-subcat-toggle]') : null;
+            const subId = toggleBtn ? toggleBtn.getAttribute('data-subcat-toggle') : '';
+            if (subId) setSubcatOpen(subId, true);
+          }
           activeEra = targetEra;
-          eraPills.forEach(p => p.classList.toggle('is-active', (p.getAttribute('data-dir-era') || '') === targetEra));
+          eraPills.forEach(p => p.classList.toggle('is-active', p === targetPill));
           applyFilters();
         }
       });

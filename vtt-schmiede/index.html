@@ -2103,9 +2103,145 @@
       cursor: pointer;
     }
 
+    /* Interaktive Figuren-Voicelines & VTT-Sprechblasen-Bühne */
+    .voiceline-demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .voiceline-token-card {
+      background: rgba(12, 9, 10, 0.86);
+      border: 1px solid var(--border-iron);
+      border-radius: 10px;
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .voiceline-token-card.is-active {
+      border-color: rgba(216, 176, 101, 0.62);
+      box-shadow: 0 0 18px rgba(216, 176, 101, 0.14);
+    }
+
+    .voiceline-card-title {
+      display: block;
+      color: #ffffff;
+      font-family: var(--font-cinzel);
+      font-size: 0.9rem;
+      line-height: 1.28;
+      margin-bottom: 2px;
+    }
+
+    .voiceline-card-sub {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .voiceline-stage {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #090708;
+      cursor: pointer;
+    }
+
+    .voiceline-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease, filter 0.28s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .voiceline-token-card.is-active .voiceline-stage img {
+      transform: scale(1.04);
+      filter: brightness(1.08);
+    }
+
+    .vtt-speech-bubble {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translate(-50%, 8px) scale(0.92);
+      width: calc(100% - 20px);
+      max-width: 290px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: rgba(247, 241, 228, 0.97);
+      border: 1.5px solid #8a6834;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+      color: #1a1310;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 3;
+    }
+
+    .vtt-speech-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      transform: translateX(-50%) rotate(45deg);
+      width: 11px;
+      height: 11px;
+      background: rgba(247, 241, 228, 0.97);
+      border-right: 1.5px solid #8a6834;
+      border-bottom: 1.5px solid #8a6834;
+    }
+
+    .vtt-speech-bubble.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .vtt-bubble-dots {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 3px 4px;
+    }
+
+    .vtt-bubble-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5b4020;
+      animation: vttBubblePulse 0.9s infinite ease-in-out;
+    }
+
+    .vtt-bubble-dots span:nth-child(2) {
+      animation-delay: 0.16s;
+    }
+
+    .vtt-bubble-dots span:nth-child(3) {
+      animation-delay: 0.32s;
+    }
+
+    @keyframes vttBubblePulse {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.38; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
     @media (max-width: 960px) {
       .hero-grid,
       .services-grid,
+      .voiceline-demo-grid,
       .compare-grid-3,
       .gift-grid-3,
       .form-grid-2,
@@ -2820,8 +2956,8 @@
               <span class="service-num" id="story-vid-kicker">ANIMIERTE VIDEOSEQUENZ · CHARAKTERE, TEXT &amp; TON</span>
               <h3 id="story-vid-title" style="margin-bottom: 12px;">2.5D-Szenenbilder &amp; Kapitel-Intros mit deinen Figuren</h3>
               <div style="position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-iron); background: #090708; margin-bottom: 12px;" oncontextmenu="return false;">
-                <video id="story-cutscene-video" playsinline preload="none" poster="./assets/audio_demos/demo_cutscene_lagerfeuer_poster.webp?v=20261213_shop17" style="width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover;">
-                  <source src="./assets/audio_demos/demo_cutscene_lagerfeuer.webm?v=20261213_shop17" type="video/webm">
+                <video id="story-cutscene-video" playsinline preload="none" poster="./assets/audio_demos/demo_cutscene_lagerfeuer_poster.webp?v=20261213_shop18" style="width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover;">
+                  <source src="./assets/audio_demos/demo_cutscene_lagerfeuer.webm?v=20261213_shop18" type="video/webm">
                 </video>
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; background: rgba(12, 9, 10, 0.92); border-top: 1px solid rgba(216, 176, 101, 0.22);">
                   <button type="button" class="btn btn-ember btn-sm" id="btn-play-story-cutscene">Videosequenz mit Ton abspielen</button>
@@ -2850,7 +2986,7 @@
                     <strong style="display: block; color: #fff; font-size: 0.9rem;" id="demo-a1-t">01 · Erzählerstimme am knisternden Lagerfeuer (18 s)</strong>
                     <span style="font-size: 0.8rem; color: var(--text-muted);" id="demo-a1-s">Ruhiger Chronist · Kalibriertes Fantasy-Wording (<em>Balurea, Krähensporn, Oktart</em>)</span>
                   </div>
-                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_01_lagerfeuer_erzaehler.ogg?v=20261213_shop17">Anhören</button>
+                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_01_lagerfeuer_erzaehler.ogg?v=20261213_shop18">Anhören</button>
                 </div>
 
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-iron);">
@@ -2858,7 +2994,7 @@
                     <strong style="display: block; color: #fff; font-size: 0.9rem;" id="demo-a2-t">02 · Vertontes Gelehrten-Handout im Nachtregen (18 s)</strong>
                     <span style="font-size: 0.8rem; color: var(--text-muted);" id="demo-a2-s">Chronistin · Brief- &amp; Tagebuch-Fundstück mit Regen- &amp; Kamin-Atmo</span>
                   </div>
-                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_02_chronistin_brief.ogg?v=20261213_shop17">Anhören</button>
+                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_02_chronistin_brief.ogg?v=20261213_shop18">Anhören</button>
                 </div>
 
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-iron);">
@@ -2866,7 +3002,7 @@
                     <strong style="display: block; color: #fff; font-size: 0.9rem;" id="demo-a3-t">03 · Boss- &amp; Grabstimme im Gewölbehall (15 s)</strong>
                     <span style="font-size: 0.8rem; color: var(--text-muted);" id="demo-a3-s">Antagonist · Katakomben-Hall &amp; Tor-Donner als Einspieler vor dem Kampf</span>
                   </div>
-                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_03_boss_grabstimme.ogg?v=20261213_shop17">Anhören</button>
+                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_03_boss_grabstimme.ogg?v=20261213_shop18">Anhören</button>
                 </div>
               </div>
 
@@ -2876,8 +3012,82 @@
             </div>
 
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-              <span style="font-size: 0.84rem; color: var(--gold-bright);" id="story-aud-price-hint">Tisch-Einspieler ab <strong>19,00 €</strong> · Erzählszene <strong>39,00 €</strong> · Hörspiel-Kapitel <strong>79,00 €</strong></span>
+              <span style="font-size: 0.84rem; color: var(--gold-bright);" id="story-aud-price-hint">Tisch-Einspieler / Voiceline-Set ab <strong>19,00 €</strong> · Erzählszene <strong>39,00 €</strong> · Hörspiel-Kapitel <strong>79,00 €</strong></span>
               <a href="#wunschliste" class="btn btn-ember btn-sm" id="btn-prefill-story-aud" data-prefill-key="AUDIO_S_19" data-prefill-cat="story_audio_video">Erzählstimme anfragen</a>
+            </div>
+          </article>
+
+          <!-- UNTEN VOLLE BREITE: Interaktive Figuren-Voicelines & VTT-Sprechblasen am Token -->
+          <article class="service-card" id="token-voiceline-showcase" style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <span class="service-num" id="vl-sec-kicker">FIGUREN-VOICELINES &amp; SPRECHBLASEN AM TOKEN · 3 KLICKBARE LIVE-BEISPIELE</span>
+              <h3 id="vl-sec-title" style="margin-bottom: 6px;">Charakter-Sprüche &amp; Sprechblasen direkt über deiner VTT-Figur auslösen</h3>
+              <p id="vl-sec-desc" style="font-size: 0.91rem; color: var(--text-muted); margin-bottom: 14px;">
+                Klicke auf eine der drei Figuren oder den jeweiligen Button: Über dem Token erscheint erst die pulsierende Sprechblase (<code>• • •</code>), klappt dann zum gesprochenen Satz auf und spielt synchron die <code>48-kHz</code>-KI-Voiceline ab.
+              </p>
+
+              <div class="voiceline-demo-grid">
+                <!-- Beispiel 1: Bollwerk-Torwächter -->
+                <div class="voiceline-token-card" data-vl-card data-vl-audio="./assets/audio_demos/voiceline_01_torwaechter.ogg?v=20261213_shop18" data-quote-de="„Keinen Schritt weiter! Diese Brücke steht unter dem Sperrbefehl der Eisernen Wacht!“" data-quote-en="“Not one step further! This bridge stands under lockdown of the Iron Watch!” (DE Audio)">
+                  <div>
+                    <strong class="voiceline-card-title" id="vl-c1-title">01 · Bollwerk-Torwächter</strong>
+                    <span class="voiceline-card-sub" id="vl-c1-sub">Wachposten-Blockade · Rüstungsruck &amp; tiefer Bass</span>
+                  </div>
+                  <div class="voiceline-stage" data-vl-trigger oncontextmenu="return false;">
+                    <div class="vtt-speech-bubble" data-vl-bubble aria-live="polite"></div>
+                    <img src="../assets/shop_previews/hogrur_vtt/01_kanonier_bronze_idle.webp" alt="Bollwerk-Torwächter Token auf dem 1-Zoll-Steinraster">
+                  </div>
+                  <button type="button" class="btn btn-iron btn-sm" data-vl-btn style="width: 100%; justify-content: center;">Sprechblase &amp; Voiceline testen</button>
+                </div>
+
+                <!-- Beispiel 2: 3x3 Nordland-Riese -->
+                <div class="voiceline-token-card" data-vl-card data-vl-audio="./assets/audio_demos/voiceline_02_riese_boss.ogg?v=20261213_shop18" data-quote-de="„Kleine Schilde, dünnes Eisen! Kommt her und messt euch mit dem Frost des Nordens!“" data-quote-en="“Small shields, thin iron! Step closer and test yourselves against the northern frost!” (DE Audio)">
+                  <div>
+                    <strong class="voiceline-card-title" id="vl-c2-title">02 · Nordland-Riese (3×3 Boss)</strong>
+                    <span class="voiceline-card-sub" id="vl-c2-sub">Kampfbeginn · Schwerer Stampfer &amp; Felspass-Hall</span>
+                  </div>
+                  <div class="voiceline-stage" data-vl-trigger oncontextmenu="return false;">
+                    <div class="vtt-speech-bubble" data-vl-bubble aria-live="polite"></div>
+                    <img src="../assets/shop_previews/riese_3x3/05_riese_blutzorn_phase2.webp" alt="3x3 Nordland-Riese Boss-Token auf dem 1-Zoll-Steinraster">
+                  </div>
+                  <button type="button" class="btn btn-iron btn-sm" data-vl-btn style="width: 100%; justify-content: center;">Sprechblase &amp; Voiceline testen</button>
+                </div>
+
+                <!-- Beispiel 3: Runen-Magistra -->
+                <div class="voiceline-token-card" data-vl-card data-vl-audio="./assets/audio_demos/voiceline_03_magistra_warnung.ogg?v=20261213_shop18" data-quote-de="„Halt — hinter diesem Mauerwerk schwelt ein Bannsiegel! Berührt den Schlussstein nicht!“" data-quote-en="“Halt — a warded seal smolders behind this masonry! Do not touch the keystone!” (DE Audio)">
+                  <div>
+                    <strong class="voiceline-card-title" id="vl-c3-title">03 · Runen-Magistra</strong>
+                    <span class="voiceline-card-sub" id="vl-c3-sub">Szenen-Warnung · Arkanes Siegelflimmern &amp; Gewölbehall</span>
+                  </div>
+                  <div class="voiceline-stage" data-vl-trigger oncontextmenu="return false;">
+                    <div class="vtt-speech-bubble" data-vl-bubble aria-live="polite"></div>
+                    <img src="../assets/shop_previews/zauber_p1/02_arkane_magiesicht.webp" alt="Runen-Magistra mit Magiesicht auf dem 1-Zoll-Steinraster">
+                  </div>
+                  <button type="button" class="btn btn-iron btn-sm" data-vl-btn style="width: 100%; justify-content: center;">Sprechblase &amp; Voiceline testen</button>
+                </div>
+              </div>
+
+              <div class="legal-guard-note" id="vl-tech-note">
+                <strong>Technische Umsetzung in deinem VTT:</strong> In <strong>Foundry VTT (v12–v14 Core, 0 Zusatzmodule)</strong> verknüpft unser mitgeliefertes 1-Klick-Core-Makro deine Figur direkt mit echter Text-Sprechblase über dem Token (<code>canvas.hud.bubbles.say</code>) und synchronem <code>48-kHz</code>-Sound für alle Spieler. Für <strong>Fantasy Grounds Unity, Owlbear Rodeo 2.0 &amp; Roll20</strong> liefern wir zusätzlich ein animiertes Dual-Alpha-Sprechblasen-Overlay (<code>.webm</code> mit pulsierenden <code>• • •</code>-Punkten) samt allen <code>.ogg</code>- / <code>.mp3</code>-Voicelines für Jukebox &amp; Sound-Trigger mit.
+              </div>
+
+              <div style="margin-top: 10px;">
+                <button type="button" class="btn btn-iron btn-sm" id="btn-toggle-vl-macro">Foundry-Core-Skript einblenden (.js)</button>
+                <pre id="vl-macro-code" hidden style="margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: #090708; border: 1px solid var(--border-iron); color: #e9decb; font-size: 0.78rem; line-height: 1.48; overflow-x: auto;"><code>// BAALPHEMOR GAMING — Foundry VTT v12–v14 Core Token-Voiceline &amp; Sprechblase (0 Drittmodule)
+const tok = canvas.tokens.controlled[0];
+if (!tok) return ui.notifications.warn("Bitte zuerst die Figur auf der Karte auswählen.");
+const line = {
+  text: "Keinen Schritt weiter! Diese Brücke steht unter dem Sperrbefehl der Eisernen Wacht!",
+  src: "worlds/deine-kampagne/baalphemor_voicelines/voiceline_01_torwaechter.ogg"
+};
+await canvas.hud.bubbles.say(tok.document, line.text, { emote: false });
+foundry.audio.AudioHelper.play({ src: line.src, volume: 0.9, autoplay: true, loop: false }, true);</code></pre>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <span style="font-size: 0.84rem; color: var(--gold-bright);" id="vl-price-hint">5er-Figuren-Voiceline-Set inkl. Foundry-Core-Skript &amp; <code>.webm</code>-Sprechblase: <strong>19,00 € Festpreis</strong> (Stufe S · einzeln oder zur Wunsch-Figur)</span>
+              <a href="#wunschliste" class="btn btn-gold btn-sm" id="btn-prefill-vl" data-prefill-key="AUDIO_S_19" data-prefill-cat="story_audio_video">Voiceline-Set anfragen</a>
             </div>
           </article>
         </div>
@@ -2981,7 +3191,7 @@
                   <strong style="display: block; color: #fff; font-family: var(--font-cinzel); font-size: 1.02rem;" id="tr-audio-title">Story-Stimme, Hörspiel-Szene &amp; 2.5D-Video</strong>
                 </td>
                 <td style="font-size: 0.89rem; color: var(--text-muted);">
-                  <span id="tr-audio-desc"><strong>KI-Tonstudio mit Welt-Phonetik &amp; REAPER-Atmo:</strong> <strong>S (19 €)</strong> Handout/Einspieler bis <code>180 Wörter</code> · <strong>M (39 €)</strong> Erzählszene bis <code>450 Wörter</code> <em>oder</em> animiertes <code>2.5D</code>-Charakterbild (<code>15–30 s</code>) · <strong>L (79 €)</strong> Story-Videosequenz (bis <code>90 s</code>) <em>oder</em> mehrstimmige Szene bis <code>1.000 Wörter</code>.</span><br>
+                  <span id="tr-audio-desc"><strong>KI-Tonstudio mit Welt-Phonetik &amp; REAPER-Atmo:</strong> <strong>S (19 €)</strong> Handout bis <code>180 Wörter</code> <em>oder</em> 5er-Figuren-Voiceline-Set inkl. Sprechblasen-Skript · <strong>M (39 €)</strong> Erzählszene bis <code>450 Wörter</code> <em>oder</em> animiertes <code>2.5D</code>-Charakterbild (<code>15–30 s</code>) · <strong>L (79 €)</strong> Story-Videosequenz (bis <code>90 s</code>) <em>oder</em> mehrstimmige Szene bis <code>1.000 Wörter</code>.</span><br>
                   <a href="#story-und-audio" class="pkg-detail-link" id="tr-audio-link">Hörbeispiele &amp; 2.5D-Videosequenz oben anhören &uarr;</a>
                 </td>
                 <td>
@@ -3157,7 +3367,7 @@
                   <option data-pkg-key="S_EXCL" value="Stufe S — 4-Slot Figuren- &amp; Zauber-Baukasten (52 EUR Exklusiv)">4-Slot Figuren- &amp; Zauber-Baukasten (52,00 € Exklusiv)</option>
                   <option data-pkg-key="XL_COMM" value="Stufe XL — Multi-Level / 3er-Set bis 44x32 (129 EUR Community -25 %)">Stufe XL — Multi-Level / 3er-Set bis 44x32 / ~1.400 Felder (129,00 € Community -25 %)</option>
                   <option data-pkg-key="XL_EXCL" value="Stufe XL — Multi-Level / 3er-Set bis 44x32 (169 EUR Exklusiv)">Stufe XL — Multi-Level / 3er-Set bis 44x32 / ~1.400 Felder (169,00 € Exklusiv)</option>
-                  <option data-pkg-key="AUDIO_S_19" value="Story &amp; Audio S — Vertonter Tisch-Einspieler / Handout bis 180 Wörter (19 EUR Festpreis)">Story &amp; Audio S — Vertonter Tisch-Einspieler / Handout bis 180 Wörter (19,00 € Festpreis)</option>
+                  <option data-pkg-key="AUDIO_S_19" value="Story &amp; Audio S — Handout bis 180 Wörter ODER 5er-Figuren-Voiceline-Set inkl. Sprechblasen-Skript (19 EUR Festpreis)">Story &amp; Audio S — Handout bis 180 Wörter ODER 5er-Figuren-Voiceline-Set inkl. Sprechblasen-Skript (19,00 € Festpreis)</option>
                   <option data-pkg-key="AUDIO_M_39" value="Story &amp; Video M — Erzählszene bis 450 Wörter ODER animiertes 2.5D-Szenenbild mit Ton (39 EUR Festpreis)">Story &amp; Video M — Erzählszene bis 450 Wörter ODER animiertes 2.5D-Szenenbild mit Ton (39,00 € Festpreis)</option>
                   <option data-pkg-key="AUDIO_L_79" value="Story &amp; Video L — Animierte Story-Videosequenz bis 90 s ODER mehrstimmige Hörspiel-Szene bis 1.000 Wörter (79 EUR Festpreis)">Story &amp; Video L — Animierte Story-Videosequenz bis 90 s ODER mehrstimmige Hörspiel-Szene bis 1.000 Wörter (79,00 € Festpreis)</option>
                   <option data-pkg-key="B2B" value="Großauftrag / Dauerhafte Zusammenarbeit (Individuelles Projektangebot)">Großauftrag / Dauerhafte Zusammenarbeit (&gt; 1.400 Felder, Serie, Streamer/B2B)</option>
@@ -4643,7 +4853,7 @@
         L_EXCL: 'Stufe L — Wunsch-Schauplatz bis 32x24 (92 EUR',
         XL_COMM: 'Stufe XL — Multi-Level / 3er-Set bis 44x32 (129 EUR',
         XL_EXCL: 'Stufe XL — Multi-Level / 3er-Set bis 44x32 (169 EUR',
-        AUDIO_S_19: 'Story & Audio S — Vertonter Tisch-Einspieler',
+        AUDIO_S_19: 'Story & Audio S — Handout bis 180 Wörter',
         AUDIO_M_39: 'Story & Video M — Erzählszene',
         AUDIO_L_79: 'Story & Video L — Animierte Story-Videosequenz',
         B2B: 'Großauftrag / Dauerhafte Zusammenarbeit',
@@ -4833,18 +5043,41 @@
             : '<strong>Rot' + (st === 'red' ? activeSuffix : '') + ':</strong> Aktuell keine weiteren Aufträge / Auftragsstopp' + untilDe + '.';
         }
       }
-      // Story-Hörbeispiele & 2.5D-Cutscene-Player (stets nur 1 Quelle gleichzeitig aktiv)
+      // Story-Hörbeispiele, Figuren-Voicelines & 2.5D-Cutscene-Player (stets nur 1 Quelle gleichzeitig aktiv)
       let activeStoryAudio = null;
       let activeStoryBtn = null;
+      let activeVlCard = null;
+      let vlTypingTimer = null;
+      let vlHideTimer = null;
       const storyCutVid = document.getElementById('story-cutscene-video');
       const storyCutBtn = document.getElementById('btn-play-story-cutscene');
+      const vlMacroBtn = document.getElementById('btn-toggle-vl-macro');
+      const vlMacroCode = document.getElementById('vl-macro-code');
 
       function resetStoryAudioBtn(btn) {
         if (!btn) return;
         btn.textContent = document.documentElement.lang === 'en' ? 'Listen' : 'Anhören';
       }
 
+      function resetVlCard(card) {
+        if (!card) return;
+        card.classList.remove('is-active');
+        const bubble = card.querySelector('[data-vl-bubble]');
+        if (bubble) {
+          bubble.classList.remove('is-visible');
+          bubble.innerHTML = '';
+        }
+        const btn = card.querySelector('[data-vl-btn]');
+        if (btn) {
+          btn.textContent = document.documentElement.lang === 'en'
+            ? 'Test Speech Bubble & Voiceline'
+            : 'Sprechblase & Voiceline testen';
+        }
+      }
+
       function stopAllStoryMedia(exceptVideo) {
+        if (vlTypingTimer) { clearTimeout(vlTypingTimer); vlTypingTimer = null; }
+        if (vlHideTimer) { clearTimeout(vlHideTimer); vlHideTimer = null; }
         if (activeStoryAudio) {
           try { activeStoryAudio.pause(); activeStoryAudio.currentTime = 0; } catch (_) {}
           activeStoryAudio = null;
@@ -4852,6 +5085,10 @@
         if (activeStoryBtn) {
           resetStoryAudioBtn(activeStoryBtn);
           activeStoryBtn = null;
+        }
+        if (activeVlCard) {
+          resetVlCard(activeVlCard);
+          activeVlCard = null;
         }
         if (!exceptVideo && storyCutVid && !storyCutVid.paused) {
           try { storyCutVid.pause(); } catch (_) {}
@@ -4861,6 +5098,72 @@
               : 'Videosequenz mit Ton abspielen';
           }
         }
+      }
+
+      document.querySelectorAll('[data-vl-card]').forEach((card) => {
+        const triggerStage = card.querySelector('[data-vl-trigger]');
+        const btn = card.querySelector('[data-vl-btn]');
+        const bubble = card.querySelector('[data-vl-bubble]');
+        const playVoiceline = () => {
+          const src = card.getAttribute('data-vl-audio');
+          if (!src || !bubble) return;
+          if (activeVlCard === card && (vlTypingTimer !== null || (activeStoryAudio && !activeStoryAudio.paused))) {
+            stopAllStoryMedia(false);
+            return;
+          }
+          stopAllStoryMedia(false);
+          activeVlCard = card;
+          card.classList.add('is-active');
+          if (btn) {
+            btn.textContent = document.documentElement.lang === 'en' ? 'Stop' : 'Stopp';
+          }
+          // Phase 1 (460 ms): Pulsierende Tipp-Sprechblase (• • •) über der Figur
+          bubble.innerHTML = '<span class="vtt-bubble-dots" aria-label="..."><span></span><span></span><span></span></span>';
+          bubble.classList.add('is-visible');
+
+          const aud = new Audio(src);
+          aud.volume = 0.88;
+          activeStoryAudio = aud;
+
+          vlTypingTimer = setTimeout(() => {
+            vlTypingTimer = null;
+            if (activeVlCard !== card) return;
+            const isEn = document.documentElement.lang === 'en';
+            bubble.textContent = isEn
+              ? (card.getAttribute('data-quote-en') || '')
+              : (card.getAttribute('data-quote-de') || '');
+            aud.play().catch(() => stopAllStoryMedia(false));
+          }, 460);
+
+          aud.addEventListener('ended', () => {
+            if (activeVlCard !== card) return;
+            activeStoryAudio = null;
+            if (btn) {
+              btn.textContent = document.documentElement.lang === 'en'
+                ? 'Replay Bubble & Voiceline'
+                : 'Erneut abspielen';
+            }
+            vlHideTimer = setTimeout(() => {
+              if (activeVlCard === card) {
+                resetVlCard(card);
+                activeVlCard = null;
+              }
+            }, 1300);
+          });
+        };
+        if (triggerStage) triggerStage.addEventListener('click', playVoiceline);
+        if (btn) btn.addEventListener('click', playVoiceline);
+      });
+
+      if (vlMacroBtn && vlMacroCode) {
+        vlMacroBtn.addEventListener('click', () => {
+          const nextHidden = !vlMacroCode.hidden;
+          vlMacroCode.hidden = nextHidden;
+          const isEn = document.documentElement.lang === 'en';
+          vlMacroBtn.textContent = nextHidden
+            ? (isEn ? 'Inspect Foundry Core Script (.js)' : 'Foundry-Core-Skript einblenden (.js)')
+            : (isEn ? 'Hide Foundry Core Script (.js)' : 'Foundry-Core-Skript ausblenden (.js)');
+        });
       }
 
       document.querySelectorAll('[data-story-audio]').forEach((btn) => {
@@ -4912,6 +5215,26 @@
           const isPlayingThis = btn === activeStoryBtn && activeStoryAudio && !activeStoryAudio.paused;
           btn.textContent = isPlayingThis ? (isEn ? 'Stop' : 'Stopp') : (isEn ? 'Listen' : 'Anhören');
         });
+        document.querySelectorAll('[data-vl-card]').forEach((card) => {
+          const btn = card.querySelector('[data-vl-btn]');
+          const bubble = card.querySelector('[data-vl-bubble]');
+          const isPlayingThis = card === activeVlCard && (vlTypingTimer !== null || (activeStoryAudio && !activeStoryAudio.paused));
+          if (btn) {
+            btn.textContent = isPlayingThis
+              ? (isEn ? 'Stop' : 'Stopp')
+              : (isEn ? 'Test Speech Bubble & Voiceline' : 'Sprechblase & Voiceline testen');
+          }
+          if (card === activeVlCard && bubble && bubble.classList.contains('is-visible') && !bubble.querySelector('.vtt-bubble-dots')) {
+            bubble.textContent = isEn
+              ? (card.getAttribute('data-quote-en') || '')
+              : (card.getAttribute('data-quote-de') || '');
+          }
+        });
+        if (vlMacroBtn && vlMacroCode) {
+          vlMacroBtn.textContent = vlMacroCode.hidden
+            ? (isEn ? 'Inspect Foundry Core Script (.js)' : 'Foundry-Core-Skript einblenden (.js)')
+            : (isEn ? 'Hide Foundry Core Script (.js)' : 'Foundry-Core-Skript ausblenden (.js)');
+        }
         if (storyCutBtn && storyCutVid) {
           storyCutBtn.textContent = !storyCutVid.paused
             ? (isEn ? 'Pause Cutscene' : 'Videosequenz pausieren')
@@ -4941,7 +5264,7 @@
       });
     })();
   </script>
-  <script src="./i18n_and_nav.js?v=20261213_shop17"></script>
-  <script src="./vault_ui.js?v=20261213_shop17"></script>
+  <script src="./i18n_and_nav.js?v=20261213_shop18"></script>
+  <script src="./vault_ui.js?v=20261213_shop18"></script>
 </body>
 </html>

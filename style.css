@@ -4377,7 +4377,7 @@ a:hover {
 /* Einheitliches linkes Seitenmenü (Shop & Portal-Arbeitsbereiche) */
 .shop-workspace-layout {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
+  grid-template-columns: 272px minmax(0, 1fr);
   gap: 28px;
   align-items: start;
 }
@@ -4483,9 +4483,75 @@ a:hover {
   background: rgba(216, 176, 101, 0.12);
 }
 
+.portal-side-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.portal-side-parent-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.portal-side-subtoggle {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gold);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.portal-side-subtoggle:hover {
+  color: #ffffff;
+  border-color: rgba(216, 176, 101, 0.45);
+  background: rgba(216, 176, 101, 0.12);
+}
+
+.portal-side-subtoggle svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s ease;
+}
+
+.portal-side-subtoggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+
+.portal-side-btn.has-subtoggle {
+  padding-left: 8px;
+}
+
+.portal-side-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 2px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.portal-side-sublist[hidden] {
+  display: none !important;
+}
+
 .portal-side-btn.is-sub {
-  padding: 6px 10px 6px 20px;
-  font-size: 0.85rem;
+  padding: 6px 10px 6px 15px;
+  font-size: 0.84rem;
   color: var(--text-dim);
   position: relative;
 }
@@ -4493,36 +4559,65 @@ a:hover {
 .portal-side-btn.is-sub::before {
   content: "";
   position: absolute;
-  left: 10px;
+  left: 5px;
   top: 4px;
   bottom: 4px;
   width: 1px;
-  background: rgba(216, 176, 101, 0.22);
+  background: rgba(216, 176, 101, 0.24);
 }
 
-.portal-side-custom-cta {
-  margin-top: 8px;
+.portal-side-wish-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 2px 0;
+  text-decoration: none;
+}
+
+.portal-side-wish-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 11px;
+  width: 100%;
+  padding: 9px 13px;
   border-radius: 8px;
-  border: 1px solid rgba(216, 176, 101, 0.36);
-  background: linear-gradient(180deg, rgba(216, 176, 101, 0.13) 0%, rgba(164, 42, 34, 0.14) 100%);
-  color: var(--gold-bright);
-  font-family: var(--font-oswald);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  border: 1px solid rgba(242, 198, 122, 0.5);
+  background: linear-gradient(180deg, #b82b22 0%, #7d1914 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: var(--font-inter);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: transform 0.16s ease, border-color 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
 }
 
-.portal-side-custom-cta:hover {
-  color: #ffffff;
-  border-color: rgba(216, 176, 101, 0.68);
-  background: linear-gradient(180deg, rgba(216, 176, 101, 0.22) 0%, rgba(184, 48, 38, 0.24) 100%);
+.portal-side-wish-arrow {
+  font-size: 0.92rem;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.portal-side-wish-card:hover .portal-side-wish-btn {
+  filter: brightness(1.1);
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 14px rgba(216, 176, 101, 0.18);
+}
+
+.portal-side-wish-sub {
+  display: block;
+  text-align: center;
+  font-family: var(--font-inter);
+  font-size: 0.77rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  transition: color 0.16s ease;
+}
+
+.portal-side-wish-card:hover .portal-side-wish-sub {
+  color: var(--text-primary);
 }
 
 .portal-side-divider {

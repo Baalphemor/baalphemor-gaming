@@ -17,7 +17,7 @@
 
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261213_shop17">
+  <link rel="stylesheet" href="../style.css?v=20261213_shop18">
 </head>
 <body>
 
@@ -121,29 +121,36 @@
                   <span class="portal-side-count">6</span>
                 </button>
               </li>
-              <li>
-                <button type="button" class="portal-side-btn" data-dir-era="vtt-assets">
-                  <span>VTT-Assets</span>
-                  <span class="portal-side-count">5</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-zauber">
-                  <span>Zauber &amp; Kampf-Effekte</span>
-                  <span class="portal-side-count">3</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-figuren-standard">
-                  <span>Völker &amp; Figuren (1×1–2×2)</span>
-                  <span class="portal-side-count">1</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-figuren-gross">
-                  <span>Monster &amp; Bosse (3×3+)</span>
-                  <span class="portal-side-count">1</span>
-                </button>
+              <li class="portal-side-group">
+                <div class="portal-side-parent-row">
+                  <button type="button" class="portal-side-subtoggle" data-subcat-toggle="shop-sub-vtt-assets" aria-expanded="true" aria-controls="shop-sub-vtt-assets" title="Unterkategorien von VTT-Assets ein- oder ausklappen">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+                  </button>
+                  <button type="button" class="portal-side-btn has-subtoggle" data-dir-era="vtt-assets">
+                    <span>VTT-Assets</span>
+                    <span class="portal-side-count">5</span>
+                  </button>
+                </div>
+                <ul class="portal-side-sublist" id="shop-sub-vtt-assets">
+                  <li>
+                    <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-zauber">
+                      <span>Zauber &amp; Kampf-Effekte</span>
+                      <span class="portal-side-count">3</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-figuren-standard">
+                      <span>Völker &amp; Figuren (1×1–2×2)</span>
+                      <span class="portal-side-count">1</span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-figuren-gross">
+                      <span>Monster &amp; Bosse (3×3+)</span>
+                      <span class="portal-side-count">1</span>
+                    </button>
+                  </li>
+                </ul>
               </li>
               <li>
                 <button type="button" class="portal-side-btn" data-dir-era="5e-module">
@@ -153,9 +160,14 @@
               </li>
             </ul>
 
-            <a id="shop-side-custom-cta" href="../vtt-schmiede/#story-und-audio" target="_blank" rel="noopener" class="portal-side-custom-cta" title="Öffnet einen neuen Tab: Eigene Figur, Zauber, Karte, Story-Videosequenz oder Erzählstimme beauftragen">
-              <span>Modell, Sound &amp; Story nach Wunsch</span>
-              <span>↗</span>
+            <div class="portal-side-divider" role="separator"></div>
+
+            <a id="shop-side-custom-cta" href="../vtt-schmiede/#story-und-audio" target="_blank" rel="noopener" class="portal-side-wish-card" title="Öffnet einen neuen Tab: Eigene Figur, Voiceline, Soundkulisse oder Ambientsituation anfragen">
+              <span class="portal-side-wish-btn">
+                <span>Euer Asset nach Wunsch</span>
+                <span class="portal-side-wish-arrow" aria-hidden="true">↗</span>
+              </span>
+              <span class="portal-side-wish-sub">Modell, Sound oder Ambientsituation</span>
             </a>
 
             <div class="portal-side-divider" role="separator"></div>
@@ -1332,8 +1344,8 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261213_shop17"></script>
-  <script src="./shop_vault.js?v=20261213_shop17"></script>
-  <script src="./shop_showcases.js?v=20261213_shop17"></script>
+  <script src="../script.js?v=20261213_shop18"></script>
+  <script src="./shop_vault.js?v=20261213_shop18"></script>
+  <script src="./shop_showcases.js?v=20261213_shop18"></script>
 </body>
 </html>

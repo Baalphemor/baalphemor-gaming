@@ -298,11 +298,19 @@ if (parsedPages.has('shop/index.html')) {
     !shopHtml.includes('data-dir-era="vtt-zauber"') ||
     !shopHtml.includes('data-dir-era="vtt-figuren-standard"') ||
     !shopHtml.includes('data-dir-era="vtt-figuren-gross"') ||
-    !shopHtml.includes('data-dir-era="5e-module"')
+    !shopHtml.includes('data-dir-era="5e-module"') ||
+    !shopHtml.includes('data-subcat-toggle="shop-sub-vtt-assets"') ||
+    !shopHtml.includes('id="shop-sub-vtt-assets"')
   ) {
-    fail('shop/index.html: Pflicht-Kategorien inkl. VTT-Unterkategorien (vtt-assets, vtt-zauber, vtt-figuren-standard, vtt-figuren-gross, 5e-module) fehlen');
-  } else if (!shopHtml.includes('id="shop-side-custom-cta"') || !/id="shop-side-custom-cta"[^>]*target="_blank"/i.test(shopHtml)) {
-    fail('shop/index.html: Direkter Wunsch-Auftrag-Link unter Kategorien (#shop-side-custom-cta mit target="_blank") fehlt');
+    fail('shop/index.html: Pflicht-Kategorien oder ein-/ausklappbares VTT-Untermenü (data-subcat-toggle / #shop-sub-vtt-assets) fehlen');
+  } else if (
+    !shopHtml.includes('id="shop-side-custom-cta"') ||
+    !/id="shop-side-custom-cta"[^>]*target="_blank"/i.test(shopHtml) ||
+    !shopHtml.includes('Euer Asset nach Wunsch') ||
+    !shopHtml.includes('Modell, Sound oder Ambientsituation') ||
+    !/data-dir-era="5e-module"[\s\S]{0,450}portal-side-divider[\s\S]{0,220}id="shop-side-custom-cta"/i.test(shopHtml)
+  ) {
+    fail('shop/index.html: Wunsch-Button (#shop-side-custom-cta mit Trennstrich nach 5E-Module, "Euer Asset nach Wunsch", "Modell, Sound oder Ambientsituation" & target="_blank") fehlt');
   } else if (
     shopHtml.indexOf('Live-Beispiele') !== -1 &&
     /Live-Beispiele[\s\S]{0,900}Alle 14 Zauber testen/i.test(shopHtml)
@@ -531,12 +539,16 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
     'paket-einheiten-und-zauber.html',
     'paket-karten-und-schauplaetze.html',
     'id="story-und-audio"',
+    'id="token-voiceline-showcase"',
     'AUDIO_S_19',
     'AUDIO_M_39',
     'AUDIO_L_79',
     'demo_01_lagerfeuer_erzaehler.ogg',
     'demo_02_chronistin_brief.ogg',
     'demo_03_boss_grabstimme.ogg',
+    'voiceline_01_torwaechter.ogg',
+    'voiceline_02_riese_boss.ogg',
+    'voiceline_03_magistra_warnung.ogg',
     'vault_ui.js',
     'baalphemor_vtt_schmiede_lager_demo_foundry.zip',
     'vtt-workspace-shell'
