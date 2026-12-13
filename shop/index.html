@@ -17,7 +17,7 @@
 
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261213_shop16">
+  <link rel="stylesheet" href="../style.css?v=20261213_shop17">
 </head>
 <body>
 
@@ -96,8 +96,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               <span id="shop-vault-btn-label">Mein Tresor / Login</span>
             </button>
-            <a href="../vtt-schmiede/" class="btn-secondary btn-sm">
-              <span>Wunsch-Auftrag in der VTT-Schmiede ➔</span>
+            <a href="../vtt-schmiede/#wunschliste" target="_blank" rel="noopener" class="btn-secondary btn-sm" title="Öffnet die VTT-Schmiede in einem neuen Tab (Shop bleibt geöffnet)">
+              <span>Wunsch-Auftrag in der VTT-Schmiede ↗</span>
             </a>
           </div>
         </div>
@@ -128,6 +128,24 @@
                 </button>
               </li>
               <li>
+                <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-zauber">
+                  <span>Zauber &amp; Kampf-Effekte</span>
+                  <span class="portal-side-count">3</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-figuren-standard">
+                  <span>Völker &amp; Figuren (1×1–2×2)</span>
+                  <span class="portal-side-count">1</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="portal-side-btn is-sub" data-dir-era="vtt-figuren-gross">
+                  <span>Monster &amp; Bosse (3×3+)</span>
+                  <span class="portal-side-count">1</span>
+                </button>
+              </li>
+              <li>
                 <button type="button" class="portal-side-btn" data-dir-era="5e-module">
                   <span>5E-Module</span>
                   <span class="portal-side-count">1</span>
@@ -135,33 +153,14 @@
               </li>
             </ul>
 
+            <a id="shop-side-custom-cta" href="../vtt-schmiede/#story-und-audio" target="_blank" rel="noopener" class="portal-side-custom-cta" title="Öffnet einen neuen Tab: Eigene Figur, Zauber, Karte, Story-Videosequenz oder Erzählstimme beauftragen">
+              <span>Modell, Sound &amp; Story nach Wunsch</span>
+              <span>↗</span>
+            </a>
+
             <div class="portal-side-divider" role="separator"></div>
             <span class="portal-side-heading">Live-Beispiele</span>
             <ul class="portal-side-items">
-              <li>
-                <a href="./die-hogrur-vtt-paket/" class="portal-side-link">
-                  <span>Hogrur-Paket (15 Vorschauen)</span>
-                  <span>➔</span>
-                </a>
-              </li>
-              <li>
-                <a href="./klassische-zauber-paket-1/" class="portal-side-link">
-                  <span>Alle 14 Zauber testen</span>
-                  <span>➔</span>
-                </a>
-              </li>
-              <li>
-                <a href="./klassische-angriffe-paket-1/" class="portal-side-link">
-                  <span>Alle 13 Angriffe testen</span>
-                  <span>➔</span>
-                </a>
-              </li>
-              <li>
-                <a href="./kampfmanoever-spezialeffekte-paket-1/" class="portal-side-link">
-                  <span>Alle 12 Manöver testen</span>
-                  <span>➔</span>
-                </a>
-              </li>
               <li>
                 <a href="./nordland-barbaren-riese-3x3/" class="portal-side-link">
                   <span>Nordland-Riese 3×3 testen</span>
@@ -176,7 +175,7 @@
               </li>
               <li>
                 <a href="#einzel-token-demo" class="portal-side-link">
-                  <span>Beispiel-Token (Hogrur)</span>
+                  <span>Beispiel-Token (4×4 Bühne)</span>
                   <span>↓</span>
                 </a>
               </li>
@@ -198,9 +197,9 @@
                 </a>
               </li>
               <li>
-                <a href="../vtt-schmiede/" class="portal-side-link">
+                <a href="../vtt-schmiede/" target="_blank" rel="noopener" class="portal-side-link" title="Öffnet die VTT-Schmiede in einem neuen Tab">
                   <span>VTT-Schmiede</span>
-                  <span>➔</span>
+                  <span>↗</span>
                 </a>
               </li>
               <li>
@@ -214,7 +213,7 @@
 
           <div class="shop-main-column">
             <!-- Einmaliger, redundanzfreier 3er-Starter-Bundle-Balken für die 4,99-€-VTT-Effektpakete (~20 % Preisvorteil) -->
-            <div class="shop-bundle-callout" id="vtt-fx-3er-bundle" data-era-banner="vtt-assets" style="margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+            <div class="shop-bundle-callout" id="vtt-fx-3er-bundle" data-era-banner="vtt-assets vtt-zauber" style="margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
               <div style="flex: 1 1 520px;">
                 <span class="shop-bundle-title">3er-Starter-Bundle: Zauberpaket I + Angriffspaket I + Kampfmanöver I (~20 % Preisnachlass):</span>
                 <span>Alle <strong>39 Dual-Alpha-Animationen</strong> (14 Zauber, 13 Waffen &amp; 12 Kampfmanöver inkl. <code>24× 48-kHz-Audio</code> &amp; 3 Foundry-Core-Steuerpulten) zusammen für <strong><code>11,99 €</code></strong> statt <code>14,97 €</code> im Einzelkauf.</span>
@@ -230,10 +229,10 @@
             <div class="shop-cards-grid is-wide-grid" data-dir-list data-dir-results-anchor>
 
           <!-- KATEGORIE 1: VTT-ASSETS — Die Hogrur Tokens & Multi-VTT-Paket -->
-          <article class="shop-visual-card" id="vtt-hogrur" data-dir-item data-order="1" data-era="vtt-assets">
+          <article class="shop-visual-card" id="vtt-hogrur" data-dir-item data-order="1" data-era="vtt-assets vtt-figuren-standard">
             <div class="shop-card-head">
               <div class="episode-meta-row" style="margin-bottom: 6px;">
-                <span class="episode-era-tag">KATEGORIE 1 · VTT-ASSETS</span>
+                <span class="episode-era-tag">VTT-ASSETS · VÖLKER &amp; FIGUREN (1×1–2×2)</span>
                 <span class="episode-status-tag">Release v1.3.0 · Multi-VTT</span>
               </div>
               <h3>Die Hogrur — Animierte 2×2-Tokens &amp; Multi-VTT-Paket</h3>
@@ -293,10 +292,10 @@
           </article>
 
           <!-- KATEGORIE 1: VTT-ASSETS — Klassische Rollenspiel-Zauber Paket I (4,99 €) -->
-          <article class="shop-visual-card" id="vtt-zauber-paket-1" data-dir-item data-order="2" data-era="vtt-assets">
+          <article class="shop-visual-card" id="vtt-zauber-paket-1" data-dir-item data-order="2" data-era="vtt-assets vtt-zauber">
             <div class="shop-card-head">
               <div class="episode-meta-row" style="margin-bottom: 6px;">
-                <span class="episode-era-tag">KATEGORIE 1 · VTT-ASSETS</span>
+                <span class="episode-era-tag">VTT-ASSETS · ZAUBER &amp; KAMPF-EFFEKTE</span>
                 <span class="episode-status-tag">Neu v1.0.0 · Editionen 4.1 &amp; 5 sowie 5E</span>
               </div>
               <h3>Klassische Rollenspiel-Zauber — Paket I: Licht, Erkenntnis &amp; Schutz</h3>
@@ -345,10 +344,10 @@
           </article>
 
           <!-- KATEGORIE 1: VTT-ASSETS — Klassische Waffen- & Angriffsanimationen Paket I (4,99 €) -->
-          <article class="shop-visual-card" id="vtt-angriffe-paket-1" data-dir-item data-order="3" data-era="vtt-assets">
+          <article class="shop-visual-card" id="vtt-angriffe-paket-1" data-dir-item data-order="3" data-era="vtt-assets vtt-zauber">
             <div class="shop-card-head">
               <div class="episode-meta-row" style="margin-bottom: 6px;">
-                <span class="episode-era-tag">KATEGORIE 1 · VTT-ASSETS</span>
+                <span class="episode-era-tag">VTT-ASSETS · ZAUBER &amp; KAMPF-EFFEKTE</span>
                 <span class="episode-status-tag">Neu v1.0.0 · Editionen 4.1 &amp; 5 sowie 5E</span>
               </div>
               <h3>Klassische Waffen- &amp; Angriffsanimationen — Paket I: Nahkampf, Parade &amp; Fernkampf</h3>
@@ -397,10 +396,10 @@
           </article>
 
           <!-- KATEGORIE 1: VTT-ASSETS — Kampfmanöver & Spezial-Effekte Paket I (4,99 €) -->
-          <article class="shop-visual-card" id="vtt-manoever-paket-1" data-dir-item data-order="4" data-era="vtt-assets">
+          <article class="shop-visual-card" id="vtt-manoever-paket-1" data-dir-item data-order="4" data-era="vtt-assets vtt-zauber">
             <div class="shop-card-head">
               <div class="episode-meta-row" style="margin-bottom: 6px;">
-                <span class="episode-era-tag">KATEGORIE 1 · VTT-ASSETS</span>
+                <span class="episode-era-tag">VTT-ASSETS · ZAUBER &amp; KAMPF-EFFEKTE</span>
                 <span class="episode-status-tag">Neu v1.0.0 · Editionen 4.1 &amp; 5 sowie 5E</span>
               </div>
               <h3>Kampfmanöver &amp; Spezial-Effekte — Paket I: Wucht, Taktik &amp; Zustände</h3>
@@ -449,10 +448,10 @@
           </article>
 
           <!-- KATEGORIE 1: VTT-ASSETS — Hünenhafter Nordland- & Barbaren-Riese 3×3 (6,99 €) -->
-          <article class="shop-visual-card" id="vtt-nordland-riese-3x3" data-dir-item data-order="5" data-era="vtt-assets">
+          <article class="shop-visual-card" id="vtt-nordland-riese-3x3" data-dir-item data-order="5" data-era="vtt-assets vtt-figuren-gross">
             <div class="shop-card-head">
               <div class="episode-meta-row" style="margin-bottom: 6px;">
-                <span class="episode-era-tag">KATEGORIE 1 · VTT-ASSETS</span>
+                <span class="episode-era-tag">VTT-ASSETS · MONSTER &amp; BOSSE (3×3+)</span>
                 <span class="episode-status-tag">Neu v1.0.0 · 3×3 Boss-Großmodell</span>
               </div>
               <h3>Hünenhafter Nordland- &amp; Barbaren-Riese — Animiertes 3×3-Bossmodell</h3>
@@ -1333,8 +1332,8 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261213_shop16"></script>
-  <script src="./shop_vault.js?v=20261213_shop16"></script>
-  <script src="./shop_showcases.js?v=20261213_shop16"></script>
+  <script src="../script.js?v=20261213_shop17"></script>
+  <script src="./shop_vault.js?v=20261213_shop17"></script>
+  <script src="./shop_showcases.js?v=20261213_shop17"></script>
 </body>
 </html>

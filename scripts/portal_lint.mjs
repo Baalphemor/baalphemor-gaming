@@ -293,8 +293,21 @@ if (parsedPages.has('shop/index.html')) {
     !(shopHtml.indexOf('<span>VTT-Schmiede</span>') < shopHtml.indexOf('Weitere externe Shops'))
   ) {
     fail('shop/index.html: Linkes Seitenmenü muss in exakter Reihenfolge "Patreon (+ Treuebonus)", "VTT-Schmiede" und "Weitere externe Shops" führen');
-  } else if (!shopHtml.includes('data-dir-era="vtt-assets"') || !shopHtml.includes('data-dir-era="5e-module"')) {
-    fail('shop/index.html: Pflicht-Kategorien ("vtt-assets" und "5e-module") fehlen');
+  } else if (
+    !shopHtml.includes('data-dir-era="vtt-assets"') ||
+    !shopHtml.includes('data-dir-era="vtt-zauber"') ||
+    !shopHtml.includes('data-dir-era="vtt-figuren-standard"') ||
+    !shopHtml.includes('data-dir-era="vtt-figuren-gross"') ||
+    !shopHtml.includes('data-dir-era="5e-module"')
+  ) {
+    fail('shop/index.html: Pflicht-Kategorien inkl. VTT-Unterkategorien (vtt-assets, vtt-zauber, vtt-figuren-standard, vtt-figuren-gross, 5e-module) fehlen');
+  } else if (!shopHtml.includes('id="shop-side-custom-cta"') || !/id="shop-side-custom-cta"[^>]*target="_blank"/i.test(shopHtml)) {
+    fail('shop/index.html: Direkter Wunsch-Auftrag-Link unter Kategorien (#shop-side-custom-cta mit target="_blank") fehlt');
+  } else if (
+    shopHtml.indexOf('Live-Beispiele') !== -1 &&
+    /Live-Beispiele[\s\S]{0,900}Alle 14 Zauber testen/i.test(shopHtml)
+  ) {
+    fail('shop/index.html: Überzählige Einzelpaket-Links ("Alle 14 Zauber testen") müssen aus der Live-Beispiele-Seitenleiste gekürzt sein');
   } else if (shopHtml.includes('data-dir-search')) {
     fail('shop/index.html: Überdimensionierte Such-/18-Button-Filterwand darf bei kompaktem 2-Kategorien-Shop nicht mehr aktiv sein');
   } else if (shopCards.length !== 6) {
@@ -517,6 +530,13 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
     'id="coin-voucher-strip"',
     'paket-einheiten-und-zauber.html',
     'paket-karten-und-schauplaetze.html',
+    'id="story-und-audio"',
+    'AUDIO_S_19',
+    'AUDIO_M_39',
+    'AUDIO_L_79',
+    'demo_01_lagerfeuer_erzaehler.ogg',
+    'demo_02_chronistin_brief.ogg',
+    'demo_03_boss_grabstimme.ogg',
     'vault_ui.js',
     'baalphemor_vtt_schmiede_lager_demo_foundry.zip',
     'vtt-workspace-shell'

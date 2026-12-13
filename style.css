@@ -4483,6 +4483,48 @@ a:hover {
   background: rgba(216, 176, 101, 0.12);
 }
 
+.portal-side-btn.is-sub {
+  padding: 6px 10px 6px 20px;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  position: relative;
+}
+
+.portal-side-btn.is-sub::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: rgba(216, 176, 101, 0.22);
+}
+
+.portal-side-custom-cta {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(216, 176, 101, 0.36);
+  background: linear-gradient(180deg, rgba(216, 176, 101, 0.13) 0%, rgba(164, 42, 34, 0.14) 100%);
+  color: var(--gold-bright);
+  font-family: var(--font-oswald);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.portal-side-custom-cta:hover {
+  color: #ffffff;
+  border-color: rgba(216, 176, 101, 0.68);
+  background: linear-gradient(180deg, rgba(216, 176, 101, 0.22) 0%, rgba(184, 48, 38, 0.24) 100%);
+}
+
 .portal-side-divider {
   height: 1px;
   background: rgba(255, 255, 255, 0.06);

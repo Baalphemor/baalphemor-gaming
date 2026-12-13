@@ -2199,8 +2199,9 @@
           <li><a href="#showcase-hogrur" data-sidenav="showcase-hogrur">03 · Einheit &amp; HUD</a></li>
           <li><a href="#showcase-lager" data-sidenav="showcase-lager">04 · Lagerszene</a></li>
           <li><a href="#showcase-oktart" data-sidenav="showcase-oktart">05 · Phasenzauber</a></li>
-          <li><a href="#tarife-und-patreon" data-sidenav="tarife-und-patreon">06 · Preise &amp; Tarife</a></li>
-          <li><a href="#wunschliste" data-sidenav="wunschliste">07 · Bestellen</a></li>
+          <li><a href="#story-und-audio" data-sidenav="story-und-audio">06 · Story, Video &amp; Stimmen</a></li>
+          <li><a href="#tarife-und-patreon" data-sidenav="tarife-und-patreon">07 · Preise &amp; Tarife</a></li>
+          <li><a href="#wunschliste" data-sidenav="wunschliste">08 · Bestellen</a></li>
         </ul>
 
         <div class="vtt-side-divider" role="separator"></div>
@@ -2800,6 +2801,90 @@
     </section>
 
     <!-- ========================================================
+         4B. VERTONTE STORY-SZENEN, ANIMIERTE 2.5D-VIDEOSEQUENZEN & KI-TONSTUDIO
+         ======================================================== -->
+    <section class="page-section alt-bg" id="story-und-audio">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker-tag" id="story-sec-kicker">NEU IN DER WERKSTATT · HÖRSPIEL-EINSPIELER &amp; ANIMIERTE CHARAKTER-SZENEN</span>
+          <h2 id="story-sec-title">Vertonte Rollenspiel-Szenen, Erzählstimmen &amp; 2.5D-Videosequenzen</h2>
+          <p id="story-sec-lead">
+            Vom knisternden Lagerfeuer-Prolog über vertonte Brief-Handouts bis zur animierten Charakter-Videosequenz inklusive Untertitel und <code>48-kHz</code>-Raumklang — individuell auf das Wording deiner Fantasy-Welt abgestimmt.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- LINKS: Animierte 2.5D-Charakter- & Story-Videosequenz -->
+          <article class="service-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <span class="service-num" id="story-vid-kicker">ANIMIERTE VIDEOSEQUENZ · CHARAKTERE, TEXT &amp; TON</span>
+              <h3 id="story-vid-title" style="margin-bottom: 12px;">2.5D-Szenenbilder &amp; Kapitel-Intros mit deinen Figuren</h3>
+              <div style="position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-iron); background: #090708; margin-bottom: 12px;" oncontextmenu="return false;">
+                <video id="story-cutscene-video" playsinline preload="none" poster="./assets/audio_demos/demo_cutscene_lagerfeuer_poster.webp?v=20261213_shop17" style="width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover;">
+                  <source src="./assets/audio_demos/demo_cutscene_lagerfeuer.webm?v=20261213_shop17" type="video/webm">
+                </video>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; background: rgba(12, 9, 10, 0.92); border-top: 1px solid rgba(216, 176, 101, 0.22);">
+                  <button type="button" class="btn btn-ember btn-sm" id="btn-play-story-cutscene">Videosequenz mit Ton abspielen</button>
+                  <span style="font-size: 0.78rem; color: var(--text-muted);" id="story-vid-meta"><code>16:9 WebM</code> · <code>48-kHz</code> Stimme &amp; Lagerfeuer</span>
+                </div>
+              </div>
+              <p id="story-vid-desc" style="font-size: 0.91rem; color: var(--text-muted);">
+                Ich setze deine Gruppen-Charaktere, Antagonisten oder Schauplätze als stimmungsvolle <strong>2.5D-Bewegungsszene</strong> in Szene (Kamerafahrt, Feuer-/Nebelpartikel, Kapitel- &amp; Untertiteleinblendung samt eingesprochener Stimme) — sofort abspielbar in Foundry VTT, Fantasy Grounds, OBS oder direkt am Spieltisch.
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <span style="font-size: 0.84rem; color: var(--gold-bright);" id="story-vid-price-hint">Festpreis ab <strong>39,00 €</strong> (2.5D-Szene) bzw. <strong>79,00 €</strong> (Mehrshot-Sequenz)</span>
+              <a href="#wunschliste" class="btn btn-gold btn-sm" id="btn-prefill-story-vid" data-prefill-key="AUDIO_M_39" data-prefill-cat="story_audio_video">Videosequenz anfragen</a>
+            </div>
+          </article>
+
+          <!-- RECHTS: 3 Klickbare 48-kHz Hörbeispiele & transparenter KI-Tonstudio-Hinweis -->
+          <article class="service-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <span class="service-num" id="story-aud-kicker">3 HÖRBEISPIELE (48 KHZ) · KI-STIMMEN MIT WELT-PHONETIK</span>
+              <h3 id="story-aud-title" style="margin-bottom: 12px;">Erzählstimmen, Handouts &amp; mehrspurige Klangkulisse</h3>
+
+              <div style="display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-iron);">
+                  <div>
+                    <strong style="display: block; color: #fff; font-size: 0.9rem;" id="demo-a1-t">01 · Erzählerstimme am knisternden Lagerfeuer (18 s)</strong>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);" id="demo-a1-s">Ruhiger Chronist · Kalibriertes Fantasy-Wording (<em>Balurea, Krähensporn, Oktart</em>)</span>
+                  </div>
+                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_01_lagerfeuer_erzaehler.ogg?v=20261213_shop17">Anhören</button>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-iron);">
+                  <div>
+                    <strong style="display: block; color: #fff; font-size: 0.9rem;" id="demo-a2-t">02 · Vertontes Gelehrten-Handout im Nachtregen (18 s)</strong>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);" id="demo-a2-s">Chronistin · Brief- &amp; Tagebuch-Fundstück mit Regen- &amp; Kamin-Atmo</span>
+                  </div>
+                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_02_chronistin_brief.ogg?v=20261213_shop17">Anhören</button>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-iron);">
+                  <div>
+                    <strong style="display: block; color: #fff; font-size: 0.9rem;" id="demo-a3-t">03 · Boss- &amp; Grabstimme im Gewölbehall (15 s)</strong>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);" id="demo-a3-s">Antagonist · Katakomben-Hall &amp; Tor-Donner als Einspieler vor dem Kampf</span>
+                  </div>
+                  <button type="button" class="btn btn-iron btn-sm" data-story-audio="./assets/audio_demos/demo_03_boss_grabstimme.ogg?v=20261213_shop17">Anhören</button>
+                </div>
+              </div>
+
+              <div class="legal-guard-note" id="story-ai-guard">
+                <strong>Transparenter KI- &amp; Tonstudio-Workflow:</strong> Die Stimmen entstehen im hybriden KI-Sprachworkflow (kommerziell frei lizenziert), werden von mir aber <strong>gezielt per eigenem Aussprache- &amp; Phonetik-Training auf die Eigennamen und Begriffe deiner Fantasy-Welt abgestimmt</strong> und in REAPER mehrspurig gemastert (Lieferung jeweils mit &amp; ohne Hintergrund-Atmo). Kein Klonen fremder realer Sprecher; ausschließlich für eigene oder freie Spielleiter-Texte (<a href="./agb.html">siehe AGB</a>).
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <span style="font-size: 0.84rem; color: var(--gold-bright);" id="story-aud-price-hint">Tisch-Einspieler ab <strong>19,00 €</strong> · Erzählszene <strong>39,00 €</strong> · Hörspiel-Kapitel <strong>79,00 €</strong></span>
+              <a href="#wunschliste" class="btn btn-ember btn-sm" id="btn-prefill-story-aud" data-prefill-key="AUDIO_S_19" data-prefill-cat="story_audio_video">Erzählstimme anfragen</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
          5. 4-STUFEN-FESTPREISSYSTEM, COMMUNITY (-25 %) & PATREON 4 EUR VS. 7 EUR
          ======================================================== -->
     <section class="page-section" id="tarife-und-patreon">
@@ -2888,6 +2973,22 @@
                 </td>
                 <td>
                   <span class="price-strong">169,00 €</span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <strong style="display: block; color: #fff; font-family: var(--font-cinzel); font-size: 1.02rem;" id="tr-audio-title">Story-Stimme, Hörspiel-Szene &amp; 2.5D-Video</strong>
+                </td>
+                <td style="font-size: 0.89rem; color: var(--text-muted);">
+                  <span id="tr-audio-desc"><strong>KI-Tonstudio mit Welt-Phonetik &amp; REAPER-Atmo:</strong> <strong>S (19 €)</strong> Handout/Einspieler bis <code>180 Wörter</code> · <strong>M (39 €)</strong> Erzählszene bis <code>450 Wörter</code> <em>oder</em> animiertes <code>2.5D</code>-Charakterbild (<code>15–30 s</code>) · <strong>L (79 €)</strong> Story-Videosequenz (bis <code>90 s</code>) <em>oder</em> mehrstimmige Szene bis <code>1.000 Wörter</code>.</span><br>
+                  <a href="#story-und-audio" class="pkg-detail-link" id="tr-audio-link">Hörbeispiele &amp; 2.5D-Videosequenz oben anhören &uarr;</a>
+                </td>
+                <td>
+                  <span style="font-size: 0.82rem; color: var(--text-dim);" id="tr-audio-na">Individueller<br>Kampagnentext</span>
+                </td>
+                <td>
+                  <span class="price-strong">19 € / 39 € / 79 €</span>
                 </td>
               </tr>
 
@@ -3026,6 +3127,7 @@
                   <option data-cat-key="unit_spell_4slot" value="Animierte Figur / Einheiten-Token + Sound">Animierte Figur / Einheiten-Token + Sound</option>
                   <option data-cat-key="custom_spell" value="Individueller Wunsch-Zauber / 1-Klick-Phasenwechsel">Individueller Wunsch-Zauber / 1-Klick-Phasenwechsel</option>
                   <option data-cat-key="custom_scene" value="Kompletter Wunsch-Schauplatz nach Skizze/Idee">Kompletter Wunsch-Schauplatz nach Skizze/Idee</option>
+                  <option data-cat-key="story_audio_video" value="Erzählstimme, Hörspiel-Szene oder animierte 2.5D-Videosequenz">Erzählstimme, Hörspiel-Szene oder animierte 2.5D-Videosequenz</option>
                   <option data-cat-key="multilevel_port" value="Homebrew- / 5E-SRD-Portierung zwischen VTT-Systemen">Homebrew- / 5E-SRD-Portierung zwischen VTT-Systemen</option>
                   <option data-cat-key="b2b_campaign" value="Großauftrag / Dauerhafte Zusammenarbeit (Kampagne, Stream, Indie-Autor)">Großauftrag / Dauerhafte Zusammenarbeit (Kampagne, Stream, Indie-Autor)</option>
                   <option data-cat-key="gift_scroll" value="Geschenk-Schmiedebrief / Schmiedemünzen-Urkunde (ab 10 €)">Geschenk-Schmiedebrief / Schmiedemünzen-Urkunde (Wunschbetrag ab 10 €)</option>
@@ -3039,6 +3141,7 @@
                   <option data-vtt-key="fgu" value="Fantasy Grounds Unity (.mod inkl. LoS &amp; VP8-Alpha)">Fantasy Grounds Unity (.mod inkl. LoS &amp; VP8-Alpha)</option>
                   <option data-vtt-key="owlbear" value="Owlbear Rodeo 2.0 / Universal VTT (.dd2vtt)">Owlbear Rodeo 2.0 / Universal VTT (.dd2vtt)</option>
                   <option data-vtt-key="roll20" value="Roll20 Direkt-Paket (70 px) / Multi-VTT-Kombination">Roll20 Direkt-Paket (70 px) / Multi-VTT-Kombination</option>
+                  <option data-vtt-key="audio_video_any" value="Plattformunabhängig (.ogg / .mp3 / 16:9 .webm &amp; .mp4 für VTT, Stream &amp; Spieltisch)">Plattformunabhängig (.ogg / .mp3 / 16:9 .webm &amp; .mp4 für VTT, Stream &amp; Spieltisch)</option>
                 </select>
               </div>
             </div>
@@ -3054,6 +3157,9 @@
                   <option data-pkg-key="S_EXCL" value="Stufe S — 4-Slot Figuren- &amp; Zauber-Baukasten (52 EUR Exklusiv)">4-Slot Figuren- &amp; Zauber-Baukasten (52,00 € Exklusiv)</option>
                   <option data-pkg-key="XL_COMM" value="Stufe XL — Multi-Level / 3er-Set bis 44x32 (129 EUR Community -25 %)">Stufe XL — Multi-Level / 3er-Set bis 44x32 / ~1.400 Felder (129,00 € Community -25 %)</option>
                   <option data-pkg-key="XL_EXCL" value="Stufe XL — Multi-Level / 3er-Set bis 44x32 (169 EUR Exklusiv)">Stufe XL — Multi-Level / 3er-Set bis 44x32 / ~1.400 Felder (169,00 € Exklusiv)</option>
+                  <option data-pkg-key="AUDIO_S_19" value="Story &amp; Audio S — Vertonter Tisch-Einspieler / Handout bis 180 Wörter (19 EUR Festpreis)">Story &amp; Audio S — Vertonter Tisch-Einspieler / Handout bis 180 Wörter (19,00 € Festpreis)</option>
+                  <option data-pkg-key="AUDIO_M_39" value="Story &amp; Video M — Erzählszene bis 450 Wörter ODER animiertes 2.5D-Szenenbild mit Ton (39 EUR Festpreis)">Story &amp; Video M — Erzählszene bis 450 Wörter ODER animiertes 2.5D-Szenenbild mit Ton (39,00 € Festpreis)</option>
+                  <option data-pkg-key="AUDIO_L_79" value="Story &amp; Video L — Animierte Story-Videosequenz bis 90 s ODER mehrstimmige Hörspiel-Szene bis 1.000 Wörter (79 EUR Festpreis)">Story &amp; Video L — Animierte Story-Videosequenz bis 90 s ODER mehrstimmige Hörspiel-Szene bis 1.000 Wörter (79,00 € Festpreis)</option>
                   <option data-pkg-key="B2B" value="Großauftrag / Dauerhafte Zusammenarbeit (Individuelles Projektangebot)">Großauftrag / Dauerhafte Zusammenarbeit (&gt; 1.400 Felder, Serie, Streamer/B2B)</option>
                   <option data-pkg-key="GIFT_CUSTOM" value="Geschenk-Schmiedebrief / Schmiedemünzen-Urkunde (Wunschbetrag ab 10 EUR)">Geschenk-Schmiedebrief / Schmiedemünzen-Urkunde (Wunschbetrag ab 10,00 € frei wählbar)</option>
                 </select>
@@ -4537,6 +4643,9 @@
         L_EXCL: 'Stufe L — Wunsch-Schauplatz bis 32x24 (92 EUR',
         XL_COMM: 'Stufe XL — Multi-Level / 3er-Set bis 44x32 (129 EUR',
         XL_EXCL: 'Stufe XL — Multi-Level / 3er-Set bis 44x32 (169 EUR',
+        AUDIO_S_19: 'Story & Audio S — Vertonter Tisch-Einspieler',
+        AUDIO_M_39: 'Story & Video M — Erzählszene',
+        AUDIO_L_79: 'Story & Video L — Animierte Story-Videosequenz',
         B2B: 'Großauftrag / Dauerhafte Zusammenarbeit',
         GIFT_CUSTOM: 'Geschenk-Schmiedebrief',
         S_GIFT: 'Geschenk-Schmiedebrief',
@@ -4549,6 +4658,7 @@
         custom_spell: 'Individueller Wunsch-Zauber',
         map_awaken: 'Karten-Veredelung',
         custom_scene: 'Kompletter Wunsch-Schauplatz',
+        story_audio_video: 'Erzählstimme, Hörspiel-Szene oder animierte 2.5D-Videosequenz',
         multilevel_port: 'Homebrew- / 5E-SRD-Portierung',
         b2b_campaign: 'Großauftrag / Dauerhafte Zusammenarbeit',
         gift_scroll: 'Geschenk-Schmiedebrief (Weihnachten / Geburtstag)',
@@ -4572,6 +4682,17 @@
               categorySelect.value = cOpt.value;
               categorySelect.dispatchEvent(new Event('change', { bubbles: true }));
               break;
+            }
+          }
+        }
+        if (cKey === 'story_audio_video' || (mappedKey && mappedKey.startsWith('AUDIO_'))) {
+          const vttSel = document.getElementById('inq-vtt');
+          if (vttSel) {
+            for (const vOpt of vttSel.options) {
+              if (vOpt.getAttribute('data-vtt-key') === 'audio_video_any') {
+                vttSel.value = vOpt.value;
+                break;
+              }
             }
           }
         }
@@ -4712,9 +4833,97 @@
             : '<strong>Rot' + (st === 'red' ? activeSuffix : '') + ':</strong> Aktuell keine weiteren Aufträge / Auftragsstopp' + untilDe + '.';
         }
       }
+      // Story-Hörbeispiele & 2.5D-Cutscene-Player (stets nur 1 Quelle gleichzeitig aktiv)
+      let activeStoryAudio = null;
+      let activeStoryBtn = null;
+      const storyCutVid = document.getElementById('story-cutscene-video');
+      const storyCutBtn = document.getElementById('btn-play-story-cutscene');
+
+      function resetStoryAudioBtn(btn) {
+        if (!btn) return;
+        btn.textContent = document.documentElement.lang === 'en' ? 'Listen' : 'Anhören';
+      }
+
+      function stopAllStoryMedia(exceptVideo) {
+        if (activeStoryAudio) {
+          try { activeStoryAudio.pause(); activeStoryAudio.currentTime = 0; } catch (_) {}
+          activeStoryAudio = null;
+        }
+        if (activeStoryBtn) {
+          resetStoryAudioBtn(activeStoryBtn);
+          activeStoryBtn = null;
+        }
+        if (!exceptVideo && storyCutVid && !storyCutVid.paused) {
+          try { storyCutVid.pause(); } catch (_) {}
+          if (storyCutBtn) {
+            storyCutBtn.textContent = document.documentElement.lang === 'en'
+              ? 'Play Cutscene with Sound'
+              : 'Videosequenz mit Ton abspielen';
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-story-audio]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-story-audio');
+          if (!src) return;
+          if (activeStoryBtn === btn && activeStoryAudio && !activeStoryAudio.paused) {
+            stopAllStoryMedia(false);
+            return;
+          }
+          stopAllStoryMedia(false);
+          const aud = new Audio(src);
+          aud.volume = 0.85;
+          activeStoryAudio = aud;
+          activeStoryBtn = btn;
+          btn.textContent = document.documentElement.lang === 'en' ? 'Stop' : 'Stopp';
+          aud.addEventListener('ended', () => stopAllStoryMedia(false));
+          aud.play().catch(() => stopAllStoryMedia(false));
+        });
+      });
+
+      if (storyCutVid && storyCutBtn) {
+        const toggleCutscene = () => {
+          if (storyCutVid.paused) {
+            stopAllStoryMedia(true);
+            storyCutVid.muted = false;
+            storyCutVid.volume = 0.88;
+            storyCutVid.play().catch(() => {});
+            storyCutBtn.textContent = document.documentElement.lang === 'en' ? 'Pause Cutscene' : 'Videosequenz pausieren';
+          } else {
+            storyCutVid.pause();
+            storyCutBtn.textContent = document.documentElement.lang === 'en'
+              ? 'Play Cutscene with Sound'
+              : 'Videosequenz mit Ton abspielen';
+          }
+        };
+        storyCutBtn.addEventListener('click', toggleCutscene);
+        storyCutVid.addEventListener('click', toggleCutscene);
+        storyCutVid.addEventListener('ended', () => {
+          storyCutBtn.textContent = document.documentElement.lang === 'en'
+            ? 'Replay Cutscene with Sound'
+            : 'Videosequenz erneut abspielen';
+        });
+      }
+
+      function syncStoryMediaLabels() {
+        const isEn = document.documentElement.lang === 'en';
+        document.querySelectorAll('[data-story-audio]').forEach((btn) => {
+          const isPlayingThis = btn === activeStoryBtn && activeStoryAudio && !activeStoryAudio.paused;
+          btn.textContent = isPlayingThis ? (isEn ? 'Stop' : 'Stopp') : (isEn ? 'Listen' : 'Anhören');
+        });
+        if (storyCutBtn && storyCutVid) {
+          storyCutBtn.textContent = !storyCutVid.paused
+            ? (isEn ? 'Pause Cutscene' : 'Videosequenz pausieren')
+            : (isEn ? 'Play Cutscene with Sound' : 'Videosequenz mit Ton abspielen');
+        }
+      }
+      syncStoryMediaLabels();
+
       syncWorkshopAmpel();
       window.addEventListener('baalphemor-lang-change', () => {
         syncWorkshopAmpel();
+        syncStoryMediaLabels();
         syncGiftScrollPromoCards();
         renderSc2Stage();
         const en = document.documentElement.lang === 'en';
@@ -4732,7 +4941,7 @@
       });
     })();
   </script>
-  <script src="./i18n_and_nav.js?v=20261211_tb1"></script>
-  <script src="./vault_ui.js?v=20261211_nav1"></script>
+  <script src="./i18n_and_nav.js?v=20261213_shop17"></script>
+  <script src="./vault_ui.js?v=20261213_shop17"></script>
 </body>
 </html>

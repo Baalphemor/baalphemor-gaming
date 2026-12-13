@@ -252,8 +252,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       root.querySelectorAll('[data-era-banner]').forEach(bannerEl => {
-        const bEra = (bannerEl.getAttribute('data-era-banner') || '').toLowerCase();
-        bannerEl.hidden = !(activeEra === 'all' || activeEra.toLowerCase() === bEra);
+        const bEras = ' ' + (bannerEl.getAttribute('data-era-banner') || '').toLowerCase() + ' ';
+        bannerEl.hidden = !(activeEra === 'all' || bEras.includes(' ' + activeEra.toLowerCase() + ' '));
       });
     }
 
