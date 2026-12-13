@@ -541,6 +541,7 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
     'id="story-und-audio"',
     'id="token-voiceline-showcase"',
     'VOICELINE_AUDIO_CUSTOM',
+    'id="inq-voiceline-brief-hint"',
     'kostenlosen Vorgespräch',
     'Dual-Alpha-Sprechblasen-Overlay',
     'demo_01_lagerfeuer_erzaehler.ogg',

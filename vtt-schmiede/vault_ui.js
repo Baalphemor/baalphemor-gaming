@@ -250,19 +250,39 @@
     }
   }
 
+  function getSelectedCategoryKey() {
+    const sel = document.getElementById('inq-category');
+    if (!sel) return '';
+    const opt = sel.options[sel.selectedIndex];
+    return (opt && opt.getAttribute('data-cat-key')) || '';
+  }
+
   function updateFormForCoinVoucherSelection() {
     const pkgKey = getSelectedPackageKey();
+    const catKey = getSelectedCategoryKey();
     const isCustomGift = pkgKey === 'GIFT_CUSTOM';
     const isCoin = isCustomGift || pkgKey.startsWith('COIN_');
     const isGift = isCustomGift || pkgKey.endsWith('_GIFT');
+    const isVoicelineCustom = pkgKey === 'VOICELINE_AUDIO_CUSTOM' || (!isCoin && !isGift && catKey === 'story_audio_video');
     const vttGroup = document.getElementById('group-inq-vtt');
     const giftEurGroup = document.getElementById('group-inq-gift-eur');
     const descArea = document.getElementById('inq-desc');
     const descLbl = document.querySelector('label[for="inq-desc"]');
+    const briefHint = document.getElementById('inq-voiceline-brief-hint');
     const codeInp = document.getElementById('inq-code');
 
     if (giftEurGroup) {
       giftEurGroup.hidden = !isCustomGift;
+    }
+
+    if (briefHint) {
+      briefHint.hidden = !isVoicelineCustom;
+      if (isVoicelineCustom) {
+        briefHint.innerHTML =
+          state.lang === 'en'
+            ? '<strong>Please outline briefly for my pre-consultation review:</strong><br>- <strong>Figure / Scene:</strong> Who or what is shown (existing art/token or new breathing idle token / 2.5D scene)?<br>- <strong>Voice &amp; Lines:</strong> Who speaks what (approximate lines, voice tone, any special fantasy proper nouns)?<br>- <strong>Effects &amp; Audio:</strong> Which effects should trigger (speech bubble, torchlight/spell effect, background ambience)?'
+            : '<strong>Bitte kurz für meine Vorab-Bewertung vor dem ersten Gespräch angeben:</strong><br>- <strong>Figur / Szene:</strong> Wer oder was soll enthalten sein (eigenes Bild vorhanden oder neues, atmendes Token / 2.5D-Szene)?<br>- <strong>Stimme &amp; Text:</strong> Wer soll was sprechen (gewünschte Sätze/Anzahl, Stimmklang, besondere Eigennamen)?<br>- <strong>Effekte &amp; Sound:</strong> Welche Effekte sollen drin sein (Sprechblase, Licht-/Zaubereffekt wie Fackelschein, Hintergrund-Atmo)?';
+      }
     }
 
     if (isGift && Date.now() <= GIFT_PROMO_DEADLINE_MS && codeInp && !codeInp.value.trim()) {
@@ -276,6 +296,11 @@
     }
     if (descArea) {
       descArea.required = !(isCoin || isGift);
+      if (isVoicelineCustom) {
+        descArea.minLength = 25;
+      } else {
+        descArea.removeAttribute('minlength');
+      }
       if (isCoin) {
         descArea.placeholder =
           state.lang === 'en'
@@ -286,11 +311,11 @@
           state.lang === 'en'
             ? 'Optional: Occasion (e.g. Christmas or Birthday) & Game Master name — the recipient picks the exact scene motif upon redemption...'
             : 'Optional: Anlass (z. B. Weihnachten oder Geburtstag) und Name eures Spielleiters — das genaue Motiv stimmt der Beschenkte bei Einlösung selbst ab...';
-      } else if (pkgKey === 'VOICELINE_AUDIO_CUSTOM') {
+      } else if (isVoicelineCustom) {
         descArea.placeholder =
           state.lang === 'en'
-            ? 'Example: For our boss or mage character I would like a breathing idle token with custom voicelines, speech bubble, and a linked light/spell or sound trigger — happy to clarify scope in a free intro consultation...'
-            : 'Beispiel: Für unseren Boss oder meine Magistra wünsche ich mir ein in Grundhaltung bewegtes Token mit eigenen Voicelines, Sprechblase und Licht-/Sound-Effekt — lass uns den genauen Umfang gerne im kostenlosen Vorgespräch abstimmen...';
+            ? '1. Figure/Scene: e.g. new breathing mage token (or existing character art)\n2. Spoken Lines & Voice: e.g. 3 lines ("Let there be light!", ...) in a calm voice + lore names ...\n3. Desired Effects: e.g. speech bubble + golden torchlight spell & crackling fire for Foundry VTT'
+            : '1. Figur/Szene: z. B. neues atmendes Magistra-Token (oder eigenes Bild vorhanden)\n2. Gesprochener Text & Stimme: z. B. 3 Sprüche („Es werde Licht!“, ...) mit ruhiger Stimme + Eigennamen ...\n3. Gewünschte Effekte: z. B. Sprechblase + goldener Fackelschein-Lichtzauber & Feuerknistern für Foundry VTT';
       } else {
         descArea.placeholder =
           state.lang === 'en'
@@ -304,6 +329,11 @@
           state.lang === 'en'
             ? '6. Optional: Recipient Name & Occasion (Christmas / Birthday — No Scene Brief Needed)'
             : '6. Optional: Name des Beschenkten & Anlass (Weihnachten / Geburtstag — kein Motiv nötig)';
+      } else if (isVoicelineCustom) {
+        descLbl.textContent =
+          state.lang === 'en'
+            ? '6. Pre-Consultation Description (Who/What, Spoken Lines & Desired Effects) *'
+            : '6. Vorab-Beschreibung für das erste Gespräch (Wer/Was, gesprochene Texte & gewünschte Effekte) *';
       } else {
         descLbl.textContent =
           state.lang === 'en'
@@ -709,7 +739,59 @@
     });
 
     // 4. Live-Kalkulation & Code-Prüfung im Formular
-    document.getElementById('inq-tariff')?.addEventListener('change', updateFormForCoinVoucherSelection);
+    document.getElementById('inq-category')?.addEventListener('change', () => {
+      const catKey = getSelectedCategoryKey();
+      const tariffSel = document.getElementById('inq-tariff');
+      if (catKey === 'story_audio_video') {
+        if (tariffSel) {
+          for (const opt of tariffSel.options) {
+            if (opt.getAttribute('data-pkg-key') === 'VOICELINE_AUDIO_CUSTOM') {
+              tariffSel.value = opt.value;
+              break;
+            }
+          }
+        }
+        const vttSel = document.getElementById('inq-vtt');
+        if (vttSel) {
+          for (const vOpt of vttSel.options) {
+            if (vOpt.getAttribute('data-vtt-key') === 'audio_video_any') {
+              vttSel.value = vOpt.value;
+              break;
+            }
+          }
+        }
+      } else if (tariffSel && getSelectedPackageKey() === 'VOICELINE_AUDIO_CUSTOM') {
+        const fallbackMap = {
+          gift_scroll: 'GIFT_CUSTOM',
+          b2b_campaign: 'B2B',
+          unit_spell_4slot: 'S_COMM',
+          custom_spell: 'S_COMM',
+          map_awaken: 'M_49'
+        };
+        const nextPkg = fallbackMap[catKey] || 'L_COMM';
+        for (const opt of tariffSel.options) {
+          if (opt.getAttribute('data-pkg-key') === nextPkg) {
+            tariffSel.value = opt.value;
+            break;
+          }
+        }
+      }
+      updateFormForCoinVoucherSelection();
+    });
+    document.getElementById('inq-tariff')?.addEventListener('change', () => {
+      if (getSelectedPackageKey() === 'VOICELINE_AUDIO_CUSTOM') {
+        const catSel = document.getElementById('inq-category');
+        if (catSel) {
+          for (const cOpt of catSel.options) {
+            if (cOpt.getAttribute('data-cat-key') === 'story_audio_video') {
+              catSel.value = cOpt.value;
+              break;
+            }
+          }
+        }
+      }
+      updateFormForCoinVoucherSelection();
+    });
     document.getElementById('chk-use-account-coins')?.addEventListener('change', renderLiveCalculation);
     document.getElementById('inq-code')?.addEventListener('input', () => {
       const val = (document.getElementById('inq-code')?.value || '').trim().toUpperCase();
