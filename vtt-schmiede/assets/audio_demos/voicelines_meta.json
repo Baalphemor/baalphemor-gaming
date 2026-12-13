@@ -1,0 +1,22 @@
+{
+  "giant_raw_f0_hz": 100.2,
+  "giant_master_f0_hz": 71.7,
+  "magistra_light_cast_time_s": 0.72,
+  "files": [
+    {
+      "file": "voiceline_01_torwaechter.ogg",
+      "duration_s": 5.66,
+      "size_kb": 113.7
+    },
+    {
+      "file": "voiceline_02_riese_boss.ogg",
+      "duration_s": 9.03,
+      "size_kb": 152.8
+    },
+    {
+      "file": "voiceline_03_magistra_licht.ogg",
+      "duration_s": 3.37,
+      "size_kb": 75.1
+    }
+  ]
+}

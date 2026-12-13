@@ -286,6 +286,11 @@
           state.lang === 'en'
             ? 'Optional: Occasion (e.g. Christmas or Birthday) & Game Master name — the recipient picks the exact scene motif upon redemption...'
             : 'Optional: Anlass (z. B. Weihnachten oder Geburtstag) und Name eures Spielleiters — das genaue Motiv stimmt der Beschenkte bei Einlösung selbst ab...';
+      } else if (pkgKey === 'VOICELINE_AUDIO_CUSTOM') {
+        descArea.placeholder =
+          state.lang === 'en'
+            ? 'Example: For our boss or mage character I would like a breathing idle token with custom voicelines, speech bubble, and a linked light/spell or sound trigger — happy to clarify scope in a free intro consultation...'
+            : 'Beispiel: Für unseren Boss oder meine Magistra wünsche ich mir ein in Grundhaltung bewegtes Token mit eigenen Voicelines, Sprechblase und Licht-/Sound-Effekt — lass uns den genauen Umfang gerne im kostenlosen Vorgespräch abstimmen...';
       } else {
         descArea.placeholder =
           state.lang === 'en'
@@ -878,7 +883,13 @@
           : undefined;
         let effectivePkgKey = selPkgKey;
         let effectiveDesc = (document.getElementById('inq-desc')?.value || '').trim();
-        if (selPkgKey === 'GIFT_CUSTOM' && !state.catalog.GIFT_CUSTOM) {
+        if (selPkgKey === 'VOICELINE_AUDIO_CUSTOM' && !state.catalog.VOICELINE_AUDIO_CUSTOM) {
+          effectivePkgKey = 'B2B';
+          const prefix = state.lang === 'en'
+            ? 'Custom Inquiry: Bespoke Voiceline, Token-Audio & Story Package (Price by Agreement in Free Intro Consultation)'
+            : 'Wunsch-Anfrage: Individuelles Voiceline-, Token-Audio- & Story-Paket (Preis nach Abstimmung im kostenlosen Vorgespräch)';
+          effectiveDesc = effectiveDesc ? `${prefix}\n${effectiveDesc}` : prefix;
+        } else if (selPkgKey === 'GIFT_CUSTOM' && !state.catalog.GIFT_CUSTOM) {
           const exactLegacyMap = { 39: 'S_GIFT', 69: 'L_GIFT', 129: 'XL_GIFT' };
           if (exactLegacyMap[customEurVal]) {
             effectivePkgKey = exactLegacyMap[customEurVal];
