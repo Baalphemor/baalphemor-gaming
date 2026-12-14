@@ -469,11 +469,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (simRoot) {
     const tierSel = document.getElementById('sim-tier-select');
     const monthsRange = document.getElementById('sim-months-range');
-    const oneTimeSel = document.getElementById('sim-onetime-select');
     const monthsLabel = document.getElementById('sim-months-label');
-    const baseLpEl = document.getElementById('sim-base-lp');
-    const oneTimeLpEl = document.getElementById('sim-onetime-lp');
     const totalLpEl = document.getElementById('sim-total-lp');
+    const cashbackEl = document.getElementById('sim-cashback-rate');
     const rankNameEl = document.getElementById('sim-rank-name');
     const bracketEl = document.getElementById('sim-list-bracket');
     const bonusUnlocksEl = document.getElementById('sim-bonus-unlocks');
@@ -490,6 +488,13 @@ document.addEventListener('DOMContentLoaded', () => {
       return { name: 'Rang 1 · Gefährte des Aufbruchs', bracket: 'Bereich: Ab 1 LP' };
     }
 
+    function resolveCashback(eurPerMonth) {
+      if (eurPerMonth >= 12) return '+8 %';
+      if (eurPerMonth >= 7)  return '+5 %';
+      if (eurPerMonth >= 4)  return '+2 %';
+      return '0 %';
+    }
+
     function resolveUnlocks(lp) {
       if (lp >= 100) return '1. Ehrenstern, Lagerfeuer (10 LP), Untoter Riese (3×3) + 4×4 Boss-Drache';
       if (lp >= 60)  return 'Lagerfeuer (10 LP), Untoter Riese (3×3), Smaragd- & Blutgold-Würfel + Rahmen';
@@ -503,10 +508,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateSim() {
       const eurPerMonth = Number(tierSel ? tierSel.value : 4);
       const months = Number(monthsRange ? monthsRange.value : 12);
-      const oneTimeLp = Number(oneTimeSel ? oneTimeSel.value : 0);
       const activeMonths = eurPerMonth > 0 ? months : 0;
-      const baseLp = eurPerMonth * activeMonths;
-      const totalLp = baseLp + oneTimeLp;
+      const totalLp = eurPerMonth * activeMonths;
       const rank = resolveRank(totalLp);
 
       if (monthsLabel) {
@@ -516,9 +519,8 @@ document.addEventListener('DOMContentLoaded', () => {
           monthsLabel.textContent = `${months} ${months === 1 ? 'Monat' : 'Monate'}`;
         }
       }
-      if (baseLpEl) baseLpEl.textContent = `${baseLp} LP`;
-      if (oneTimeLpEl) oneTimeLpEl.textContent = `+${oneTimeLp} LP`;
       if (totalLpEl) totalLpEl.textContent = `${totalLp} LP`;
+      if (cashbackEl) cashbackEl.textContent = resolveCashback(eurPerMonth);
       if (rankNameEl) rankNameEl.textContent = rank.name;
       if (bracketEl) bracketEl.textContent = rank.bracket;
       if (bonusUnlocksEl) bonusUnlocksEl.textContent = resolveUnlocks(totalLp);
@@ -526,7 +528,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tierSel) tierSel.addEventListener('change', updateSim);
     if (monthsRange) monthsRange.addEventListener('input', updateSim);
-    if (oneTimeSel) oneTimeSel.addEventListener('change', updateSim);
     updateSim();
   }
 

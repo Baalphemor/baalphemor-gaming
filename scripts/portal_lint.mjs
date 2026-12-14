@@ -399,8 +399,8 @@ if (parsedPages.has('treuebonus/index.html')) {
     fail('treuebonus/index.html: Interaktiver Patreon-LP-Simulator (#loyalty-simulator / #sim-tier-select / #sim-months-range) fehlt');
   } else if (tbHtml.includes('id="sim-direct-select"') || tbHtml.includes('id="sim-direct-lp"')) {
     fail('treuebonus/index.html: Veraltete Direktkauf-/Shop-LP-Auswahl (#sim-direct-select / #sim-direct-lp) noch vorhanden — LP gibt es exklusiv über Patreon!');
-  } else if (!tbHtml.includes('id="sim-onetime-select"')) {
-    fail('treuebonus/index.html: Einmal-Support-Auswahl (#sim-onetime-select) fehlt im LP-Simulator');
+  } else if (tbHtml.includes('id="sim-onetime-select"') || tbHtml.includes('id="sim-onetime-lp"')) {
+    fail('treuebonus/index.html: Entfernte Einmal-Support-Auswahl (#sim-onetime-select / #sim-onetime-lp) noch im LP-Simulator vorhanden');
   } else if (!tbHtml.includes('id="patreon"') || !tbHtml.includes('patreon.com/baalphemor') || !/\+2\s*%/.test(tbActive) || !/\+5\s*%/.test(tbActive) || !/\+8\s*%/.test(tbActive)) {
     fail('treuebonus/index.html: Eingebundener Patreon-Bereich (#patreon inkl. +2 % / +5 % / +8 % Cashback) fehlt');
   } else if (!tbHtml.includes('Ewige Garde') || !tbHtml.includes('Ordensmeister')) {
@@ -437,6 +437,9 @@ const STALE_SHOP_LP_RE = /1\s*€\s*=\s*1\s*LP\s*·\s*Patreon\s*·\s*Shop|Patreo
 for (const [relPage, { activeHtml: pActive }] of parsedPages.entries()) {
   if (/Hausrabatt|LP-Booster|gegen freie Patreon-LP/i.test(pActive)) {
     fail(`${relPage}: Veraltete Hausrabatt- oder LP-Booster-Zusage gefunden (LP-System ist aktuell reine Rangliste & Treue-Freischaltung)`);
+  }
+  if (/Einmal-Support|patreon\.com\/c\/baalphemor\/shop/i.test(pActive)) {
+    fail(`${relPage}: Entfernter Patreon-Einmal-Support oder toter Link auf patreon.com/c/baalphemor/shop gefunden`);
   }
   if (STALE_SHOP_LP_RE.test(pActive)) {
     fail(`${relPage}: Veraltete Zusage für Loyalitätspunkte (LP) auf Shop-Direktkäufe gefunden — nur Patreons verdienen LP!`);
