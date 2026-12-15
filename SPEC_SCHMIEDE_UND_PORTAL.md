@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, Shop, VTT-Schmiede, Treuebonus & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 11.12.2026 (`?v=20261211_shop6`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 15.12.2026 (`?v=20261215_shop21`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -32,6 +32,10 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 15.12.2026 (`?v=20261215_shop21` — Dreigeteilte Komplettpaket-Panels im Shop & verlinkte Treueboni in der Supporter-Liste):**
+  1. **Shop-Übersicht (`shop/index.html`, `style.css`, `script.js`):** Beide Figuren-/Boss-Pakete (`#vtt-hogrur` & `#vtt-nordland-riese-3x3`) zeigen nun ein beschnittfreies `800×410`-Dreierpanel (`1 · Hauptbild (Handout)` | `2 · Porträt- & Ring-Tokens` | `3 · Animiert + 48-kHz-Sound`) ohne verdeckende `.hud-overlay-*`-Balken, ergänzt um einen 1-Klick-`48-kHz-Ton`-Testbutton rechts oben im Animationsdrittel.
+  2. **Supporter-Liste (`treuebonus/index.html`):** Alle 6 LP-Stufen (`Ab 1 / 10 / 25 / 50 / 100 / 250 LP`) weisen in `.supporter-tier-bonus` den jeweiligen Treue-Bonus samt Direktlink und Auto-Vorschau-Sprung auf `#treue-lp10-lagerfeuer`, `#treue-lp50-untoter-riese` und `#treue-lp100-boss-drache` aus (`portal_lint.mjs` `Exit Code 0`).
 
 - **Umgesetzt am 14.12.2026 (`?v=20261214_lp4` — Entfernung Patreon-Einmal-Support & Bereinigung auf reguläre Monatsstufen):**
   1. **Patreon Creator Studio:** Alle 4 `Einmal-Support`-Shop-Produkte (`5 / 10 / 25 / 50 EUR`) gelöscht und `/edit/about` von Einmal-Support-Verweisen bereinigt (Shop-Tab & Doppel-Kacheln auf `patreon.com/cw/Baalphemor` vollständig verschwunden).

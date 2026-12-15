@@ -332,8 +332,15 @@ if (parsedPages.has('shop/index.html')) {
     fail('shop/index.html: Unveröffentlichtes Kickstarter-Projekt "Zum Gebrochenen Joch" darf noch nicht im Live-Shop gelistet sein!');
   } else if (!shopHtml.includes('id="plattformen-und-patreon"') || !/\+2\s*%/.test(shopMain) || !/\+5\s*%/.test(shopMain) || !/\+8\s*%/.test(shopMain)) {
     fail('shop/index.html: Sammelbereich (#plattformen-und-patreon) oder 2 % / 5 % / 8 % Schmiedemünzen-Cashback-Staffel fehlt');
+  } else if (
+    !shopHtml.includes('assets/shop_previews/riese_3x3_baked_preview.webm') ||
+    !shopHtml.includes('assets/shop_previews/hogrur_vtt_baked_preview.webm') ||
+    ([...shopMain.matchAll(/\bdata-card-sfx=/g)].length < 2) ||
+    ([...shopMain.matchAll(/class="shop-visual-media\s+is-tri-panel"/g)].length < 2)
+  ) {
+    fail('shop/index.html: Dreigeteilte Komplettpaket-Panels (is-tri-panel + hogrur_vtt_baked_preview.webm + riese_3x3_baked_preview.webm + data-card-sfx Tonvorschau) fehlen bei Hogrur oder Nordland-Riese');
   } else {
-    pass('shop/index.html: Breiter 16:9-Shop (6 Produkte inkl. Zauber I, Angriffe I, Kampfmanöver I & Nordland-Riese 3x3, Detail-Vorschauseiten, Portal-Tresor-Checkout & 2/5/8 % Cashback) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (6 Produkte inkl. 3-teiligen Komplettpaket-Panels für Figuren/Bosse, Tonvorschau, Detail-Unterseiten, Portal-Tresor-Checkout & 2/5/8 % Cashback) verifiziert');
   }
 }
 
@@ -407,8 +414,14 @@ if (parsedPages.has('treuebonus/index.html')) {
     fail('treuebonus/index.html: 8-Stufen-Ordensrang-Tafel unvollständig');
   } else if (!tbHtml.includes('id="supporter-liste"') || !['272 LP', '68 LP', '60 LP', '56 LP', '45 LP', '11 LP'].every((lp) => tbHtml.includes(lp))) {
     fail('treuebonus/index.html: Öffentliche Supporter-Liste (#supporter-liste inkl. bestehender LP-Einträge) fehlt');
+  } else if (
+    ([...tbActive.matchAll(/class="supporter-tier-bonus"/g)].length !== 6) ||
+    !['id="treue-lp10-lagerfeuer"', 'id="treue-lp50-untoter-riese"', 'id="treue-lp100-boss-drache"'].every((idAttr) => tbActive.includes(idAttr)) ||
+    !['href="#treue-lp10-lagerfeuer"', 'href="#treue-lp50-untoter-riese"', 'href="#treue-lp100-boss-drache"'].every((hrefAttr) => tbActive.includes(hrefAttr))
+  ) {
+    fail('treuebonus/index.html: Supporter-Liste muss in allen 6 LP-Stufen den jeweiligen Treue-Bonus (.supporter-tier-bonus) samt Direktlink auf #treue-lp10-lagerfeuer, #treue-lp50-untoter-riese & #treue-lp100-boss-drache ausweisen');
   } else {
-    pass('treuebonus/index.html: Patreon-Einbindung (+2/5/8 % Cashback), öffentliche Supporter-Liste (#supporter-liste), exklusive Patreon-LP-Zählung (0 LP für Shop-Käufe) & 8 Ordensränge verifiziert');
+    pass('treuebonus/index.html: Patreon-Einbindung (+2/5/8 % Cashback), öffentliche Supporter-Liste (#supporter-liste inkl. verlinkter LP-Treue-Assets), exklusive Patreon-LP-Zählung (0 LP für Shop-Käufe) & 8 Ordensränge verifiziert');
   }
   if (/Hausrabatt|LP-Booster|Zusatz-Booster|gegen freie Patreon-LP/i.test(tbActive)) {
     fail('treuebonus/index.html: Entfernte Rabatt-/Booster-Zusagen noch im aktiven HTML enthalten');

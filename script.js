@@ -496,7 +496,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resolveUnlocks(lp) {
-      if (lp >= 100) return '1. Ehrenstern, Lagerfeuer (10 LP), Untoter Riese (3×3) + 4×4 Boss-Drache';
+      if (lp >= 100) {
+        const stars = Math.min(5, Math.floor(lp / 100));
+        const starLabel = stars === 1 ? '1. Ehrenstern' : `${stars} Ehrensterne`;
+        return `${starLabel}, Lagerfeuer (10 LP), Untoter Riese (3×3), 4×4 Boss-Drache + alle Würfel & Rahmen`;
+      }
       if (lp >= 60)  return 'Lagerfeuer (10 LP), Untoter Riese (3×3), Smaragd- & Blutgold-Würfel + Rahmen';
       if (lp >= 50)  return 'Lagerfeuer (10 LP), Untoter Riese (3×3 Großmodell mit Sound) + Würfel & Rahmen';
       if (lp >= 30)  return 'Animiertes Lagerfeuer (10 LP), Smaragd-Würfel + Inquisitions-Charakterrahmen';
@@ -573,5 +577,82 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ev.target && ev.target.closest && ev.target.closest(protectedMediaSelector)) {
       ev.preventDefault();
     }
+  });
+
+  // ========================================================
+  // 10. SHOP-ÜBERSICHT: 1-KLICK 48-KHZ-TONVORSCHAU AUF 3-SPALTEN-PANELS
+  // ========================================================
+  let activeCardAudio = null;
+  let activeCardBtn = null;
+
+  function resetActiveCardAudio() {
+    if (activeCardAudio) {
+      activeCardAudio.pause();
+      activeCardAudio.currentTime = 0;
+      activeCardAudio = null;
+    }
+    if (activeCardBtn) {
+      activeCardBtn.classList.remove('is-playing');
+      const lbl = activeCardBtn.querySelector('[data-card-sfx-label]');
+      if (lbl) lbl.textContent = activeCardBtn.dataset.origLabel || 'Ton testen';
+      activeCardBtn = null;
+    }
+  }
+
+  document.querySelectorAll('[data-card-sfx]').forEach((btn) => {
+    const initLbl = btn.querySelector('[data-card-sfx-label]');
+    if (initLbl && !btn.dataset.origLabel) {
+      btn.dataset.origLabel = initLbl.textContent.trim();
+    }
+    btn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const src = btn.getAttribute('data-card-sfx');
+      if (!src) return;
+      if (activeCardBtn === btn && activeCardAudio && !activeCardAudio.paused) {
+        resetActiveCardAudio();
+        return;
+      }
+      resetActiveCardAudio();
+      const audio = new Audio(src);
+      audio.volume = 0.68;
+      activeCardAudio = audio;
+      activeCardBtn = btn;
+      btn.classList.add('is-playing');
+      const lbl = btn.querySelector('[data-card-sfx-label]');
+      if (lbl) lbl.textContent = 'Stopp';
+      audio.addEventListener('ended', resetActiveCardAudio);
+      audio.addEventListener('error', resetActiveCardAudio);
+      audio.play().catch(resetActiveCardAudio);
+    });
+  });
+
+  // ========================================================
+  // 11. SUPPORTER-LISTE -> DIREKTSPRUNG ZUM TREUE-ASSET INKL. AUTO-VORSCHAU
+  // ========================================================
+  document.querySelectorAll('[data-treue-jump]').forEach((link) => {
+    link.addEventListener('click', (ev) => {
+      const targetId = link.getAttribute('data-treue-jump');
+      const targetCard = targetId ? document.getElementById(targetId) : null;
+      if (!targetCard) return;
+      ev.preventDefault();
+      document.querySelectorAll('.treue-asset-anchor.is-treue-highlighted').forEach((el) => {
+        el.classList.remove('is-treue-highlighted');
+      });
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      targetCard.classList.add('is-treue-highlighted');
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + targetId);
+      }
+      // Falls die Zielkarte ein Video-Asset mit Abspielen-Button ist, Animation direkt starten
+      const vid = targetCard.querySelector('video');
+      const playBtn = targetCard.querySelector('[data-pack-play]');
+      if (vid && vid.paused && playBtn) {
+        playBtn.click();
+      }
+      window.setTimeout(() => {
+        targetCard.classList.remove('is-treue-highlighted');
+      }, 2400);
+    });
   });
 });
