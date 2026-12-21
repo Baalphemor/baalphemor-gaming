@@ -45,9 +45,11 @@
       codeValidPromo: '10 % Einführungs- & Weihnachtsrabatt (bis einschl. 20.12.2026) auf deinen Schmiedebrief aktiv.',
       codeOnlyOnGiftScroll: 'Hinweis: Der 10-%-Einführungs- & Weihnachtsvorteil (SCHMIEDE10, bis 20.12.2026) gilt für den Geschenk-Schmiedebrief.',
       codeNotOnCoinBuy: 'Hinweis: Beim Kauf eines Schmiedebriefs können keine weiteren Münz-Codes eingelöst werden.',
-      liveCalcTitle: (gross, payable, cashback, coinsOut) => {
+      liveCalcTitle: (gross, payable, cashback, coinsOut, bonusPct) => {
         if (coinsOut > 0) {
-          return `Schmiedebrief: <strong>${coinsOut.toLocaleString('de-DE')} Schmiedemünzen</strong> (${gross} € Gegenwert) &rarr; <strong>Zu zahlen: ${payable} €</strong>`;
+          const creditEur = (coinsOut / 100).toFixed(2).replace('.', ',');
+          const bTxt = bonusPct > 0 ? ` <span style="color:#8bf0be;">(inkl. +${bonusPct} % Bonus = ${creditEur} € Warenwert)</span>` : ` (${creditEur} € Gegenwert)`;
+          return `Schmiedemünzen / Schmiedebrief: <strong>${coinsOut.toLocaleString('de-DE')} Schmiedemünzen</strong>${bTxt} &rarr; <strong>Zu zahlen: ${payable} €</strong>`;
         }
         let s = `Kalkulation: Paketpreis ${gross} € &rarr; <strong>Zu zahlen: ${payable} €</strong>`;
         if (cashback > 0) s += ` · <span style="color:#8bf0be;">+ ${cashback} Schmiedemünzen Cashback (Patreon-Vorteil)</span>`;
@@ -71,9 +73,11 @@
       codeValidPromo: '10 % launch & Christmas discount (valid through Dec 20, 2026) active on your Forge Scroll.',
       codeOnlyOnGiftScroll: 'Note: The 10 % launch & Christmas discount (SCHMIEDE10, through Dec 20, 2026) applies to Gift Forge Scrolls.',
       codeNotOnCoinBuy: 'Note: Coin vouchers cannot be redeemed when buying a Forge Scroll.',
-      liveCalcTitle: (gross, payable, cashback, coinsOut) => {
+      liveCalcTitle: (gross, payable, cashback, coinsOut, bonusPct) => {
         if (coinsOut > 0) {
-          return `Forge Scroll: <strong>${coinsOut.toLocaleString('en-US')} Forge Coins</strong> (${gross} € credit) &rarr; <strong>Payable: ${payable} €</strong>`;
+          const creditEur = (coinsOut / 100).toFixed(2);
+          const bTxt = bonusPct > 0 ? ` <span style="color:#8bf0be;">(incl. +${bonusPct} % Bonus = ${creditEur} € credit)</span>` : ` (${creditEur} € credit)`;
+          return `Forge Coins / Forge Scroll: <strong>${coinsOut.toLocaleString('en-US')} Forge Coins</strong>${bTxt} &rarr; <strong>Payable: ${payable} €</strong>`;
         }
         let s = `Estimate: Package ${gross} € &rarr; <strong>Payable: ${payable} €</strong>`;
         if (cashback > 0) s += ` · <span style="color:#8bf0be;">+ ${cashback} Forge Coins Cashback (Patreon Perk)</span>`;
@@ -214,8 +218,15 @@
   const GIFT_PROMO_DEADLINE_MS = new Date('2026-12-20T23:59:59+01:00').getTime();
 
   function clampCustomGiftEur(val) {
-    const n = Math.round(Number(val) || 49);
+    const n = Math.round(Number(val) || 50);
     return Math.max(10, Math.min(500, n));
+  }
+
+  function calcCoinsForEur(eur) {
+    const baseCoins = eur * 100;
+    const bonusPct = eur >= 100 ? 12 : eur >= 50 ? 10 : eur >= 25 ? 5 : 0;
+    const bonusCoins = eur * bonusPct;
+    return { baseCoins, bonusPct, bonusCoins, totalCoins: baseCoins + bonusCoins };
   }
 
   function syncTopGiftStripUI() {
@@ -227,17 +238,18 @@
     if (!topInp) return;
 
     const eur = clampCustomGiftEur(topInp.value);
-    const coins = eur * 100;
-    const promoLive = Date.now() <= GIFT_PROMO_DEADLINE_MS;
-    const payableCents = promoLive ? (eur * 100 - Math.round(eur * 10)) : (eur * 100);
+    const calc = calcCoinsForEur(eur);
+    const coins = calc.totalCoins;
+    const payableCents = eur * 100;
 
-    if (promoInline) promoInline.hidden = !promoLive;
+    if (promoInline) promoInline.hidden = true;
     if (pill) {
       const cStr = coins.toLocaleString(state.lang === 'en' ? 'en-US' : 'de-DE');
       const pStr = fmtEur(payableCents);
-      pill.textContent = promoLive
-        ? (state.lang === 'en' ? `${cStr} Coins · ${pStr} € (-10 %)` : `${cStr} Münzen · ${pStr} € (-10 %)`)
-        : (state.lang === 'en' ? `${cStr} Coins · ${pStr} €` : `${cStr} Münzen · ${pStr} €`);
+      const bTag = calc.bonusPct > 0 ? ` (+${calc.bonusPct} %)` : '';
+      pill.textContent = state.lang === 'en'
+        ? `${cStr} Coins${bTag} · ${pStr} €`
+        : `${cStr} Münzen${bTag} · ${pStr} €`;
     }
     if (tplBtn) {
       tplBtn.setAttribute('href', `./schmiedebrief_gutschein_vorlage.html?eur=${eur}`);
@@ -250,11 +262,31 @@
     }
   }
 
+  function isCoinOrGiftPkg(pkgKey) {
+    return pkgKey === 'GIFT_CUSTOM' || pkgKey.startsWith('COIN_') || pkgKey.endsWith('_GIFT');
+  }
   function getSelectedCategoryKey() {
     const sel = document.getElementById('inq-category');
     if (!sel) return '';
     const opt = sel.options[sel.selectedIndex];
     return (opt && opt.getAttribute('data-cat-key')) || '';
+  }
+
+  function syncUseCoinsVisibility() {
+    const useCoinsWrap = document.getElementById('use-coins-row');
+    const useCoinsSpan = document.getElementById('use-coins-label');
+    if (!useCoinsWrap || !useCoinsSpan) return;
+    const isAcctMode = state.authenticated && state.checkoutMode === 'account';
+    const pkgKey = getSelectedPackageKey();
+    if (isAcctMode && state.user && state.user.coinBalance > 0 && !isCoinOrGiftPkg(pkgKey)) {
+      useCoinsWrap.hidden = false;
+      useCoinsSpan.textContent =
+        state.lang === 'en'
+          ? `Apply my available Forge Coin balance (${state.user.coinBalance} Coins = ${state.user.coinEurFormatted} €) to this order`
+          : `Vorhandenes Schmiedemünzen-Guthaben (${state.user.coinBalance} Münzen = ${state.user.coinEurFormatted} €) direkt auf diese Bestellung anrechnen`;
+    } else {
+      useCoinsWrap.hidden = true;
+    }
   }
 
   function updateFormForCoinVoucherSelection() {
@@ -341,6 +373,7 @@
             : '6. Beschreibe kurz deine Idee (3–5 Sätze) *';
       }
     }
+    syncUseCoinsVisibility();
     renderLiveCalculation();
   }
 
@@ -349,9 +382,10 @@
     if (!box) return;
     const pkgKey = getSelectedPackageKey();
     const isCustomGift = pkgKey === 'GIFT_CUSTOM';
-    const customEur = isCustomGift ? clampCustomGiftEur(document.getElementById('inq-gift-eur')?.value || 49) : 0;
+    const customEur = isCustomGift ? clampCustomGiftEur(document.getElementById('inq-gift-eur')?.value || 50) : 0;
+    const customCalc = isCustomGift ? calcCoinsForEur(customEur) : null;
     const pkg = isCustomGift
-      ? { key: 'GIFT_CUSTOM', priceCents: customEur * 100, coinsGranted: customEur * 100, isCoinVoucher: true, isGiftScroll: true }
+      ? { key: 'GIFT_CUSTOM', priceCents: customCalc.baseCoins, coinsGranted: customCalc.totalCoins, bonusPct: customCalc.bonusPct, isCoinVoucher: true, isGiftScroll: true }
       : state.catalog[pkgKey];
 
     if (!pkg || pkg.priceCents === null) {
@@ -409,7 +443,8 @@
     }
 
     box.hidden = false;
-    box.innerHTML = t.liveCalcTitle(fmtEur(gross), fmtEur(payable), cashback, pkg.isCoinVoucher ? (pkg.coinsGranted || gross) : 0);
+    const pkgBonusPct = pkg.bonusPct != null ? pkg.bonusPct : (pkg.isCoinVoucher && pkg.priceCents >= 10000 ? 12 : pkg.isCoinVoucher && pkg.priceCents >= 5000 ? 10 : pkg.isCoinVoucher && pkg.priceCents >= 2500 ? 5 : 0);
+    box.innerHTML = t.liveCalcTitle(fmtEur(gross), fmtEur(payable), cashback, pkg.isCoinVoucher ? (pkg.coinsGranted || gross) : 0, pkgBonusPct);
   }
 
   function renderOrderAuthBar() {
@@ -465,17 +500,7 @@
       emailInput.readOnly = false;
     }
 
-    if (useCoinsWrap && useCoinsSpan) {
-      if (isAcctMode && state.user && state.user.coinBalance > 0 && !getSelectedPackageKey().startsWith('COIN_')) {
-        useCoinsWrap.hidden = false;
-        useCoinsSpan.textContent =
-          state.lang === 'en'
-            ? `Apply my available Forge Coin balance (${state.user.coinBalance} Coins = ${state.user.coinEurFormatted} €) to this order`
-            : `Vorhandenes Schmiedemünzen-Guthaben (${state.user.coinBalance} Münzen = ${state.user.coinEurFormatted} €) direkt auf diese Bestellung anrechnen`;
-      } else {
-        useCoinsWrap.hidden = true;
-      }
-    }
+    syncUseCoinsVisibility();
 
     renderLiveCalculation();
   }
@@ -686,7 +711,7 @@
     document.querySelectorAll('[data-quick-gift-eur]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (topGiftInp) {
-          topGiftInp.value = btn.getAttribute('data-quick-gift-eur') || '49';
+          topGiftInp.value = btn.getAttribute('data-quick-gift-eur') || '50';
           syncTopGiftStripUI();
           renderLiveCalculation();
         }
@@ -710,7 +735,7 @@
     syncTopGiftStripUI();
 
     coinOrdBtn?.addEventListener('click', () => {
-      const eur = clampCustomGiftEur(topGiftInp?.value || 49);
+      const eur = clampCustomGiftEur(topGiftInp?.value || 50);
       if (formGiftInp) formGiftInp.value = String(eur);
       const tariffSel = document.getElementById('inq-tariff');
       const catSel = document.getElementById('inq-category');
@@ -960,29 +985,18 @@
         const mailtoLink = document.getElementById('inquiry-mailto-link');
 
         const selPkgKey = getSelectedPackageKey();
+        const isCoinOrGiftOrder = isCoinOrGiftPkg(selPkgKey);
         const customEurVal = selPkgKey === 'GIFT_CUSTOM'
-          ? clampCustomGiftEur(document.getElementById('inq-gift-eur')?.value || 49)
+          ? clampCustomGiftEur(document.getElementById('inq-gift-eur')?.value || 50)
           : undefined;
         let effectivePkgKey = selPkgKey;
         let effectiveDesc = (document.getElementById('inq-desc')?.value || '').trim();
-        if (selPkgKey === 'VOICELINE_AUDIO_CUSTOM' && !state.catalog.VOICELINE_AUDIO_CUSTOM) {
+        if (selPkgKey === 'VOICELINE_AUDIO_CUSTOM' && state.catalog && Object.keys(state.catalog).length > 0 && !state.catalog.VOICELINE_AUDIO_CUSTOM) {
           effectivePkgKey = 'B2B';
           const prefix = state.lang === 'en'
             ? 'Custom Inquiry: Bespoke Voiceline, Token-Audio & Story Package (Price by Agreement in Free Intro Consultation)'
             : 'Wunsch-Anfrage: Individuelles Voiceline-, Token-Audio- & Story-Paket (Preis nach Abstimmung im kostenlosen Vorgespräch)';
           effectiveDesc = effectiveDesc ? `${prefix}\n${effectiveDesc}` : prefix;
-        } else if (selPkgKey === 'GIFT_CUSTOM' && !state.catalog.GIFT_CUSTOM) {
-          const exactLegacyMap = { 39: 'S_GIFT', 69: 'L_GIFT', 129: 'XL_GIFT' };
-          if (exactLegacyMap[customEurVal]) {
-            effectivePkgKey = exactLegacyMap[customEurVal];
-          } else {
-            effectivePkgKey = 'B2B';
-            const promoLive = Date.now() <= GIFT_PROMO_DEADLINE_MS;
-            const payEur = promoLive ? ((customEurVal * 100 - Math.round(customEurVal * 10)) / 100).toFixed(2).replace('.', ',') : `${customEurVal},00`;
-            const prefix = `Geschenk-Schmiedebrief Wunschbetrag: ${customEurVal},00 € (${(customEurVal * 100).toLocaleString('de-DE')} Schmiedemünzen` +
-              (promoLive ? ` · Zahlbetrag mit -10 % SCHMIEDE10: ${payEur} €` : '') + ')';
-            effectiveDesc = effectiveDesc ? `${prefix}\nWidmung / Hinweis: ${effectiveDesc}` : prefix;
-          }
         }
         const payload = {
           checkoutMode: state.authenticated && state.checkoutMode === 'account' ? 'account' : 'guest',
@@ -992,9 +1006,9 @@
           email: (document.getElementById('inq-email')?.value || '').trim(),
           category: document.getElementById('inq-category')?.value || '',
           vttSystem: document.getElementById('inq-vtt')?.value || '',
-          promoOrVoucherCode: (document.getElementById('inq-code')?.value || '').trim(),
+          promoOrVoucherCode: isCoinOrGiftOrder ? '' : (document.getElementById('inq-code')?.value || '').trim(),
           description: effectiveDesc,
-          useAccountCoins: Boolean(document.getElementById('chk-use-account-coins')?.checked),
+          useAccountCoins: isCoinOrGiftOrder ? false : Boolean(document.getElementById('chk-use-account-coins')?.checked),
           acceptTerms: Boolean(document.getElementById('chk-rights')?.checked),
           website: document.getElementById('inq-hp-website')?.value || '',
         };

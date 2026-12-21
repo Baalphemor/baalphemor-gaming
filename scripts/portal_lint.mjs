@@ -598,12 +598,15 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
   if (STALE_SHOP_LP_RE.test(i18nRaw)) {
     fail('vtt-schmiede/i18n_and_nav.js: Veraltete Shop-LP-Zusage noch in EN-Übersetzung enthalten');
   }
-  if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('ab <code>10,00 €</code>')) {
-    fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder einheitliche Schmiedebrief-Regelung ab 10 EUR (§ 3 Abs. 3/4) fehlt');
+  if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('ab <code>10,00 €</code>') || !agbRaw.includes('2.625 Schmiedemünzen') || !agbRaw.includes('5.500 Schmiedemünzen') || !agbRaw.includes('11.200 Schmiedemünzen')) {
+    fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder Bonus-Schmiedemünzen-Staffel ab 10/25/50/100 EUR (2.625 / 5.500 / 11.200 M., § 3 Abs. 3) fehlt');
   }
   const certRaw = parsedPages.has('vtt-schmiede/schmiedebrief_gutschein_vorlage.html')
     ? parsedPages.get('vtt-schmiede/schmiedebrief_gutschein_vorlage.html').html
     : '';
+  if (!vaultUiRaw.includes('calcCoinsForEur') || !certRaw.includes('calcCoins')) {
+    fail('vtt-schmiede/vault_ui.js oder schmiedebrief_gutschein_vorlage.html: Bonus-Schmiedemünzen-Berechnung (calcCoinsForEur / calcCoins) fehlt');
+  }
   if (/ab Ende Januar/i.test(agbRaw) || /ab Ende Januar/i.test(certRaw) || /ab Ende Januar/i.test(schHtml)) {
     fail('vtt-schmiede: Veraltete Einlösesperre "ab Ende Januar" gefunden (Anfragen müssen sofort möglich sein)');
   }

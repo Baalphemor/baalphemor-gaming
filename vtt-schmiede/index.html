@@ -2400,29 +2400,29 @@
       <div class="container">
         <div class="coin-voucher-strip" id="coin-voucher-strip">
           <div>
-            <span class="kicker-tag" id="gift-sec-kicker">GESCHENK-SCHMIEDEBRIEF &amp; SCHMIEDEMÜNZEN-URKUNDE · WUNSCHBETRAG AB 10 € FREI WÄHLBAR</span>
-            <h2 id="gift-sec-title">Schmiedebrief verschenken — Dein Wunschbetrag auf DIN-A4-Pergament</h2>
+            <span class="kicker-tag" id="gift-sec-kicker">GESCHENK-SCHMIEDEBRIEF &amp; SCHMIEDEMÜNZEN-VORRATSPAKETE · AB 10 € FREI WÄHLBAR · BIS +12 % BONUSMÜNZEN</span>
+            <h2 id="gift-sec-title">Schmiedemünzen &amp; Schmiedebrief — Vorratspakete mit bis zu +12 % Bonus</h2>
             <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 8px;" id="gift-sec-desc">
-              Tippe einfach deinen Wunschbetrag ab <strong>10 € (= 1.000 Schmiedemünzen)</strong> ein — passend als kleines Einzelgeschenk zwischendurch oder zusammengelegt in der Runde (Anlass auf der Urkunde frei wählbar: Weihnachten, Geburtstag oder Runden-Dank). Zur Orientierung dient unsere <a href="#tarife-und-patreon">Preisliste</a> (z. B. <code>39 €</code> 4-Slot-Baukasten oder <code>49 €</code> Karten-Erweckung; größere Wünsche einfach mit Zuzahlung, <a href="./agb.html">siehe AGB</a>). <strong style="color: #8bf0be;" id="gift-promo-inline" hidden>Bis 20.12.2026 mit -10 % Einführungs- &amp; Weihnachtsvorteil.</strong>
+              Lade Schmiedemünzen gebündelt ab <strong>10 € (= 1.000 Münzen)</strong> für kleine Einzel-Assets, Wunsch-Aufträge oder als DIN-A4-Geschenkurkunde auf. <strong>Staffel-Bonus nach erreichter Stufe:</strong> ab <code>25 €</code> gibt es <strong>+5 %</strong>, ab <code>50 €</code> <strong>+10 %</strong> und ab <code>100 €</code> <strong>+12 % Extra-Münzen</strong> gratis dazu (bei freien Zwischenbeträgen gilt stets der Prozentsatz der erreichten Unterstufe, z. B. <code>20 € = 2.000 M.</code>, <code>40 € = 4.200 M.</code>, <a href="./agb.html">siehe AGB</a>). <strong style="color: #8bf0be;" id="gift-promo-inline" hidden></strong>
             </p>
           </div>
           <div class="coin-voucher-controls">
             <div class="gift-eur-input-wrap">
               <label for="gift-eur-input" id="gift-eur-lbl" style="font-family: var(--font-oswald); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold);">Wunschbetrag (€):</label>
-              <input type="number" id="gift-eur-input" class="form-input gift-eur-number" min="10" max="500" step="1" value="49" aria-label="Wunschbetrag in Euro ab 10 Euro">
-              <span class="badge-pill is-emerald" id="gift-coins-live-pill">4.900 Münzen · 49,00 €</span>
+              <input type="number" id="gift-eur-input" class="form-input gift-eur-number" min="10" max="500" step="1" value="50" aria-label="Wunschbetrag in Euro ab 10 Euro">
+              <span class="badge-pill is-emerald" id="gift-coins-live-pill">5.500 Münzen (+10 %) · 50,00 €</span>
             </div>
-            <div class="gift-quick-pills" aria-label="Schnellwahl-Beträge">
-              <button type="button" class="gift-quick-pill" data-quick-gift-eur="10">10 €</button>
-              <button type="button" class="gift-quick-pill" data-quick-gift-eur="25">25 €</button>
-              <button type="button" class="gift-quick-pill" data-quick-gift-eur="39">39 €</button>
-              <button type="button" class="gift-quick-pill is-active" data-quick-gift-eur="49">49 €</button>
-              <button type="button" class="gift-quick-pill" data-quick-gift-eur="69">69 €</button>
-              <button type="button" class="gift-quick-pill" data-quick-gift-eur="100">100 €</button>
+            <div class="gift-quick-pills" aria-label="Empfohlene Vorratspakete und Schnellwahl">
+              <button type="button" class="gift-quick-pill" data-quick-gift-eur="10">10 € (1.000 M.)</button>
+              <button type="button" class="gift-quick-pill" data-quick-gift-eur="25">25 € (+5 %)</button>
+              <button type="button" class="gift-quick-pill" data-quick-gift-eur="39">39 € (+5 %)</button>
+              <button type="button" class="gift-quick-pill is-active" data-quick-gift-eur="50">50 € (+10 %)</button>
+              <button type="button" class="gift-quick-pill" data-quick-gift-eur="69">69 € (+10 %)</button>
+              <button type="button" class="gift-quick-pill" data-quick-gift-eur="100">100 € (+12 %)</button>
             </div>
             <div class="coin-voucher-btn-row">
-              <a href="./schmiedebrief_gutschein_vorlage.html?eur=49" class="btn btn-gold btn-sm" id="coin-voucher-tpl-btn">DIN-A4 Pergament-Urkunde</a>
-              <a href="#wunschliste" class="btn btn-ember btn-sm" id="coin-voucher-order-btn">Schmiedebrief bestellen</a>
+              <a href="./schmiedebrief_gutschein_vorlage.html?eur=50" class="btn btn-gold btn-sm" id="coin-voucher-tpl-btn">DIN-A4 Pergament-Urkunde</a>
+              <a href="#wunschliste" class="btn btn-ember btn-sm" id="coin-voucher-order-btn" data-prefill-key="GIFT_CUSTOM" data-prefill-cat="gift_scroll">Münzen / Schmiedebrief bestellen</a>
             </div>
           </div>
         </div>
@@ -3410,13 +3410,13 @@ await tok.document.update({
                   <option data-pkg-key="XL_EXCL" value="Stufe XL — Multi-Level / 3er-Set bis 44x32 (169 EUR Exklusiv)">Stufe XL — Multi-Level / 3er-Set bis 44x32 / ~1.400 Felder (169,00 € Exklusiv)</option>
                   <option data-pkg-key="VOICELINE_AUDIO_CUSTOM" value="Individuelles Voiceline-, Token-Audio- &amp; Story-Paket (Preis nach Abstimmung im kostenlosen Vorgespräch)">Individuelles Voiceline-, Token-Audio- &amp; Story-Paket (Preis nach Abstimmung im kostenlosen Vorgespräch)</option>
                   <option data-pkg-key="B2B" value="Großauftrag / Dauerhafte Zusammenarbeit (Individuelles Projektangebot)">Großauftrag / Dauerhafte Zusammenarbeit (&gt; 1.400 Felder, Serie, Streamer/B2B)</option>
-                  <option data-pkg-key="GIFT_CUSTOM" value="Geschenk-Schmiedebrief / Schmiedemünzen-Urkunde (Wunschbetrag ab 10 EUR)">Geschenk-Schmiedebrief / Schmiedemünzen-Urkunde (Wunschbetrag ab 10,00 € frei wählbar)</option>
+                  <option data-pkg-key="GIFT_CUSTOM" value="Geschenk-Schmiedebrief / Schmiedemünzen-Paket (Wunschbetrag ab 10 EUR · bis +12 % Bonus)">Geschenk-Schmiedebrief / Schmiedemünzen-Paket (Wunschbetrag ab 10,00 € · ab 25 € +5 % · ab 50 € +10 % · ab 100 € +12 % Bonus)</option>
                 </select>
               </div>
 
               <div class="field-group" id="group-inq-gift-eur" hidden>
-                <label for="inq-gift-eur" id="lbl-inq-gift-eur">5a. Gewünschter Schmiedebrief-Betrag in € (ab 10 € · 1 € = 100 Münzen) *</label>
-                <input type="number" id="inq-gift-eur" class="form-input" min="10" max="500" step="1" value="49">
+                <label for="inq-gift-eur" id="lbl-inq-gift-eur">5a. Gewünschter Betrag in € (10–500 € · ab 25 € +5 % · ab 50 € +10 % · ab 100 € +12 % Bonus) *</label>
+                <input type="number" id="inq-gift-eur" class="form-input" min="10" max="500" step="1" value="50">
               </div>
 
               <div class="field-group">
@@ -5337,7 +5337,7 @@ await tok.document.update({
       });
     })();
   </script>
-  <script src="./i18n_and_nav.js?v=20261221_shop22"></script>
-  <script src="./vault_ui.js?v=20261221_shop22"></script>
+  <script src="./i18n_and_nav.js?v=20261221_coins23"></script>
+  <script src="./vault_ui.js?v=20261221_coins23"></script>
 </body>
 </html>

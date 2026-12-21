@@ -595,18 +595,18 @@
 
     <div class="toolbar-grid">
       <div class="toolbar-field">
-        <label for="inp-eur">1. Wunschbetrag in Euro (ab 10 € · 1 € = 100 Schmiedemünzen)</label>
+        <label for="inp-eur">1. Wunschbetrag in Euro (ab 10 € · ab 25 € +5 % · ab 50 € +10 % · ab 100 € +12 % Bonus)</label>
         <div class="eur-input-row">
-          <input type="number" id="inp-eur" min="10" max="500" step="1" value="49">
-          <span class="coins-calc-badge" id="toolbar-coins-badge">= 4.900 Schmiedemünzen</span>
+          <input type="number" id="inp-eur" min="10" max="500" step="1" value="50">
+          <span class="coins-calc-badge" id="toolbar-coins-badge">= 5.500 Schmiedemünzen (+10 % Bonus)</span>
         </div>
         <div class="quick-eur-chips" aria-label="Schnellwahl-Beträge">
-          <button type="button" class="quick-eur-chip" data-set-eur="10">10 €</button>
-          <button type="button" class="quick-eur-chip" data-set-eur="25">25 €</button>
-          <button type="button" class="quick-eur-chip" data-set-eur="39">39 € (4-Slot)</button>
-          <button type="button" class="quick-eur-chip is-active" data-set-eur="49">49 € (Karte)</button>
-          <button type="button" class="quick-eur-chip" data-set-eur="69">69 € (Schauplatz)</button>
-          <button type="button" class="quick-eur-chip" data-set-eur="100">100 €</button>
+          <button type="button" class="quick-eur-chip" data-set-eur="10">10 € (1.000 M.)</button>
+          <button type="button" class="quick-eur-chip" data-set-eur="25">25 € (+5 %)</button>
+          <button type="button" class="quick-eur-chip" data-set-eur="39">39 € (+5 %)</button>
+          <button type="button" class="quick-eur-chip is-active" data-set-eur="50">50 € (+10 %)</button>
+          <button type="button" class="quick-eur-chip" data-set-eur="69">69 € (+10 %)</button>
+          <button type="button" class="quick-eur-chip" data-set-eur="100">100 € (+12 %)</button>
         </div>
       </div>
 
@@ -669,7 +669,7 @@
             <img src="../assets/brand/emblem_512.webp" alt="Wappen BAALPHEMOR GAMING" class="cert-crest" onerror="this.style.display='none'">
             <div class="cert-kicker">BAALPHEMOR GAMING · URKUNDE DER VTT-SCHMIEDE</div>
             <h1 class="cert-main-title" id="out-main-title">WEIHNACHTLICHER SCHMIEDEBRIEF</h1>
-            <div class="cert-subtitle" id="out-subtitle">4.900 Schmiedemünzen · Frei einlösbares Schmiede- &amp; Shop-Guthaben (49,00 EUR)</div>
+            <div class="cert-subtitle" id="out-subtitle">5.500 Schmiedemünzen · Frei einlösbares Schmiede- &amp; Shop-Guthaben (55,00 EUR Warenwert)</div>
           </header>
 
           <div class="rule-ornament" aria-hidden="true"><span class="rule-diamond"></span></div>
@@ -690,10 +690,10 @@
           </section>
 
           <section class="package-spotlight" aria-label="Verbriefter Leistungsumfang">
-            <span class="package-badge" id="out-badge">VERBRIEFTES SCHMIEDE-GUTHABEN · 4.900 SCHMIEDEMÜNZEN (= 49,00 EUR)</span>
+            <span class="package-badge" id="out-badge">VERBRIEFTES SCHMIEDE-GUTHABEN · 5.500 SCHMIEDEMÜNZEN (= 55,00 EUR)</span>
             <h2 class="package-title" id="out-pkg-title">Freie Projektwahl in der VTT-Schmiede &amp; auf baalphemor-gaming.de</h2>
             <p class="package-desc" id="out-pkg-desc">
-              Dieser Schmiedebrief verbrieft 4.900 Schmiedemünzen (49,00 EUR Anrechnungswert, 100 Münzen = 1,00 EUR) für die persönliche VTT-Schmiede von Michael („Baalphemor“) Stahlschmidt. Du setzt das Guthaben völlig frei nach unserer aktuellen Preisliste unter baalphemor-gaming.de/vtt-schmiede/ ein — zum Beispiel ab 39 EUR für den 4-Slot Figuren- &amp; Zauber-Baukasten, 49 EUR für eine Karten-Erweckung oder ab 69 EUR für einen kompletten Wunsch-Schauplatz.
+              Dieser Schmiedebrief verbrieft 5.500 Schmiedemünzen (55,00 EUR Anrechnungswert, 100 Münzen = 1,00 EUR) für den Shop und die persönliche VTT-Schmiede von Michael („Baalphemor“) Stahlschmidt. Du setzt das Guthaben völlig frei auf baalphemor-gaming.de ein — sowohl für kleine Einzel-Assets im Shop als auch für Auftragsarbeiten ab 39 EUR (4-Slot-Baukasten), 49 EUR (Karten-Erweckung) oder ab 69 EUR (Wunsch-Schauplatz).
             </p>
             <ul class="package-bullets">
               <li><strong>Frei für jeden Dienst &amp; aufstockbar:</strong> Übersteigt dein Wunschprojekt das Münzguthaben, wird lediglich der verbleibende Differenzbetrag manuell zugezahlt</li>
@@ -769,8 +769,15 @@
       };
 
       function clampEur(raw) {
-        const n = Math.round(Number(raw) || 49);
+        const n = Math.round(Number(raw) || 50);
         return Math.max(10, Math.min(500, n));
+      }
+
+      function calcCoins(eur) {
+        const base = eur * 100;
+        const pct = eur >= 100 ? 12 : eur >= 50 ? 10 : eur >= 25 ? 5 : 0;
+        const bonus = eur * pct;
+        return { base, pct, bonus, total: base + bonus };
       }
 
       function renderQuoteDisplay() {
@@ -786,11 +793,13 @@
 
       function updateCertificate() {
         const eur = clampEur(inpEur.value);
-        const coins = eur * 100;
+        const c = calcCoins(eur);
+        const coins = c.total;
         const coinsStr = coins.toLocaleString('de-DE');
-        const eurStr = eur.toFixed(2).replace('.', ',');
+        const creditStr = (coins / 100).toFixed(2).replace('.', ',');
+        const bonusSuffix = c.pct > 0 ? (' (+' + c.pct + ' % Bonus)') : '';
 
-        toolbarBadge.textContent = '= ' + coinsStr + ' Schmiedemünzen';
+        toolbarBadge.textContent = '= ' + coinsStr + ' Schmiedemünzen' + bonusSuffix;
         document.querySelectorAll('[data-set-eur]').forEach((chip) => {
           chip.classList.toggle('is-active', Number(chip.getAttribute('data-set-eur')) === eur);
         });
@@ -798,14 +807,14 @@
         const occ = OCCASION_TITLES[selOccasion.value] ? selOccasion.value : 'xmas';
         document.getElementById('out-main-title').textContent = OCCASION_TITLES[occ];
         document.getElementById('out-subtitle').textContent =
-          coinsStr + ' Schmiedemünzen · Frei einlösbares Schmiede- & Shop-Guthaben (' + eurStr + ' EUR)';
+          coinsStr + ' Schmiedemünzen · Frei einlösbares Schmiede- & Shop-Guthaben (' + creditStr + ' EUR Warenwert)';
         document.getElementById('out-badge').textContent =
-          'VERBRIEFTES SCHMIEDE-GUTHABEN · ' + coinsStr + ' SCHMIEDEMÜNZEN (= ' + eurStr + ' EUR)';
+          'VERBRIEFTES SCHMIEDE-GUTHABEN · ' + coinsStr + ' SCHMIEDEMÜNZEN (= ' + creditStr + ' EUR)';
         document.getElementById('out-pkg-desc').textContent =
-          'Dieser Schmiedebrief verbrieft ' + coinsStr + ' Schmiedemünzen (' + eurStr + ' EUR Anrechnungswert, 100 Münzen = 1,00 EUR) ' +
-          'für die persönliche VTT-Schmiede von Michael („Baalphemor“) Stahlschmidt. Du setzt das Guthaben völlig frei nach unserer aktuellen ' +
-          'Preisliste unter baalphemor-gaming.de/vtt-schmiede/ ein — zum Beispiel ab 39 EUR für den 4-Slot Figuren- & Zauber-Baukasten, ' +
-          '49 EUR für eine Karten-Erweckung oder ab 69 EUR für einen kompletten Wunsch-Schauplatz.';
+          'Dieser Schmiedebrief verbrieft ' + coinsStr + ' Schmiedemünzen (' + creditStr + ' EUR Anrechnungswert, 100 Münzen = 1,00 EUR) ' +
+          'für den Shop und die persönliche VTT-Schmiede von Michael („Baalphemor“) Stahlschmidt. Du setzt das Guthaben völlig frei auf ' +
+          'baalphemor-gaming.de ein — sowohl für kleine Einzel-Assets im Shop als auch für Auftragsarbeiten ab 39 EUR (4-Slot-Baukasten), ' +
+          '49 EUR (Karten-Erweckung) oder ab 69 EUR (Wunsch-Schauplatz).';
 
         const rawCode = inpCode.value.trim();
         const isPlaceholder = !rawCode || /^S[BM]-2026-(MUSTER|WUNSCH)-/i.test(rawCode);

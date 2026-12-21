@@ -57,7 +57,60 @@
       label: 'Hünenhafter Nordland- & Barbaren-Riese — Animiertes 3×3-Bossmodell + Handout (6,99 €)',
       priceCents: 699,
     },
+    COIN_1000: {
+      key: 'COIN_1000',
+      label: 'Schmiedemünzen-Paket: 1.000 Münzen (10,00 € Basis-Guthaben)',
+      priceCents: 1000,
+      coinsGranted: 1000,
+      bonusPct: 0,
+      isCoinVoucher: true,
+    },
+    COIN_2500: {
+      key: 'COIN_2500',
+      label: 'Schmiedemünzen-Paket: 2.625 Münzen inkl. +5 % Bonus (25,00 €)',
+      priceCents: 2500,
+      coinsGranted: 2625,
+      bonusPct: 5,
+      isCoinVoucher: true,
+    },
+    COIN_5000: {
+      key: 'COIN_5000',
+      label: 'Schmiedemünzen-Paket: 5.500 Münzen inkl. +10 % Bonus (50,00 €)',
+      priceCents: 5000,
+      coinsGranted: 5500,
+      bonusPct: 10,
+      isCoinVoucher: true,
+    },
+    COIN_10000: {
+      key: 'COIN_10000',
+      label: 'Schmiedemünzen-Paket: 11.200 Münzen inkl. +12 % Bonus (100,00 €)',
+      priceCents: 10000,
+      coinsGranted: 11200,
+      bonusPct: 12,
+      isCoinVoucher: true,
+    },
+    GIFT_CUSTOM: {
+      key: 'GIFT_CUSTOM',
+      label: 'Schmiedemünzen / Schmiedebrief (Freier Wunschbetrag 10–500 €)',
+      priceCents: 4000,
+      coinsGranted: 4200,
+      bonusPct: 5,
+      isCoinVoucher: true,
+      isCustomAmount: true,
+    },
   };
+
+  function clampCustomEur(val) {
+    const n = Math.round(Number(val) || 40);
+    return Math.max(10, Math.min(500, n));
+  }
+
+  function calcCoinsForEur(eur) {
+    const baseCoins = eur * 100;
+    const bonusPct = eur >= 100 ? 12 : eur >= 50 ? 10 : eur >= 25 ? 5 : 0;
+    const bonusCoins = eur * bonusPct;
+    return { baseCoins, bonusPct, bonusCoins, totalCoins: baseCoins + bonusCoins };
+  }
 
   const DIRECT_DOWNLOAD_KEYS = new Set([
     'SHOP_ZAUBER_PAKET1',
@@ -345,13 +398,37 @@
   function renderCheckoutModal() {
     const sel = document.getElementById('shop-pkg-select');
     const pkgKey = (sel && sel.value) || 'SHOP_HOGRUR_BUNDLE';
-    const pkg = SHOP_PACKAGES[pkgKey] || SHOP_PACKAGES.SHOP_HOGRUR_BUNDLE;
+    const basePkg = SHOP_PACKAGES[pkgKey] || SHOP_PACKAGES.SHOP_HOGRUR_BUNDLE;
+    const customEurWrap = document.getElementById('shop-custom-eur-wrap');
+    const customEurInp = document.getElementById('shop-custom-eur-input');
+    const isCoin = Boolean(basePkg.isCoinVoucher);
+    const isCustom = Boolean(basePkg.isCustomAmount);
+    if (customEurWrap) customEurWrap.hidden = !isCustom;
+
+    let pkg = basePkg;
+    if (isCustom) {
+      const eur = clampCustomEur(customEurInp ? customEurInp.value : 40);
+      const calc = calcCoinsForEur(eur);
+      pkg = {
+        ...basePkg,
+        priceCents: calc.baseCoins,
+        coinsGranted: calc.totalCoins,
+        bonusPct: calc.bonusPct,
+      };
+    }
 
     const guestFields = document.getElementById('shop-guest-fields');
     const authBanner = document.getElementById('shop-checkout-auth-banner');
     const useCoinsWrap = document.getElementById('shop-use-coins-wrap');
     const useCoinsChk = document.getElementById('shop-use-coins');
+    const voucherInputEl = document.getElementById('shop-voucher-input');
+    const voucherFieldWrap = voucherInputEl ? voucherInputEl.closest('.shop-field') : null;
+    const vttSelectEl = document.getElementById('shop-vtt-select');
+    const vttFieldWrap = vttSelectEl ? vttSelectEl.closest('.shop-field') : null;
     const calcBox = document.getElementById('shop-live-calc');
+
+    if (voucherFieldWrap) voucherFieldWrap.hidden = isCoin;
+    if (vttFieldWrap) vttFieldWrap.hidden = isCoin;
 
     const u = state.authenticated ? state.user : null;
     const p = (u && u.patreon) || {};
@@ -374,7 +451,7 @@
     }
 
     if (useCoinsWrap && useCoinsChk) {
-      if (u && u.coinBalance > 0) {
+      if (!isCoin && u && u.coinBalance > 0) {
         useCoinsWrap.hidden = false;
         const lbl = document.getElementById('shop-use-coins-label');
         if (lbl) {
@@ -386,6 +463,17 @@
     }
 
     const gross = pkg.priceCents;
+    if (isCoin) {
+      if (calcBox) {
+        const coinsOut = pkg.coinsGranted || gross;
+        const creditStr = fmtEur(coinsOut);
+        const bonusNote = pkg.bonusPct > 0
+          ? `<br><span style="color:var(--emerald); font-size:0.83rem;">Staffel-Bonus (+${pkg.bonusPct} %): Du erhältst <strong>+${(coinsOut - gross).toLocaleString('de-DE')} Gratis-Münzen</strong> oben drauf (= <strong>${creditStr} € Warenwert</strong> im Shop &amp; in der VTT-Schmiede).</span>`
+          : `<br><span style="color:var(--text-muted); font-size:0.82rem;">Ab 25 € erhältst du +5 %, ab 50 € +10 % und ab 100 € +12 % Extra-Schmiedemünzen gratis dazu.</span>`;
+        calcBox.innerHTML = `Kaufpreis: <strong style="color:var(--gold-bright); font-size:1.02rem;">${fmtEur(gross)} €</strong> &rarr; Gutschrift: <strong>${coinsOut.toLocaleString('de-DE')} Schmiedemünzen</strong>${bonusNote}`;
+      }
+      return;
+    }
     const voucherCoins = state.checkedVoucher ? Math.min(gross, state.checkedVoucher.coins) : 0;
     const remAfterVoucher = Math.max(0, gross - voucherCoins);
     const acctCoins = u && useCoinsChk && useCoinsChk.checked && u.coinBalance > 0
@@ -461,6 +549,15 @@
 
     const pkgSel = document.getElementById('shop-pkg-select');
     if (pkgSel) pkgSel.addEventListener('change', renderCheckoutModal);
+
+    const customEurInp = document.getElementById('shop-custom-eur-input');
+    if (customEurInp) {
+      customEurInp.addEventListener('input', renderCheckoutModal);
+      customEurInp.addEventListener('blur', () => {
+        customEurInp.value = String(clampCustomEur(customEurInp.value));
+        renderCheckoutModal();
+      });
+    }
 
     const useCoinsChk = document.getElementById('shop-use-coins');
     if (useCoinsChk) useCoinsChk.addEventListener('change', renderCheckoutModal);
@@ -630,17 +727,23 @@
           document.getElementById('shop-use-coins').checked
         );
 
+        const pkgMeta = SHOP_PACKAGES[pkgKey] || {};
+        const isCoinOrder = Boolean(pkgMeta.isCoinVoucher);
         const payload = {
           productScope: 'shop',
           checkoutMode: state.authenticated ? 'account' : 'guest',
           packageKey: pkgKey,
-          vttSystem,
-          promoOrVoucherCode: voucherCode,
-          useAccountCoins,
+          vttSystem: isCoinOrder ? 'BAALPHEMOR Tresor & Shop' : vttSystem,
+          promoOrVoucherCode: isCoinOrder ? '' : voucherCode,
+          useAccountCoins: isCoinOrder ? false : useAccountCoins,
           acceptTerms,
           description: note,
           website: '',
         };
+        if (pkgMeta.isCustomAmount) {
+          const customInp = document.getElementById('shop-custom-eur-input');
+          payload.customEur = clampCustomEur(customInp ? customInp.value : 40);
+        }
 
         if (!state.authenticated) {
           payload.name = (document.getElementById('shop-guest-name').value || '').trim();

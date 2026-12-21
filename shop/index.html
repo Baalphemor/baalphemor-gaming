@@ -17,7 +17,7 @@
 
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261221_shop22">
+  <link rel="stylesheet" href="../style.css?v=20261221_coins23">
 </head>
 <body>
 
@@ -944,8 +944,16 @@
 
               <ul class="shop-plain-bullets">
                 <li><strong>Mitwachsende Patreon-Rüstkammer (ab 4 €, solange aktiv):</strong> Kleinere Zusatz- und Mini-Assets (einzelne Tokens, Zauber- &amp; Kampfeffekte, kleine Props) schaltest du per 1-Klick-Patreon-Login direkt hier im Portal-Tresor kostenlos frei — ganz ohne Dritt-Anmeldung in Roll20 oder Foundry.</li>
-                <li><strong>Schmiedemünzen flexibel einsetzen (<code>100 Münzen = 1,00 €</code> auf <code>baalphemor-gaming.de</code>):</strong> Nutze gesammelte Münzen, um <strong>vorhandene Shop-Assets zu kaufen</strong>, <strong>bestehende Assets individuell abändern zu lassen</strong> oder dir in der <a href="../vtt-schmiede/">VTT-Schmiede</a> komplett neue Wunsch-Szenen und Figuren schmieden zu lassen.</li>
+                <li><strong>Schmiedemünzen-Vorratspakete für faire Kleinpreise (<code>100 Münzen = 1,00 €</code> · bis <code>+12 %</code> Bonus):</strong> Einmal gebündelt aufladen, um Transaktionsgebühren bei kleinen Einzel-Assets zu sparen, bestehende Pakete anpassen zu lassen oder Aufträge in der <a href="../vtt-schmiede/">VTT-Schmiede</a> zu bezahlen (bei freien Wunschbeträgen ab <code>10 €</code> gilt jeweils der Bonus der erreichten Unterstufe, <a href="../vtt-schmiede/agb.html">siehe AGB</a>):</li>
               </ul>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px;" aria-label="Empfohlene Schmiedemünzen-Vorratspakete">
+                <button type="button" class="btn-secondary btn-sm" data-shop-buy="COIN_1000" title="1.000 Schmiedemünzen (10,00 € Basis-Paket)">10 € · 1.000 Münzen</button>
+                <button type="button" class="btn-secondary btn-sm" data-shop-buy="COIN_2500" title="2.625 Schmiedemünzen inkl. +5 % Bonus (= 26,25 € Warenwert)">25 € · 2.625 M. (+5 %)</button>
+                <button type="button" class="btn-outline-gold btn-sm" data-shop-buy="COIN_5000" title="5.500 Schmiedemünzen inkl. +10 % Bonus (= 55,00 € Warenwert)">50 € · 5.500 M. (+10 %)</button>
+                <button type="button" class="btn-outline-gold btn-sm" data-shop-buy="COIN_10000" title="11.200 Schmiedemünzen inkl. +12 % Bonus (= 112,00 € Warenwert)">100 € · 11.200 M. (+12 %)</button>
+                <button type="button" class="btn-secondary btn-sm" data-shop-buy="GIFT_CUSTOM" title="Freien Wunschbetrag zwischen 10 € und 500 € wählen">Wunschbetrag (10–500 €)</button>
+              </div>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
@@ -1091,17 +1099,31 @@
 
         <form id="shop-order-form">
           <div class="shop-field">
-            <label for="shop-pkg-select">Gewähltes Paket oder Kombi-Bundle</label>
+            <label for="shop-pkg-select">Gewähltes Paket, Kombi-Bundle oder Schmiedemünzen-Guthaben</label>
             <select id="shop-pkg-select" class="shop-select">
-              <option value="SHOP_HOGRUR_BUNDLE">Kombi-Bundle: Hogrur Multi-VTT-Tokens + alle 8 5E-PDFs — 18,99 € (~20 % Ersparnis)</option>
-              <option value="SHOP_VTT_FX_BUNDLE1">3er-Starter-Bundle: Zauber I + Waffen I + Kampfmanöver I (39 Animationen) — 11,99 € (~20 % Ersparnis)</option>
-              <option value="SHOP_HOGRUR_VTT">Einzelpaket: Die Hogrur — Animierte 2×2-Tokens &amp; Multi-VTT-Paket — 14,99 €</option>
-              <option value="SHOP_HOGRUR_5E">Einzelpaket: Die Hogrur / The Hogrur — 5E-Quellenheft Dual-PDF (DE/EN/FR/ES) — 8,99 €</option>
-              <option value="SHOP_ZAUBER_PAKET1">Einzelpaket: Klassische Rollenspiel-Zauber — Paket I (Licht, Erkenntnis &amp; Schutz) — 4,99 €</option>
-              <option value="SHOP_ANGRIFFE_PAKET1">Einzelpaket: Klassische Waffen- &amp; Angriffsanimationen — Paket I (Nahkampf, Parade &amp; Fernkampf) — 4,99 €</option>
-              <option value="SHOP_MANOEVER_PAKET1">Einzelpaket: Kampfmanöver &amp; Spezial-Effekte — Paket I (Wucht, Taktik &amp; Zustände) — 4,99 €</option>
-              <option value="SHOP_RIESE_3X3">Boss-Paket: Hünenhafter Nordland- &amp; Barbaren-Riese (3×3 animiert + Handout) — 6,99 €</option>
+              <optgroup label="Shop-Pakete &amp; Kombi-Bundles">
+                <option value="SHOP_HOGRUR_BUNDLE">Kombi-Bundle: Hogrur Multi-VTT-Tokens + alle 8 5E-PDFs — 18,99 € (~20 % Ersparnis)</option>
+                <option value="SHOP_VTT_FX_BUNDLE1">3er-Starter-Bundle: Zauber I + Waffen I + Kampfmanöver I (39 Animationen) — 11,99 € (~20 % Ersparnis)</option>
+                <option value="SHOP_HOGRUR_VTT">Einzelpaket: Die Hogrur — Animierte 2×2-Tokens &amp; Multi-VTT-Paket — 14,99 €</option>
+                <option value="SHOP_HOGRUR_5E">Einzelpaket: Die Hogrur / The Hogrur — 5E-Quellenheft Dual-PDF (DE/EN/FR/ES) — 8,99 €</option>
+                <option value="SHOP_ZAUBER_PAKET1">Einzelpaket: Klassische Rollenspiel-Zauber — Paket I (Licht, Erkenntnis &amp; Schutz) — 4,99 €</option>
+                <option value="SHOP_ANGRIFFE_PAKET1">Einzelpaket: Klassische Waffen- &amp; Angriffsanimationen — Paket I (Nahkampf, Parade &amp; Fernkampf) — 4,99 €</option>
+                <option value="SHOP_MANOEVER_PAKET1">Einzelpaket: Kampfmanöver &amp; Spezial-Effekte — Paket I (Wucht, Taktik &amp; Zustände) — 4,99 €</option>
+                <option value="SHOP_RIESE_3X3">Boss-Paket: Hünenhafter Nordland- &amp; Barbaren-Riese (3×3 animiert + Handout) — 6,99 €</option>
+              </optgroup>
+              <optgroup label="Schmiedemünzen-Vorratspakete (für Kleinpreise &amp; Wunsch-Assets · bis +12 % Bonus)">
+                <option value="COIN_1000">Schmiedemünzen-Paket: 1.000 Münzen (Basis-Guthaben) — 10,00 €</option>
+                <option value="COIN_2500">Schmiedemünzen-Paket: 2.625 Münzen (inkl. +5 % / +125 Gratis-Münzen) — 25,00 €</option>
+                <option value="COIN_5000">Schmiedemünzen-Paket: 5.500 Münzen (inkl. +10 % / +500 Gratis-Münzen) — 50,00 €</option>
+                <option value="COIN_10000">Schmiedemünzen-Paket: 11.200 Münzen (inkl. +12 % / +1.200 Gratis-Münzen) — 100,00 €</option>
+                <option value="GIFT_CUSTOM">Schmiedemünzen / Schmiedebrief: Freier Wunschbetrag (10–500 € · Bonus nach erreichter Stufe)</option>
+              </optgroup>
             </select>
+          </div>
+
+          <div class="shop-field" id="shop-custom-eur-wrap" hidden>
+            <label for="shop-custom-eur-input">Gewünschter Euro-Betrag (10–500 € · ab 25 € +5 % · ab 50 € +10 % · ab 100 € +12 % Bonus)</label>
+            <input type="number" id="shop-custom-eur-input" class="shop-input" min="10" max="500" step="1" value="40">
           </div>
 
           <div id="shop-guest-fields" class="shop-form-grid">
@@ -1392,8 +1414,8 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261221_shop22"></script>
-  <script src="./shop_vault.js?v=20261221_shop22"></script>
-  <script src="./shop_showcases.js?v=20261221_shop22"></script>
+  <script src="../script.js?v=20261221_coins23"></script>
+  <script src="./shop_vault.js?v=20261221_coins23"></script>
+  <script src="./shop_showcases.js?v=20261221_coins23"></script>
 </body>
 </html>

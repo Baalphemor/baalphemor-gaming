@@ -203,14 +203,15 @@
       '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; exclusive Patreon Loyalty Points (<code>1 € = 1 LP</code>; shop purchases &amp; commissions do not grant LP).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> (mini &amp; FX assets while active) + <strong>+2 % Forge Coin Cashback</strong> on the portal.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>+5 % Forge Coin Cashback</strong> on the portal.</li><li><strong>From 12 € / month:</strong> All 7 € perks plus <code>280 px</code> Retina UHD, <code>300 DPI</code> tabletop PDFs &amp; Multi-VTT bundles + <strong>+8 % Forge Coin Cashback</strong> on the portal.</li>',
       '#p3-pat-btn': 'Visit Patreon (@baalphemor)',
 
-      /* Unified Gift Forge Scroll (Custom Amount from 10 EUR) */
-      '#gift-sec-kicker': 'GIFT FORGE SCROLL &amp; FORGE COIN CERTIFICATE · CUSTOM AMOUNT FROM 10 €',
-      '#gift-sec-title': 'Gift a Forge Scroll — Your Custom Amount on A4 Parchment',
-      '#gift-sec-desc': 'Simply enter any amount from <strong>10 € (= 1,000 Forge Coins)</strong> — ideal as a spontaneous small thank-you or pooled by the whole party (occasion freely selectable on the scroll: Christmas, Birthday, or Party Thank-You). Use our <a href="#tarife-und-patreon">price list</a> as a guide (e.g. <code>39 €</code> 4-Slot Builder or <code>49 €</code> Map Awakening; larger projects simply top up the difference, <a href="./agb.html">see Terms</a>). <strong style="color: #8bf0be;" id="gift-promo-inline" hidden>Through Dec 20, 2026 with -10 % launch &amp; Christmas discount.</strong>',
+      /* Unified Gift Forge Scroll & Coin Packs (Custom Amount from 10 EUR, up to +12 % Bonus) */
+      '#gift-sec-kicker': 'GIFT FORGE SCROLL &amp; FORGE COIN PACKS · CUSTOM AMOUNT FROM 10 € · UP TO +12 % BONUS COINS',
+      '#gift-sec-title': 'Forge Coins &amp; Gift Forge Scroll — Bundle Packs with up to +12 % Bonus',
+      '#gift-sec-desc': 'Top up Forge Coins from <strong>10 € (= 1,000 Coins)</strong> for low-priced single assets, custom commissions, or as an A4 parchment gift certificate. <strong>Tiered bonus by reached threshold:</strong> <strong>+5 %</strong> from <code>25 €</code>, <strong>+10 %</strong> from <code>50 €</code>, and <strong>+12 % free bonus coins</strong> from <code>100 €</code> (custom amounts always receive the percentage of the reached lower tier, e.g. <code>20 € = 2,000 C.</code>, <code>40 € = 4,200 C.</code>, <a href="./agb.html">see Terms</a>). <strong style="color: #8bf0be;" id="gift-promo-inline" hidden></strong>',
       '#gift-eur-lbl': 'Amount (€):',
+      '[data-quick-gift-eur="10"]': '10 € (1,000 C.)',
       '#coin-voucher-tpl-btn': 'A4 Parchment Certificate',
-      '#coin-voucher-order-btn': 'Order Forge Scroll',
-      '#lbl-inq-gift-eur': '5a. Desired Forge Scroll Amount in € (from 10 € · 1 € = 100 Coins) *',
+      '#coin-voucher-order-btn': 'Order Coins / Forge Scroll',
+      '#lbl-inq-gift-eur': '5a. Desired Amount in € (10–500 € · from 25 € +5 % · from 50 € +10 % · from 100 € +12 % Bonus) *',
 
       /* Form, Footer & Legal Modal */
       '#wunschliste .section-head .kicker-tag': 'ORDER AS GUEST WITHOUT LOGIN OR WITH PERMANENT ACCOUNT &amp; PATREON',
@@ -309,7 +310,7 @@
     '[data-pkg-key="XL_EXCL"]': 'Tier XL — Multi-Level / 3-Pack up to 44x32 / ~1,400 sq (169.00 € Exclusive)',
     '[data-pkg-key="VOICELINE_AUDIO_CUSTOM"]': 'Bespoke Voiceline, Token-Audio & Story Package (Price by Agreement in Free Intro Consultation)',
     '[data-pkg-key="B2B"]': 'Large Commission / Partnership (> 1,400 squares, Series, Streamer/B2B)',
-    '[data-pkg-key="GIFT_CUSTOM"]': 'Gift Forge Scroll / Forge Coin Certificate (Custom Amount from 10.00 €)'
+    '[data-pkg-key="GIFT_CUSTOM"]': 'Gift Forge Scroll / Forge Coin Pack (Custom Amount from 10.00 € · from 25 € +5 % · from 50 € +10 % · from 100 € +12 % Bonus)'
   };
 
   const PLACEHOLDERS_EN = {

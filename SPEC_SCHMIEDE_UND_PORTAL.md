@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, Shop, VTT-Schmiede, Treuebonus & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 21.12.2026 (`?v=20261221_shop22`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 21.12.2026 (`?v=20261221_coins23`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -32,6 +32,10 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 21.12.2026 (`?v=20261221_coins23` — Schmiedemünzen-Vorratspakete & Unterstufen-Bonusstaffel `+5 % / +10 % / +12 %` in Worker, Shop, VTT-Schmiede, Urkunde & AGB v2.6):**
+  1. **Einheitliche Bonusstaffel (`calcCoinsForEur`):** Empfohlene Pakete (`10 € = 1.000 M.`, `25 € = 2.625 M. +5 %`, `50 € = 5.500 M. +10 %`, `100 € = 11.200 M. +12 %`) sowie freie Wunschbeträge (`10–500 €`, jeweils mit dem Prozentsatz der erreichten niedrigeren Stufenschwelle, z. B. `20 € = 2.000 M.`, `40 € = 4.200 M.`) synchron in `cloudflare-vault-worker/src/worker.js`, `shop/index.html`, `shop/shop_vault.js`, `vtt-schmiede/index.html`, `vtt-schmiede/vault_ui.js`, `vtt-schmiede/i18n_and_nav.js` und `vtt-schmiede/schmiedebrief_gutschein_vorlage.html` live geschaltet.
+  2. **Rechtsgrundlage (`vtt-schmiede/agb.html` v2.6, § 3 Abs. 3):** Closed-Loop-Einordnung (§ 2 Abs. 1 Nr. 10 ZAG), Unterstufen-Regel, Anti-Stacking (kein Münzkauf mit Münzen, kein doppelter Patreon-Cashback) und Euro-Erstattungsdeckel bei Widerruf verankert (`portal_lint.mjs` `Exit Code 0`).
 
 - **Umgesetzt am 21.12.2026 (`?v=20261221_shop22` — Gratis-Testpaket `Soldaten & Stadtwache 4×4 v1.1.0` im neuen Shop-Schema + VTT-Schmiede Go-Live-Check):**
   1. **Shop & Detail-Unterseite (`/shop/soldaten-stadtwache-testpaket-4x4/`, `shop/index.html`):** Dreigeteiltes `800×410`-Komplettpaket-Panel (`1 · 4 Rollen & Gedankenblasen` | `2 · 4 Wappenfarben (1 Token)` | `3 · Animiert + 48-kHz-Sound`) + `48-kHz-Horn`-Button auf `/shop/` (`7` Produktkarten = `6` VTT-Assets + `1` 5E-Modul) sowie eigene 12-Kachel-Detailseite mit 1-Klick-Sofortdownload ohne Login über Cloudflare R2 (`vtt-free/soldaten-stadtwache-4x4-v1.1.0/`).
