@@ -87,6 +87,7 @@
       '#sc1-dl-1': 'Standing (.png)',
       '#sc1-dl-2': 'Downed (.png)',
       '#sc1-dl-3': 'VP9-Alpha (.webm)',
+      '#sc1-dl-soldaten4x4': 'Soldiers 4×4 Free Test Pack (0.00 €) ➔',
 
       '#showcase-lager .section-head .kicker-tag': 'INTERACTIVE VTT SANDBOX · SHOWCASE 02',
       '#showcase-lager .section-head h2': 'Dynamic Camp Scene (24x16): Lighting, Weather, Ransacked Raid Phase &amp; Foundry Scene',
@@ -205,7 +206,7 @@
       /* Unified Gift Forge Scroll (Custom Amount from 10 EUR) */
       '#gift-sec-kicker': 'GIFT FORGE SCROLL &amp; FORGE COIN CERTIFICATE · CUSTOM AMOUNT FROM 10 €',
       '#gift-sec-title': 'Gift a Forge Scroll — Your Custom Amount on A4 Parchment',
-      '#gift-sec-desc': 'Simply enter any amount from <strong>10 € (= 1,000 Forge Coins)</strong> — ideal as a spontaneous small thank-you or pooled by the whole party (occasion freely selectable on the scroll: Christmas, Birthday, or Party Thank-You). Use our <a href="#tarife-und-patreon">price list</a> as a guide (e.g. <code>39 €</code> 4-Slot Builder or <code>49 €</code> Map Awakening; larger projects simply top up the difference, <a href="./agb.html">see Terms</a>). <strong style="color: #8bf0be;" id="gift-promo-inline">Through Dec 20, 2026 with -10 % launch &amp; Christmas discount.</strong>',
+      '#gift-sec-desc': 'Simply enter any amount from <strong>10 € (= 1,000 Forge Coins)</strong> — ideal as a spontaneous small thank-you or pooled by the whole party (occasion freely selectable on the scroll: Christmas, Birthday, or Party Thank-You). Use our <a href="#tarife-und-patreon">price list</a> as a guide (e.g. <code>39 €</code> 4-Slot Builder or <code>49 €</code> Map Awakening; larger projects simply top up the difference, <a href="./agb.html">see Terms</a>). <strong style="color: #8bf0be;" id="gift-promo-inline" hidden>Through Dec 20, 2026 with -10 % launch &amp; Christmas discount.</strong>',
       '#gift-eur-lbl': 'Amount (€):',
       '#coin-voucher-tpl-btn': 'A4 Parchment Certificate',
       '#coin-voucher-order-btn': 'Order Forge Scroll',
@@ -314,7 +315,7 @@
   const PLACEHOLDERS_EN = {
     '#inq-name': 'e.g. Tobias / Greywatch Party',
     '#inq-email': 'name@example.com',
-    '#inq-code': 'e.g. SCHMIEDE10 or SM-XXXX-XXXX-XXXX',
+    '#inq-code': 'e.g. SM-XXXX-XXXX-XXXX',
     '#inq-desc': 'Example: For our campaign finale in February, I need a rainy river ford with a watchfire, collapsible wooden footbridge, and a siege cannoneer boss for Foundry VTT...',
     '#vault-login-email': 'name@example.com',
     '#vault-login-pw': 'At least 8 characters',

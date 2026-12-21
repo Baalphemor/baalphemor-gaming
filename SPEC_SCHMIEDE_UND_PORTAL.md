@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, Shop, VTT-Schmiede, Treuebonus & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 15.12.2026 (`?v=20261215_shop21`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 21.12.2026 (`?v=20261221_shop22`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -32,6 +32,10 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 21.12.2026 (`?v=20261221_shop22` — Gratis-Testpaket `Soldaten & Stadtwache 4×4 v1.1.0` im neuen Shop-Schema + VTT-Schmiede Go-Live-Check):**
+  1. **Shop & Detail-Unterseite (`/shop/soldaten-stadtwache-testpaket-4x4/`, `shop/index.html`):** Dreigeteiltes `800×410`-Komplettpaket-Panel (`1 · 4 Rollen & Gedankenblasen` | `2 · 4 Wappenfarben (1 Token)` | `3 · Animiert + 48-kHz-Sound`) + `48-kHz-Horn`-Button auf `/shop/` (`7` Produktkarten = `6` VTT-Assets + `1` 5E-Modul) sowie eigene 12-Kachel-Detailseite mit 1-Klick-Sofortdownload ohne Login über Cloudflare R2 (`vtt-free/soldaten-stadtwache-4x4-v1.1.0/`).
+  2. **VTT-Schmiede & Patreon-Bereitschaft (`vtt-schmiede/index.html`, `vtt-schmiede/i18n_and_nav.js`):** Nach Ablauf des `20.12.2026`-Einführungszeitraums statische `SCHMIEDE10`-Placeholders und Initial-Badge bereinigt, Direktbrücke auf das kostenlose `4×4`-Soldaten-Testpaket in Showcase 01 ergänzt und Live-Patreon-OAuth (`HTTP 302`), Auftrags-Ampel (`green`) sowie Community-Schmiede (`-25 %`) verifiziert.
 
 - **Umgesetzt am 15.12.2026 (`?v=20261215_shop21` — Dreigeteilte Komplettpaket-Panels im Shop & verlinkte Treueboni in der Supporter-Liste):**
   1. **Shop-Übersicht (`shop/index.html`, `style.css`, `script.js`):** Beide Figuren-/Boss-Pakete (`#vtt-hogrur` & `#vtt-nordland-riese-3x3`) zeigen nun ein beschnittfreies `800×410`-Dreierpanel (`1 · Hauptbild (Handout)` | `2 · Porträt- & Ring-Tokens` | `3 · Animiert + 48-kHz-Sound`) ohne verdeckende `.hud-overlay-*`-Balken, ergänzt um einen 1-Klick-`48-kHz-Ton`-Testbutton rechts oben im Animationsdrittel.

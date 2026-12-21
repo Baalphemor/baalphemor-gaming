@@ -67,6 +67,7 @@ const ALL_HTML_PAGES = [
   'index.html',
   '404.html',
   'shop/index.html',
+  'shop/soldaten-stadtwache-testpaket-4x4/index.html',
   'shop/die-hogrur-vtt-paket/index.html',
   'shop/die-hogrur-5e-quellenheft/index.html',
   'shop/klassische-zauber-paket-1/index.html',
@@ -318,12 +319,12 @@ if (parsedPages.has('shop/index.html')) {
     fail('shop/index.html: Überzählige Einzelpaket-Links ("Alle 14 Zauber testen") müssen aus der Live-Beispiele-Seitenleiste gekürzt sein');
   } else if (shopHtml.includes('data-dir-search')) {
     fail('shop/index.html: Überdimensionierte Such-/18-Button-Filterwand darf bei kompaktem 2-Kategorien-Shop nicht mehr aktiv sein');
-  } else if (shopCards.length !== 6) {
-    fail(`shop/index.html: Erwartet exakt 6 echte Shop-Produktkarten (Hogrur VTT, Zauberpaket I, Angriffspaket I, Kampfmanöver I, Nordland-Riese 3x3, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
+  } else if (shopCards.length !== 7) {
+    fail(`shop/index.html: Erwartet exakt 7 echte Shop-Produktkarten (Soldaten 4x4 Gratis-Testpaket, Hogrur VTT, Zauberpaket I, Angriffspaket I, Kampfmanöver I, Nordland-Riese 3x3, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
   } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_MANOEVER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_VTT_FX_BUNDLE1"') || !shopHtml.includes('data-shop-buy="SHOP_RIESE_3X3"')) {
     fail('shop/index.html: Kauf-Buttons für Zauber I, Angriffe I, Kampfmanöver I, das 11,99-€-Starter-Bundle (SHOP_VTT_FX_BUNDLE1) oder den Nordland-Riesen 3x3 (SHOP_RIESE_3X3) fehlen');
-  } else if (!shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/') || !shopHtml.includes('./kampfmanoever-spezialeffekte-paket-1/') || !shopHtml.includes('./nordland-barbaren-riese-3x3/')) {
-    fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/, ./klassische-angriffe-paket-1/, ./kampfmanoever-spezialeffekte-paket-1/ & ./nordland-barbaren-riese-3x3/) fehlen');
+  } else if (!shopHtml.includes('./soldaten-stadtwache-testpaket-4x4/') || !shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/') || !shopHtml.includes('./kampfmanoever-spezialeffekte-paket-1/') || !shopHtml.includes('./nordland-barbaren-riese-3x3/')) {
+    fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./soldaten-stadtwache-testpaket-4x4/, ./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/, ./klassische-angriffe-paket-1/, ./kampfmanoever-spezialeffekte-paket-1/ & ./nordland-barbaren-riese-3x3/) fehlen');
   } else if (cardsWithBundle.length !== 2) {
     fail(`shop/index.html: Beide Hogrur-Karten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Hogrur-Karten)`);
   } else if (cardsWithExternalDuplicateLinks.length > 0) {
@@ -333,24 +334,26 @@ if (parsedPages.has('shop/index.html')) {
   } else if (!shopHtml.includes('id="plattformen-und-patreon"') || !/\+2\s*%/.test(shopMain) || !/\+5\s*%/.test(shopMain) || !/\+8\s*%/.test(shopMain)) {
     fail('shop/index.html: Sammelbereich (#plattformen-und-patreon) oder 2 % / 5 % / 8 % Schmiedemünzen-Cashback-Staffel fehlt');
   } else if (
+    !shopHtml.includes('assets/shop_previews/soldaten_4x4_baked_preview.webm') ||
     !shopHtml.includes('assets/shop_previews/riese_3x3_baked_preview.webm') ||
     !shopHtml.includes('assets/shop_previews/hogrur_vtt_baked_preview.webm') ||
-    ([...shopMain.matchAll(/\bdata-card-sfx=/g)].length < 2) ||
-    ([...shopMain.matchAll(/class="shop-visual-media\s+is-tri-panel"/g)].length < 2)
+    ([...shopMain.matchAll(/\bdata-card-sfx=/g)].length < 3) ||
+    ([...shopMain.matchAll(/class="shop-visual-media\s+is-tri-panel"/g)].length < 3)
   ) {
-    fail('shop/index.html: Dreigeteilte Komplettpaket-Panels (is-tri-panel + hogrur_vtt_baked_preview.webm + riese_3x3_baked_preview.webm + data-card-sfx Tonvorschau) fehlen bei Hogrur oder Nordland-Riese');
+    fail('shop/index.html: Dreigeteilte Komplettpaket-Panels (is-tri-panel + soldaten_4x4_baked_preview.webm + hogrur_vtt_baked_preview.webm + riese_3x3_baked_preview.webm + data-card-sfx Tonvorschau) fehlen bei Soldaten 4x4, Hogrur oder Nordland-Riese');
   } else {
-    pass('shop/index.html: Breiter 16:9-Shop (6 Produkte inkl. 3-teiligen Komplettpaket-Panels für Figuren/Bosse, Tonvorschau, Detail-Unterseiten, Portal-Tresor-Checkout & 2/5/8 % Cashback) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (7 Produkte inkl. Soldaten 4x4 Gratis-Testpaket, 3-teiligen Komplettpaket-Panels für Figuren/Bosse, Tonvorschau, Detail-Unterseiten, Portal-Tresor-Checkout & 2/5/8 % Cashback) verifiziert');
   }
 }
 
 const MAX_VTT_PREVIEW_CARDS = 16;
-for (const [subRel, expectedBuyKey, expectedCount] of [
-  ['shop/die-hogrur-vtt-paket/index.html', 'SHOP_HOGRUR_VTT', 15],
-  ['shop/klassische-zauber-paket-1/index.html', 'SHOP_ZAUBER_PAKET1', 14],
-  ['shop/klassische-angriffe-paket-1/index.html', 'SHOP_ANGRIFFE_PAKET1', 13],
-  ['shop/kampfmanoever-spezialeffekte-paket-1/index.html', 'SHOP_MANOEVER_PAKET1', 12],
-  ['shop/nordland-barbaren-riese-3x3/index.html', 'SHOP_RIESE_3X3', 8]
+for (const [subRel, expectedCtaHref, expectedCount] of [
+  ['shop/soldaten-stadtwache-testpaket-4x4/index.html', 'BAALPHEMOR_Soldaten_Stadtwache_4x4_Gratis_Testpaket_MultiVTT_v1.1.0.zip', 12],
+  ['shop/die-hogrur-vtt-paket/index.html', '../?buy=SHOP_HOGRUR_VTT', 15],
+  ['shop/klassische-zauber-paket-1/index.html', '../?buy=SHOP_ZAUBER_PAKET1', 14],
+  ['shop/klassische-angriffe-paket-1/index.html', '../?buy=SHOP_ANGRIFFE_PAKET1', 13],
+  ['shop/kampfmanoever-spezialeffekte-paket-1/index.html', '../?buy=SHOP_MANOEVER_PAKET1', 12],
+  ['shop/nordland-barbaren-riese-3x3/index.html', '../?buy=SHOP_RIESE_3X3', 8]
 ]) {
   if (parsedPages.has(subRel)) {
     const { html: subHtml, activeHtml: subActive } = parsedPages.get(subRel);
@@ -359,12 +362,12 @@ for (const [subRel, expectedBuyKey, expectedCount] of [
       fail(`${subRel}: VTT-Unterseiten-Limit überschritten (${demoCards} > ${MAX_VTT_PREVIEW_CARDS} Vorschau-Assets)! Bei Paketen mit mehr als 16 Assets zwingend auf max. 16 kuratieren.`);
     } else if (demoCards !== expectedCount) {
       fail(`${subRel}: Erwartet exakt ${expectedCount} interaktive Einzel-Vorschaukarten (data-pack-demo-card), gefunden: ${demoCards}`);
-    } else if (!subHtml.includes(`../?buy=${expectedBuyKey}`) || !subHtml.includes('../pack_preview.js') || !subHtml.includes('class="btn-breadcrumb-back"') || !subHtml.includes('class="pack-hero-list"')) {
-      fail(`${subRel}: Verbindliche VTT-Unterseiten-Struktur (btn-breadcrumb-back, pack-hero-list, ../?buy=${expectedBuyKey} oder pack_preview.js) unvollständig`);
+    } else if (!subHtml.includes(expectedCtaHref) || !subHtml.includes('../pack_preview.js') || !subHtml.includes('class="btn-breadcrumb-back"') || !subHtml.includes('class="pack-hero-list"')) {
+      fail(`${subRel}: Verbindliche VTT-Unterseiten-Struktur (btn-breadcrumb-back, pack-hero-list, ${expectedCtaHref} oder pack_preview.js) unvollständig`);
     } else if (/\b(Das\s+Schwarze\s+Auge|DSA|Aventurien|Ulisses|Zwölfgötter|Rondra|Rondrakamm|Rondrakämme|Praios|Boron|Hesinde|Phex|Flim\s*Flam|Odem|Gardianum|Armatrutz|Silentium|Bannbaladin|Ignifaxius|Hammerschlag|Todesstoß|Befreiungsschlag)\b/i.test(subActive)) {
       fail(`${subRel}: Geschützter Drittverlags-Begriff im sichtbaren Text gefunden!`);
     } else {
-      pass(`${subRel}: Alle ${expectedCount} interaktiven Einzel-Vorschaukarten (<= ${MAX_VTT_PREVIEW_CARDS}) & Direktkauf (${expectedBuyKey}) verifiziert`);
+      pass(`${subRel}: Alle ${expectedCount} interaktiven Einzel-Vorschaukarten (<= ${MAX_VTT_PREVIEW_CARDS}) & CTA (${expectedCtaHref}) verifiziert`);
     }
   }
 }
@@ -489,6 +492,7 @@ const EXPECTED_TOP_NAV = [
 const PAGES_WITH_GLOBAL_NAV = [
   'index.html',
   'shop/index.html',
+  'shop/soldaten-stadtwache-testpaket-4x4/index.html',
   'shop/die-hogrur-vtt-paket/index.html',
   'shop/die-hogrur-5e-quellenheft/index.html',
   'shop/klassische-zauber-paket-1/index.html',

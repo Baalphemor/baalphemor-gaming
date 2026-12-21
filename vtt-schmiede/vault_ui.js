@@ -44,7 +44,7 @@
       codeValidVoucher: (coins, eur) => `Schmiedemünzen-Gutschein gültig: ${coins} Münzen (${eur} €) werden beim Absenden direkt verrechnet.`,
       codeValidPromo: '10 % Einführungs- & Weihnachtsrabatt (bis einschl. 20.12.2026) auf deinen Schmiedebrief aktiv.',
       codeOnlyOnGiftScroll: 'Hinweis: Der 10-%-Einführungs- & Weihnachtsvorteil (SCHMIEDE10, bis 20.12.2026) gilt für den Geschenk-Schmiedebrief.',
-      codeNotOnCoinBuy: 'Hinweis: Beim Kauf eines Schmiedebriefs können keine weiteren Münz-Codes eingelöst werden (bis 20.12. greift automatisch -10 % SCHMIEDE10).',
+      codeNotOnCoinBuy: 'Hinweis: Beim Kauf eines Schmiedebriefs können keine weiteren Münz-Codes eingelöst werden.',
       liveCalcTitle: (gross, payable, cashback, coinsOut) => {
         if (coinsOut > 0) {
           return `Schmiedebrief: <strong>${coinsOut.toLocaleString('de-DE')} Schmiedemünzen</strong> (${gross} € Gegenwert) &rarr; <strong>Zu zahlen: ${payable} €</strong>`;
@@ -70,7 +70,7 @@
       codeValidVoucher: (coins, eur) => `Valid Forge Coin Voucher: ${coins} Coins (${eur} €) will be deducted upon submission.`,
       codeValidPromo: '10 % launch & Christmas discount (valid through Dec 20, 2026) active on your Forge Scroll.',
       codeOnlyOnGiftScroll: 'Note: The 10 % launch & Christmas discount (SCHMIEDE10, through Dec 20, 2026) applies to Gift Forge Scrolls.',
-      codeNotOnCoinBuy: 'Note: Coin vouchers cannot be redeemed when buying a Forge Scroll (10 % SCHMIEDE10 applies automatically through Dec 20).',
+      codeNotOnCoinBuy: 'Note: Coin vouchers cannot be redeemed when buying a Forge Scroll.',
       liveCalcTitle: (gross, payable, cashback, coinsOut) => {
         if (coinsOut > 0) {
           return `Forge Scroll: <strong>${coinsOut.toLocaleString('en-US')} Forge Coins</strong> (${gross} € credit) &rarr; <strong>Payable: ${payable} €</strong>`;
