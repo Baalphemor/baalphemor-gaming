@@ -623,12 +623,45 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   </div>
 
   <!-- ========================================================
-       BEREICH 2: 5E-SPIELERWEITERUNG (MIT HOGRUR-BILD) + 2 UNTERPUNKTE
+       BEREICH 2: VTT-FLUGSCHIFF WEIHNACHTS-HIGHLIGHT + 5E-SPIELERWEITERUNG (HOGRUR)
        ======================================================== -->
   <div class="baal-bg-sec">
-    <h2>Bereich 2: Dungeons &amp; Dragons (5E) – Spielerweiterung &amp; Spiele-Assets</h2>
-    <p class="baal-bg-sec-sub">Spielfertiges Material für 5E-Rollenspielrunden am Tisch und auf virtuellen Spieltischen – gegliedert in unsere Buch-Erweiterung samt Hogrur-Illustration sowie die darunterliegenden statischen 5E-Assets und bewegten VTT-Assets.</p>
+    <h2>Bereich 2: Interaktive VTT-Schauplätze &amp; 5E-Spielerweiterungen</h2>
+    <p class="baal-bg-sec-sub">Spielfertiges Material für Rollenspielrunden am Tisch und auf virtuellen Spieltischen – von unserem neuen 4-Ebenen-Flugschiff mit bewegtem 90°-Untergrund bis zur mehrsprachigen Buch-Erweiterung Die Hogrur.</p>
   </div>
+
+  <!-- Weihnachts-Highlight: Uhrwerk- & Gravit-Flugschiff »Smaragd-Pfand« -->
+  <article class="baal-bg-hogrur-spotlight" id="uhrwerk-gravit-flugschiff">
+    <div class="baal-bg-hogrur-copy">
+      <span class="baal-bg-card-kicker">Weihnachts-Release ab 26.12.2026 · 4 Schiffsebenen &amp; 90°-Flugmodus (32×20)</span>
+      <h3>Uhrwerk- &amp; Gravit-Flugschiff »Smaragd-Pfand«</h3>
+      <p>
+        Unser großer fliegender Gefechtsschauplatz für <strong>Foundry VTT (v12–v14 Core ohne Zusatzmodule)</strong>, <strong>Fantasy Grounds Unity</strong>, <strong>Owlbear Rodeo 2.0</strong> und <strong>Roll20</strong> – alle 14 Vorschauen und 48-kHz-Bordklänge sind im Shop bereits frei testbar:
+      </p>
+      <ul class="baal-bg-list">
+        <li><strong>Festes 1-Zoll-Deck über ziehender 90°-Landschaft:</strong> 4 bespielbare Ebenen (<em>Kapitänskanzel, Hauptdeck mit 360°-Schwenkkran, Mannschaft/Kombüse &amp; Kiel-Frachtraum</em>) samt zu öffnender 4×2-Bodenklappe mit Live-Durchblick in die Tiefe.</li>
+        <li><strong>Havarie, Schlagseite &amp; 1:1-Notlandung:</strong> Schaltbare rauchende Flugstein-Kapseln und nahtlose 1:1-Token-Übernahme in Waldschneise, Felsgeröll oder Küstenriff.</li>
+        <li><strong>Zweisprachiges Begleitheft (DE &amp; EN):</strong> 6-seitige illustrierte Pergament-Ausgabe + 4-seitige Druckfassung mit 7 Crew-Charakteren, verdecktem Spion, 4 kompletten 5E-Werteblöcken und 3 Abenteuer-Aufhängern.</li>
+      </ul>
+      <div class="baal-bg-card-actions">
+        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/uhrwerk-gravit-flugschiff/" target="_blank" rel="noopener noreferrer">Alle 14 Vorschauen &amp; Sounds im Shop testen ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/treuebonus/" target="_blank" rel="noopener noreferrer">Im Patreon-Schmiedepass (ab 4 €) ➔</a>
+      </div>
+    </div>
+
+    <div class="baal-bg-hogrur-art" style="max-width: 420px;">
+      <video
+        autoplay loop muted playsinline preload="metadata"
+        poster="https://baalphemor-gaming.de/assets/shop_previews/flugschiff_v5_poster.webp"
+        class="baal-bg-hogrur-img"
+        aria-label="Uhrwerk- und Gravit-Flugschiff Smaragd-Pfand im 90-Grad-Flugmodus">
+        <source src="https://baalphemor-gaming.de/assets/shop_previews/flugschiff_v5_baked_preview.webm" type="video/webm">
+      </video>
+      <div class="baal-bg-art-cap">
+        <strong>»Smaragd-Pfand«:</strong> 4 Decks, offene 4×2-Kielklappe, Havarie &amp; Begleit-PDF (DE/EN)
+      </div>
+    </div>
+  </article>
 
   <!-- Hauptblock Bereich 2: Die Hogrur (mit eingebauter Hogrur-Illustration) -->
   <article class="baal-bg-hogrur-spotlight">
