@@ -61,6 +61,26 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Automatische Stichtags-Freischaltung für Detail-Unterseiten im Release-Vorlauf („Bald im Shop“)
+    const nowMs = Date.now();
+    document.querySelectorAll('[data-release-at]').forEach((wrap) => {
+      const relIso = wrap.getAttribute('data-release-at') || '';
+      const relMs = Date.parse(relIso);
+      if (!Number.isFinite(relMs)) return;
+      const upcoming = nowMs < relMs;
+      wrap.querySelectorAll('[data-live-label]').forEach((btn) => {
+        btn.classList.toggle('is-coming-soon-btn', upcoming && btn.classList.contains('btn-primary'));
+        if (!upcoming) {
+          const span = btn.querySelector('span') || btn;
+          span.textContent = btn.getAttribute('data-live-label') || span.textContent;
+        }
+      });
+      const noteEl = wrap.querySelector('[data-live-buynote]');
+      if (noteEl && !upcoming) {
+        noteEl.textContent = noteEl.getAttribute('data-live-buynote') || noteEl.textContent;
+      }
+    });
+
     const cards = Array.from(document.querySelectorAll('[data-pack-demo-card]'));
     const videoCards = cards.filter((c) => Boolean(c.querySelector('video')));
     const soundToggleBtn = document.getElementById('pack-sound-toggle');

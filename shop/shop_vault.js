@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BAALPHEMOR GAMING SHOP — Portal-Tresor, Patreon-OAuth (2/5/8 % Cashback)
-   & Direktkauf / Schmiedemünzen-Einlösung auf baalphemor-gaming.de/shop/
+   BAALPHEMOR GAMING SHOP — Portal-Tresor, Patreon-OAuth (Schmiedepass 7/30/60 Tage,
+   +2/5/8 % Basis-Cashback & +4/10/16 % Neuheiten-Cashback) auf baalphemor-gaming.de/shop/
    Teilt dieselbe Sitzung (bg_vault_token_v1) mit /vtt-schmiede/.
    ========================================================================== */
 (function () {
@@ -21,41 +21,104 @@
       key: 'SHOP_HOGRUR_VTT',
       label: 'Die Hogrur — Animierte 2×2-Tokens & Multi-VTT-Paket (14,99 €)',
       priceCents: 1499,
+      releasedAt: '2026-12-10T12:00:00.000Z',
+      schmiedepassEligible: false,
     },
     SHOP_HOGRUR_5E: {
       key: 'SHOP_HOGRUR_5E',
       label: 'Die Hogrur / The Hogrur — 5E-Quellenheft Dual-PDF DE/EN/FR/ES (8,99 €)',
       priceCents: 899,
+      releasedAt: '2026-12-10T12:00:00.000Z',
+      schmiedepassEligible: false,
     },
     SHOP_HOGRUR_BUNDLE: {
       key: 'SHOP_HOGRUR_BUNDLE',
       label: 'Kombi-Bundle: Hogrur Multi-VTT-Tokens + alle 8 5E-PDFs (18,99 € statt 23,98 €)',
       priceCents: 1899,
+      releasedAt: '2026-12-10T12:00:00.000Z',
+      schmiedepassEligible: false,
     },
     SHOP_ZAUBER_PAKET1: {
       key: 'SHOP_ZAUBER_PAKET1',
       label: 'Klassische Rollenspiel-Zauber — Paket I: Licht, Erkenntnis & Schutz (4,99 €)',
       priceCents: 499,
+      releasedAt: '2026-12-11T12:00:00.000Z',
+      schmiedepassEligible: true,
     },
     SHOP_ANGRIFFE_PAKET1: {
       key: 'SHOP_ANGRIFFE_PAKET1',
       label: 'Klassische Waffen- & Angriffsanimationen — Paket I: Nahkampf, Parade & Fernkampf (4,99 €)',
       priceCents: 499,
+      releasedAt: '2026-12-11T12:00:00.000Z',
+      schmiedepassEligible: true,
     },
     SHOP_MANOEVER_PAKET1: {
       key: 'SHOP_MANOEVER_PAKET1',
       label: 'Kampfmanöver & Spezial-Effekte — Paket I: Wucht, Taktik & Zustände (4,99 €)',
       priceCents: 499,
+      releasedAt: '2026-12-13T12:00:00.000Z',
+      schmiedepassEligible: true,
     },
     SHOP_VTT_FX_BUNDLE1: {
       key: 'SHOP_VTT_FX_BUNDLE1',
       label: '3er-Starter-Bundle: Zauber I + Waffen I + Kampfmanöver I (39 Animationen · 11,99 € statt 14,97 €)',
       priceCents: 1199,
+      releasedAt: '2026-12-13T12:00:00.000Z',
+      schmiedepassEligible: false,
     },
     SHOP_RIESE_3X3: {
       key: 'SHOP_RIESE_3X3',
       label: 'Hünenhafter Nordland- & Barbaren-Riese — Animiertes 3×3-Bossmodell + Handout (6,99 €)',
       priceCents: 699,
+      releasedAt: '2026-12-13T12:00:00.000Z',
+      schmiedepassEligible: true,
+    },
+    SHOP_FLUGSCHIFF_BASIS: {
+      key: 'SHOP_FLUGSCHIFF_BASIS',
+      label: 'Uhrwerk- & Gravit-Flugschiff »Smaragd-Pfand« — Basis-Paket: 4 Decks + Wiesen & Meer (12,99 €)',
+      priceCents: 1299,
+      releasedAt: '2026-12-28T16:00:00.000Z',
+      schmiedepassEligible: true,
+    },
+    SHOP_FLUGSCHIFF_GEBIRGE: {
+      key: 'SHOP_FLUGSCHIFF_GEBIRGE',
+      label: 'Flugschiff Regions-Setup A: Hochgebirge, Gletscher & Eissturm inkl. Raureif-Deck (3,99 €)',
+      priceCents: 399,
+      releasedAt: '2026-12-28T16:00:00.000Z',
+      schmiedepassEligible: false,
+      basePassHintDe: 'Das zugehörige <strong>Basis-Paket (12,99 €)</strong> erscheint zeitgleich im <strong>Schmiedepass (0,00 € für zum Stichtag aktive Patreons ab 4 €)</strong>.',
+    },
+    SHOP_FLUGSCHIFF_WUESTE: {
+      key: 'SHOP_FLUGSCHIFF_WUESTE',
+      label: 'Flugschiff Regions-Setup B: Wüste, Dünen & Sandsturm inkl. Flugsand-Deck (3,99 €)',
+      priceCents: 399,
+      releasedAt: '2026-12-28T16:00:00.000Z',
+      schmiedepassEligible: false,
+      basePassHintDe: 'Das zugehörige <strong>Basis-Paket (12,99 €)</strong> erscheint zeitgleich im <strong>Schmiedepass (0,00 € für zum Stichtag aktive Patreons ab 4 €)</strong>.',
+    },
+    SHOP_FLUGSCHIFF_ALLIN: {
+      key: 'SHOP_FLUGSCHIFF_ALLIN',
+      label: 'Komplett-Bundle: Uhrwerk- & Gravit-Flugschiff All-In — 4 Decks + Alle 4 Regionen & Stürme (16,99 € statt 20,97 €)',
+      priceCents: 1699,
+      releasedAt: '2026-12-28T16:00:00.000Z',
+      schmiedepassEligible: false,
+      basePassHintDe: 'Das zugehörige <strong>Basis-Paket (12,99 €)</strong> erscheint zeitgleich im <strong>Schmiedepass (0,00 € für zum Stichtag aktive Patreons ab 4 €)</strong>.',
+    },
+    SHOP_FLUGSCHIFF_HAVARIE: {
+      key: 'SHOP_FLUGSCHIFF_HAVARIE',
+      label: 'Flugschiff Paket 2: Havarie, Schlagseite & 3 begehbare Notlande-Schauplätze inkl. Begleit-PDF DE/EN (6,99 €)',
+      priceCents: 699,
+      releasedAt: '2026-12-28T16:00:00.000Z',
+      schmiedepassEligible: false,
+      basePassHintDe: 'Das zugehörige <strong>Basis-Paket (12,99 €)</strong> erscheint zeitgleich im <strong>Schmiedepass (0,00 € für zum Stichtag aktive Patreons ab 4 €)</strong>.',
+    },
+    SHOP_FLUGSCHIFF_KAMPAGNE: {
+      key: 'SHOP_FLUGSCHIFF_KAMPAGNE',
+      label: 'Großes Kampagnen-Bundle: Flugschiff All-In + Paket 2 Havarie & 3 Notlandekarten inkl. Begleit-PDF DE/EN (19,99 € statt 23,98 €)',
+      priceCents: 1999,
+      releasedAt: '2026-12-28T16:00:00.000Z',
+      schmiedepassEligible: false,
+      basePassHintDe: 'Das zugehörige <strong>Basis-Paket (12,99 €)</strong> erscheint zeitgleich im <strong>Schmiedepass (0,00 € für zum Stichtag aktive Patreons ab 4 €)</strong>.',
     },
     COIN_1000: {
       key: 'COIN_1000',
@@ -118,6 +181,12 @@
     'SHOP_MANOEVER_PAKET1',
     'SHOP_VTT_FX_BUNDLE1',
     'SHOP_RIESE_3X3',
+    'SHOP_FLUGSCHIFF_BASIS',
+    'SHOP_FLUGSCHIFF_GEBIRGE',
+    'SHOP_FLUGSCHIFF_WUESTE',
+    'SHOP_FLUGSCHIFF_ALLIN',
+    'SHOP_FLUGSCHIFF_HAVARIE',
+    'SHOP_FLUGSCHIFF_KAMPAGNE',
   ]);
 
   let state = {
@@ -247,12 +316,101 @@
     }
   }
 
+  const DOUBLE_CASHBACK_WINDOW_MS = 60 * 24 * 60 * 60 * 1000;
+
+  function formatReleaseDateDe(isoStr, withTime = false) {
+    const ms = Date.parse(isoStr || '');
+    if (!Number.isFinite(ms)) return '';
+    try {
+      const dateStr = new Intl.DateTimeFormat('de-DE', {
+        timeZone: 'Europe/Berlin',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      }).format(new Date(ms));
+      if (!withTime) return dateStr;
+      const timeStr = new Intl.DateTimeFormat('de-DE', {
+        timeZone: 'Europe/Berlin',
+        hour: '2-digit',
+        minute: '2-digit',
+      }).format(new Date(ms));
+      return timeStr === '00:00' ? dateStr : `${dateStr}, ${timeStr} Uhr`;
+    } catch (_) {
+      const d = new Date(ms);
+      return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`;
+    }
+  }
+
+  function isUpcomingPkg(pkg) {
+    if (!pkg || !pkg.releasedAt) return false;
+    const relMs = Date.parse(pkg.releasedAt);
+    return Number.isFinite(relMs) && Date.now() < relMs;
+  }
+
+  function syncReleaseWindowsUI() {
+    const nowMs = Date.now();
+    document.querySelectorAll('[data-release-at]').forEach((card) => {
+      const relIso = card.getAttribute('data-release-at') || '';
+      const relMs = Date.parse(relIso);
+      if (!Number.isFinite(relMs)) return;
+      const upcoming = nowMs < relMs;
+      const relDe = formatReleaseDateDe(relIso);
+      const relFullDe = formatReleaseDateDe(relIso, true);
+      const shortDe = relDe ? relDe.slice(0, 6) : '';
+
+      const statusEl = card.querySelector('[data-live-status-label]');
+      if (statusEl) {
+        statusEl.classList.toggle('is-coming-soon', upcoming);
+        statusEl.textContent = upcoming
+          ? `Bald im Shop · ab ${relFullDe}`
+          : (statusEl.getAttribute('data-live-status-label') || statusEl.textContent);
+      }
+
+      const subEl = card.querySelector('[data-live-price-sub]');
+      if (subEl) {
+        subEl.textContent = upcoming
+          ? (subEl.getAttribute('data-coming-soon-sub') || `Ab ${relFullDe} im Shop · Schmiedemünzen & Patreon-Cashback gültig`)
+          : (subEl.getAttribute('data-live-price-sub') || subEl.textContent);
+      }
+
+      card.querySelectorAll('[data-live-buy-label]').forEach((btn) => {
+        btn.classList.toggle('is-coming-soon-btn', upcoming);
+        const span = btn.querySelector('span') || btn;
+        span.textContent = upcoming
+          ? `Bald im Shop (ab ${shortDe})`
+          : (btn.getAttribute('data-live-buy-label') || span.textContent);
+      });
+    });
+
+    const sel = document.getElementById('shop-pkg-select');
+    if (sel) {
+      Array.from(sel.options).forEach((opt) => {
+        const pMeta = SHOP_PACKAGES[opt.value];
+        if (!pMeta || !pMeta.releasedAt) return;
+        const cleanText = opt.textContent.replace(/^\[Ab\s+\d{2}\.\d{2}\.\d{4}\]\s*/, '');
+        if (isUpcomingPkg(pMeta)) {
+          opt.textContent = `[Ab ${formatReleaseDateDe(pMeta.releasedAt)}] ${cleanText}`;
+        } else {
+          opt.textContent = cleanText;
+        }
+      });
+    }
+  }
+
+  function isDoubleCashbackEligiblePkg(pkg) {
+    if (!pkg || !pkg.schmiedepassEligible || !pkg.releasedAt) return false;
+    const relMs = Date.parse(pkg.releasedAt);
+    if (!Number.isFinite(relMs)) return false;
+    const ageMs = Date.now() - relMs;
+    return ageMs >= 0 && ageMs <= DOUBLE_CASHBACK_WINDOW_MS;
+  }
+
   function patreonStatusText(p) {
     if (!p || !p.active || !p.tierCents) return 'Kein aktives Patreon ab 4 € verknüpft';
-    if (p.tierCents >= 1200) return '12-€-Patreon aktiv: +8 % Münz-Cashback & Rüstkammer';
-    if (p.tierCents >= 700) return '7-€-Patreon aktiv: +5 % Münz-Cashback & Rüstkammer';
-    if (p.tierCents >= 400) return '4-€-Patreon aktiv: +2 % Münz-Cashback & Rüstkammer';
-    return '1-€-Patreon aktiv (Basis-Support · 1 LP/Monat)';
+    if (p.tierCents >= 1200) return '12-€-Patreon aktiv: 60-Tage-Schmiedepass, +8 % (+16 % Neuheiten) Cashback & Rüstkammer';
+    if (p.tierCents >= 700) return '7-€-Patreon aktiv: 30-Tage-Schmiedepass, +5 % (+10 % Neuheiten) Cashback & Rüstkammer';
+    if (p.tierCents >= 400) return '4-€-Patreon aktiv: 7-Tage-Schmiedepass, +2 % (+4 % Neuheiten) Cashback & Rüstkammer';
+    return '1-€-Patreon aktiv (Basis-Support · 1 LP/Monat & LP-Treuemodelle)';
   }
 
   function renderHeaderButton() {
@@ -294,9 +452,9 @@
     const kpiPatreon = document.getElementById('shop-kpi-patreon');
     if (kpiPatreon) {
       kpiPatreon.textContent = p.active && p.cashbackPct > 0
-        ? `+${p.cashbackPct} % Münz-Cashback aktiv`
+        ? `+${p.cashbackPct} % (Neu: +${p.doubleCashbackPct || p.cashbackPct * 2} %) · ${p.passWindowDays || 0}-Tage-Pass`
         : p.active
-          ? 'Aktiv (Basis-Stufe)'
+          ? 'Aktiv (Basis-Stufe · 1 LP/Mon.)'
           : 'Nicht verknüpft';
     }
 
@@ -307,9 +465,40 @@
     const armoryList = document.getElementById('shop-vault-armory-list');
     if (armoryBox && armoryList) {
       const items = u.armory || [];
+      const passItems = u.schmiedepassItems || [];
       const lpItems = (u.loyaltyRewards || []).filter((lr) => lr.unlocked || lr.lpReached);
-      if (items.length > 0 || lpItems.length > 0) {
+      if (items.length > 0 || passItems.length > 0 || lpItems.length > 0) {
         armoryBox.hidden = false;
+        const passHtml = passItems
+          .map((sp) => {
+            if (sp.upcomingRelease) {
+              const subNote = sp.patreonReadyForRelease
+                ? `Bald im Shop · ab ${sp.releaseDateDe || 'Release'} — dein ${sp.passWindowDays}-Tage-Schmiedepass ist aktiv (ab Start 0,00 € hier im Tresor)`
+                : `Bald im Shop · ab ${sp.releaseDateDe || 'Release'} — für zum Stichtag aktive Patreons (ab 4 €) für 0,00 € im Schmiedepass`;
+              return `<div class="shop-store-row" style="padding:10px 13px;">
+                <div><strong>${esc(sp.labelDe)}</strong><span style="color:var(--gold-bright);">${esc(subNote)}</span></div>
+                <span class="shop-mini-pill" style="pointer-events:none; opacity:0.88;">Ab ${esc(sp.releaseDateDe || 'bald')}</span>
+              </div>`;
+            }
+            if (sp.unlockedFree) {
+              const subNote = sp.claimedPermanently
+                ? 'Schmiedepass — fristgerecht eingelöst & dauerhaft in deinem Tresor'
+                : `Schmiedepass aktiv (0,00 € · noch ${sp.daysRemaining || 1} ${(sp.daysRemaining || 1) === 1 ? 'Tag' : 'Tage'} abrufbar · kein Cashback)`;
+              return `<div class="shop-store-row" style="padding:10px 13px;">
+                <div><strong>${esc(sp.labelDe)}</strong><span style="color:var(--emerald);">${esc(subNote)}</span></div>
+                <button type="button" class="btn-outline-gold btn-sm" data-vault-download="${esc(sp.key)}">ZIP laden (0 €)</button>
+              </div>`;
+            }
+            const dblPct = p.doubleCashbackPct || (Number(p.cashbackPct || 0) * 2);
+            const reasonNote = sp.reason === 'joined_after_release'
+              ? `Vor deinem Stichtag erschienen — als Patron erhältst du im Shop +${dblPct} % doppeltes Cashback`
+              : `Abruffenster abgelaufen — im Shop aktuell mit +${dblPct} % doppeltem Cashback erhältlich`;
+            return `<div class="shop-store-row" style="padding:10px 13px;">
+              <div><strong>${esc(sp.labelDe)}</strong><span>${esc(reasonNote)}</span></div>
+              <button type="button" class="btn-secondary btn-sm" data-vault-buy="${esc(sp.key)}">+${dblPct} % im Shop</button>
+            </div>`;
+          })
+          .join('');
         const lpHtml = lpItems
           .map((lr) => {
             if (lr.unlocked) {
@@ -331,12 +520,12 @@
               ? '../vtt-schmiede/' + rawPath.slice(2)
               : rawPath;
             return `<div class="shop-store-row" style="padding:10px 13px;">
-              <div><strong>${esc(it.titleDe)}</strong><span>Freigeschaltet über deine aktive Patreon-Stufe</span></div>
+              <div><strong>${esc(it.titleDe)}</strong><span>Dauerhafte Patreon-Rüstkammer (solange aktiv)</span></div>
               <a href="${esc(cleanPath)}" download class="btn-secondary btn-sm">Download</a>
             </div>`;
           })
           .join('');
-        armoryList.innerHTML = lpHtml + armoryHtml;
+        armoryList.innerHTML = passHtml + lpHtml + armoryHtml;
       } else {
         armoryBox.hidden = true;
         armoryList.innerHTML = '';
@@ -426,20 +615,34 @@
     const vttSelectEl = document.getElementById('shop-vtt-select');
     const vttFieldWrap = vttSelectEl ? vttSelectEl.closest('.shop-field') : null;
     const calcBox = document.getElementById('shop-live-calc');
+    const submitBtn = document.getElementById('shop-order-submit-btn');
+    const termsWrap = document.getElementById('shop-accept-terms')?.closest('label');
+    const noteWrap = document.getElementById('shop-note-input')?.closest('.shop-field');
+    const upcoming = !isCoin && isUpcomingPkg(pkg);
 
-    if (voucherFieldWrap) voucherFieldWrap.hidden = isCoin;
-    if (vttFieldWrap) vttFieldWrap.hidden = isCoin;
+    if (voucherFieldWrap) voucherFieldWrap.hidden = isCoin || upcoming;
+    if (vttFieldWrap) vttFieldWrap.hidden = isCoin || upcoming;
+    if (termsWrap) termsWrap.hidden = upcoming;
+    if (noteWrap) noteWrap.hidden = upcoming;
 
     const u = state.authenticated ? state.user : null;
     const p = (u && u.patreon) || {};
 
-    if (guestFields) guestFields.hidden = Boolean(u);
+    if (guestFields) guestFields.hidden = Boolean(u) || upcoming;
+
+    if (submitBtn) {
+      submitBtn.disabled = upcoming;
+      const submitSpan = submitBtn.querySelector('span') || submitBtn;
+      submitSpan.textContent = upcoming
+        ? `Ab ${formatReleaseDateDe(pkg.releasedAt, true)} im Shop bestellbar`
+        : 'Verbindlich im Portal bestellen';
+    }
 
     if (authBanner) {
       if (u) {
         authBanner.innerHTML = `Angemeldet als <strong>${esc(u.name)}</strong> (<code>${esc(u.email)}</code>) · Tresor: <strong>${u.coinBalance || 0} Schmiedemünzen (${u.coinEurFormatted || '0,00'} €)</strong><br><span style="color:var(--text-muted); font-size:0.81rem;">${esc(patreonStatusText(p))}${!p.active ? ` · <a href="${esc(getPatreonStartUrl())}">Mit Patreon verknüpfen</a>` : ''}</span>`;
       } else {
-        authBanner.innerHTML = `Du bestellst direkt <strong>als Gast ohne Passwort</strong> — oder <button type="button" class="shop-cross-link" id="btn-switch-to-login" style="background:none;border:none;cursor:pointer;">melde dich im Tresor / mit Patreon an</button>, um vorhandene Schmiedemünzen einzulösen und <strong>+2 % / +5 % / +8 % Münz-Cashback</strong> zu sammeln.`;
+        authBanner.innerHTML = `Du bestellst direkt <strong>als Gast ohne Passwort</strong> — oder <button type="button" class="shop-cross-link" id="btn-switch-to-login" style="background:none;border:none;cursor:pointer;">melde dich im Tresor / mit Patreon an</button>, um vorhandene Schmiedemünzen einzulösen, den <strong>Schmiedepass</strong> zu nutzen und bis zu <strong>+16 % Münz-Cashback</strong> zu sammeln.`;
         const btnLogin = document.getElementById('btn-switch-to-login');
         if (btnLogin) {
           btnLogin.addEventListener('click', () => {
@@ -451,7 +654,7 @@
     }
 
     if (useCoinsWrap && useCoinsChk) {
-      if (!isCoin && u && u.coinBalance > 0) {
+      if (!isCoin && !upcoming && u && u.coinBalance > 0) {
         useCoinsWrap.hidden = false;
         const lbl = document.getElementById('shop-use-coins-label');
         if (lbl) {
@@ -463,6 +666,22 @@
     }
 
     const gross = pkg.priceCents;
+    if (upcoming) {
+      if (calcBox) {
+        const relFullDe = formatReleaseDateDe(pkg.releasedAt, true);
+        const extraHint = pkg.basePassHintDe
+          ? `${pkg.basePassHintDe} Dieses Erweiterungs- bzw. Komplett-Bundle startet zeitgleich am <strong>${esc(relFullDe)}</strong> hier im Shop (Schmiedemünzen &amp; Patreon-Cashback gültig).`
+          : `Dieses Paket ist nicht im Schmiedepass enthalten und startet ab dem <strong>${esc(relFullDe)}</strong> regulär hier im Shop (Schmiedemünzen &amp; Patreon-Cashback gültig).`;
+        const passNote = pkg.schmiedepassEligible
+          ? `<span style="color:var(--emerald); font-size:0.84rem;"><strong>Im Stichtags-Schmiedepass enthalten (0,00 € für aktive Patreons ab 4 €):</strong> Wer zum Release-Stichtag (<strong>${esc(relFullDe)}</strong>) aktiv auf Patreon (ab <code>4 € / 7 € / 12 €</code>) dabei ist, lädt dieses Paket ab Veröffentlichung kostenfrei (<code>7 / 30 / 60 Tage</code> Abruffenster) direkt unter <em>Mein Tresor</em> herunter.</span>`
+          : `<span style="color:var(--text-muted); font-size:0.83rem;">Hinweis: ${extraHint}</span>`;
+        calcBox.innerHTML =
+          `<strong>Bald im Shop verfügbar · Release am ${esc(relFullDe)}</strong> (Paketpreis zum Start: <strong style="color:var(--gold-bright);">${fmtEur(gross)} €</strong>)<br>` +
+          `<span style="color:var(--text-muted); font-size:0.83rem;">Kein Vorverkauf vor dem Stichtag — alle Vorschauen &amp; 48-kHz-Sounds kannst du schon jetzt auf der Paketseite testen.</span><br>` +
+          passNote;
+      }
+      return;
+    }
     if (isCoin) {
       if (calcBox) {
         const coinsOut = pkg.coinsGranted || gross;
@@ -480,8 +699,13 @@
       ? Math.min(u.coinBalance, remAfterVoucher)
       : 0;
     const payable = Math.max(0, remAfterVoucher - acctCoins);
-    const cashbackPct = u && p.active ? (Number(p.cashbackPct) || 0) : 0;
+    const baseCashbackPct = u && p.active ? (Number(p.cashbackPct) || 0) : 0;
+    const isDoubleCb = baseCashbackPct > 0 && isDoubleCashbackEligiblePkg(pkg);
+    const cashbackPct = isDoubleCb ? (Number(p.doubleCashbackPct) || baseCashbackPct * 2) : baseCashbackPct;
     const cashbackCoins = payable > 0 && cashbackPct > 0 ? Math.round((payable * cashbackPct) / 100) : 0;
+    const freePassMatch = u && Array.isArray(u.schmiedepassItems)
+      ? u.schmiedepassItems.find((sp) => sp.key === pkg.key && sp.unlockedFree)
+      : null;
 
     if (calcBox) {
       const parts = [`Paketpreis: <strong>${fmtEur(gross)} €</strong>`];
@@ -489,8 +713,13 @@
       if (acctCoins > 0) parts.push(`Tresor-Münzen: <strong>-${fmtEur(acctCoins)} €</strong> (${acctCoins} M.)`);
       parts.push(`Zu zahlen: <strong style="color:var(--gold-bright); font-size:1.02rem;">${fmtEur(payable)} €</strong>`);
       let html = parts.join(' &rarr; ');
-      if (cashbackCoins > 0) {
-        html += `<br><span style="color:var(--emerald); font-size:0.83rem;">Patreon-Vorteil (+${cashbackPct} %): Nach Zahlung werden deinem Tresor automatisch <strong>+${cashbackCoins} Schmiedemünzen</strong> gutgeschrieben.</span>`;
+      if (freePassMatch) {
+        html += `<br><span style="color:var(--emerald); font-size:0.83rem;"><strong>In deinem Schmiedepass für 0,00 € enthalten:</strong> Du kannst dieses Paket ohne Kauf direkt unter <em>Mein Tresor</em> herunterladen.</span>`;
+      } else if (cashbackCoins > 0) {
+        const cbLabel = isDoubleCb
+          ? `Doppeltes Neuheiten-Cashback (+${cashbackPct} % in den ersten 60 Tagen)`
+          : `Patreon-Vorteil (+${cashbackPct} %)`;
+        html += `<br><span style="color:var(--emerald); font-size:0.83rem;">${cbLabel}: Nach Zahlung werden deinem Tresor automatisch <strong>+${cashbackCoins} Schmiedemünzen</strong> gutgeschrieben.</span>`;
       } else if (payable === 0) {
         html += `<br><span style="color:var(--emerald); font-size:0.83rem;">100 % durch deine Schmiedemünzen gedeckt — keine Zuzahlung nötig.</span>`;
       }
@@ -499,6 +728,7 @@
   }
 
   function renderAll() {
+    syncReleaseWindowsUI();
     renderHeaderButton();
     renderVaultModal();
     renderCheckoutModal();
@@ -624,6 +854,15 @@
       const listEl = document.getElementById(listId);
       if (!listEl) return;
       listEl.addEventListener('click', async (e) => {
+        const buyJumpBtn = e.target && e.target.closest ? e.target.closest('[data-vault-buy]') : null;
+        if (buyJumpBtn) {
+          const buyKey = buyJumpBtn.getAttribute('data-vault-buy');
+          if (buyKey && SHOP_PACKAGES[buyKey]) {
+            closeModal('modal-shop-vault');
+            openShopCheckout(buyKey);
+          }
+          return;
+        }
         const btn = e.target && e.target.closest ? e.target.closest('[data-vault-download]') : null;
         if (!btn) return;
         const packageKey = btn.getAttribute('data-vault-download');
@@ -728,6 +967,11 @@
         );
 
         const pkgMeta = SHOP_PACKAGES[pkgKey] || {};
+        if (!pkgMeta.isCoinVoucher && isUpcomingPkg(pkgMeta)) {
+          setFeedback('shop-checkout-feedback', `Dieses Paket befindet sich noch im Release-Vorlauf und ist ab dem ${formatReleaseDateDe(pkgMeta.releasedAt, true)} bestellbar.`, true);
+          renderCheckoutModal();
+          return;
+        }
         const isCoinOrder = Boolean(pkgMeta.isCoinVoucher);
         const payload = {
           productScope: 'shop',
@@ -777,13 +1021,14 @@
         } catch (err) {
           setFeedback('shop-checkout-feedback', err.message, true);
         } finally {
-          if (submitBtn) submitBtn.disabled = false;
+          if (submitBtn) submitBtn.disabled = !pkgMeta.isCoinVoucher && isUpcomingPkg(pkgMeta);
         }
       });
     }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    syncReleaseWindowsUI();
     bindEvents();
     fetchSession();
     const params = new URLSearchParams(window.location.search);

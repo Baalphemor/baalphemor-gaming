@@ -49,6 +49,68 @@
         "patreon": "https://www.patreon.com/baalphemor"
       },
       "status": "live"
+    },
+    {
+      "id": "baalphemor-uhrwerk-flugschiff-v5",
+      "series": "living-vessel-core",
+      "slug": "uhrwerk-gravit-flugschiff",
+      "tier": "flagship-vessel",
+      "version": "1.0.0",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "vttPlatforms": [
+        "foundry-vtt",
+        "fantasy-grounds-forge",
+        "owlbear-rodeo",
+        "roll20-manual-import"
+      ],
+      "manifestUrl": "https://baalphemor-gaming.de/vtt/foundry/modules/baalphemor-uhrwerk-flugschiff-v5/module.json",
+      "protected": true,
+      "pricingEur": {
+        "basePack": 12.99,
+        "regionalSetupMountainBlizzard": 3.99,
+        "regionalSetupDesertSandstorm": 3.99,
+        "allInBundle": 16.99,
+        "pack2HavarieAndCrashSites": 6.99,
+        "grandCampaignBundleAllInPlusHavarie": 19.99
+      },
+      "storeLinks": {
+        "portalShop": "https://baalphemor-gaming.de/shop/uhrwerk-gravit-flugschiff/",
+        "patreon": "https://www.patreon.com/baalphemor",
+        "itch": "https://baalphemor.itch.io",
+        "fantasyGroundsForge": "https://forge.fantasygrounds.com/crafter/771056/view-profile"
+      },
+      "status": "staged-v1.0.0"
+    },
+    {
+      "id": "baalphemor-uhrwerk-flugschiff-havarie",
+      "series": "living-vessel-core",
+      "slug": "uhrwerk-gravit-flugschiff-havarie",
+      "tier": "vessel-expansion-and-standalone",
+      "version": "1.0.0",
+      "languages": [
+        "de",
+        "en"
+      ],
+      "vttPlatforms": [
+        "foundry-vtt",
+        "owlbear-rodeo",
+        "roll20-manual-import"
+      ],
+      "manifestUrl": "https://baalphemor-gaming.de/vtt/foundry/modules/baalphemor-uhrwerk-flugschiff-havarie/module.json",
+      "protected": true,
+      "pricingEur": {
+        "standaloneOrExpansionPack": 6.99,
+        "grandCampaignBundleWithPack1AllIn": 19.99
+      },
+      "storeLinks": {
+        "portalShop": "https://baalphemor-gaming.de/shop/uhrwerk-gravit-flugschiff/",
+        "patreon": "https://www.patreon.com/baalphemor",
+        "itch": "https://baalphemor.itch.io"
+      },
+      "status": "staged-v1.0.0"
     }
   ],
   "plannedPipeline": [

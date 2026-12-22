@@ -1,0 +1,24 @@
+{
+  "id": "baalphemor-uhrwerk-flugschiff-havarie",
+  "title": "BAALPHEMOR GAMING — Flugschiff Paket 2: Havarie, Schlagseite & Notlandung (v1.0.0)",
+  "description": "Erweiterungs- und Standalone-Paket für das Uhrwerk- & Gravit-Flugschiff »Smaragd-Pfand«: 6 einzeln per Button zerstörbare Gravit-Kapseln, Schlagseite-Havarie (2x Backbord, 1x Steuerbord rauchend) sowie 1:1 Token- & Initiative-Übernahme in 3 begehbare Notlande-Schauplätze (Waldschneise, Felsgeröll, Riff-Notwasserung) inkl. Begleit-PDF DE/EN. 0 Fremdmodule erforderlich.",
+  "version": "1.0.0",
+  "protected": true,
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Michael Stahlschmidt (BAALPHEMOR GAMING)",
+      "url": "https://baalphemor-gaming.de"
+    }
+  ],
+  "esmodules": [
+    "scripts/baalphemor_vessel_havarie.js"
+  ],
+  "relationships": {
+    "requires": []
+  }
+}

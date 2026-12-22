@@ -195,12 +195,12 @@
       '#p3-comm-kick': '* -25 % TARIFF EXPLAINED',
       '#p3-comm-title': 'Community Forge',
       '#p3-comm-desc': 'For generic motifs free of third-party IP: pay less upfront because BAALPHEMOR GAMING may later reuse the anonymized asset (<a href="./agb.html">see Terms</a>).',
-      '#p3-comm-list': '<li><strong>25 % Direct Savings:</strong> Deducted right off the final price — no subscription required.</li><li><strong>+2 % / +5 % / +8 % Forge Coin Cashback for active Patrons:</strong> Valid directly on <code>baalphemor-gaming.de</code> (see panel on the right).</li>',
+      '#p3-comm-list': '<li><strong>25 % Direct Savings:</strong> Deducted right off the final price — no subscription required.</li><li><strong>+2 % / +5 % / +8 % Forge Coin Cashback for active Patrons:</strong> Credited directly to your portal Vault (see panel on the right).</li>',
       '#p3-comm-btn': 'Request Community Tariff',
-      '#p3-pat-kick': 'PATREON · AT A GLANCE',
-      '#p3-pat-title': 'Patreon Perks',
-      '#p3-pat-desc': 'Optional support with our growing Patreon Armory and Coin Cashback exclusively on <code>baalphemor-gaming.de</code> (<a href="./agb.html">see Terms</a>):',
-      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; exclusive Patreon Loyalty Points (<code>1 € = 1 LP</code>; shop purchases &amp; commissions do not grant LP).</li><li><strong>From 4 € / month:</strong> <strong>Evergreen Armory</strong> (mini &amp; FX assets while active) + <strong>+2 % Forge Coin Cashback</strong> on the portal.</li><li><strong>From 7 € / month:</strong> Full 60-day Forge Vault (incl. large scenes) + <strong>+5 % Forge Coin Cashback</strong> on the portal.</li><li><strong>From 12 € / month:</strong> All 7 € perks plus <code>280 px</code> Retina UHD, <code>300 DPI</code> tabletop PDFs &amp; Multi-VTT bundles + <strong>+8 % Forge Coin Cashback</strong> on the portal.</li>',
+      '#p3-pat-kick': 'PATREON · CENTRAL VAULT DELIVERY',
+      '#p3-pat-title': 'Patreon &amp; Forge Pass',
+      '#p3-pat-desc': 'All Patreon perks, Armory downloads, the cutoff-based Forge Pass (when active upon release), and your Coin Cashback are delivered centrally via your login on <code>baalphemor-gaming.de</code> (<a href="./agb.html">see Terms</a>):',
+      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; exclusive Patreon Loyalty Points (<code>1 € = 1 LP</code>; shop purchases &amp; commissions grant <code>0 LP</code>).</li><li><strong>From 4 € / month:</strong> Evergreen <strong>Armory</strong>, <strong>7-day Forge Pass</strong> from release + <strong>+2 % Cashback</strong> (<strong>+4 %</strong> on new Forge Pass items in the Shop).</li><li><strong>From 7 € / month:</strong> Armory, <strong>30-day Forge Pass</strong> from release + <strong>+5 % Cashback</strong> (<strong>+10 %</strong> on new Forge Pass items in the Shop).</li><li><strong>From 12 € / month:</strong> Armory, <strong>60-day Forge Pass</strong> from release (incl. <code>280 px</code> Retina UHD &amp; <code>300 DPI</code> tabletop PDFs) + <strong>+8 % Cashback</strong> (<strong>+16 %</strong> on new Forge Pass items in the Shop).</li>',
       '#p3-pat-btn': 'Visit Patreon (@baalphemor)',
 
       /* Unified Gift Forge Scroll & Coin Packs (Custom Amount from 10 EUR, up to +12 % Bonus) */
@@ -216,7 +216,7 @@
       /* Form, Footer & Legal Modal */
       '#wunschliste .section-head .kicker-tag': 'ORDER AS GUEST WITHOUT LOGIN OR WITH PERMANENT ACCOUNT &amp; PATREON',
       '#wunschliste .section-head h2': 'Request a Scene or Order a Gift Voucher',
-      '#wunschliste .section-head p': 'Order or inquire directly <strong>as a Guest without a password</strong> — or sign in optionally (including <strong>Login with Patreon</strong> for automatic <strong>+2 % / +5 % / +8 % Coin Cashback from 4 €</strong> on <code>baalphemor-gaming.de</code>).',
+      '#wunschliste .section-head p': 'Order or inquire directly <strong>as a Guest without a password</strong> — or sign in optionally (including <strong>Login with Patreon</strong> for central Vault downloads, the <strong>Forge Pass</strong>, and <strong>+2 % / +5 % / +8 % Coin Cashback from 4 €</strong> on <code>baalphemor-gaming.de</code>).',
       '#subpage-prefill-banner': '<strong>Package Loadout Transferred:</strong> Your configuration is pre-filled below — simply add your name, e-mail, and 1–2 short style notes.',
       '#mode-btn-guest': 'Order as Guest (No Login)',
       '#mode-btn-account': 'With Account',
@@ -250,7 +250,7 @@
       '#vault-modal-title': 'BAALPHEMOR GAMING Account &amp; Forge Vault',
       '#vault-umbrella-note': 'One unified account for the VTT Forge, Shop, and future BAALPHEMOR GAMING releases — use only the modules you want, or order anytime as a Guest without an account.',
       '#vault-pat-hero-t': '1-Click Sign-In with Patreon (@baalphemor)',
-      '#vault-pat-hero-d': 'Automatically detects your Patreon tier (<strong>4 € / 7 € / 12 €</strong>) for <strong>+2 % / +5 % / +8 % Forge Coin Cashback</strong> on <code>baalphemor-gaming.de</code> and unlocks the Evergreen Armory.',
+      '#vault-pat-hero-d': 'Central delivery on <code>baalphemor-gaming.de</code>: Detects your Patreon tier (<strong>4 € / 7 € / 12 €</strong>) for the <strong>Forge Pass (7 / 30 / 60 days)</strong>, your Armory, and <strong>+2 % / +5 % / +8 % Cashback</strong> (doubled on new releases in the Shop).',
       '#vault-pat-hero-btn': 'Log in with Patreon',
       '#vtab-login': 'Permanent Login',
       '#vtab-register': 'Create Account',
@@ -280,7 +280,7 @@
       '#vdash-redeem-h': 'Redeem Forge Coin Voucher',
       '#vdash-redeem-btn': 'Credit Coins',
       '#btn-jump-buy-coins': 'Buy Voucher',
-      '#vdash-armory-h': 'Your Unlocked Patreon Armory',
+      '#vdash-armory-h': 'Your Patreon Perks in the Vault (Forge Pass, LP Models &amp; Armory)',
       '#vdash-orders-h': 'My Commissions &amp; Voucher Orders'
     }
   };

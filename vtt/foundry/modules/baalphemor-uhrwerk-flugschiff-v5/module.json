@@ -1,0 +1,29 @@
+{
+  "id": "baalphemor-uhrwerk-flugschiff-v5",
+  "title": "BAALPHEMOR GAMING — Uhrwerk- & Gravit-Flugschiff »Smaragd-Pfand« (Living Vessel Core v1.0)",
+  "description": "Modulfreies 4-Ebenen-Flugschiff (E+1, E0, E-1, E-2 inkl. offener 4x2-Kiel-Bodenklappe mit Live-Durchblick) mit 90-Grad-Überflug-Landschaften, Regions-Stürmen ohne Wand-Desync, 360-Grad-Schwenkkran, Crew-Dossier und 5x 48-kHz-Audio für Foundry VTT v12–v14 (0 Fremdmodule erforderlich). Kontakt: info@baalphemor.de",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "Michael Stahlschmidt \"BAALPHEMOR\"",
+      "email": "info@baalphemor.de",
+      "url": "https://baalphemor-gaming.de",
+      "patreon": "baalphemor",
+      "flags": {}
+    }
+  ],
+  "url": "https://baalphemor-gaming.de/shop/uhrwerk-gravit-flugschiff/",
+  "esmodules": [
+    "scripts/baalphemor_vessel_core.js"
+  ],
+  "relationships": {
+    "requires": []
+  },
+  "manifest": "https://baalphemor-gaming.de/vtt/foundry/modules/baalphemor-uhrwerk-flugschiff-v5/module.json",
+  "protected": true
+}

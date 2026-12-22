@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, Shop, VTT-Schmiede, Treuebonus & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 21.12.2026 (`?v=20261221_coins23`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 22.12.2026 (`?v=20261222_relwin1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -32,6 +32,14 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 22.12.2026 (`?v=20261222_relwin1` — Verbindlicher VTT-Shop Release-Zeitraum „100%-Fertig-Vorlauf“ & automatische Stichtags-Freischaltung `releasedAt`):**
+  1. **Governance & Staffelungs-Regel (`AGENTS.md`, `rpg-auritan-gaming.md`, `vtt-schmiede-studio/SKILL.md`):** Neue Assets gehen erst bei `100 %` Fertigstellung (alle 6 QA-Gates `PASS` + Vorschauseite + Shorts) in den Shop-Vorlauf (`5–14 Tage` Vorlauf; mehrere fertige Assets im Abstand von `7–14 Tagen` gestaffelt).
+  2. **Frontend- & Worker-Vorlauf (`worker.js`, `shop_vault.js`, `pack_preview.js`, `vault_ui.js` DE/EN):** Solange `now < releasedAt`, sind alle Vorschauen und `48-kHz`-Sounds frei testbar, während `/orders` (`HTTP 409`) und `/downloads/ticket` (`HTTP 403`) verfrühte Käufe/Downloads sperren und im Tresor die Vorankündigung für aktive `>= 4 €`-Schmiedepass-Mitglieder anzeigen. Das Flugschiff »Smaragd-Pfand« läuft ab sofort als erstes Live-Vorlauf-Paket (`Bald im Shop · ab 28.12.2026`, `portal_lint.mjs` `Exit Code 0`).
+
+- **Umgesetzt am 22.12.2026 (`?v=20261222_pass1` — Zentrale Patreon-Auslieferung im Portal-Tresor, Stichtags-Schmiedepass `7 / 30 / 60 Tage` & doppeltes 60-Tage-Neuheiten-Cashback `+4 % / +10 % / +16 %` inkl. AGB v2.7):**
+  1. **Stichtags-Schmiedepass & Anti-Sniping (`cloudflare-vault-worker/src/worker.js`):** Führt `patreon_pass_since` (inkl. Bestandsschutz, Lückenprüfung über `pledge_relationship_start` / `campaign_lifetime_support_cents` und HMAC-MD5-signiertem Webhook `/api/gaming-vault/patreon/webhook`). Wer zum Release-Stichtag bereits ununterbrochen auf `>= 4 €` aktiv ist, ruft Schmiedepass-Releases innerhalb von `7 Tagen` (`4 €`), `30 Tagen` (`7 €`) bzw. `60 Tagen` (`12 €`, Upgrade erweitert laufendes Fenster) für `0,00 €` ohne Cashback im Tresor ab.
+  2. **Doppeltes Neuheiten-Cashback & Zentrale Auslieferung (`shop/`, `treuebonus/`, `vtt-schmiede/` DE/EN, `agb.html` v2.7):** Alle digitalen Patreon-Vorteile werden zentral über den 1-Klick-Patreon-Login auf `baalphemor-gaming.de` ausgeliefert (`0` ZIP-Uploads auf Patreon erforderlich); wer erst nach dem Release-Stichtag beitritt oder sein Abruffenster verstreichen lässt, erhält beim Kauf von Schmiedepass-Neuheiten im Shop in den ersten 60 Tagen automatisch doppeltes Schmiedemünzen-Cashback (`+4 % / +10 % / +16 %`) und ist für alle künftigen Releases vor dem Stichtag dabei (`portal_lint.mjs` `Exit Code 0`).
 
 - **Umgesetzt am 21.12.2026 (`?v=20261221_coins23` — Schmiedemünzen-Vorratspakete & Unterstufen-Bonusstaffel `+5 % / +10 % / +12 %` in Worker, Shop, VTT-Schmiede, Urkunde & AGB v2.6):**
   1. **Einheitliche Bonusstaffel (`calcCoinsForEur`):** Empfohlene Pakete (`10 € = 1.000 M.`, `25 € = 2.625 M. +5 %`, `50 € = 5.500 M. +10 %`, `100 € = 11.200 M. +12 %`) sowie freie Wunschbeträge (`10–500 €`, jeweils mit dem Prozentsatz der erreichten niedrigeren Stufenschwelle, z. B. `20 € = 2.000 M.`, `40 € = 4.200 M.`) synchron in `cloudflare-vault-worker/src/worker.js`, `shop/index.html`, `shop/shop_vault.js`, `vtt-schmiede/index.html`, `vtt-schmiede/vault_ui.js`, `vtt-schmiede/i18n_and_nav.js` und `vtt-schmiede/schmiedebrief_gutschein_vorlage.html` live geschaltet.

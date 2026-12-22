@@ -75,6 +75,7 @@ const ALL_HTML_PAGES = [
   'shop/klassische-angriffe-paket-1/index.html',
   'shop/kampfmanoever-spezialeffekte-paket-1/index.html',
   'shop/nordland-barbaren-riese-3x3/index.html',
+  'shop/uhrwerk-gravit-flugschiff/index.html',
   'vtt-shop/index.html',
   'treuebonus/index.html',
   'schatzkammer/index.html',
@@ -274,6 +275,39 @@ if (parsedPages.has('shop/index.html')) {
   if (missingSelectKeys.length > 0) {
     fail(`shop/index.html / shop_vault.js: data-shop-buy Keys fehlen in #shop-pkg-select oder SHOP_PACKAGES: ${missingSelectKeys.join(', ')}`);
   }
+  // Release-Zeitraum („Bald im Shop“) & Worker-Parität für releasedAt prüfen
+  const workerPath = path.resolve(ROOT, '../../../Baalphemor_Gaming/cloudflare-vault-worker/src/worker.js');
+  if (fs.existsSync(workerPath)) {
+    const workerRaw = fs.readFileSync(workerPath, 'utf8');
+    const vaultRelMatches = [...shopVaultRaw.matchAll(/\b(SHOP_[A-Z0-9_]+)\s*:\s*\{[\s\S]*?releasedAt\s*:\s*'([^']+)'/g)];
+    if (vaultRelMatches.length === 0) {
+      fail('shop/shop_vault.js: Keine releasedAt-Zeitstempel in SHOP_PACKAGES gefunden');
+    }
+    for (const [, pkgKey, relIso] of vaultRelMatches) {
+      if (!Number.isFinite(Date.parse(relIso))) {
+        fail(`shop/shop_vault.js: Ungültiges ISO-Datum releasedAt="${relIso}" bei ${pkgKey}`);
+      }
+      const wMatch = workerRaw.match(new RegExp(`\\b${pkgKey}\\s*:\\s*\\{[^\\n]*releasedAt:\\s*'([^']+)'`));
+      if (!wMatch || wMatch[1] !== relIso) {
+        fail(`Release-Zeitraum-Drift bei ${pkgKey}: shop_vault.js="${relIso}" vs. worker.js="${wMatch ? wMatch[1] : 'FEHLT'}"`);
+      }
+    }
+    if (!workerRaw.includes('isUpcomingRelease') || !shopVaultRaw.includes('syncReleaseWindowsUI')) {
+      fail('Release-Zeitraum-Mechanik (isUpcomingRelease im Worker / syncReleaseWindowsUI in shop_vault.js) fehlt');
+    } else {
+      pass(`Release-Zeitraum-Parität (shop_vault.js <-> worker.js) für ${vaultRelMatches.length} Shop-Pakete verifiziert`);
+    }
+  }
+  for (const c of shopCards) {
+    if (/Bald\s+im\s+Shop/i.test(c)) {
+      if (!/data-release-at="[^"]+"/.test(c)) {
+        fail('shop/index.html: Karte mit "Bald im Shop" benötigt ein maschinenlesbares data-release-at-Attribut für die automatische Stichtags-Freischaltung');
+      }
+      if (/für\s+(?:alle\s+)?Patreons\s+kostenlos/i.test(c) && !/ab\s+4\s*€/i.test(c)) {
+        fail('shop/index.html: Irreführende Pauschalaussage "für Patreons kostenlos" ohne Nennung der Mindeststufe "ab 4 €" (1-€-Stufe ist reiner LP-Basis-Support)');
+      }
+    }
+  }
   const cardsWithExternalDuplicateLinks = shopCards.filter(
     (c) => /(?:itch\.io|patreon\.com|fantasygrounds\.com)/i.test(c)
   );
@@ -321,12 +355,12 @@ if (parsedPages.has('shop/index.html')) {
     fail('shop/index.html: Überzählige Einzelpaket-Links ("Alle 14 Zauber testen") müssen aus der Live-Beispiele-Seitenleiste gekürzt sein');
   } else if (shopHtml.includes('data-dir-search')) {
     fail('shop/index.html: Überdimensionierte Such-/18-Button-Filterwand darf bei kompaktem 2-Kategorien-Shop nicht mehr aktiv sein');
-  } else if (shopCards.length !== 7) {
-    fail(`shop/index.html: Erwartet exakt 7 echte Shop-Produktkarten (Soldaten 4x4 Gratis-Testpaket, Hogrur VTT, Zauberpaket I, Angriffspaket I, Kampfmanöver I, Nordland-Riese 3x3, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
+  } else if (shopCards.length !== 8) {
+    fail(`shop/index.html: Erwartet exakt 8 echte Shop-Produktkarten (Soldaten 4x4 Gratis-Testpaket, Hogrur VTT, Zauberpaket I, Angriffspaket I, Kampfmanöver I, Nordland-Riese 3x3, Uhrwerk-Flugschiff, Hogrur 5E-Modul), gefunden: ${shopCards.length}`);
   } else if (!shopHtml.includes('data-shop-buy="SHOP_ZAUBER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_ANGRIFFE_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_MANOEVER_PAKET1"') || !shopHtml.includes('data-shop-buy="SHOP_VTT_FX_BUNDLE1"') || !shopHtml.includes('data-shop-buy="SHOP_RIESE_3X3"')) {
     fail('shop/index.html: Kauf-Buttons für Zauber I, Angriffe I, Kampfmanöver I, das 11,99-€-Starter-Bundle (SHOP_VTT_FX_BUNDLE1) oder den Nordland-Riesen 3x3 (SHOP_RIESE_3X3) fehlen');
-  } else if (!shopHtml.includes('./soldaten-stadtwache-testpaket-4x4/') || !shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/') || !shopHtml.includes('./kampfmanoever-spezialeffekte-paket-1/') || !shopHtml.includes('./nordland-barbaren-riese-3x3/')) {
-    fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./soldaten-stadtwache-testpaket-4x4/, ./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/, ./klassische-angriffe-paket-1/, ./kampfmanoever-spezialeffekte-paket-1/ & ./nordland-barbaren-riese-3x3/) fehlen');
+  } else if (!shopHtml.includes('./soldaten-stadtwache-testpaket-4x4/') || !shopHtml.includes('./die-hogrur-vtt-paket/') || !shopHtml.includes('./die-hogrur-5e-quellenheft/') || !shopHtml.includes('./klassische-zauber-paket-1/') || !shopHtml.includes('./klassische-angriffe-paket-1/') || !shopHtml.includes('./kampfmanoever-spezialeffekte-paket-1/') || !shopHtml.includes('./nordland-barbaren-riese-3x3/') || !shopHtml.includes('./uhrwerk-gravit-flugschiff/')) {
+    fail('shop/index.html: Verlinkungen auf die Detail-Unterseiten (./soldaten-stadtwache-testpaket-4x4/, ./die-hogrur-vtt-paket/, ./die-hogrur-5e-quellenheft/, ./klassische-zauber-paket-1/, ./klassische-angriffe-paket-1/, ./kampfmanoever-spezialeffekte-paket-1/, ./nordland-barbaren-riese-3x3/ & ./uhrwerk-gravit-flugschiff/) fehlen');
   } else if (cardsWithBundle.length !== 2) {
     fail(`shop/index.html: Beide Hogrur-Karten müssen den Kombi-Bundle-Kauf (18,99 € via Portal-Tresor) enthalten (gefunden in ${cardsWithBundle.length}/2 Hogrur-Karten)`);
   } else if (cardsWithExternalDuplicateLinks.length > 0) {
@@ -344,7 +378,7 @@ if (parsedPages.has('shop/index.html')) {
   ) {
     fail('shop/index.html: Dreigeteilte Komplettpaket-Panels (is-tri-panel + soldaten_4x4_baked_preview.webm + hogrur_vtt_baked_preview.webm + riese_3x3_baked_preview.webm + data-card-sfx Tonvorschau) fehlen bei Soldaten 4x4, Hogrur oder Nordland-Riese');
   } else {
-    pass('shop/index.html: Breiter 16:9-Shop (7 Produkte inkl. Soldaten 4x4 Gratis-Testpaket, 3-teiligen Komplettpaket-Panels für Figuren/Bosse, Tonvorschau, Detail-Unterseiten, Portal-Tresor-Checkout & 2/5/8 % Cashback) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (8 Produkte inkl. Soldaten 4x4 Gratis-Testpaket, Flugschiff Release-Vorlauf, 3-teiligen Komplettpaket-Panels, Tonvorschau, Detail-Unterseiten, Portal-Tresor-Checkout & Schmiedepass/Cashback) verifiziert');
   }
 }
 
@@ -355,7 +389,8 @@ for (const [subRel, expectedCtaHref, expectedCount] of [
   ['shop/klassische-zauber-paket-1/index.html', '../?buy=SHOP_ZAUBER_PAKET1', 14],
   ['shop/klassische-angriffe-paket-1/index.html', '../?buy=SHOP_ANGRIFFE_PAKET1', 13],
   ['shop/kampfmanoever-spezialeffekte-paket-1/index.html', '../?buy=SHOP_MANOEVER_PAKET1', 12],
-  ['shop/nordland-barbaren-riese-3x3/index.html', '../?buy=SHOP_RIESE_3X3', 8]
+  ['shop/nordland-barbaren-riese-3x3/index.html', '../?buy=SHOP_RIESE_3X3', 8],
+  ['shop/uhrwerk-gravit-flugschiff/index.html', '../?buy=SHOP_FLUGSCHIFF_BASIS', 14]
 ]) {
   if (parsedPages.has(subRel)) {
     const { html: subHtml, activeHtml: subActive } = parsedPages.get(subRel);
@@ -413,8 +448,8 @@ if (parsedPages.has('treuebonus/index.html')) {
     fail('treuebonus/index.html: Veraltete Direktkauf-/Shop-LP-Auswahl (#sim-direct-select / #sim-direct-lp) noch vorhanden — LP gibt es exklusiv über Patreon!');
   } else if (tbHtml.includes('id="sim-onetime-select"') || tbHtml.includes('id="sim-onetime-lp"')) {
     fail('treuebonus/index.html: Entfernte Einmal-Support-Auswahl (#sim-onetime-select / #sim-onetime-lp) noch im LP-Simulator vorhanden');
-  } else if (!tbHtml.includes('id="patreon"') || !tbHtml.includes('patreon.com/baalphemor') || !/\+2\s*%/.test(tbActive) || !/\+5\s*%/.test(tbActive) || !/\+8\s*%/.test(tbActive)) {
-    fail('treuebonus/index.html: Eingebundener Patreon-Bereich (#patreon inkl. +2 % / +5 % / +8 % Cashback) fehlt');
+  } else if (!tbHtml.includes('id="patreon"') || !tbHtml.includes('patreon.com/baalphemor') || !/\+2\s*%/.test(tbActive) || !/\+5\s*%/.test(tbActive) || !/\+8\s*%/.test(tbActive) || !/7-Tage-Schmiedepass/.test(tbActive) || !/30-Tage-Schmiedepass/.test(tbActive) || !/60-Tage-Schmiedepass/.test(tbActive) || !/\+4\s*%/.test(tbActive) || !/\+10\s*%/.test(tbActive) || !/\+16\s*%/.test(tbActive)) {
+    fail('treuebonus/index.html: Eingebundener Patreon-Bereich (#patreon inkl. Schmiedepass 7/30/60 Tage sowie +2/+5/+8 % & doppeltes +4/+10/+16 % Neuheiten-Cashback) unvollständig');
   } else if (!tbHtml.includes('Ewige Garde') || !tbHtml.includes('Ordensmeister')) {
     fail('treuebonus/index.html: 8-Stufen-Ordensrang-Tafel unvollständig');
   } else if (!tbHtml.includes('id="supporter-liste"') || !['272 LP', '68 LP', '60 LP', '56 LP', '45 LP', '11 LP'].every((lp) => tbHtml.includes(lp))) {
@@ -455,6 +490,13 @@ const STALE_SHOP_LP_RE = /1\s*€\s*=\s*1\s*LP\s*·\s*Patreon\s*·\s*Shop|Patreo
 for (const [relPage, { activeHtml: pActive }] of parsedPages.entries()) {
   if (/Hausrabatt|LP-Booster|gegen freie Patreon-LP/i.test(pActive)) {
     fail(`${relPage}: Veraltete Hausrabatt- oder LP-Booster-Zusage gefunden (LP-System ist aktuell reine Rangliste & Treue-Freischaltung)`);
+  }
+  if (/60-Tage-Schmiedekammer|Patreon-Schmiedekammer|60-day\s+Forge\s+Vault/i.test(pActive)) {
+    fail(`${relPage}: Veraltete "Schmiedekammer" gefunden (Pflicht: gestaffelter Stichtags-Schmiedepass 7 / 30 / 60 Tage zentral auf baalphemor-gaming.de)`);
+  }
+  const pVisible = parsedPages.get(relPage)?.visibleText || '';
+  if (/`[^`]{1,80}`/.test(pVisible)) {
+    fail(`${relPage}: Rohe Markdown-Backticks im sichtbaren HTML-Text gefunden (Pflicht: <code>...</code> verwenden)`);
   }
   if (/Einmal-Support|patreon\.com\/c\/baalphemor\/shop/i.test(pActive)) {
     fail(`${relPage}: Entfernter Patreon-Einmal-Support oder toter Link auf patreon.com/c/baalphemor/shop gefunden`);
@@ -502,6 +544,7 @@ const PAGES_WITH_GLOBAL_NAV = [
   'shop/klassische-angriffe-paket-1/index.html',
   'shop/kampfmanoever-spezialeffekte-paket-1/index.html',
   'shop/nordland-barbaren-riese-3x3/index.html',
+  'shop/uhrwerk-gravit-flugschiff/index.html',
   'treuebonus/index.html',
   'auritan/index.html',
   'vtt-schmiede/index.html',
@@ -602,8 +645,17 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
   if (STALE_SHOP_LP_RE.test(i18nRaw)) {
     fail('vtt-schmiede/i18n_and_nav.js: Veraltete Shop-LP-Zusage noch in EN-Übersetzung enthalten');
   }
+  if (/60-Tage-Schmiedekammer|60-day\s+Forge\s+Vault/i.test(i18nRaw) || /60-Tage-Schmiedekammer|60-day\s+Forge\s+Vault/i.test(vaultUiRaw)) {
+    fail('vtt-schmiede/i18n_and_nav.js oder vault_ui.js: Veralteter Begriff "60-Tage-Schmiedekammer / 60-day Forge Vault" noch enthalten (Pflicht: Schmiedepass / Forge Pass 7/30/60 Tage)');
+  }
+  if (!i18nRaw.includes('7-day Forge Pass') || !i18nRaw.includes('30-day Forge Pass') || !i18nRaw.includes('60-day Forge Pass')) {
+    fail('vtt-schmiede/i18n_and_nav.js: EN-Parität für 7-day / 30-day / 60-day Forge Pass fehlt');
+  }
   if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('ab <code>10,00 €</code>') || !agbRaw.includes('2.625 Schmiedemünzen') || !agbRaw.includes('5.500 Schmiedemünzen') || !agbRaw.includes('11.200 Schmiedemünzen')) {
     fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder Bonus-Schmiedemünzen-Staffel ab 10/25/50/100 EUR (2.625 / 5.500 / 11.200 M., § 3 Abs. 3) fehlt');
+  }
+  if (!agbRaw.includes('Fassung: v2.7') || !agbRaw.includes('7 Kalendertage') || !agbRaw.includes('30 Kalendertage') || !agbRaw.includes('60 Kalendertage') || !agbRaw.includes('+16 %')) {
+    fail('vtt-schmiede/agb.html: Fassung v2.7 mit Stichtags-Schmiedepass (7 / 30 / 60 Kalendertage) oder doppeltem Neuheiten-Cashback (+4 % / +10 % / +16 %) fehlt');
   }
   const certRaw = parsedPages.has('vtt-schmiede/schmiedebrief_gutschein_vorlage.html')
     ? parsedPages.get('vtt-schmiede/schmiedebrief_gutschein_vorlage.html').html

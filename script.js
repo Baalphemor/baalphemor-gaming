@@ -472,6 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const monthsLabel = document.getElementById('sim-months-label');
     const totalLpEl = document.getElementById('sim-total-lp');
     const cashbackEl = document.getElementById('sim-cashback-rate');
+    const passWindowEl = document.getElementById('sim-pass-window');
     const rankNameEl = document.getElementById('sim-rank-name');
     const bracketEl = document.getElementById('sim-list-bracket');
     const bonusUnlocksEl = document.getElementById('sim-bonus-unlocks');
@@ -489,10 +490,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function resolveCashback(eurPerMonth) {
-      if (eurPerMonth >= 12) return '+8 %';
-      if (eurPerMonth >= 7)  return '+5 %';
-      if (eurPerMonth >= 4)  return '+2 %';
+      if (eurPerMonth >= 12) return '+8 % (Neu: +16 %)';
+      if (eurPerMonth >= 7)  return '+5 % (Neu: +10 %)';
+      if (eurPerMonth >= 4)  return '+2 % (Neu: +4 %)';
       return '0 %';
+    }
+
+    function resolvePassWindow(eurPerMonth) {
+      if (eurPerMonth >= 12) return '60-Tage-Schmiedepass + Rüstkammer';
+      if (eurPerMonth >= 7)  return '30-Tage-Schmiedepass + Rüstkammer';
+      if (eurPerMonth >= 4)  return '7-Tage-Schmiedepass + Rüstkammer';
+      if (eurPerMonth >= 1)  return 'Hält LP-Treuemodelle im Tresor aktiv';
+      return 'Ab 4 €: Schmiedepass & Münz-Cashback';
     }
 
     function resolveUnlocks(lp) {
@@ -525,6 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (totalLpEl) totalLpEl.textContent = `${totalLp} LP`;
       if (cashbackEl) cashbackEl.textContent = resolveCashback(eurPerMonth);
+      if (passWindowEl) passWindowEl.textContent = resolvePassWindow(eurPerMonth);
       if (rankNameEl) rankNameEl.textContent = rank.name;
       if (bracketEl) bracketEl.textContent = rank.bracket;
       if (bonusUnlocksEl) bonusUnlocksEl.textContent = resolveUnlocks(totalLp);

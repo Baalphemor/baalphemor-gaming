@@ -3116,6 +3116,31 @@ a:hover {
   color: var(--text-dim);
 }
 
+.episode-status-tag.is-coming-soon {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(216, 176, 101, 0.14);
+  border: 1px solid rgba(216, 176, 101, 0.34);
+  color: var(--gold-bright);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.btn-primary.is-coming-soon-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(216, 176, 101, 0.38);
+  color: var(--gold-bright);
+  box-shadow: none;
+}
+
+.btn-primary.is-coming-soon-btn:hover {
+  background: rgba(216, 176, 101, 0.14);
+  border-color: rgba(216, 176, 101, 0.62);
+  color: #ffffff;
+}
+
 .episode-card h3 {
   font-family: var(--font-cinzel);
   font-size: 1.14rem;
