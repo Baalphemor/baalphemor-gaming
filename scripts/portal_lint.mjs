@@ -96,6 +96,7 @@ const ALL_HTML_PAGES = [
   'hoerbuecher/rsa/die-sieben-gezeichneten/index.html',
   'hoerbuecher/rsa/einzelschicksale-und-historie/index.html',
   'hoerbuecher/rsa/dunkle-zeiten/index.html',
+  'hoerbuecher/rsa/aventurien-what-if/index.html',
   'hoerbuecher/warcraft/index.html',
   'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
   'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html',
@@ -172,8 +173,8 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
       fail(`${domainLabel}/${relHtml}: Veralteter Link auf "schatzkammer/" gefunden (Pflicht: "treuebonus/")`);
     }
   }
-  if (/@azerothsgeschichten|@auritanlore|@geschichtenausazeroth\b/i.test(html)) {
-    fail(`${domainLabel}/${relHtml}: Veraltetes oder leeres Stufe-1-YouTube-Handle (@azerothsgeschichten / @auritanlore / @geschichtenausazeroth) gefunden (Pflicht: /channel/UCxRh8rHMJ96s-iXAKYZxcWQ bzw. @geschichten-aus-azeroth oder @Baalphemorgaming)`);
+  if (/@azerothsgeschichten|@auritanlore|@geschichtenausazeroth\b|youtube\.com\/channel\/UCxRh8rHMJ96s-iXAKYZxcWQ/i.test(html)) {
+    fail(`${domainLabel}/${relHtml}: Veraltetes YouTube-Handle oder Roh-Channel-ID-URL gefunden (Pflicht: https://www.youtube.com/@geschichten-aus-azeroth oder @Baalphemorgaming)`);
   }
   if (/Azeroths(?:\s+|%20)Geschichten/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Reihentitel "Azeroths Geschichten" gefunden (Pflicht: Geschichten aus Azeroth)`);
@@ -512,6 +513,7 @@ const PAGES_WITH_GLOBAL_NAV = [
   'hoerbuecher/rsa/die-sieben-gezeichneten/index.html',
   'hoerbuecher/rsa/einzelschicksale-und-historie/index.html',
   'hoerbuecher/rsa/dunkle-zeiten/index.html',
+  'hoerbuecher/rsa/aventurien-what-if/index.html',
   'hoerbuecher/warcraft/index.html',
   'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
   'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html'
@@ -696,7 +698,8 @@ const RSA_FAN_PAGES = [
   'hoerbuecher/rsa/index.html',
   'hoerbuecher/rsa/die-sieben-gezeichneten/index.html',
   'hoerbuecher/rsa/einzelschicksale-und-historie/index.html',
-  'hoerbuecher/rsa/dunkle-zeiten/index.html'
+  'hoerbuecher/rsa/dunkle-zeiten/index.html',
+  'hoerbuecher/rsa/aventurien-what-if/index.html'
 ];
 
 const WARCRAFT_FAN_PAGES = [
@@ -733,7 +736,7 @@ for (const rsaRel of RSA_FAN_PAGES) {
 
 if (parsedPages.has('hoerbuecher/rsa/index.html')) {
   const { activeHtml: rsaHub } = parsedPages.get('hoerbuecher/rsa/index.html');
-  for (const reqSub of ['die-sieben-gezeichneten/', 'einzelschicksale-und-historie/', 'dunkle-zeiten/']) {
+  for (const reqSub of ['die-sieben-gezeichneten/', 'einzelschicksale-und-historie/', 'dunkle-zeiten/', 'aventurien-what-if/']) {
     if (!rsaHub.includes(`href="${reqSub}"`)) {
       fail(`hoerbuecher/rsa/index.html: Kategorie-Panel-Link "${reqSub}" fehlt`);
     }
@@ -741,7 +744,16 @@ if (parsedPages.has('hoerbuecher/rsa/index.html')) {
   if (!rsaHub.includes('class="rsa-side-menu"') || !rsaHub.includes('id="fan-hinweis"')) {
     fail('hoerbuecher/rsa/index.html: Rechtes Seitenmenü mit Ulisses-Disclaimer (#fan-hinweis) fehlt');
   } else {
-    pass('hoerbuecher/rsa/index.html: 3 Kategorie-Hauptpanels + rechtes Ulisses-Disclaimer-Seitenmenü verifiziert');
+    pass('hoerbuecher/rsa/index.html: 4 Kategorie-Hauptpanels + rechtes Ulisses-Disclaimer-Seitenmenü verifiziert');
+  }
+}
+
+if (parsedPages.has('hoerbuecher/rsa/aventurien-what-if/index.html')) {
+  const { activeHtml: wifHtml } = parsedPages.get('hoerbuecher/rsa/aventurien-what-if/index.html');
+  if (!wifHtml.includes('q3BZ1pS5NHs')) {
+    fail('hoerbuecher/rsa/aventurien-what-if/index.html: Galotta What-If #01 (q3BZ1pS5NHs) fehlt');
+  } else {
+    pass('hoerbuecher/rsa/aventurien-what-if/index.html: What If #01 (Galotta 1002 BF, q3BZ1pS5NHs) verifiziert');
   }
 }
 
@@ -772,8 +784,8 @@ for (const wowRel of [...WARCRAFT_FAN_PAGES, 'hoerbuecher/index.html', 'azeroth-
     fail(`${wowRel}: Pflicht-Fan-Disclaimer für Blizzard Entertainment fehlt`);
   }
   if (wowRel === 'hoerbuecher/warcraft/index.html') {
-    if (!wowHtml.includes('https://www.youtube.com/channel/UCxRh8rHMJ96s-iXAKYZxcWQ') && !wowHtml.includes('https://www.youtube.com/@geschichten-aus-azeroth')) {
-      fail(`${wowRel}: YouTube-Kanal-Link auf den aktiven Trägerkanal (UCxRh8rHMJ96s-iXAKYZxcWQ / @geschichten-aus-azeroth) fehlt`);
+    if (!wowHtml.includes('https://www.youtube.com/@geschichten-aus-azeroth')) {
+      fail(`${wowRel}: YouTube-Kanal-Link auf https://www.youtube.com/@geschichten-aus-azeroth fehlt`);
     }
     if (!wowHtml.includes('die-fuenf-vom-handelsweg/') || !wowHtml.includes('wendepunkte-und-einzelschicksale/')) {
       fail(`${wowRel}: Beide Serien-Panels (die-fuenf-vom-handelsweg/ & wendepunkte-und-einzelschicksale/) müssen verlinkt sein`);
@@ -785,11 +797,11 @@ for (const wowRel of [...WARCRAFT_FAN_PAGES, 'hoerbuecher/index.html', 'azeroth-
       fail(`${wowRel}: YouTube-Icon-Button ("Zum YouTube-Kanal") oder rechtes Blizzard-Disclaimer-Seitenmenü fehlt`);
     }
   }
-  if (wowRel === 'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html' && !wowHtml.includes('elwynn_etappe1_goldhain_nordhain.jpg')) {
-    fail(`${wowRel}: Mitwachsende Relief-Karte (elwynn_etappe1_goldhain_nordhain.jpg) fehlt`);
+  if (wowRel === 'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html' && (!wowHtml.includes('elwynn_etappe1_goldhain_nordhain.jpg') || !wowHtml.includes('https://youtu.be/MYzfRj7-t00') || !wowHtml.includes('https://youtu.be/S-gZl5bYGxc'))) {
+    fail(`${wowRel}: Mitwachsende Relief-Karte oder veröffentlichte Folgen #01 (MYzfRj7-t00) & #02 (S-gZl5bYGxc) fehlen`);
   }
-  if (wowRel === 'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html' && !wowHtml.includes('https://youtu.be/T13lRpUDdFA')) {
-    fail(`${wowRel}: Veröffentlichte Folge #01 (Medivh & Thrall, https://youtu.be/T13lRpUDdFA) fehlt`);
+  if (wowRel === 'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html' && (!wowHtml.includes('https://youtu.be/T13lRpUDdFA') || !wowHtml.includes('https://youtu.be/xjsn-hCn-oo'))) {
+    fail(`${wowRel}: Veröffentlichte Einzel-Hörspiele #01 (T13lRpUDdFA) oder #02 (xjsn-hCn-oo) fehlen`);
   }
   if (WOW_SPOILER_RE.test(wowHtml)) {
     const hit = wowHtml.match(WOW_SPOILER_RE)?.[0] || '';

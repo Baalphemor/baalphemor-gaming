@@ -68,7 +68,7 @@ def render_episode_card(args: argparse.Namespace, cfg: dict) -> str:
                     </a>"""
         if is_live
         else """
-                    <a href="https://www.youtube.com/channel/UCxRh8rHMJ96s-iXAKYZxcWQ" target="_blank" rel="noopener" class="btn-secondary btn-sm">
+                    <a href="https://www.youtube.com/@geschichten-aus-azeroth" target="_blank" rel="noopener" class="btn-secondary btn-sm">
                       <span>Kanal öffnen ↗</span>
                     </a>"""
     )
