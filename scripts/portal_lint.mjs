@@ -65,6 +65,7 @@ if (fs.existsSync(path.join(ROOT, 'loyalitaet'))) {
 // 3. HTML Asset- & Link-Integrität + Markenkanon über alle Portalseiten
 const ALL_HTML_PAGES = [
   'index.html',
+  'links/index.html',
   '404.html',
   'shop/index.html',
   'shop/soldaten-stadtwache-testpaket-4x4/index.html',
@@ -492,6 +493,7 @@ const EXPECTED_TOP_NAV = [
 ];
 const PAGES_WITH_GLOBAL_NAV = [
   'index.html',
+  'links/index.html',
   'shop/index.html',
   'shop/soldaten-stadtwache-testpaket-4x4/index.html',
   'shop/die-hogrur-vtt-paket/index.html',
