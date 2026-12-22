@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, Shop, VTT-Schmiede, Treuebonus & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 22.12.2026 (`?v=20261222_relwin1`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 22.12.2026 (`?v=20261222_pass2`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -33,8 +33,12 @@
 
 ## Handoff
 
-- **Umgesetzt am 22.12.2026 (`?v=20261222_relwin1` — Verbindlicher VTT-Shop Release-Zeitraum „100%-Fertig-Vorlauf“ & automatische Stichtags-Freischaltung `releasedAt`):**
-  1. **Governance & Staffelungs-Regel (`AGENTS.md`, `rpg-auritan-gaming.md`, `vtt-schmiede-studio/SKILL.md`):** Neue Assets gehen erst bei `100 %` Fertigstellung (alle 6 QA-Gates `PASS` + Vorschauseite + Shorts) in den Shop-Vorlauf (`5–14 Tage` Vorlauf; mehrere fertige Assets im Abstand von `7–14 Tagen` gestaffelt).
+- **Umgesetzt am 22.12.2026 (`?v=20261222_pass2` — Stufengebundenes doppeltes Cashback `7 / 30 / 60 Tage` `+4 % / +10 % / +16 %`, AGB v2.8 & 4-Punkte-Patreon-Stufentexte):**
+  1. **Einheitliches Stufen-Zeitfenster (`worker.js`, `shop_vault.js`, `agb.html` v2.8):** Das doppelte Schmiedemünzen-Cashback (`+4 % / +10 % / +16 %`) gilt ab sofort synchron zum Schmiedepass für Shop-Releases der letzten `7 Tage` (`4 €`), `30 Tage` (`7 €`) bzw. `60 Tage` (`12 €`) — sowohl laufend ab Veröffentlichung (z. B. für neue Zusatzpakete) als auch bezogen auf den Patreon-Aktivierungszeitpunkt inkl. `14 Tagen` Kaufpuffer, falls ein Release knapp verpasst wurde.
+  2. **Klare 4-Punkte-Kommunikation (`treuebonus/`, `shop/`, `vtt-schmiede/` DE/EN, `baalphemor.de`, `patreon.com/baalphemor`):** Basis-Cashback (`+2 % / +5 % / +8 %`) und doppeltes Cashback (`+4 % / +10 % / +16 %` auf Releases der letzten `7 / 30 / 60 Tage`) sind auf allen Stufenkarten sauber getrennt formuliert (`portal_lint.mjs` `Exit Code 0`).
+
+- **Umgesetzt am 22.12.2026 (`?v=20261222_relwin1` — Verbindlicher VTT-Shop Release-Zeitraum „100%-Fertig-Vorlauf“, Agenten-Bremse & 3–6-Monats-Vorratspuffer):**
+  1. **Governance, Agenten-Bremse & 3–6-Monats-Vorrat (`AGENTS.md`, `rpg-auritan-gaming.md`, `vtt-schmiede-studio/SKILL.md`, `vtt_release_pipeline.json`, `vtt_release_runway_watchdog.py`):** Neue Assets gehen erst bei `100 %` Fertigstellung (alle 6 QA-Gates `PASS` + Vorschauseite + `2–4` Shorts) in die Vorrats-Pipeline. Mehrfach-Sprints werden aktiv auf die nächsten `3–6 Monate` (`1 Haupt-Release / Monat`, im Shop unsichtbar bis `5–14 Tage` vor Stichtag) vorgeplant; `vtt_release_runway_watchdog.py` erinnert im Warm-up, solange `< 6 Monate` gepuffert sind, und gibt erst ab `> 6 Monaten` Vorrat (oder zusätzlichen Community-Schmiede-Kundenpaketen) den `14-Tage`-Bonus-Takt frei.
   2. **Frontend- & Worker-Vorlauf (`worker.js`, `shop_vault.js`, `pack_preview.js`, `vault_ui.js` DE/EN):** Solange `now < releasedAt`, sind alle Vorschauen und `48-kHz`-Sounds frei testbar, während `/orders` (`HTTP 409`) und `/downloads/ticket` (`HTTP 403`) verfrühte Käufe/Downloads sperren und im Tresor die Vorankündigung für aktive `>= 4 €`-Schmiedepass-Mitglieder anzeigen. Das Flugschiff »Smaragd-Pfand« läuft ab sofort als erstes Live-Vorlauf-Paket (`Bald im Shop · ab 28.12.2026`, `portal_lint.mjs` `Exit Code 0`).
 
 - **Umgesetzt am 22.12.2026 (`?v=20261222_pass1` — Zentrale Patreon-Auslieferung im Portal-Tresor, Stichtags-Schmiedepass `7 / 30 / 60 Tage` & doppeltes 60-Tage-Neuheiten-Cashback `+4 % / +10 % / +16 %` inkl. AGB v2.7):**

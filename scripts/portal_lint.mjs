@@ -654,8 +654,8 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
   if (!agbRaw.includes('12,00 € / Monat') || !agbRaw.includes('ab <code>10,00 €</code>') || !agbRaw.includes('2.625 Schmiedemünzen') || !agbRaw.includes('5.500 Schmiedemünzen') || !agbRaw.includes('11.200 Schmiedemünzen')) {
     fail('vtt-schmiede/agb.html: 12-EUR-Patreon-Stufe (§ 7) oder Bonus-Schmiedemünzen-Staffel ab 10/25/50/100 EUR (2.625 / 5.500 / 11.200 M., § 3 Abs. 3) fehlt');
   }
-  if (!agbRaw.includes('Fassung: v2.7') || !agbRaw.includes('7 Kalendertage') || !agbRaw.includes('30 Kalendertage') || !agbRaw.includes('60 Kalendertage') || !agbRaw.includes('+16 %')) {
-    fail('vtt-schmiede/agb.html: Fassung v2.7 mit Stichtags-Schmiedepass (7 / 30 / 60 Kalendertage) oder doppeltem Neuheiten-Cashback (+4 % / +10 % / +16 %) fehlt');
+  if (!agbRaw.includes('Fassung: v2.8') || !agbRaw.includes('7 Kalendertage') || !agbRaw.includes('30 Kalendertage') || !agbRaw.includes('60 Kalendertage') || !agbRaw.includes('+16 %')) {
+    fail('vtt-schmiede/agb.html: Fassung v2.8 mit Stichtags-Schmiedepass (7 / 30 / 60 Kalendertage) oder stufengebundenem doppeltem Cashback (+4 % / +10 % / +16 %) fehlt');
   }
   const certRaw = parsedPages.has('vtt-schmiede/schmiedebrief_gutschein_vorlage.html')
     ? parsedPages.get('vtt-schmiede/schmiedebrief_gutschein_vorlage.html').html

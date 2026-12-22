@@ -316,7 +316,8 @@
     }
   }
 
-  const DOUBLE_CASHBACK_WINDOW_MS = 60 * 24 * 60 * 60 * 1000;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const ACTIVATION_PURCHASE_GRACE_MS = 14 * DAY_MS;
 
   function formatReleaseDateDe(isoStr, withTime = false) {
     const ms = Date.parse(isoStr || '');
@@ -397,19 +398,35 @@
     }
   }
 
-  function isDoubleCashbackEligiblePkg(pkg) {
-    if (!pkg || !pkg.schmiedepassEligible || !pkg.releasedAt) return false;
+  function isDoubleCashbackEligiblePkg(pkg, pat) {
+    if (!pkg || pkg.isCoinVoucher || !pkg.releasedAt) return false;
+    if (!pat || !pat.active || !(Number(pat.passWindowDays) > 0) || !(Number(pat.doubleCashbackPct) > 0)) return false;
     const relMs = Date.parse(pkg.releasedAt);
     if (!Number.isFinite(relMs)) return false;
-    const ageMs = Date.now() - relMs;
-    return ageMs >= 0 && ageMs <= DOUBLE_CASHBACK_WINDOW_MS;
+    const nowMs = Date.now();
+    if (nowMs < relMs) return false;
+    const winMs = Number(pat.passWindowDays) * DAY_MS;
+    if (nowMs - relMs <= winMs) return true;
+    if (pat.passSince) {
+      const sinceMs = Date.parse(pat.passSince);
+      if (
+        Number.isFinite(sinceMs) &&
+        sinceMs > relMs &&
+        sinceMs - relMs <= winMs &&
+        nowMs >= sinceMs &&
+        nowMs - sinceMs <= ACTIVATION_PURCHASE_GRACE_MS
+      ) {
+        return true;
+      }
+    }
+    return false;
   }
 
   function patreonStatusText(p) {
     if (!p || !p.active || !p.tierCents) return 'Kein aktives Patreon ab 4 € verknüpft';
-    if (p.tierCents >= 1200) return '12-€-Patreon aktiv: 60-Tage-Schmiedepass, +8 % (+16 % Neuheiten) Cashback & Rüstkammer';
-    if (p.tierCents >= 700) return '7-€-Patreon aktiv: 30-Tage-Schmiedepass, +5 % (+10 % Neuheiten) Cashback & Rüstkammer';
-    if (p.tierCents >= 400) return '4-€-Patreon aktiv: 7-Tage-Schmiedepass, +2 % (+4 % Neuheiten) Cashback & Rüstkammer';
+    if (p.tierCents >= 1200) return '12-€-Patreon aktiv: 60-Tage-Schmiedepass, +8 % Cashback (+16 % auf Releases der letzten 60 Tage) & Rüstkammer';
+    if (p.tierCents >= 700) return '7-€-Patreon aktiv: 30-Tage-Schmiedepass, +5 % Cashback (+10 % auf Releases der letzten 30 Tage) & Rüstkammer';
+    if (p.tierCents >= 400) return '4-€-Patreon aktiv: 7-Tage-Schmiedepass, +2 % Cashback (+4 % auf Releases der letzten 7 Tage) & Rüstkammer';
     return '1-€-Patreon aktiv (Basis-Support · 1 LP/Monat & LP-Treuemodelle)';
   }
 
@@ -490,9 +507,10 @@
               </div>`;
             }
             const dblPct = p.doubleCashbackPct || (Number(p.cashbackPct || 0) * 2);
+            const winDays = p.passWindowDays || 7;
             const reasonNote = sp.reason === 'joined_after_release'
-              ? `Vor deinem Stichtag erschienen — als Patron erhältst du im Shop +${dblPct} % doppeltes Cashback`
-              : `Abruffenster abgelaufen — im Shop aktuell mit +${dblPct} % doppeltem Cashback erhältlich`;
+              ? `Release knapp verpasst — im Shop aktuell mit +${dblPct} % doppeltem Cashback (${winDays}-Tage-Vorteil)`
+              : `Abruffenster abgelaufen — im Shop aktuell mit +${dblPct} % doppeltem Cashback (${winDays}-Tage-Vorteil)`;
             return `<div class="shop-store-row" style="padding:10px 13px;">
               <div><strong>${esc(sp.labelDe)}</strong><span>${esc(reasonNote)}</span></div>
               <button type="button" class="btn-secondary btn-sm" data-vault-buy="${esc(sp.key)}">+${dblPct} % im Shop</button>
@@ -700,7 +718,7 @@
       : 0;
     const payable = Math.max(0, remAfterVoucher - acctCoins);
     const baseCashbackPct = u && p.active ? (Number(p.cashbackPct) || 0) : 0;
-    const isDoubleCb = baseCashbackPct > 0 && isDoubleCashbackEligiblePkg(pkg);
+    const isDoubleCb = baseCashbackPct > 0 && isDoubleCashbackEligiblePkg(pkg, p);
     const cashbackPct = isDoubleCb ? (Number(p.doubleCashbackPct) || baseCashbackPct * 2) : baseCashbackPct;
     const cashbackCoins = payable > 0 && cashbackPct > 0 ? Math.round((payable * cashbackPct) / 100) : 0;
     const freePassMatch = u && Array.isArray(u.schmiedepassItems)
@@ -717,7 +735,7 @@
         html += `<br><span style="color:var(--emerald); font-size:0.83rem;"><strong>In deinem Schmiedepass für 0,00 € enthalten:</strong> Du kannst dieses Paket ohne Kauf direkt unter <em>Mein Tresor</em> herunterladen.</span>`;
       } else if (cashbackCoins > 0) {
         const cbLabel = isDoubleCb
-          ? `Doppeltes Neuheiten-Cashback (+${cashbackPct} % in den ersten 60 Tagen)`
+          ? `Doppeltes Cashback (+${cashbackPct} % · Releases der letzten ${p.passWindowDays || 7} Tage)`
           : `Patreon-Vorteil (+${cashbackPct} %)`;
         html += `<br><span style="color:var(--emerald); font-size:0.83rem;">${cbLabel}: Nach Zahlung werden deinem Tresor automatisch <strong>+${cashbackCoins} Schmiedemünzen</strong> gutgeschrieben.</span>`;
       } else if (payable === 0) {

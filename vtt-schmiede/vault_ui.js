@@ -37,9 +37,9 @@
       guestHint: 'Du bestellst aktuell <strong>als Gast ohne Login</strong> — kein Passwort nötig. Für <strong>+2 % / +5 % / +8 % Münz-Cashback (ab 4-€-Patreon)</strong> oder Münzguthaben kannst du dich jederzeit anmelden.',
       loggedAsGuestOverride: (email) => `Du bist als <strong>${email}</strong> angemeldet, hast für diese Anfrage aber bewusst <strong>„Als Gast bestellen“</strong> gewählt.`,
       loggedStatus: (u) => `Angemeldet als <strong>${u.name}</strong> (<code>${u.email}</code>) · Tresor: <strong>${u.coinBalance} Schmiedemünzen (${u.coinEurFormatted} €)</strong>`,
-      patreon12Active: '12-€-Patreon aktiv: 60-Tage-Schmiedepass, +8 % Cashback (+16 % auf Neuheiten im Shop), 280-px-Retina & Rüstkammer',
-      patreon7Active: '7-€-Patreon aktiv: 30-Tage-Schmiedepass, +5 % Cashback (+10 % auf Neuheiten im Shop) & Rüstkammer',
-      patreon4Active: '4-€-Patreon aktiv: 7-Tage-Schmiedepass, +2 % Cashback (+4 % auf Neuheiten im Shop) & Rüstkammer',
+      patreon12Active: '12-€-Patreon aktiv: 60-Tage-Schmiedepass, +8 % Cashback (+16 % auf Releases der letzten 60 Tage) & Rüstkammer',
+      patreon7Active: '7-€-Patreon aktiv: 30-Tage-Schmiedepass, +5 % Cashback (+10 % auf Releases der letzten 30 Tage) & Rüstkammer',
+      patreon4Active: '4-€-Patreon aktiv: 7-Tage-Schmiedepass, +2 % Cashback (+4 % auf Releases der letzten 7 Tage) & Rüstkammer',
       patreonNone: 'Kein Patreon ab 4 € verknüpft',
       codeValidVoucher: (coins, eur) => `Schmiedemünzen-Gutschein gültig: ${coins} Münzen (${eur} €) werden beim Absenden direkt verrechnet.`,
       codeValidPromo: '10 % Einführungs- & Weihnachtsrabatt (bis einschl. 20.12.2026) auf deinen Schmiedebrief aktiv.',
@@ -65,9 +65,9 @@
       guestHint: 'You are currently ordering <strong>as a Guest without login</strong> — no password needed. Log in anytime for <strong>+2 % / +5 % / +8 % Coin Cashback (from 4 € Patreon)</strong> or to apply Forge Coins.',
       loggedAsGuestOverride: (email) => `Signed in as <strong>${email}</strong>, currently switched to <strong>Guest Checkout</strong> for this request.`,
       loggedStatus: (u) => `Signed in as <strong>${u.name}</strong> (<code>${u.email}</code>) · Vault: <strong>${u.coinBalance} Forge Coins (${u.coinEurFormatted} €)</strong>`,
-      patreon12Active: '12 € Patreon active: 60-day Forge Pass, +8 % Cashback (+16 % on new Shop items), 280 px Retina & Armory',
-      patreon7Active: '7 € Patreon active: 30-day Forge Pass, +5 % Cashback (+10 % on new Shop items) & Armory',
-      patreon4Active: '4 € Patreon active: 7-day Forge Pass, +2 % Cashback (+4 % on new Shop items) & Armory',
+      patreon12Active: '12 € Patreon active: 60-day Forge Pass, +8 % Cashback (+16 % on releases of last 60 days) & Armory',
+      patreon7Active: '7 € Patreon active: 30-day Forge Pass, +5 % Cashback (+10 % on releases of last 30 days) & Armory',
+      patreon4Active: '4 € Patreon active: 7-day Forge Pass, +2 % Cashback (+4 % on releases of last 7 days) & Armory',
       patreonNone: 'No 4 €+ Patreon linked',
       codeValidVoucher: (coins, eur) => `Valid Forge Coin Voucher: ${coins} Coins (${eur} €) will be deducted upon submission.`,
       codeValidPromo: '10 % launch & Christmas discount (valid through Dec 20, 2026) active on your Forge Scroll.',
@@ -641,9 +641,10 @@
                 <button type="button" class="btn btn-gold btn-sm" data-vault-download="${esc(sp.key)}">${isEn ? 'Download ZIP (0 €)' : 'ZIP laden (0 €)'}</button>
               </div>`;
             }
+            const winDays = u.patreon?.passWindowDays || 7;
             const sub = isEn
-              ? `Released prior to cutoff / window ended — +${dblPct} % Double Cashback in Shop`
-              : `Vor Stichtag / Fenster abgelaufen — +${dblPct} % doppeltes Cashback im Shop`;
+              ? `Missed release cutoff — +${dblPct} % Double Cashback (${winDays}-day Shop perk)`
+              : `Release knapp verpasst — +${dblPct} % doppeltes Cashback (${winDays}-Tage-Vorteil im Shop)`;
             return `<div class="vault-order-row">
               <div><strong>${esc(title)}</strong><div style="font-size:0.78rem; color:var(--text-muted);">${esc(sub)}</div></div>
               <a href="../shop/?buy=${esc(sp.key)}" class="btn btn-iron btn-sm">+${dblPct} % Shop</a>

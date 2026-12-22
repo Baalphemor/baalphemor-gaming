@@ -200,7 +200,7 @@
       '#p3-pat-kick': 'PATREON · CENTRAL VAULT DELIVERY',
       '#p3-pat-title': 'Patreon &amp; Forge Pass',
       '#p3-pat-desc': 'All Patreon perks, Armory downloads, the cutoff-based Forge Pass (when active upon release), and your Coin Cashback are delivered centrally via your login on <code>baalphemor-gaming.de</code> (<a href="./agb.html">see Terms</a>):',
-      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; exclusive Patreon Loyalty Points (<code>1 € = 1 LP</code>; shop purchases &amp; commissions grant <code>0 LP</code>).</li><li><strong>From 4 € / month:</strong> Evergreen <strong>Armory</strong>, <strong>7-day Forge Pass</strong> from release + <strong>+2 % Cashback</strong> (<strong>+4 %</strong> on new Forge Pass items in the Shop).</li><li><strong>From 7 € / month:</strong> Armory, <strong>30-day Forge Pass</strong> from release + <strong>+5 % Cashback</strong> (<strong>+10 %</strong> on new Forge Pass items in the Shop).</li><li><strong>From 12 € / month:</strong> Armory, <strong>60-day Forge Pass</strong> from release (incl. <code>280 px</code> Retina UHD &amp; <code>300 DPI</code> tabletop PDFs) + <strong>+8 % Cashback</strong> (<strong>+16 %</strong> on new Forge Pass items in the Shop).</li>',
+      '#p3-pat-list': '<li><strong>From 1 € / month:</strong> Project support &amp; exclusive Patreon Loyalty Points (<code>1 € = 1 LP</code>; shop purchases &amp; commissions grant <code>0 LP</code>).</li><li><strong>From 4 € / month:</strong> Armory, <strong>7-day Forge Pass</strong> from release, <strong>+2 % Cashback</strong>, plus <strong>Double Cashback (+4 %)</strong> on Shop releases of the last <strong>7 days</strong>.</li><li><strong>From 7 € / month:</strong> Armory, <strong>30-day Forge Pass</strong> from release, <strong>+5 % Cashback</strong>, plus <strong>Double Cashback (+10 %)</strong> on Shop releases of the last <strong>30 days</strong>.</li><li><strong>From 12 € / month:</strong> Armory, <strong>60-day Forge Pass</strong> (<code>280 px</code> / <code>300 DPI</code>), <strong>+8 % Cashback</strong>, plus <strong>Double Cashback (+16 %)</strong> on Shop releases of the last <strong>60 days</strong>.</li>',
       '#p3-pat-btn': 'Visit Patreon (@baalphemor)',
 
       /* Unified Gift Forge Scroll & Coin Packs (Custom Amount from 10 EUR, up to +12 % Bonus) */
@@ -250,7 +250,7 @@
       '#vault-modal-title': 'BAALPHEMOR GAMING Account &amp; Forge Vault',
       '#vault-umbrella-note': 'One unified account for the VTT Forge, Shop, and future BAALPHEMOR GAMING releases — use only the modules you want, or order anytime as a Guest without an account.',
       '#vault-pat-hero-t': '1-Click Sign-In with Patreon (@baalphemor)',
-      '#vault-pat-hero-d': 'Central delivery on <code>baalphemor-gaming.de</code>: Detects your Patreon tier (<strong>4 € / 7 € / 12 €</strong>) for the <strong>Forge Pass (7 / 30 / 60 days)</strong>, your Armory, and <strong>+2 % / +5 % / +8 % Cashback</strong> (doubled on new releases in the Shop).',
+      '#vault-pat-hero-d': 'Central delivery on <code>baalphemor-gaming.de</code>: Detects your Patreon tier (<strong>4 € / 7 € / 12 €</strong>) for Armory, <strong>Forge Pass (7 / 30 / 60 days)</strong>, <strong>+2 / +5 / +8 % Cashback</strong>, and Double Cashback on Shop releases of the last <strong>7 / 30 / 60 days</strong>.',
       '#vault-pat-hero-btn': 'Log in with Patreon',
       '#vtab-login': 'Permanent Login',
       '#vtab-register': 'Create Account',

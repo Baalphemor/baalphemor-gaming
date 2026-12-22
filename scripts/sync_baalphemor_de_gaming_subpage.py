@@ -839,7 +839,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       <div>
         <span class="baal-bg-card-kicker">Treuebonus · Patreon &amp; Supporter-Liste</span>
         <h3>Patreon Support &amp; Treuebonus</h3>
-        <p>Zentrale Auslieferung über den Patreon-Login auf <code>baalphemor-gaming.de</code>: Dauerhafte Patreon-Rüstkammer, gestaffelter <strong>Schmiedepass (7 / 30 / 60 Tage ab Release)</strong>, <strong>+2 % / +5 % / +8 % Schmiedemünzen-Cashback</strong> (sowie doppeltes Neuheiten-Cashback in den ersten 60 Tagen) und <strong>1 € = 1 LP</strong> exklusiv über Patreon für unsere <a href="https://baalphemor-gaming.de/treuebonus/#supporter-liste" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
+        <p>Zentrale Auslieferung über den Patreon-Login auf <code>baalphemor-gaming.de</code>: Dauerhafte Patreon-Rüstkammer, gestaffelter <strong>Schmiedepass (7 / 30 / 60 Tage ab Release)</strong>, <strong>+2 % / +5 % / +8 % Schmiedemünzen-Cashback</strong> (sowie doppeltes Cashback +4 % / +10 % / +16 % auf Shop-Releases der letzten 7 / 30 / 60 Tage) und <strong>1 € = 1 LP</strong> exklusiv über Patreon für unsere <a href="https://baalphemor-gaming.de/treuebonus/#supporter-liste" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/treuebonus/" target="_blank" rel="noopener noreferrer">Treuebonus &amp; Supporter-Liste ➔</a>
