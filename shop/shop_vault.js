@@ -1,7 +1,10 @@
 /* ==========================================================================
-   BAALPHEMOR GAMING SHOP — Reiner Direktkauf & Kundenkonto-Downloads
-   Stand 27.12.2026: Unter-10-EUR-Impulsstaffel, 0 Abo, 0 Zwischenwährung.
-   Teilt dieselbe Sitzung (bg_vault_token_v1) mit /vtt-schmiede/.
+   BAALPHEMOR GAMING SHOP — Direktkauf, Münz-Guthaben & Patreon-Cashback (5/10/15 %)
+   Stand 27.12.2026:
+   - Alle 27 Shop-Pakete & Bundles direkt in Euro ODER über Münz-Guthaben (Sofort-Freischaltung)
+   - Kaufbare Münz-Aufladepakete (10–500 €, bis +12 % Mengenbonus; auch für künftige Erweiterungen)
+   - Freiwilliges Patreon Münz-Cashback im Shop (4 € = +5 % · 7 € = +10 % · 12 € = +15 % dauerhaft)
+   - DSGVO-Opt-in-Schalter für die Namensanzeige in der Supporter-Rangliste (LP)
    ========================================================================== */
 (function () {
   'use strict';
@@ -179,13 +182,72 @@
       priceCents: 1299,
       releasedAt: '2026-12-26T16:00:00.000Z',
     },
+
+    // --- Kaufbare Münz-Aufladepakete (100 Münzen = 1,00 € Guthaben) ---
+    COIN_1000: {
+      key: 'COIN_1000',
+      label: 'Münz-Paket: 1.000 Münzen (10,00 € Guthaben)',
+      priceCents: 1000,
+      coinsGranted: 1000,
+      bonusPct: 0,
+      isCoinVoucher: true,
+    },
+    COIN_2500: {
+      key: 'COIN_2500',
+      label: 'Münz-Paket: 2.625 Münzen inkl. +5 % Mengenbonus (25,00 €)',
+      priceCents: 2500,
+      coinsGranted: 2625,
+      bonusPct: 5,
+      isCoinVoucher: true,
+    },
+    COIN_5000: {
+      key: 'COIN_5000',
+      label: 'Münz-Paket: 5.500 Münzen inkl. +10 % Mengenbonus (50,00 €)',
+      priceCents: 5000,
+      coinsGranted: 5500,
+      bonusPct: 10,
+      isCoinVoucher: true,
+    },
+    COIN_10000: {
+      key: 'COIN_10000',
+      label: 'Münz-Paket: 11.200 Münzen inkl. +12 % Mengenbonus (100,00 €)',
+      priceCents: 10000,
+      coinsGranted: 11200,
+      bonusPct: 12,
+      isCoinVoucher: true,
+    },
+    COIN_CUSTOM: {
+      key: 'COIN_CUSTOM',
+      label: 'Münz-Guthaben Wunschbetrag (10–500 € · bis +12 % Mengenbonus)',
+      priceCents: 4000,
+      coinsGranted: 4200,
+      bonusPct: 5,
+      isCoinVoucher: true,
+      isCustomAmount: true,
+    },
   };
 
-  const DIRECT_DOWNLOAD_KEYS = new Set(Object.keys(SHOP_PACKAGES));
+  const DIRECT_DOWNLOAD_KEYS = new Set(
+    Object.keys(SHOP_PACKAGES).filter((k) => k.startsWith('SHOP_'))
+  );
+
+  function clampCustomEur(val) {
+    const n = Math.round(Number(val) || 40);
+    return Math.max(10, Math.min(500, n));
+  }
+
+  function calcCoinsForEur(eur) {
+    const safeEur = clampCustomEur(eur);
+    const baseCoins = safeEur * 100;
+    const bonusPct = safeEur >= 100 ? 12 : safeEur >= 50 ? 10 : safeEur >= 25 ? 5 : 0;
+    const bonusCoins = safeEur * bonusPct;
+    return { safeEur, baseCoins, bonusPct, bonusCoins, totalCoins: baseCoins + bonusCoins };
+  }
 
   let state = {
     authenticated: false,
     user: null,
+    checkedVoucher: null, // { code, coins, eurValue }
   };
 
   function getStoredToken() {
@@ -214,6 +276,11 @@
 
   const fmtEur = (cents) => (Number(cents || 0) / 100).toFixed(2).replace('.', ',');
 
+  function getPatreonStartUrl() {
+    const ret = encodeURIComponent('https://baalphemor-gaming.de/shop/#katalog');
+    return `${API_BASE}/patreon/start?returnTo=${ret}`;
+  }
+
   async function apiPost(endpoint, payload) {
     const headers = {
       'Content-Type': 'application/json',
@@ -235,7 +302,24 @@
     return data;
   }
 
+  async function consumeOAuthTicketIfPresent() {
+    const u = new URL(window.location.href);
+    const ticket = u.searchParams.get('vault_ticket');
+    if (!ticket) return false;
+    u.searchParams.delete('vault_ticket');
+    window.history.replaceState({}, '', u.pathname + u.search + u.hash);
+    try {
+      const data = await apiPost('/auth/exchange-ticket', { ticket });
+      if (data.sessionToken) {
+        setStoredToken(data.sessionToken);
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   async function fetchSession() {
+    const fromOAuth = await consumeOAuthTicketIfPresent();
     try {
       const headers = {};
       const tok = getStoredToken();
@@ -252,6 +336,9 @@
       }
     } catch (_) {}
     renderAll();
+    if (fromOAuth && state.authenticated) {
+      openModal('modal-shop-vault');
+    }
   }
 
   function setFeedback(id, msg, isErr, allowHtml) {
@@ -313,6 +400,20 @@
     return Number.isFinite(relMs) && Date.now() < relMs;
   }
 
+  function patreonStatusText(p) {
+    if (!p || !p.linked) return 'Nicht mit Patreon verknüpft';
+    if (p.needsResync) return 'Patreon-Status älter als 35 Tage — bitte kurz neu synchronisieren';
+    if (!p.active || !p.tierCents) {
+      return p.lpPoints > 0
+        ? `Kein aktives Abo (${p.lpPoints} Lifetime-LP · ${p.rankTitleDe || 'Supporter'})`
+        : 'Kein aktives Patreon-Abo ab 1 € erkannt';
+    }
+    if (p.tierCents >= 1200) return `12-€-Patreon aktiv: +15 % Münz-Cashback (${p.lpPoints || 0} LP)`;
+    if (p.tierCents >= 700) return `7-€-Patreon aktiv: +10 % Münz-Cashback (${p.lpPoints || 0} LP)`;
+    if (p.tierCents >= 400) return `4-€-Patreon aktiv: +5 % Münz-Cashback (${p.lpPoints || 0} LP)`;
+    return `1-€-Patreon aktiv: 1 LP/Monat (${p.lpPoints || 0} LP · Cashback ab 4 €)`;
+  }
+
   function syncReleaseWindowsUI() {
     const nowMs = Date.now();
     document.querySelectorAll('[data-release-at]').forEach((card) => {
@@ -331,14 +432,12 @@
           ? `Bald im Shop · ab ${relFullDe}`
           : (statusEl.getAttribute('data-live-status-label') || statusEl.textContent);
       }
-
       const subEl = card.querySelector('[data-live-price-sub]');
       if (subEl) {
         subEl.textContent = upcoming
           ? (subEl.getAttribute('data-coming-soon-sub') || `Ab ${relFullDe} im Shop verfügbar`)
           : (subEl.getAttribute('data-live-price-sub') || subEl.textContent);
       }
-
       card.querySelectorAll('[data-live-buy-label]').forEach((btn) => {
         btn.classList.toggle('is-coming-soon-btn', upcoming);
         const span = btn.querySelector('span') || btn;
@@ -359,15 +458,22 @@
           : cleanText;
       });
     }
+
+    document.querySelectorAll('[data-patreon-oauth-link]').forEach((el) => {
+      el.setAttribute('href', getPatreonStartUrl());
+    });
   }
 
   function renderHeaderButton() {
     const lbl = document.getElementById('shop-vault-btn-label');
     if (!lbl) return;
     if (state.authenticated && state.user) {
-      lbl.textContent = `Mein Konto (${state.user.name})`;
+      const coins = Number(state.user.coinBalance) || 0;
+      lbl.textContent = coins > 0
+        ? `Konto (${state.user.name} · ${coins.toLocaleString('de-DE')} M)`
+        : `Mein Konto (${state.user.name})`;
     } else {
-      lbl.textContent = 'Kundenkonto / Downloads';
+      lbl.textContent = 'Kundenkonto / Münzen';
     }
   }
 
@@ -385,14 +491,34 @@
     authPane.hidden = true;
     dashPane.hidden = false;
     const u = state.user;
+    const p = u.patreon || {};
+    const sp = u.supporterProfile || {};
 
     const whoEl = document.getElementById('shop-vault-who');
     if (whoEl) {
       whoEl.innerHTML = `Angemeldet als <strong>${esc(u.name)}</strong> (<code>${esc(u.email)}</code>)`;
     }
 
+    const kpiCoins = document.getElementById('shop-kpi-coins');
+    if (kpiCoins) {
+      const cBal = Number(u.coinBalance) || 0;
+      kpiCoins.textContent = `${cBal.toLocaleString('de-DE')} Münzen (${fmtEur(cBal)} €)`;
+    }
+
+    const kpiPatreon = document.getElementById('shop-kpi-patreon');
+    if (kpiPatreon) {
+      kpiPatreon.textContent = patreonStatusText(p);
+    }
+
     const kpiOrders = document.getElementById('shop-kpi-orders');
     if (kpiOrders) kpiOrders.textContent = `${(u.orders || []).length}`;
+
+    const visChk = document.getElementById('shop-supporter-optin-chk');
+    if (visChk) visChk.checked = Boolean(sp.showOnLeaderboard);
+    const visName = document.getElementById('shop-supporter-display-name');
+    if (visName && document.activeElement !== visName) {
+      visName.value = sp.displayName || u.name || '';
+    }
 
     const ordList = document.getElementById('shop-vault-orders-list');
     if (ordList) {
@@ -401,14 +527,18 @@
       let rowsHtml = '';
       if (orders.length > 0) {
         rowsHtml += orders
-          .slice(0, 12)
+          .slice(0, 14)
           .map((o) => {
             const pCents = o.payableCents != null ? o.payableCents : o.payable_cents;
             const ordId = o.orderId || o.order_id || '';
             const pkgKey = o.packageKey || o.package_key || '';
             const pkgLbl = o.packageLabelDe || o.package_label_de || '';
             const eur = pCents != null ? `${fmtEur(pCents)} €` : 'Angebot';
-            const statusDe = o.status === 'paid_active' ? 'Bezahlt · Download bereit' : 'Eingegangen · Zahlung/Freigabe folgt';
+            const cb = Number(o.pendingCashbackCoins || o.pending_cashback_coins) || 0;
+            const cbSuffix = cb > 0 ? ` · +${cb} Cashback-Münzen` : '';
+            const statusDe = o.status === 'paid_active'
+              ? (o.isCoinVoucher ? 'Bezahlt · Münzen gutgeschrieben' : `Freigeschaltet · Download bereit${cbSuffix}`)
+              : `Eingegangen (${eur})${cbSuffix} · Freigabe nach Zahlung`;
             const canDirectDownload = o.status === 'paid_active' && DIRECT_DOWNLOAD_KEYS.has(pkgKey);
             if (canDirectDownload) shownPaidDlKeys.add(pkgKey);
             const actionHtml = canDirectDownload
@@ -449,30 +579,80 @@
   function renderCheckoutModal() {
     const sel = document.getElementById('shop-pkg-select');
     const pkgKey = (sel && sel.value) || 'SHOP_HOGRUR_BUNDLE';
-    const pkg = SHOP_PACKAGES[pkgKey] || SHOP_PACKAGES.SHOP_HOGRUR_BUNDLE;
+    const basePkg = SHOP_PACKAGES[pkgKey] || SHOP_PACKAGES.SHOP_HOGRUR_BUNDLE;
+
+    const customEurWrap = document.getElementById('shop-custom-eur-wrap');
+    const customEurInp = document.getElementById('shop-custom-eur-input');
+    const isCoin = Boolean(basePkg.isCoinVoucher);
+    const isCustom = Boolean(basePkg.isCustomAmount);
+    if (customEurWrap) customEurWrap.hidden = !isCustom;
+
+    let pkg = basePkg;
+    if (isCustom) {
+      const calc = calcCoinsForEur(customEurInp ? customEurInp.value : 40);
+      pkg = {
+        ...basePkg,
+        priceCents: calc.baseCoins,
+        coinsGranted: calc.totalCoins,
+        bonusPct: calc.bonusPct,
+      };
+    }
 
     const guestFields = document.getElementById('shop-guest-fields');
     const authBanner = document.getElementById('shop-checkout-auth-banner');
+    const useCoinsWrap = document.getElementById('shop-use-coins-wrap');
+    const useCoinsChk = document.getElementById('shop-use-coins');
+    const useCoinsLbl = document.getElementById('shop-use-coins-label');
+    const voucherWrap = document.getElementById('shop-voucher-wrap');
+    const vttFieldWrap = document.getElementById('shop-vtt-select')?.closest('.shop-field');
     const calcBox = document.getElementById('shop-live-calc');
     const submitBtn = document.getElementById('shop-order-submit-btn');
-    const upcoming = isUpcomingPkg(pkg);
+    const upcoming = !isCoin && isUpcomingPkg(pkg);
+
+    if (voucherWrap) voucherWrap.hidden = isCoin || upcoming;
+    if (vttFieldWrap) vttFieldWrap.hidden = isCoin || upcoming;
+
     const u = state.authenticated ? state.user : null;
+    const p = (u && u.patreon) || {};
+    const coinBal = u ? (Number(u.coinBalance) || 0) : 0;
 
     if (guestFields) guestFields.hidden = Boolean(u) || upcoming;
+
+    if (useCoinsWrap) {
+      const showCoinRedeem = Boolean(u && !isCoin && !upcoming && coinBal > 0);
+      useCoinsWrap.hidden = !showCoinRedeem;
+      if (showCoinRedeem && useCoinsLbl) {
+        const usable = Math.min(coinBal, pkg.priceCents);
+        useCoinsLbl.innerHTML = `Vorhandenes Münz-Guthaben anrechnen (<strong>${usable.toLocaleString('de-DE')}</strong> von ${coinBal.toLocaleString('de-DE')} Münzen = <strong>-${fmtEur(usable)} €</strong>${usable >= pkg.priceCents ? ' · <strong>Sofort-Download ohne Wartezeit!</strong>' : ''})`;
+      }
+    }
+
+    const voucherCoins = (!isCoin && state.checkedVoucher) ? Math.min(pkg.priceCents, state.checkedVoucher.coins) : 0;
+    const remAfterVoucher = Math.max(0, pkg.priceCents - voucherCoins);
+    const applyAccCoins = Boolean(!isCoin && u && coinBal > 0 && useCoinsChk && useCoinsChk.checked);
+    const accCoinsApplied = applyAccCoins ? Math.min(coinBal, remAfterVoucher) : 0;
+    const payableCents = Math.max(0, pkg.priceCents - voucherCoins - accCoinsApplied);
+
+    const cbPct = (u && p.active && p.cashbackPct > 0) ? p.cashbackPct : 0;
+    const cbCoins = payableCents > 0 && cbPct > 0 ? Math.round((payableCents * cbPct) / 100) : 0;
+    const instantCoinUnlock = Boolean(!isCoin && u && payableCents === 0 && (voucherCoins + accCoinsApplied) >= pkg.priceCents);
 
     if (submitBtn) {
       submitBtn.disabled = upcoming;
       const submitSpan = submitBtn.querySelector('span') || submitBtn;
       submitSpan.textContent = upcoming
         ? `Ab ${formatReleaseDateDe(pkg.releasedAt, true)} im Shop bestellbar`
-        : 'Verbindlich direkt bestellen';
+        : (instantCoinUnlock ? 'Mit Münzen sofort freischalten & laden' : 'Verbindlich direkt bestellen');
     }
 
     if (authBanner) {
       if (u) {
-        authBanner.innerHTML = `Angemeldet als <strong>${esc(u.name)}</strong> (<code>${esc(u.email)}</code>) — nach Zahlungseingang steht dein ZIP-Download dauerhaft in deinem Konto bereit.`;
+        const cbInfo = cbPct > 0
+          ? ` · Patreon-Vorteil aktiv (<strong>+${cbPct} % Münz-Cashback</strong> auf Euro-Zahlbeträge)`
+          : ' · <a href="' + esc(getPatreonStartUrl()) + '" data-patreon-oauth-link style="color:var(--gold-bright);text-decoration:underline;">Patreon verknüpfen (+5 % bis +15 % Münz-Cashback)</a>';
+        authBanner.innerHTML = `Angemeldet als <strong>${esc(u.name)}</strong> (Guthaben: <strong>${coinBal.toLocaleString('de-DE')} Münzen</strong>)${cbInfo}.`;
       } else {
-        authBanner.innerHTML = `Du bestellst direkt <strong>als Gast ohne Passwort</strong> — oder <button type="button" class="shop-cross-link" id="btn-switch-to-login" style="background:none;border:none;cursor:pointer;">melde dich in deinem Kundenkonto an</button>, um alle gekauften ZIP-Downloads an einem Ort zu verwalten.`;
+        authBanner.innerHTML = `Du bestellst <strong>als Gast ohne Passwort</strong> — oder <button type="button" class="shop-cross-link" id="btn-switch-to-login" style="background:none;border:none;cursor:pointer;">melde dich im Kundenkonto / via Patreon an</button> (für Münz-Guthaben &amp; <strong>+5 % bis +15 % Münz-Cashback</strong> ab der 4-€-Stufe).`;
         const btnLogin = document.getElementById('btn-switch-to-login');
         if (btnLogin) {
           btnLogin.addEventListener('click', () => {
@@ -484,7 +664,24 @@
     }
 
     if (calcBox) {
-      calcBox.innerHTML = `Paketpreis (Einmalkauf ohne Abo): <strong style="color:var(--gold-bright); font-size:1.04rem;">${fmtEur(pkg.priceCents)} €</strong>`;
+      let lines = [];
+      if (isCoin) {
+        lines.push(`Gutschrift nach Zahlung: <strong>${(pkg.coinsGranted || 0).toLocaleString('de-DE')} Münzen</strong> (= ${fmtEur(pkg.coinsGranted || 0)} € Guthaben${pkg.bonusPct > 0 ? ` inkl. +${pkg.bonusPct} % Mengenbonus` : ''})`);
+        lines.push(`Zu zahlender Betrag: <strong style="color:var(--gold-bright); font-size:1.04rem;">${fmtEur(payableCents)} €</strong>`);
+      } else {
+        if (voucherCoins > 0 || accCoinsApplied > 0) {
+          lines.push(`Paketpreis: ${fmtEur(pkg.priceCents)} € − Angerechnete Münzen: <strong>-${fmtEur(voucherCoins + accCoinsApplied)} €</strong>`);
+        }
+        lines.push(
+          instantCoinUnlock
+            ? `Zu zahlen: <strong style="color:var(--emerald); font-size:1.04rem;">0,00 € (100 % über Münz-Guthaben · ZIP-Download sofort bereit)</strong>`
+            : `Paketpreis (Einmalkauf ohne Abo): <strong style="color:var(--gold-bright); font-size:1.04rem;">${fmtEur(payableCents)} €</strong>`
+        );
+      }
+      if (cbCoins > 0) {
+        lines.push(`<span style="color:var(--emerald); font-size:0.84rem;">Patreon-Vorteil (+${cbPct} %): Du erhältst zusätzlich <strong>+${cbCoins} Bonus-Münzen</strong> (${fmtEur(cbCoins)} €) aufs Konto.</span>`);
+      }
+      calcBox.innerHTML = lines.join('<br>');
     }
   }
 
@@ -501,8 +698,33 @@
       sel.value = pkgKey;
     }
     setFeedback('shop-checkout-feedback', '');
+    const useCoinsChk = document.getElementById('shop-use-coins');
+    if (useCoinsChk && state.authenticated && state.user && (Number(state.user.coinBalance) || 0) > 0) {
+      useCoinsChk.checked = true;
+    }
     renderCheckoutModal();
     openModal('modal-shop-checkout');
+  }
+
+  async function triggerProtectedDownload(pkgKey, btnEl) {
+    const origText = btnEl ? btnEl.textContent : '';
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Starte ...';
+    }
+    try {
+      const data = await apiPost('/downloads/ticket', { packageKey: pkgKey });
+      if (data.downloadUrl) {
+        window.location.href = data.downloadUrl;
+      }
+    } catch (err) {
+      setFeedback('shop-dash-feedback', err.message || 'Download konnte nicht gestartet werden.', true);
+    } finally {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = origText;
+      }
+    }
   }
 
   function bindEvents() {
@@ -514,48 +736,169 @@
       });
     });
 
+    document.querySelectorAll('[data-open-shop-vault]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setFeedback('shop-auth-feedback', '');
+        setFeedback('shop-dash-feedback', '');
+        openModal('modal-shop-vault');
+      });
+    });
+
     const vaultBtn = document.getElementById('shop-vault-btn');
     if (vaultBtn) {
       vaultBtn.addEventListener('click', () => {
         setFeedback('shop-auth-feedback', '');
         setFeedback('shop-dash-feedback', '');
-        renderVaultModal();
         openModal('modal-shop-vault');
       });
     }
 
+    document.querySelectorAll('#modal-shop-checkout .modal-close, #modal-shop-vault .modal-close').forEach((b) => {
+      b.addEventListener('click', () => {
+        const ov = b.closest('.modal-overlay');
+        if (ov) closeModal(ov.id);
+      });
+    });
+
+    ['modal-shop-checkout', 'modal-shop-vault'].forEach((mid) => {
+      const el = document.getElementById(mid);
+      if (el) {
+        el.addEventListener('click', (ev) => {
+          if (ev.target === el) closeModal(mid);
+        });
+      }
+    });
+
     const pkgSel = document.getElementById('shop-pkg-select');
     if (pkgSel) pkgSel.addEventListener('change', renderCheckoutModal);
 
-    document.querySelectorAll('[data-shop-auth-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-shop-auth-tab');
-        document.querySelectorAll('[data-shop-auth-tab]').forEach((b) => {
-          b.classList.toggle('is-active', b === btn);
-        });
+    const customEurInp = document.getElementById('shop-custom-eur-input');
+    if (customEurInp) customEurInp.addEventListener('input', renderCheckoutModal);
+
+    const useCoinsChk = document.getElementById('shop-use-coins');
+    if (useCoinsChk) useCoinsChk.addEventListener('change', renderCheckoutModal);
+
+    // Delegierter Klick-Handler für Patreon-OAuth (nutzt bei aktivem Login /patreon/prepare-link gegen Cross-Origin Cookie-Verlust)
+    document.addEventListener('click', async (ev) => {
+      const link = ev.target.closest('[data-patreon-oauth-link]');
+      if (!link) return;
+      ev.preventDefault();
+      const returnTo = 'https://baalphemor-gaming.de/shop/#katalog';
+      if (state.authenticated && state.user) {
+        try {
+          const data = await apiPost('/patreon/prepare-link', { returnTo });
+          if (data.authorizeStartUrl) {
+            window.location.href = data.authorizeStartUrl;
+            return;
+          }
+        } catch (_) {}
+      }
+      window.location.href = getPatreonStartUrl();
+    });
+
+    const vInpField = document.getElementById('shop-voucher-input');
+    if (vInpField) {
+      vInpField.addEventListener('input', () => {
+        if (state.checkedVoucher && vInpField.value.trim().toUpperCase() !== state.checkedVoucher.code) {
+          state.checkedVoucher = null;
+          renderCheckoutModal();
+        }
+      });
+    }
+
+    const vChkBtn = document.getElementById('shop-voucher-check-btn');
+    if (vChkBtn) {
+      vChkBtn.addEventListener('click', async () => {
+        const inp = document.getElementById('shop-voucher-input');
+        const code = (inp ? inp.value : '').trim();
+        if (!code) {
+          state.checkedVoucher = null;
+          renderCheckoutModal();
+          return;
+        }
+        vChkBtn.disabled = true;
+        try {
+          const data = await apiPost('/vouchers/check', { code });
+          state.checkedVoucher = { code: code.toUpperCase(), coins: data.coins, eurValue: data.eurValue };
+          setFeedback('shop-checkout-feedback', `Münz-Code gültig: ${data.coins.toLocaleString('de-DE')} Münzen (${data.eurValue} €) werden angerechnet.`, false);
+        } catch (err) {
+          state.checkedVoucher = null;
+          setFeedback('shop-checkout-feedback', err.message || 'Münz-Code ungültig.', true);
+        } finally {
+          vChkBtn.disabled = false;
+          renderCheckoutModal();
+        }
+      });
+    }
+
+    // Auth Tabs
+    document.querySelectorAll('[data-shop-auth-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const t = tab.getAttribute('data-shop-auth-tab');
+        document.querySelectorAll('[data-shop-auth-tab]').forEach((x) => x.classList.toggle('is-active', x === tab));
         ['login', 'register', 'reset'].forEach((pane) => {
-          const el = document.getElementById(`shop-auth-pane-${pane}`);
-          if (el) el.hidden = pane !== target;
+          const pEl = document.getElementById('shop-auth-pane-' + pane);
+          if (pEl) pEl.hidden = pane !== t;
         });
         setFeedback('shop-auth-feedback', '');
       });
     });
 
+    const loginForm = document.getElementById('shop-login-form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        setFeedback('shop-auth-feedback', '');
+        try {
+          const email = document.getElementById('shop-login-email')?.value || '';
+          const password = document.getElementById('shop-login-pw')?.value || '';
+          const data = await apiPost('/auth/login', { email, password });
+          if (data.sessionToken) setStoredToken(data.sessionToken);
+          state.authenticated = true;
+          state.user = data.user;
+          renderAll();
+        } catch (err) {
+          setFeedback('shop-auth-feedback', err.message || 'Anmeldung fehlgeschlagen.', true);
+        }
+      });
+    }
+
+    const regForm = document.getElementById('shop-register-form');
+    if (regForm) {
+      regForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        setFeedback('shop-auth-feedback', '');
+        try {
+          const name = document.getElementById('shop-reg-name')?.value || '';
+          const email = document.getElementById('shop-reg-email')?.value || '';
+          const password = document.getElementById('shop-reg-pw')?.value || '';
+          const acceptTerms = Boolean(document.getElementById('shop-reg-accept-terms')?.checked);
+          const data = await apiPost('/auth/register', { name, email, password, acceptTerms });
+          if (data.sessionToken) setStoredToken(data.sessionToken);
+          state.authenticated = true;
+          state.user = data.user;
+          renderAll();
+        } catch (err) {
+          setFeedback('shop-auth-feedback', err.message || 'Registrierung fehlgeschlagen.', true);
+        }
+      });
+    }
+
     const reqResetBtn = document.getElementById('shop-btn-req-pw-reset');
     if (reqResetBtn) {
       reqResetBtn.addEventListener('click', async () => {
-        setFeedback('shop-auth-feedback', '');
-        const email = (document.getElementById('shop-reset-email')?.value || '').trim();
+        const email = document.getElementById('shop-reset-email')?.value || '';
         if (!email) {
-          setFeedback('shop-auth-feedback', 'Bitte gib zuerst deine E-Mail-Adresse ein.', true);
+          setFeedback('shop-auth-feedback', 'Bitte gib deine E-Mail-Adresse ein.', true);
           return;
         }
         reqResetBtn.disabled = true;
         try {
           const data = await apiPost('/auth/password-reset/request', { email });
-          setFeedback('shop-auth-feedback', data.message || 'Rücksetz-Code angefordert.', false);
+          setFeedback('shop-auth-feedback', data.message || 'Code angefordert.', false);
         } catch (err) {
-          setFeedback('shop-auth-feedback', err.message, true);
+          setFeedback('shop-auth-feedback', err.message || 'Anfrage fehlgeschlagen.', true);
         } finally {
           reqResetBtn.disabled = false;
         }
@@ -564,82 +907,19 @@
 
     const resetForm = document.getElementById('shop-reset-form');
     if (resetForm) {
-      resetForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        setFeedback('shop-auth-feedback', '');
-        const email = (document.getElementById('shop-reset-email')?.value || '').trim();
-        const code = (document.getElementById('shop-reset-code')?.value || '').trim();
-        const newPassword = document.getElementById('shop-reset-pw')?.value || '';
+      resetForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
         try {
+          const email = document.getElementById('shop-reset-email')?.value || '';
+          const code = document.getElementById('shop-reset-code')?.value || '';
+          const newPassword = document.getElementById('shop-reset-pw')?.value || '';
           const data = await apiPost('/auth/password-reset/confirm', { email, code, newPassword });
           if (data.sessionToken) setStoredToken(data.sessionToken);
           state.authenticated = true;
           state.user = data.user;
           renderAll();
         } catch (err) {
-          setFeedback('shop-auth-feedback', err.message, true);
-        }
-      });
-    }
-
-    const loginForm = document.getElementById('shop-login-form');
-    if (loginForm) {
-      loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        setFeedback('shop-auth-feedback', '');
-        const email = document.getElementById('shop-login-email').value.trim();
-        const password = document.getElementById('shop-login-pw').value;
-        try {
-          const data = await apiPost('/auth/login', { email, password });
-          if (data.sessionToken) setStoredToken(data.sessionToken);
-          state.authenticated = true;
-          state.user = data.user;
-          renderAll();
-        } catch (err) {
-          setFeedback('shop-auth-feedback', err.message, true);
-        }
-      });
-    }
-
-    const regForm = document.getElementById('shop-register-form');
-    if (regForm) {
-      regForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        setFeedback('shop-auth-feedback', '');
-        const name = document.getElementById('shop-reg-name').value.trim();
-        const email = document.getElementById('shop-reg-email').value.trim();
-        const password = document.getElementById('shop-reg-pw').value;
-        const acceptTerms = Boolean(document.getElementById('shop-reg-accept-terms')?.checked);
-        try {
-          const data = await apiPost('/auth/register', { name, email, password, acceptTerms });
-          if (data.sessionToken) setStoredToken(data.sessionToken);
-          state.authenticated = true;
-          state.user = data.user;
-          renderAll();
-        } catch (err) {
-          setFeedback('shop-auth-feedback', err.message, true);
-        }
-      });
-    }
-
-    const ordListEl = document.getElementById('shop-vault-orders-list');
-    if (ordListEl) {
-      ordListEl.addEventListener('click', async (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest('[data-vault-download]') : null;
-        if (!btn) return;
-        const packageKey = btn.getAttribute('data-vault-download');
-        if (!packageKey) return;
-        setFeedback('shop-dash-feedback', '');
-        btn.disabled = true;
-        try {
-          const data = await apiPost('/downloads/ticket', { packageKey });
-          if (data.downloadUrl) {
-            window.location.assign(data.downloadUrl);
-          }
-        } catch (err) {
-          setFeedback('shop-dash-feedback', err.message, true);
-        } finally {
-          btn.disabled = false;
+          setFeedback('shop-auth-feedback', err.message || 'Passwort konnte nicht zurückgesetzt werden.', true);
         }
       });
     }
@@ -647,9 +927,7 @@
     const logoutBtn = document.getElementById('shop-logout-btn');
     if (logoutBtn) {
       logoutBtn.addEventListener('click', async () => {
-        try {
-          await apiPost('/auth/logout', {});
-        } catch (_) {}
+        try { await apiPost('/auth/logout', {}); } catch (_) {}
         setStoredToken('');
         state.authenticated = false;
         state.user = null;
@@ -657,67 +935,145 @@
       });
     }
 
-    const orderForm = document.getElementById('shop-order-form');
-    if (orderForm) {
-      orderForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        setFeedback('shop-checkout-feedback', '');
-        const submitBtn = document.getElementById('shop-order-submit-btn');
-        const pkgKey = document.getElementById('shop-pkg-select').value;
-        const vttSystem = document.getElementById('shop-vtt-select').value;
-        const note = (document.getElementById('shop-note-input').value || '').trim();
-        const acceptTerms = document.getElementById('shop-accept-terms').checked;
-
-        const pkgMeta = SHOP_PACKAGES[pkgKey] || {};
-        if (isUpcomingPkg(pkgMeta)) {
-          setFeedback('shop-checkout-feedback', `Dieses Paket ist ab dem ${formatReleaseDateDe(pkgMeta.releasedAt, true)} bestellbar.`, true);
-          renderCheckoutModal();
-          return;
-        }
-
-        const payload = {
-          productScope: 'shop',
-          checkoutMode: state.authenticated ? 'account' : 'guest',
-          packageKey: pkgKey,
-          vttSystem,
-          acceptTerms,
-          description: note,
-          website: '',
-        };
-
-        if (!state.authenticated) {
-          payload.name = (document.getElementById('shop-guest-name').value || '').trim();
-          payload.email = (document.getElementById('shop-guest-email').value || '').trim();
-        }
-
-        if (submitBtn) submitBtn.disabled = true;
+    const redeemForm = document.getElementById('shop-vault-redeem-form');
+    if (redeemForm) {
+      redeemForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const inp = document.getElementById('shop-vault-redeem-input');
+        const code = (inp ? inp.value : '').trim();
+        if (!code) return;
         try {
-          const data = await apiPost('/orders', payload);
-          if (data.user) {
-            state.user = data.user;
-          }
+          const data = await apiPost('/vouchers/redeem', { code });
+          if (inp) inp.value = '';
+          state.user = data.user;
           renderAll();
-
-          const ord = data.order;
-          const msg = `<strong>Bestellung ${esc(ord.orderId)} gespeichert</strong> (${esc(ord.packageLabelDe)}) · Betrag: <strong>${fmtEur(ord.payableCents)} €</strong>. Die Zahlungs- &amp; Download-Infos gehen direkt an <code>${esc(ord.email)}</code>.`;
-          setFeedback('shop-checkout-feedback', msg, false, true);
+          setFeedback('shop-dash-feedback', `${(data.coinsAdded || 0).toLocaleString('de-DE')} Münzen erfolgreich auf dein Konto gebucht.`, false);
         } catch (err) {
-          setFeedback('shop-checkout-feedback', err.message, true);
-        } finally {
-          if (submitBtn) submitBtn.disabled = isUpcomingPkg(pkgMeta);
+          setFeedback('shop-dash-feedback', err.message || 'Einlösung fehlgeschlagen.', true);
         }
       });
     }
-  }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    syncReleaseWindowsUI();
-    bindEvents();
-    fetchSession();
+    const supVisForm = document.getElementById('shop-supporter-vis-form');
+    if (supVisForm) {
+      supVisForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const showOnLeaderboard = Boolean(document.getElementById('shop-supporter-optin-chk')?.checked);
+        const displayName = (document.getElementById('shop-supporter-display-name')?.value || '').trim();
+        try {
+          const data = await apiPost('/profile/supporter-visibility', { showOnLeaderboard, displayName });
+          state.user = data.user;
+          renderAll();
+          setFeedback(
+            'shop-dash-feedback',
+            showOnLeaderboard
+              ? `Supporter-Rangliste aktualisiert: Dein Eintrag erscheint jetzt öffentlich als „${data.user.supporterProfile?.displayName || displayName}“.`
+              : 'Supporter-Rangliste aktualisiert: Dein Eintrag erscheint anonym als „Supporter“.',
+            false
+          );
+        } catch (err) {
+          setFeedback('shop-dash-feedback', err.message || 'Einstellung konnte nicht gespeichert werden.', true);
+        }
+      });
+    }
+
+    const topupQuickBtn = document.getElementById('shop-vault-topup-btn');
+    if (topupQuickBtn) {
+      topupQuickBtn.addEventListener('click', () => {
+        closeModal('modal-shop-vault');
+        openShopCheckout('COIN_2500');
+      });
+    }
+
+    const ordList = document.getElementById('shop-vault-orders-list');
+    if (ordList) {
+      ordList.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('[data-vault-download]');
+        if (!btn) return;
+        const pkgKey = btn.getAttribute('data-vault-download');
+        if (pkgKey) triggerProtectedDownload(pkgKey, btn);
+      });
+    }
+
+    const orderForm = document.getElementById('shop-order-form');
+    if (orderForm) {
+      orderForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const submitBtn = document.getElementById('shop-order-submit-btn');
+        if (submitBtn) submitBtn.disabled = true;
+        setFeedback('shop-checkout-feedback', '');
+        try {
+          const packageKey = document.getElementById('shop-pkg-select')?.value || 'SHOP_HOGRUR_BUNDLE';
+          const customEur = clampCustomEur(document.getElementById('shop-custom-eur-input')?.value || 40);
+          const name = document.getElementById('shop-guest-name')?.value || '';
+          const email = document.getElementById('shop-guest-email')?.value || '';
+          const vttSystem = document.getElementById('shop-vtt-select')?.value || 'Multi-VTT & PDF Komplett';
+          const description = document.getElementById('shop-note-input')?.value || '';
+          const acceptTerms = Boolean(document.getElementById('shop-accept-terms')?.checked);
+          const useAccountCoins = Boolean(document.getElementById('shop-use-coins')?.checked);
+          const promoOrVoucherCode = (document.getElementById('shop-voucher-input')?.value || '').trim();
+
+          const data = await apiPost('/orders', {
+            packageKey,
+            customEur,
+            name,
+            email,
+            vttSystem,
+            description,
+            acceptTerms,
+            useAccountCoins,
+            promoOrVoucherCode,
+            checkoutMode: state.authenticated ? 'account' : 'guest',
+          });
+
+          state.checkedVoucher = null;
+          const vInp = document.getElementById('shop-voucher-input');
+          if (vInp) vInp.value = '';
+          if (data.user) state.user = data.user;
+          renderAll();
+
+          const ord = data.order || {};
+          if (ord.paidInFullByCoins) {
+            setFeedback(
+              'shop-checkout-feedback',
+              `<strong>Sofort freigeschaltet (${esc(ord.orderId)}):</strong> Dein Paket wurde komplett über dein Münz-Guthaben beglichen — du kannst das ZIP jetzt sofort in deinem Kundenkonto herunterladen!`,
+              false,
+              true
+            );
+            setTimeout(() => {
+              closeModal('modal-shop-checkout');
+              openModal('modal-shop-vault');
+            }, 900);
+          } else {
+            let msg = `<strong>Bestellung gespeichert (${esc(ord.orderId)}):</strong> Zu zahlender Betrag: <strong>${fmtEur(ord.payableCents || 0)} €</strong>. Du erhältst die Zahlungsdetails in Kürze per E-Mail an <code>${esc(ord.email)}</code>; sofort nach Zahlungseingang wird ${ord.isCoinVoucher ? 'dein Münz-Guthaben' : 'dein ZIP-Download'} freigeschaltet.`;
+            if (ord.pendingCashbackCoins > 0) {
+              msg += `<br>Vorgemerktes Patreon-Cashback: <strong>+${ord.pendingCashbackCoins} Bonus-Münzen</strong>.`;
+            }
+            if (ord.remainderVoucherIssued && ord.remainderVoucherIssued.code) {
+              msg += `<br>Restguthaben-Code (${ord.remainderVoucherIssued.coins} Münzen): <code>${esc(ord.remainderVoucherIssued.code)}</code>`;
+            }
+            setFeedback('shop-checkout-feedback', msg, false, true);
+          }
+        } catch (err) {
+          setFeedback('shop-checkout-feedback', err.message || 'Bestellung konnte nicht gesendet werden.', true);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    }
+
+    // URL-Deep-Links (?buy=SHOP_... oder ?open=konto)
     const params = new URLSearchParams(window.location.search);
     const buyParam = params.get('buy');
     if (buyParam && SHOP_PACKAGES[buyParam]) {
       openShopCheckout(buyParam);
+    } else if (params.get('open') === 'konto' || window.location.hash === '#konto') {
+      openModal('modal-shop-vault');
     }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    bindEvents();
+    fetchSession();
   });
 })();

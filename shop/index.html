@@ -16,7 +16,7 @@
 
   <link rel="icon" type="image/png" href="../assets/balphemor_shield.png">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css?v=20261227_optc2">
+  <link rel="stylesheet" href="../style.css?v=20261227_coins3">
 </head>
 <body>
 
@@ -88,9 +88,9 @@
           </div>
 
           <div class="shop-hero-tools">
-            <button type="button" class="btn-shop-vault" id="shop-vault-btn" title="Kundenkonto &amp; gekaufte ZIP-Downloads öffnen">
+            <button type="button" class="btn-shop-vault" id="shop-vault-btn" title="Kundenkonto, Münz-Guthaben, Patreon-Verknüpfung &amp; ZIP-Downloads öffnen">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span id="shop-vault-btn-label">Kundenkonto / Downloads</span>
+              <span id="shop-vault-btn-label">Kundenkonto / Münzen</span>
             </button>
             <a href="../vtt-schmiede/#wunschliste" target="_blank" rel="noopener" class="btn-secondary btn-sm" title="Öffnet die VTT-Schmiede in einem neuen Tab (Auftragsarbeiten ab 49 € Projektumfang)">
               <span>Auftragsarbeit anfragen (ab 49 €+) ↗</span>
@@ -213,6 +213,18 @@
                 <a href="../vtt-schmiede/" target="_blank" rel="noopener" class="portal-side-link" title="Öffnet die VTT-Schmiede in einem neuen Tab">
                   <span>VTT-Schmiede (ab 49 €+)</span>
                   <span>↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="#muenzen-und-patreon-cashback" class="portal-side-link">
+                  <span>Münzen &amp; Patreon-Cashback</span>
+                  <span>↓</span>
+                </a>
+              </li>
+              <li>
+                <a href="../supporter-liste/" class="portal-side-link">
+                  <span>Supporter-Rangliste (LP)</span>
+                  <span>➔</span>
                 </a>
               </li>
               <li>
@@ -1459,9 +1471,71 @@
     </section>
 
     <!-- ========================================================
-         SEKTION 2: AUFTRAGSARBEITEN (AB 49 €+) & WEITERE EXTERNE SHOPS
+         SEKTION 2: MÜNZ-GUTHABEN & PATREON-CASHBACK (NUR HIER IM SHOP ANGEZEIGT)
          ======================================================== -->
-    <section class="subpage-section alt-bg" id="externe-shops-und-auftraege">
+    <section class="subpage-section alt-bg" id="muenzen-und-patreon-cashback">
+      <div class="subpage-container is-shop-wide">
+        <div class="subpage-section-head">
+          <h2>Münz-Guthaben &amp; Patreon-Cashback hier im Shop</h2>
+          <p>
+            Du kannst jedes Paket einzeln in Euro kaufen — oder dein Konto mit Münzen aufladen (für sofortige 1-Klick-Downloads ohne Wartezeit sowie künftige Erweiterungen von <strong>BAALPHEMOR GAMING</strong>).
+          </p>
+        </div>
+
+        <div class="shop-channels-grid" style="margin-bottom: 24px;">
+          <div class="shop-channel-panel">
+            <div>
+              <span class="shop-cat-kicker">Optionales Shop-Guthaben · 100 Münzen = 1,00 €</span>
+              <h3>Münz-Pakete mit bis zu +12 % Mengenbonus &amp; Sofort-Download</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                Mit vorhandenem Münz-Guthaben auf deinem Konto schaltest du Einzelpakete und Bundles beim Kauf <strong>sofort ohne Wartezeit</strong> als ZIP frei. Dein Guthaben bleibt erhalten und lässt sich auch für spätere Erweiterungen auf <code>baalphemor-gaming.de</code> nutzen (<a href="../vtt-schmiede/agb.html">siehe AGB</a>):
+              </p>
+              <ul class="shop-plain-bullets">
+                <li><strong>10,00 €:</strong> <code>1.000 Münzen</code> Basis-Guthaben · <strong>25,00 €:</strong> <code>2.625 Münzen</code> (inkl. <code>+5 %</code> Bonus)</li>
+                <li><strong>50,00 €:</strong> <code>5.500 Münzen</code> (inkl. <code>+10 %</code> Bonus) · <strong>100,00 €:</strong> <code>11.200 Münzen</code> (inkl. <code>+12 %</code> Bonus)</li>
+                <li><strong>Freier Wunschbetrag (<code>10–500 €</code>):</strong> Direkt im Bestellfenster wählbar (automatischer Mengenbonus ab <code>25 €</code>).</li>
+              </ul>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+              <button type="button" class="btn-primary btn-sm" data-shop-buy="COIN_2500">
+                <span>25 € Münz-Paket wählen (+5 %)</span>
+              </button>
+              <button type="button" class="btn-secondary btn-sm" data-shop-buy="COIN_1000">
+                <span>10 € Münz-Paket wählen</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="shop-channel-panel">
+            <div>
+              <span class="shop-cat-kicker">Freiwilliger Unterstützer-Vorteil · Dauerhaft ohne Zeitfenster</span>
+              <h3>Patreon Münz-Cashback (+5 % / +10 % / +15 %) &amp; Supporter-Rangliste</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                Wer unsere Projekte auf <a href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener">patreon.com/baalphemor</a> unterstützt und sein Konto hier im Shop per 1-Klick verknüpft, erhält auf jeden in Euro gezahlten Einkauf im Shop automatisch <strong>Bonus-Münzen</strong> gutgeschrieben (<a href="../vtt-schmiede/agb.html">siehe AGB</a>):
+              </p>
+              <ul class="shop-plain-bullets">
+                <li><strong>Ab <code>4 €</code> Patreon-Stufe:</strong> Dauerhaft <strong><code>+5 %</code> Münz-Cashback</strong> auf deine Euro-Käufe hier im Shop</li>
+                <li><strong>Ab <code>7 €</code> Patreon-Stufe:</strong> Dauerhaft <strong><code>+10 %</code> Münz-Cashback</strong> · <strong>Ab <code>12 €</code> Patreon-Stufe:</strong> Dauerhaft <strong><code>+15 %</code> Münz-Cashback</strong></li>
+                <li><strong>Alle Stufen ab <code>1 €</code> (<code>1 € = 1 LP</code>):</strong> Dauerhafter Ordensrang in unserer <a href="../supporter-liste/">Supporter-Rangliste (LP)</a> — auf Wunsch mit deinem Namen/Alias.</li>
+              </ul>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+              <button type="button" class="btn-primary btn-sm" data-open-shop-vault>
+                <span>Konto / Patreon verknüpfen</span>
+              </button>
+              <a href="../supporter-liste/" class="btn-secondary btn-sm">
+                <span>Supporter-Rangliste (LP) ➔</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         SEKTION 3: AUFTRAGSARBEITEN (AB 49 €+) & WEITERE EXTERNE SHOPS
+         ======================================================== -->
+    <section class="subpage-section" id="externe-shops-und-auftraege">
       <div class="subpage-container is-shop-wide">
         <div class="subpage-section-head">
           <h2>Individuelle Auftragsarbeiten &amp; weitere externe Shops</h2>
@@ -1575,6 +1649,7 @@
         <ul class="footer-nav">
           <li><a href="../">Startseite (Portal-Übersicht)</a></li>
           <li><a href="../shop/">Tabletop- &amp; VTT-Shop</a></li>
+          <li><a href="../supporter-liste/">Supporter-Rangliste (LP)</a></li>
           <li><a href="../vtt-schmiede/">VTT-Schmiede (Aufträge ab 49 €+)</a></li>
           <li><a href="../hoerbuecher/">Hörspiele (Übersicht)</a></li>
           <li><a href="../auritan/">Auritan (PC-Spiel)</a></li>
@@ -1659,7 +1734,34 @@
                 <option value="SHOP_NACHTWACHE_KRIEGER_1X1">Söldner-Nachtwache &amp; Fackelträger (1×1) — 4-Farben-Trupp &amp; Fackel-zu-Schwert (24 Clips) — 2,99 €</option>
                 <option value="SHOP_LAGERFEUER_1X1">Animiertes 3-Phasen-Lagerfeuer (1×1) — 48-kHz-Knistern &amp; VTT-Lichtpult — 2,49 €</option>
               </optgroup>
+              <optgroup label="Münz-Guthaben aufladen (100 Münzen = 1,00 € · Sofort-Downloads &amp; künftige Inhalte)">
+                <option value="COIN_1000">Münz-Paket: 1.000 Münzen (10,00 € Guthaben)</option>
+                <option value="COIN_2500">Münz-Paket: 2.625 Münzen inkl. +5 % Mengenbonus — 25,00 €</option>
+                <option value="COIN_5000">Münz-Paket: 5.500 Münzen inkl. +10 % Mengenbonus — 50,00 €</option>
+                <option value="COIN_10000">Münz-Paket: 11.200 Münzen inkl. +12 % Mengenbonus — 100,00 €</option>
+                <option value="COIN_CUSTOM">Münz-Guthaben Wunschbetrag (10–500 € · bis +12 % Mengenbonus)</option>
+              </optgroup>
             </select>
+          </div>
+
+          <div class="shop-field" id="shop-custom-eur-wrap" hidden>
+            <label for="shop-custom-eur-input">Gewünschter Aufladebetrag in Euro (10 € bis 500 € · ab 25 € mit +5 % bis +12 % Mengenbonus)</label>
+            <input type="number" id="shop-custom-eur-input" class="shop-input" min="10" max="500" step="1" value="40">
+          </div>
+
+          <div id="shop-use-coins-wrap" class="shop-priority-note" style="margin-bottom: 12px;" hidden>
+            <label style="display: flex; align-items: flex-start; gap: 9px; font-size: 0.85rem; cursor: pointer;">
+              <input type="checkbox" id="shop-use-coins" checked style="margin-top: 3px;">
+              <span id="shop-use-coins-label">Vorhandenes Münz-Guthaben anrechnen</span>
+            </label>
+          </div>
+
+          <div class="shop-field" id="shop-voucher-wrap">
+            <label for="shop-voucher-input">Optionaler Münz-Code (falls du einen <code>SM-...</code>-Guthabencode einlösen möchtest)</label>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <input type="text" id="shop-voucher-input" class="shop-input" style="flex: 1 1 220px;" placeholder="SM-XXXX-XXXX-XXXX">
+              <button type="button" id="shop-voucher-check-btn" class="btn-secondary btn-sm">Code prüfen</button>
+            </div>
           </div>
 
           <div id="shop-guest-fields" class="shop-form-grid">
@@ -1725,9 +1827,15 @@
       <div class="modal-body">
 
         <div id="shop-vault-logged-out">
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;">
-            Optionales Kundenkonto für <strong>Tabletop- &amp; VTT-Shop</strong> und <strong>VTT-Schmiede</strong>: Lade deine gekauften ZIP-Pakete jederzeit erneut herunter — oder bestelle im Shop direkt als Gast ohne Passwort.
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+            Kundenkonto für <strong>Tabletop- &amp; VTT-Shop</strong>, <strong>Münz-Guthaben</strong> und <strong>VTT-Schmiede</strong>: Melde dich per E-Mail an oder verbinde per 1-Klick dein Patreon-Konto für <strong>+5 % bis +15 % Münz-Cashback</strong> (ab 4 €) und deinen Rang in der <a href="../supporter-liste/">Supporter-Rangliste (LP)</a>.
           </p>
+
+          <div style="margin-bottom: 14px;">
+            <a href="https://baalphemor-gaming-vault.stahlschmidt-michael.workers.dev/api/gaming-vault/patreon/start" data-patreon-oauth-link class="btn-primary btn-sm">
+              <span>1-Klick Login / Verknüpfung mit Patreon (Cashback &amp; LP)</span>
+            </a>
+          </div>
 
           <div class="shop-auth-tabs">
             <button type="button" class="shop-auth-tab is-active" data-shop-auth-tab="login">Mit E-Mail anmelden</button>
@@ -1804,17 +1912,48 @@
         <div id="shop-vault-logged-in" hidden>
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
             <span id="shop-vault-who" style="font-size: 0.88rem;"></span>
-            <div style="display: flex; gap: 8px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a href="https://baalphemor-gaming-vault.stahlschmidt-michael.workers.dev/api/gaming-vault/patreon/start" data-patreon-oauth-link class="btn-secondary btn-sm">Patreon verknüpfen / aktualisieren</a>
+              <button type="button" id="shop-vault-topup-btn" class="btn-primary btn-sm">Münzen aufladen</button>
               <button type="button" id="shop-logout-btn" class="btn-secondary btn-sm">Abmelden</button>
             </div>
           </div>
 
-          <div class="shop-kpi-row">
+          <div class="shop-kpi-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px;">
+            <div class="shop-kpi-box">
+              <span>Münz-Guthaben (100 M = 1,00 €)</span>
+              <strong id="shop-kpi-coins">0 Münzen (0,00 €)</strong>
+            </div>
+            <div class="shop-kpi-box">
+              <span>Patreon-Cashback &amp; LP</span>
+              <strong id="shop-kpi-patreon" style="font-size: 0.86rem;">Nicht verknüpft</strong>
+            </div>
             <div class="shop-kpi-box">
               <span>Gespeicherte Bestellungen</span>
               <strong id="shop-kpi-orders">0</strong>
             </div>
           </div>
+
+          <form id="shop-vault-redeem-form" style="margin-bottom: 14px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <input type="text" id="shop-vault-redeem-input" class="shop-input" style="flex: 1 1 220px;" placeholder="Münz-Code auf Konto aufladen (SM-XXXX-XXXX-XXXX)">
+              <button type="submit" class="btn-secondary btn-sm">Münz-Code einlösen</button>
+            </div>
+          </form>
+
+          <form id="shop-supporter-vis-form" class="shop-priority-note" style="margin-bottom: 14px;">
+            <div style="font-weight: 700; color: #ffffff; font-size: 0.86rem; margin-bottom: 6px;">
+              Öffentliche <a href="../supporter-liste/">Supporter-Rangliste (LP)</a> — Freiwillige Namensanzeige (DSGVO-Opt-in)
+            </div>
+            <label style="display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; cursor: pointer;">
+              <input type="checkbox" id="shop-supporter-optin-chk" style="margin-top: 3px;">
+              <span>Meinen unten eingetragenen Namen / Alias bei gesammelten LP öffentlich in der Supporter-Rangliste anzeigen (ohne Haken erscheint dein Eintrag anonym als „Supporter“).</span>
+            </label>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <input type="text" id="shop-supporter-display-name" class="shop-input" style="flex: 1 1 200px;" maxlength="48" placeholder="Angezeigter Name oder Spielleiter-Alias">
+              <button type="submit" class="btn-secondary btn-sm">Einstellung speichern</button>
+            </div>
+          </form>
 
           <div id="shop-dash-feedback" hidden></div>
 
@@ -1928,8 +2067,8 @@
     </div>
   </div>
 
-  <script src="../script.js?v=20261227_optc2"></script>
-  <script src="./shop_vault.js?v=20261227_optc2"></script>
-  <script src="./shop_showcases.js?v=20261227_optc2"></script>
+  <script src="../script.js?v=20261227_coins3"></script>
+  <script src="./shop_vault.js?v=20261227_coins3"></script>
+  <script src="./shop_showcases.js?v=20261227_coins3"></script>
 </body>
 </html>

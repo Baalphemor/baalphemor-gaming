@@ -122,7 +122,6 @@ const REDIRECT_ONLY_PAGES = new Set([
   'vtt-shop/index.html',
   'treuebonus/index.html',
   'schatzkammer/index.html',
-  'supporter-liste/index.html',
   'regeln/index.html',
   'vtt-schmiede/schmiedebrief_gutschein_vorlage.html',
   'vtt-schmiede/rechner.html',
@@ -131,7 +130,8 @@ const REDIRECT_ONLY_PAGES = new Set([
   'azeroth-atlas/index.html'
 ]);
 
-const RETIRED_PATREON_COINS_RE = /(?:Schmiedemünz|Schmiedepass|Schmiedebrief|Münz-Cashback|Patreon-Cashback|patreon\.com|patreon\/start|tarife-und-patreon|\bpatreon\b|COIN_1000|COIN_2500|COIN_5000|COIN_10000|GIFT_CUSTOM|S_COMM\b|AUDIO_S_19\b|AUDIO_M_39\b|1\s*€\s*=\s*1\s*LP)/i;
+const RETIRED_PATREON_COINS_RE = /(?:Schmiedepass|Schmiedebrief|tarife-und-patreon|\bTreuebonus\b|Treuepaket|Treuemodell|GIFT_CUSTOM|S_COMM\b|AUDIO_S_19\b|AUDIO_M_39\b|7\s*\/\s*30\s*\/\s*60\s*Tage)/i;
+const SHOP_ONLY_CASHBACK_RE = /(?:Münz-Cashback|Patreon-Cashback|\+15\s*%\s*Münz)/i;
 
 function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   const fullHtml = path.join(baseDir, relHtml);
@@ -214,10 +214,14 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
   if (domainLabel === 'baalphemor-gaming' && !REDIRECT_ONLY_PAGES.has(relHtml) && relHtml !== '404.html') {
     if (RETIRED_PATREON_COINS_RE.test(activeHtml)) {
       const hit = activeHtml.match(RETIRED_PATREON_COINS_RE)?.[0] || '';
-      fail(`${domainLabel}/${relHtml}: Abgeschaltetes Patreon-/Schmiedemünzen-/Schmiedebrief-Element gefunden ("${hit}")`);
+      fail(`${domainLabel}/${relHtml}: Abgeschaltetes Schmiedepass-/Treuebonus-/Kleintarif-Element gefunden ("${hit}")`);
     }
-    if (/href=["'][^"']*(?:treuebonus|schatzkammer|supporter-liste)\//i.test(activeHtml)) {
-      fail(`${domainLabel}/${relHtml}: Aktiver Link auf stillgelegte Seite treuebonus/schatzkammer/supporter-liste gefunden`);
+    if (relHtml !== 'shop/index.html' && relHtml !== 'vtt-schmiede/agb.html' && SHOP_ONLY_CASHBACK_RE.test(activeHtml)) {
+      const hit = activeHtml.match(SHOP_ONLY_CASHBACK_RE)?.[0] || '';
+      fail(`${domainLabel}/${relHtml}: Münz-Cashback darf nur im Shop (und in den AGB) angezeigt werden ("${hit}")`);
+    }
+    if (/href=["'][^"']*(?:treuebonus|schatzkammer)\//i.test(activeHtml)) {
+      fail(`${domainLabel}/${relHtml}: Aktiver Link auf stillgelegte Seite treuebonus/schatzkammer gefunden (Pflicht: supporter-liste/)`);
     }
   }
   if (/\b(realfinanzen|alltagswissenleichtgemacht|smashingcellos|baalphemorgaming|pixelakten|pixelakten-de|UCTzFiwz1RUY07fL1AWzrT_Q)\b/i.test(html)) {
@@ -364,7 +368,12 @@ if (parsedPages.has('shop/index.html')) {
         fail(`worker.js: R2-Downloadpfad fehlt in PROTECTED_DOWNLOADS für ${pkgKey}`);
       }
     }
-    pass(`Preis-, R2- & Release-Parität (shop_vault.js <-> worker.js) für alle ${vaultPkgMatches.length} Shop-Pakete & Bundles verifiziert`);
+    for (const coinKey of ['COIN_1000', 'COIN_2500', 'COIN_5000', 'COIN_10000', 'COIN_CUSTOM']) {
+      if (!shopVaultRaw.includes(`${coinKey}:`) || !pkgSelectBlock.includes(`value="${coinKey}"`) || !workerRaw.includes(`${coinKey}:`)) {
+        fail(`Münz-Paket ${coinKey} fehlt in shop_vault.js, #shop-pkg-select oder worker.js`);
+      }
+    }
+    pass(`Preis-, R2-, Münz- & Release-Parität (shop_vault.js <-> worker.js) für alle ${vaultPkgMatches.length} Shop-Pakete & 5 Münz-Pakete verifiziert`);
   }
 
   const cardsWithExternalDuplicateLinks = shopCards.filter((c) => /(?:itch\.io|patreon\.com|fantasygrounds\.com)/i.test(c));
@@ -443,9 +452,8 @@ for (const [relPage, { html: pHtml, activeHtml: pActive }] of parsedPages.entrie
 // Stillgelegte Routen -> saubere Weiterleitungen prüfen
 for (const [redirRel, targetHref] of [
   ['vtt-shop/index.html', '../shop/'],
-  ['treuebonus/index.html', '../shop/'],
-  ['schatzkammer/index.html', '../shop/'],
-  ['supporter-liste/index.html', '../shop/'],
+  ['treuebonus/index.html', '../supporter-liste/'],
+  ['schatzkammer/index.html', '../supporter-liste/'],
   ['regeln/index.html', '../auritan/'],
   ['vtt-schmiede/rechner.html', '#festpreise'],
   ['vtt-schmiede/schmiedebrief_gutschein_vorlage.html', '#festpreise'],
@@ -474,6 +482,7 @@ const PAGES_WITH_GLOBAL_NAV = [
   'index.html',
   'links/index.html',
   'shop/index.html',
+  'supporter-liste/index.html',
   ...EXPECTED_SHOP_SUBPAGES.map(([rel]) => rel),
   'shop/die-hogrur-5e-quellenheft/index.html',
   'auritan/index.html',
@@ -560,8 +569,8 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
     fail('vtt-schmiede/index.html: Unter-49-EUR-Kleintarif (39 € / 19 € / S_COMM) noch im aktiven HTML gefunden');
   }
   const agbRaw = parsedPages.has('vtt-schmiede/agb.html') ? parsedPages.get('vtt-schmiede/agb.html').html : '';
-  if (!agbRaw.includes('Fassung: v3.0') || !agbRaw.includes('49,00 €')) {
-    fail('vtt-schmiede/agb.html: Fassung v3.0 oder Mindestumfang 49,00 € für Auftragsarbeiten fehlt');
+  if (!agbRaw.includes('Fassung: v3.1') || !agbRaw.includes('49,00 €')) {
+    fail('vtt-schmiede/agb.html: Fassung v3.1 oder Mindestumfang 49,00 € für Auftragsarbeiten fehlt');
   }
   const sc2JsonPath = path.join(ROOT, 'vtt-schmiede/assets/showcase2_lager/lagersituation_foundry_v12_scene.json');
   if (fs.existsSync(sc2JsonPath)) {
