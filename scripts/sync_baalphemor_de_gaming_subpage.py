@@ -828,7 +828,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       <div>
         <span class="baal-bg-card-kicker">Externe Marktplätze · Standardpreis</span>
         <h3>Itch.io Store &amp; FG Forge</h3>
-        <p>Alle veröffentlichten VTT-Pakete und 5E-Quellenhefte ohne Abo-Bindung zum kleinen Direktpreis (im Portal &amp; auf Itch.io bereits ab 3,49 €, auf Fantasy Grounds Forge ab 5,00 USD Mindestpreis).</p>
+        <p>Alle veröffentlichten VTT-Pakete und 5E-Quellenhefte ohne Abo-Bindung zum kleinen Direktpreis (im Portal &amp; auf Itch.io bereits ab 2,49 €, auf Fantasy Grounds Forge ab 5,00 USD Mindestpreis).</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io" target="_blank" rel="noopener noreferrer">baalphemor.itch.io öffnen ➔</a>
@@ -839,7 +839,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       <div>
         <span class="baal-bg-card-kicker">Persönliche VTT-Werkstatt · Auftragsarbeiten</span>
         <h3>VTT-Schmiede (Projekte ab 49 €+)</h3>
-        <p>Fertige Einzelpakete erhältst du im Shop bereits unter <code>10 €</code> (ab <code>3,49 €</code> plus kostenloses 4×4-Soldaten-Testpaket). Für größere Wunsch-Schauplätze, eigene Karten-Erweckung oder 4-Slot-Figuren nehme ich gelegentlich <strong>Auftragsarbeiten ab 49,00 € Projektumfang</strong> an.</p>
+        <p>Fertige Einzelpakete erhältst du im Shop bereits unter <code>10 €</code> (ab <code>2,49 €</code> plus kostenloses 4×4-Soldaten-Testpaket). Für größere Wunsch-Schauplätze, eigene Karten-Erweckung oder 4-Slot-Figuren nehme ich gelegentlich <strong>Auftragsarbeiten ab 49,00 € Projektumfang</strong> an.</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/" target="_blank" rel="noopener noreferrer">VTT-Schmiede öffnen (ab 49 €+) ➔</a>

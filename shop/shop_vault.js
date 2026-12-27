@@ -17,6 +17,18 @@
   const TOKEN_STORAGE_KEY = 'bg_vault_token_v1';
 
   const SHOP_PACKAGES = {
+    SHOP_LAGERFEUER_1X1: {
+      key: 'SHOP_LAGERFEUER_1X1',
+      label: 'Animiertes 3-Phasen-Lagerfeuer (1×1) — 48-kHz-Knistern & VTT-Lichtpult (2,49 €)',
+      priceCents: 249,
+      releasedAt: '2026-12-27T00:00:00.000Z',
+    },
+    SHOP_NACHTWACHE_KRIEGER_1X1: {
+      key: 'SHOP_NACHTWACHE_KRIEGER_1X1',
+      label: 'Söldner-Nachtwache & Fackelträger (1×1) — 4-Farben-Trupp & Fackel-zu-Schwert (24 Clips · 2,99 €)',
+      priceCents: 299,
+      releasedAt: '2026-12-27T00:00:00.000Z',
+    },
     SHOP_VERLIES_MECHANISMUS: {
       key: 'SHOP_VERLIES_MECHANISMUS',
       label: 'Verlies- & Schatzmechanismus — 8 Dual-Alpha-Animationen & 1-Klick-Hebelkopplung (3,49 €)',

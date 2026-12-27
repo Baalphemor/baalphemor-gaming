@@ -85,6 +85,8 @@ const ALL_HTML_PAGES = [
   'shop/kampfmanoever-spezialeffekte-paket-1/index.html',
   'shop/bewegte-charakterportraets-auren-paket-1/index.html',
   'shop/verlies-schatzmechanismus/index.html',
+  'shop/soeldner-nachtwache-fackeltraeger-1x1/index.html',
+  'shop/animiertes-lagerfeuer-1x1/index.html',
   'vtt-shop/index.html',
   'treuebonus/index.html',
   'schatzkammer/index.html',
@@ -295,7 +297,9 @@ const EXPECTED_SHOP_SUBPAGES = [
   ['shop/klassische-angriffe-paket-2/index.html', '../?buy=SHOP_ANGRIFFE_PAKET2', 10],
   ['shop/kampfmanoever-spezialeffekte-paket-1/index.html', '../?buy=SHOP_MANOEVER_PAKET1', 12],
   ['shop/bewegte-charakterportraets-auren-paket-1/index.html', '../?buy=SHOP_PORTRAET_AUREN_PAKET1', 12],
-  ['shop/verlies-schatzmechanismus/index.html', '../?buy=SHOP_VERLIES_MECHANISMUS', 8]
+  ['shop/verlies-schatzmechanismus/index.html', '../?buy=SHOP_VERLIES_MECHANISMUS', 8],
+  ['shop/soeldner-nachtwache-fackeltraeger-1x1/index.html', '../?buy=SHOP_NACHTWACHE_KRIEGER_1X1', 8],
+  ['shop/animiertes-lagerfeuer-1x1/index.html', '../?buy=SHOP_LAGERFEUER_1X1', 3]
 ];
 
 const BUNDLE_KEYS = new Set([
@@ -324,13 +328,15 @@ if (parsedPages.has('shop/index.html')) {
     fail(`shop/index.html / shop_vault.js: data-shop-buy Keys fehlen in #shop-pkg-select oder SHOP_PACKAGES: ${missingSelectKeys.join(', ')}`);
   }
 
-  // Preis- & Release-Zeitraum-Parität (shop_vault.js <-> worker.js) für alle 25 SHOP_*-Pakete prüfen
+  // Preis- & Release-Zeitraum-Parität (shop_vault.js <-> worker.js) für alle 27 SHOP_*-Pakete prüfen
   const workerPath = path.resolve(ROOT, '../../../Baalphemor_Gaming/cloudflare-vault-worker/src/worker.js');
-  if (fs.existsSync(workerPath)) {
+  if (!fs.existsSync(workerPath)) {
+    fail(`worker.js nicht unter erwartetem Pfad gefunden: ${workerPath}`);
+  } else {
     const workerRaw = fs.readFileSync(workerPath, 'utf8');
     const vaultPkgMatches = [...shopVaultRaw.matchAll(/\b(SHOP_[A-Z0-9_]+)\s*:\s*\{[\s\S]*?priceCents\s*:\s*(\d+)[\s\S]*?releasedAt\s*:\s*'([^']+)'/g)];
-    if (vaultPkgMatches.length !== 25) {
-      fail(`shop/shop_vault.js: Erwartet exakt 25 SHOP_*-Pakete in SHOP_PACKAGES, gefunden: ${vaultPkgMatches.length}`);
+    if (vaultPkgMatches.length !== 27) {
+      fail(`shop/shop_vault.js: Erwartet exakt 27 SHOP_*-Pakete in SHOP_PACKAGES, gefunden: ${vaultPkgMatches.length}`);
     }
     for (const [, pkgKey, priceStr, relIso] of vaultPkgMatches) {
       const cents = Number(priceStr);
@@ -381,8 +387,8 @@ if (parsedPages.has('shop/index.html')) {
     !shopHtml.includes('id="shop-side-custom-cta"')
   ) {
     fail('shop/index.html: Pflicht-Kategorien oder Wunsch-Button (#shop-side-custom-cta) fehlen');
-  } else if (shopCards.length !== 17) {
-    fail(`shop/index.html: Erwartet exakt 17 echte Shop-Produktkarten (1 Gratis + 15 VTT + 1 5E-Modul), gefunden: ${shopCards.length}`);
+  } else if (shopCards.length !== 19) {
+    fail(`shop/index.html: Erwartet exakt 19 echte Shop-Produktkarten (1 Gratis + 17 VTT + 1 5E-Modul), gefunden: ${shopCards.length}`);
   } else if (missingSubLinks.length > 0) {
     fail(`shop/index.html: Detail-Unterseiten-Links fehlen für: ${missingSubLinks.join(', ')}`);
   } else if (cardsWithBundle.length !== 2) {
@@ -394,7 +400,7 @@ if (parsedPages.has('shop/index.html')) {
   } else if (!shopHtml.includes('id="externe-shops"') || !shopHtml.includes('id="auftraege-ab-49"')) {
     fail('shop/index.html: Sammelbereich für Auftragsarbeiten ab 49 € (#auftraege-ab-49) oder externe Shops (#externe-shops) fehlt');
   } else {
-    pass('shop/index.html: Breiter 16:9-Shop (alle 17 Pakete live, Unter-10-€-Staffel, 0 Abo/Münzen, Auftrags-Hinweis ab 49 €) verifiziert');
+    pass('shop/index.html: Breiter 16:9-Shop (alle 19 Pakete live, Unter-10-€-Staffel ab 2,49 €, 0 Abo/Münzen, Auftrags-Hinweis ab 49 €) verifiziert');
   }
 }
 

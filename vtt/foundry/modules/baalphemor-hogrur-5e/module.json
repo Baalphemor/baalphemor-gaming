@@ -1,8 +1,8 @@
 {
   "id": "baalphemor-hogrur-5e",
   "title": "BAALPHEMOR GAMING — Die Hogrur / The Hogrur (5e Pack)",
-  "description": "Quad-lingual (DE/EN/ES/FR) 5e VTT Companion Pack: 2x2 Large static & animated VP9-Alpha top-down tokens (6 armor colors + downed/dead), 5 custom 44.1 kHz OGG sound effects, ready-to-play 5e Actors, playable Hogrur species, Cannoneer subclass & weapon items. Contact: info@baalphemor.de",
-  "version": "1.1.0",
+  "description": "Quad-lingual (DE/EN/ES/FR) 5e VTT Companion Pack (v1.3.0 Option-C Combat Standard): 2x2 Large static & animated VP9-Alpha top-down tokens (6 armor colors + downed/dead), zero-dependency Foundry Core Combat & Bulwark HUD + Cross-Pack Expansion Bridge, 5 custom OGG sound effects, ready-to-play 5e Actors, playable Hogrur species, Cannoneer subclass & weapon items. Contact: info@baalphemor.de",
+  "version": "1.3.0",
   "compatibility": {
     "minimum": "12",
     "verified": "13",
