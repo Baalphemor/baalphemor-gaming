@@ -816,7 +816,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   </div>
 
   <p class="baal-bg-note">
-    <strong>Hinweis zu Fan-Hörspielen &amp; Streams:</strong> <em>RSA – Rohals Schwarzes Auge</em> (Marken der Ulisses Medien &amp; Spiel Distribution GmbH) und <em>Geschichten aus Azeroth</em> (Marken von Blizzard Entertainment, Inc.) sind inoffizielle, unentgeltliche Fan-Projekte ohne kommerzielle Absicht und strikt vom Shop getrennt. Auf unserem Kanal <a href="https://www.youtube.com/@Baalphemorgaming" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">@Baalphemorgaming</a> sowie auf Twitch folgen zudem bald eigene Gaming-Videos und Livestreams.
+    <strong>Hinweis zu Fan-Hörspielen:</strong> <em>RSA – Rohals Schwarzes Auge</em> (Marken der Ulisses Medien &amp; Spiel Distribution GmbH) und <em>Geschichten aus Azeroth</em> (Marken von Blizzard Entertainment, Inc.) sind inoffizielle, unentgeltliche Fan-Projekte ohne kommerzielle Absicht und strikt vom Shop getrennt.
   </p>
 
   <div class="baal-bg-sec">

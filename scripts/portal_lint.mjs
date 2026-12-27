@@ -218,7 +218,7 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
       fail(`${domainLabel}/${relHtml}: Aktiver Link auf stillgelegte Seite treuebonus/schatzkammer/supporter-liste gefunden`);
     }
   }
-  if (/\b(realfinanzen|alltagswissenleichtgemacht|smashingcellos)\b/i.test(html)) {
+  if (/\b(realfinanzen|alltagswissenleichtgemacht|smashingcellos|baalphemorgaming|UCTzFiwz1RUY07fL1AWzrT_Q)\b/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Anonymitäts-Verletzung (isolierter Kanal gefunden)!`);
   }
   return { html, activeHtml, visibleText };
@@ -258,7 +258,6 @@ if (parsedPages.has('index.html')) {
   for (const reqImg of [
     'assets/hub/tile_shop_2d_3d.jpg',
     'assets/hub/tile_hoerbuecher_welten.jpg',
-    'assets/hub/tile_streams_yt_twitch.jpg',
     'assets/hub/tile_spiele_und_schmiede.jpg'
   ]) {
     if (!idxHtml.includes(reqImg)) {
@@ -670,8 +669,8 @@ if (fs.existsSync(wpSyncPath)) {
   const wpSyncSrc = fs.readFileSync(wpSyncPath, 'utf8');
   if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(wpSyncSrc)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Unzulässiger Spiel-Untertitel gefunden');
-  } else if (RETIRED_PATREON_COINS_RE.test(wpSyncSrc) || /treuebonus/i.test(wpSyncSrc)) {
-    fail('sync_baalphemor_de_gaming_subpage.py: Abgeschalteter Patreon-/Treuebonus-/Schmiedemünzen-Verweis noch enthalten');
+  } else if (RETIRED_PATREON_COINS_RE.test(wpSyncSrc) || /treuebonus|baalphemorgaming|UCTzFiwz1RUY07fL1AWzrT_Q/i.test(wpSyncSrc)) {
+    fail('sync_baalphemor_de_gaming_subpage.py: Abgeschalteter Patreon-/Treuebonus- oder isolierter Kanal-Verweis noch enthalten');
   } else {
     pass('sync_baalphemor_de_gaming_subpage.py: Dachmarken-Brücke ohne Patreon/Treuebonus verifiziert');
   }
