@@ -1,6 +1,6 @@
 # SPEC: BAALPHEMOR GAMING — Visueller Zentral-Hub, Shop, VTT-Schmiede, Treuebonus & Hörspiel-Kosmos (`baalphemor-gaming.de` & `auritan.de`)
 
-> **Stand:** 22.12.2026 (`?v=20261222_pass2`) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
+> **Stand:** 27.12.2026 (`?v=20261227_direct1` — Passiv- & Direktkauf-Modus) | **Sprache:** Deutsch & Englisch (`BAALPHEMOR GAMING`)  
 > **Ziel-Pfade:** `H:\Auritan\Auritan\marketing\baalphemor-gaming\` (`https://baalphemor-gaming.de`) & `H:\Auritan\Auritan\marketing\landingpage\` (`https://auritan.de`)
 
 ---
@@ -32,6 +32,10 @@
 ---
 
 ## Handoff
+
+- **Umgesetzt am 27.12.2026 (`?v=20261227_direct1` — Wartungsfreier Direktkauf- & Passiv-Modus: Unter-10-EUR-Staffel, 17 Shop-Pakete / 25 SKUs live, 0 Patreon/Münzen/LP, Auftragsarbeiten ab 49,00 €+ & AGB v3.0):**
+  1. **Portal- & Menü-Entschlackung (`6`-Punkte-Hauptmenü, `index.html`, `shop/`, `vtt-schmiede/` DE/EN, `agb.html` v3.0):** Entfernung von `Treuebonus`, Patreon-OAuth, Schmiedepass (`7/30/60 Tage`), Schmiedemünzen, Cashback, LP-Treuesystem und Geschenk-Schmiedebriefen; Umbau der Startseiten-Panels auf Regel-6-Hierarchie (weiße Überschrift + Kicker über dem Bild) sowie Umbenennung von `#tarife-und-patreon` auf `#festpreise`.
+  2. **17 Live-Produkte & 25 SKUs im Shop + Cloudflare-Worker-Härtung (`worker.js`, `shop_vault.js`, `vault_ui.js`):** Sofortige Freischaltung aller 6 vorproduzierten 2027er-Pakete und 3 ehemaligen LP-Modelle zu Einstiegspreisen unter `10,00 €` (`3,49–8,99 €` Einzelpakete, `6,49–12,99 €` Bundles), serverseitige `49,00 €`-Untergrenze für Auftragsarbeiten, voller Kundenkonto-Funktionsumfang (Passwort-Reset im Shop + ZIP-Download in der VTT-Schmiede) und Behebung aller Security-Audit-Befunde vor Live-Deployment (`portal_lint.mjs` `Exit Code 0`).
 
 - **Umgesetzt am 22.12.2026 (`?v=20261222_pass2` — Stufengebundenes doppeltes Cashback `7 / 30 / 60 Tage` `+4 % / +10 % / +16 %`, AGB v2.8 & 4-Punkte-Patreon-Stufentexte):**
   1. **Einheitliches Stufen-Zeitfenster (`worker.js`, `shop_vault.js`, `agb.html` v2.8):** Das doppelte Schmiedemünzen-Cashback (`+4 % / +10 % / +16 %`) gilt ab sofort synchron zum Schmiedepass für Shop-Releases der letzten `7 Tage` (`4 €`), `30 Tage` (`7 €`) bzw. `60 Tage` (`12 €`) — sowohl laufend ab Veröffentlichung (z. B. für neue Zusatzpakete) als auch bezogen auf den Patreon-Aktivierungszeitpunkt inkl. `14 Tagen` Kaufpuffer, falls ein Release knapp verpasst wurde.

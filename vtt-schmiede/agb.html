@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AGB, Nutzungsrechte &amp; Widerrufsbelehrung | Shop &amp; VTT-Schmiede — BAALPHEMOR GAMING</title>
-  <meta name="description" content="Allgemeine Geschäftsbedingungen (AGB), Urheber- und Verwertungsrechte, Schmiedepass-Stichtagsregeln (7 / 30 / 60 Tage zentral auf baalphemor-gaming.de), Schmiedemünzen- &amp; Patreon-Cashback-Bedingungen (2 % / 5 % / 8 % sowie doppeltes Cashback auf Releases der letzten 7 / 30 / 60 Tage) und Widerrufsbelehrung für BAALPHEMOR GAMING.">
+  <meta name="description" content="Allgemeine Geschäftsbedingungen (AGB), Urheber- und Verwertungsrechte, Lizenzrahmen für digitale VTT-Assets und 5E-Module im Direktkauf sowie für individuelle Auftragsarbeiten ab 49,00 € Projektumfang und Widerrufsbelehrung für BAALPHEMOR GAMING.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://baalphemor-gaming.de/vtt-schmiede/agb.html">
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png">
@@ -27,11 +27,7 @@
       --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background:
@@ -45,14 +41,8 @@
       padding-bottom: 60px;
     }
 
-    a {
-      color: var(--gold-bright);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
+    a { color: var(--gold-bright); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     .topbar {
       background: #120f0b;
@@ -80,11 +70,7 @@
       letter-spacing: 0.05em;
     }
 
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
@@ -103,28 +89,11 @@
       text-decoration: none;
     }
 
-    .btn:hover {
-      background: var(--gold);
-      color: #110d09;
-      text-decoration: none;
-    }
+    .btn:hover { background: var(--gold); color: #110d09; text-decoration: none; }
+    .btn-ember { background: var(--ember); border-color: var(--ember); color: #ffffff; }
+    .btn-ember:hover { background: #b93819; color: #ffffff; }
 
-    .btn-ember {
-      background: var(--ember);
-      border-color: var(--ember);
-      color: #ffffff;
-    }
-
-    .btn-ember:hover {
-      background: #b93819;
-      color: #ffffff;
-    }
-
-    .legal-wrap {
-      max-width: 960px;
-      margin: 34px auto 0;
-      padding: 0 24px;
-    }
+    .legal-wrap { max-width: 960px; margin: 34px auto 0; padding: 0 24px; }
 
     .legal-sheet {
       background: var(--bg-panel);
@@ -149,42 +118,12 @@
       margin-bottom: 22px;
     }
 
-    h1 {
-      font-family: var(--font-cinzel);
-      font-size: 1.75rem;
-      color: #ffffff;
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-
-    h2 {
-      font-family: var(--font-cinzel);
-      font-size: 1.18rem;
-      color: var(--gold-bright);
-      margin: 28px 0 10px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(216, 176, 101, 0.14);
-    }
-
-    p {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-bottom: 12px;
-    }
-
-    ul {
-      margin: 8px 0 14px 20px;
-      color: var(--text-muted);
-      font-size: 0.93rem;
-    }
-
-    li {
-      margin-bottom: 7px;
-    }
-
-    strong {
-      color: var(--text-primary);
-    }
+    h1 { font-family: var(--font-cinzel); font-size: 1.75rem; color: #ffffff; margin-bottom: 14px; line-height: 1.3; }
+    h2 { font-family: var(--font-cinzel); font-size: 1.18rem; color: var(--gold-bright); margin: 28px 0 10px; padding-top: 18px; border-top: 1px solid rgba(216, 176, 101, 0.14); }
+    p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 12px; }
+    ul { margin: 8px 0 14px 20px; color: var(--text-muted); font-size: 0.93rem; }
+    li { margin-bottom: 7px; }
+    strong { color: var(--text-primary); }
 
     .callout {
       background: var(--bg-card);
@@ -197,9 +136,7 @@
       color: var(--text-muted);
     }
 
-    .callout.is-ember {
-      border-left-color: var(--ember);
-    }
+    .callout.is-ember { border-left-color: var(--ember); }
 
     code {
       font-family: Consolas, 'Courier New', monospace;
@@ -211,45 +148,18 @@
     }
 
     @media (max-width: 680px) {
-      .legal-sheet {
-        padding: 24px 20px;
-      }
-      h1 {
-        font-size: 1.4rem;
-      }
+      .legal-sheet { padding: 24px 20px; }
+      h1 { font-size: 1.4rem; }
     }
 
     @media print {
-      body {
-        background: #ffffff;
-        color: #111111;
-        padding: 0;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .legal-wrap {
-        margin: 0;
-        max-width: 100%;
-        padding: 0;
-      }
-      .legal-sheet {
-        background: #ffffff;
-        border: none;
-        box-shadow: none;
-        padding: 0;
-      }
-      h1, h2, strong {
-        color: #000000;
-      }
-      p, ul, li, .callout {
-        color: #222222;
-      }
-      .callout {
-        background: #f6f6f6;
-        border: 1px solid #cccccc;
-        border-left: 4px solid #333333;
-      }
+      body { background: #ffffff; color: #111111; padding: 0; }
+      .no-print { display: none !important; }
+      .legal-wrap { margin: 0; max-width: 100%; padding: 0; }
+      .legal-sheet { background: #ffffff; border: none; box-shadow: none; padding: 0; }
+      h1, h2, strong { color: #000000; }
+      p, ul, li, .callout { color: #222222; }
+      .callout { background: #f6f6f6; border: 1px solid #cccccc; border-left: 4px solid #333333; }
     }
   </style>
 </head>
@@ -269,7 +179,7 @@
     <article class="legal-sheet">
       <div class="meta-strip">
         <span>Speicher- &amp; druckfähige Vertragsfassung gem. § 312i Abs. 1 Nr. 4 BGB</span>
-        <span>Fassung: v2.8 · Stand: 22. Dezember 2026</span>
+        <span>Fassung: v3.0 · Stand: 27. Dezember 2026</span>
       </div>
 
       <h1>Allgemeine Geschäftsbedingungen (AGB), Nutzungs- &amp; Verwertungsrechte sowie Widerrufsbelehrung für den Tabletop- &amp; VTT-Shop und die VTT-Schmiede</h1>
@@ -280,158 +190,108 @@
 
       <h2>§ 1 Anbieter, Geltungsbereich, Gast-Bestellung &amp; Kundenkonto</h2>
       <p>
-        (1) Diese Allgemeinen Geschäftsbedingungen gelten für sämtliche Direktkäufe digitaler Shop-Pakete unter <code>baalphemor-gaming.de/shop/</code> sowie für sämtliche Anfragen, Werk- und Dienstleistungsverträge, Sachpaket-Gutscheine („Schmiedebriefe“) und Wertgutscheine über Schmiedemünzen der <strong>VTT-Schmiede</strong> unter <code>baalphemor-gaming.de/vtt-schmiede/</code> zwischen <strong>Michael Stahlschmidt (BAALPHEMOR GAMING)</strong>, Limbecker Straße 13, 44388 Dortmund, E-Mail: <code>info@baalphemor.de</code>, Telefon: +49 170 4003003 (nachfolgend „Anbieter“) und dem jeweiligen Käufer bzw. Auftraggeber (Verbraucher i. S. d. § 13 BGB oder Unternehmer i. S. d. § 14 BGB).
+        (1) Diese Allgemeinen Geschäftsbedingungen gelten für sämtliche Direktkäufe digitaler Shop-Pakete unter <code>baalphemor-gaming.de/shop/</code> sowie für sämtliche Anfragen und Werk-/Dienstleistungsverträge der <strong>VTT-Schmiede</strong> unter <code>baalphemor-gaming.de/vtt-schmiede/</code> zwischen <strong>Michael Stahlschmidt (BAALPHEMOR GAMING)</strong>, Limbecker Straße 13, 44388 Dortmund, E-Mail: <code>info@baalphemor.de</code>, Telefon: +49 170 4003003 (nachfolgend „Anbieter“) und dem jeweiligen Käufer bzw. Auftraggeber (Verbraucher i. S. d. § 13 BGB oder Unternehmer i. S. d. § 14 BGB).
       </p>
       <p>
-        (2) <strong>Bestellung als Gast oder mit optionalem Kundenkonto:</strong> Sämtliche Shop-Direktbestellungen, Werk-Anfragen und Gutschein-Käufe auf <code>baalphemor-gaming.de</code> können wahlweise <strong>als Gast ohne Registrierung</strong> oder über ein <strong>optionales festes Kundenkonto</strong> (Anmeldung per E-Mail und Passwort oder über eine freiwillige OAuth-Verknüpfung mit Patreon) abgegeben werden. Der Käufer bzw. Auftraggeber hält seine Zugangsdaten vertraulich. Bei fertigen Shop-Paketen und Schmiedemünzen-Gutscheinen erfolgt die Bereitstellung des digitalen Download-Zugangs bzw. Gutschein-Codes nach bestätigtem Zahlungseingang (bzw. bei vollständiger Begleichung über bereits freigeschaltete Schmiedemünzen unmittelbar nach Bestellprüfung). Das Absenden einer individuellen Werk-Anfrage in der VTT-Schmiede stellt eine unverbindliche Voranfrage dar; ein verbindlicher Werkvertrag kommt erst durch konkretes Angebot des Anbieters und Bestätigung bzw. Zahlung des Auftraggebers zustande.
-      </p>
-
-      <h2>§ 2 Leistungsgegenstand, VTT-Core-Standard, Korrekturschleife &amp; künstlerische Gestaltung</h2>
-      <p>
-        (1) Der konkrete Leistungsumfang und die verbindliche Raster-Obergrenze (<code>1 Feld = 1 Zoll = 1,50 m / 5 ft</code>) ergeben sich aus der vereinbarten Werkstatt-Stufe im Einzelangebot:
-      </p>
-      <ul>
-        <li><strong>Stufe S (4-Slot Figuren- &amp; Zauber-Baukasten):</strong> 4 frei kombinierbare Schmiede-Slots für Zauber-/Spezialangriffs-Animationen (je 1 Slot, von <code>1x1</code> bis maximal <code>4x4</code> Feldern; mehrstufiger 3-Phasen-Ritualzirkel inkl. 1-Klick-Core-Makro = 2 Slots) und/oder Einheiten-Animationszustände (1 Basis-Figur inkl. Atem-Idle = 1 Slot, jede weitere Bewegungs-, Angriffs- oder 0-TP-Am-Boden-Animation derselben Figur = je 1 Slot; maximal 1 neu gestaltete Kreatur/Charakterfigur pro 4-Slot-Paket).</li>
-        <li><strong>Stufe M (Karten-Erweckung vorhandener eigenlizenzierter Karte, 1 Ebene):</strong> Von kompakten <strong>DIN-A4-Raumplänen (11x8 Felder)</strong> und <strong>DIN-A3-Szenen (16x11 Felder)</strong> bis maximal <strong>32x24 Felder (max. 768 Gesamtzellen, entspricht ca. DIN-A2-Spielplan)</strong>.</li>
-        <li><strong>Stufe L (Kompletter Wunsch-Schauplatz neu geschmiedet, 1 Ebene):</strong> Von <strong>16x11 Feldern (DIN A3)</strong> bis maximal <strong>32x24 Felder (max. 768 Gesamtzellen / ~DIN-A2-Spielplan)</strong>.</li>
-        <li><strong>Stufe XL (Multi-Level, 3er-Szenenset oder Homebrew-/SRD-Portierung):</strong> Bis maximal <strong>44x32 Felder bzw. 1.400 Gesamtzellen (~DIN-A1-Großplan)</strong>, wahlweise als ein zusammenhängender Schauplatz, aufgeteilt auf 2–3 Gebäude-Etagen oder als bis zu 3 kompakte DIN-A3-Szenen (je ca. 20x15 Felder).</li>
-        <li><strong>Großaufträge &amp; dauerhafte Zusammenarbeit (Individuelles Projektangebot):</strong> Umfangreichere Kampagnen-Bände, Mega-Dungeons (&gt; 1.400 Felder), fortlaufende Actual-Play-/Streaming-Begleitungen oder B2B-Kooperationen mit Indie-Autoren und Verlagen werden nach individueller Etappen- und Lizenzvereinbarung (einschließlich optionaler kommerzieller Nutzungsrechte für B2B-Auftraggeber) gesondert kalkuliert.</li>
-      </ul>
-      <p>
-        Ausgeliefert werden standardmäßig modulfreie, auf nativem VTT-Core lauffähige Digitalpakete (z. B. Foundry VTT v12–v14 Core-JSON und Core-Makros ohne Abhängigkeit von fremden Drittmodulen, Fantasy Grounds Unity <code>.mod</code> inkl. <code>VP8-Alpha</code>, Owlbear Rodeo / Universal VTT <code>.dd2vtt</code> sowie 48-kHz-<code>.ogg</code>-Audiodateien). Ein individueller technischer Support auf fremden Kunden-Servern oder für Konflikte mit vom Kunden installierten Fremdmodulen ist nicht geschuldet.
-      </p>
-      <p>
-        (2) <strong>Transparenter KI-Hybrid-Workflow (Vertragsgemäße Beschaffenheit gem. § 327e BGB):</strong> Der Anbieter arbeitet als hybride Kreativ- und Technik-Werkstatt und setzt neben eigenem 3D-CAD, manuellem Compositing, handgeschriebenen VTT-Core-Makros und mehrspurigem Sounddesign in REAPER ausdrücklich auch <strong>generative und assistive Werkzeuge der Künstlichen Intelligenz (KI)</strong> als reguläres Produktionsmittel für Bild-, Animations-, Textur- und Audio-Vorstufen ein. Die schöpferische Konzept-, Bild- und Klangregie, Auswahl, Nachbearbeitung, technische 1-Zoll-Kalibrierung, Mehrspur-Mischung und persönliche Endabnahme im Ziel-VTT liegen stets bei Michael Stahlschmidt. Der Auftraggeber erkennt diesen KI-gestützten Hybrid-Workflow ausdrücklich als vertragsgemäße Herstellungsweise und vereinbarte Produktbeschaffenheit an; der Einsatz von KI-Werkzeugen stellt keinen Sach- oder Rechtsmangel dar.
-      </p>
-      <p>
-        (3) Jeder Festpreis-Auftrag beinhaltet <strong>eine (1) abgestimmte Feinschliff- bzw. Korrekturschleife</strong> im Rahmen der ursprünglich vereinbarten Leistungsbeschreibung. Nachträgliche Motiv- oder Konzeptwechsel nach Produktionsbeginn werden gesondert nach Aufwand angeboten. Dem Auftraggeber ist der bildnerische und klangliche Stil von BAALPHEMOR GAMING aus den öffentlichen Referenz-Showcases vorab bekannt; ein rein subjektives geschmackliches Nichtgefallen bei fachgerecht nach Spezifikation erbrachter Leistung begründet keinen Sachmangel und keinen Anspruch auf Honorarminderung.
+        (2) <strong>Bestellung als Gast oder mit optionalem Kundenkonto:</strong> Sämtliche Shop-Direktbestellungen und Werk-Anfragen auf <code>baalphemor-gaming.de</code> können wahlweise <strong>als Gast ohne Registrierung</strong> oder über ein <strong>optionales festes Kundenkonto</strong> (Anmeldung per E-Mail und Passwort) abgegeben werden. Der Käufer bzw. Auftraggeber hält seine Zugangsdaten vertraulich. Bei fertigen Shop-Paketen erfolgt die Bereitstellung des digitalen Download-Zugangs nach bestätigtem Zahlungseingang (ohne Abonnement-Bindung). Das Absenden einer individuellen Werk-Anfrage in der VTT-Schmiede stellt eine unverbindliche Voranfrage dar; individuelle Auftragsarbeiten werden erst <strong>ab einem Projektumfang von 49,00 €</strong> angenommen, und ein verbindlicher Werkvertrag kommt erst durch konkretes Angebot des Anbieters und Bestätigung bzw. Zahlung des Auftraggebers zustande.
       </p>
 
-      <h2>§ 3 Festpreise (§ 19 UStG), Patreon-Schmiedemünzen-Cashback (2 % / 5 % / 8 % sowie doppeltes Cashback auf Releases der letzten 7 / 30 / 60 Tage), Schmiedebriefe &amp; Gutscheine</h2>
+      <h2>§ 2 Leistungsgegenstand, Mindestumfang für Aufträge (ab 49,00 €), VTT-Core-Standard &amp; Korrekturschleife</h2>
       <p>
-        (1) Alle angegebenen Preise sind Endpreise in Euro. Als Kleinunternehmer gemäß § 19 UStG erhebt der Anbieter keine Umsatzsteuer und weist diese nicht gesondert aus.
-      </p>
-      <p>
-        (2) <strong>Anti-Stacking-Regel für Vorteilscodes, gestaffelter Schmiedemünzen-Cashback (4 € / 7 € / 12 € Patreon) &amp; doppeltes Cashback auf Releases der letzten 7 / 30 / 60 Tage (exklusiv auf baalphemor-gaming.de):</strong> Pro Werk-Auftrag, Shop-Direktkauf oder Sachpaket-Schmiedebrief ist maximal <strong>ein (1)</strong> prozentualer Aktionscode einlösbar; eine Kombination mehrerer Rabattcodes untereinander ist ausgeschlossen. Aktive Mitglieder auf <code>patreon.com/baalphemor</code> (automatisch erkannt bei Anmeldung/Verknüpfung mit Patreon im Portal-Tresor auf <code>baalphemor-gaming.de</code> oder nach E-Mail-Nachweis) erhalten <strong>ausschließlich bei entgeltlichen Direktbestellungen im eigenen Shop und in der VTT-Schmiede auf <code>baalphemor-gaming.de</code></strong> (ausgenommen Schmiedemünzen-Wertgutscheine gem. Abs. 3, unentgeltliche <code>0,00-€</code>-Abrufe über den Schmiedepass gem. § 7 Abs. 3 sowie Käufe über externe Drittplattformen wie Itch.io oder Fantasy Grounds Forge, auf denen die regulären Standardpreise ohne Münz-Anrechnung gelten) eine zweckgebundene Treue-Gutschrift des tatsächlich in Euro gezahlten Betrags in <strong>Schmiedemünzen</strong> (<code>100 Schmiedemünzen = 1,00 €</code> Anrechnungswert):
+        (1) <strong>Fertige Shop-Pakete vs. individuelle Auftragsarbeiten (ab 49,00 €):</strong> Fertig produzierte VTT-Asset-Pakete und 5E-PDF-Module werden zu den im Shop ausgewiesenen Einzel- und Bundle-Preisen im Direktkauf angeboten. Individuelle Auftragsarbeiten in der VTT-Schmiede erfolgen ausschließlich für Projekte ab <code>49,00 €</code> Gesamtumfang gemäß Einzelangebot (<code>1 Feld = 1 Zoll = 1,50 m / 5 ft</code>):
       </p>
       <ul>
-        <li><strong>Reguläres Basis-Cashback (Shop &amp; VTT-Schmiede):</strong> <strong>+2 %</strong> ab der <code>4,00-€-Stufe</code>, <strong>+5 %</strong> ab der <code>7,00-€-Stufe</code> und <strong>+8 %</strong> ab der <code>12,00-€-Stufe</code>.</li>
-        <li><strong>Doppeltes Cashback auf Shop-Releases der letzten 7 / 30 / 60 Tage (stufengebunden):</strong> Erwirbt ein aktives Mitglied entgeltlich im Shop auf <code>baalphemor-gaming.de</code> ein Shop-Paket, dessen Veröffentlichung innerhalb der jeweiligen Stufen-Zeitspanne liegt — <strong>7 Kalendertage</strong> in der <code>4,00-€-Stufe</code>, <strong>30 Kalendertage</strong> in der <code>7,00-€-Stufe</code> bzw. <strong>60 Kalendertage</strong> in der <code>12,00-€-Stufe</code> (sowohl laufend ab Veröffentlichung für neue Zusatzpakete als auch bezogen auf den Zeitpunkt der Patreon-Aktivierung inklusive 14 Kalendertagen Einlösepuffer ab Beitritt, falls ein Release-Stichtag knapp verpasst wurde) —, verdoppelt sich die Münz-Gutschrift auf den in Euro gezahlten Kaufpreis auf <strong>+4 %</strong> (<code>4,00-€-Stufe</code>), <strong>+10 %</strong> (<code>7,00-€-Stufe</code>) bzw. <strong>+16 %</strong> (<code>12,00-€-Stufe</code>).</li>
+        <li><strong>Karten-Erweckung vorhandener eigenlizenzierter Karte (Stufe M · 49,00 € Festpreis, 1 Ebene):</strong> Von kompakten Raumplänen bis maximal <strong>32×24 Felder (max. 768 Gesamtzellen)</strong> inkl. Sichtwänden, Türen, Licht, Wetter und 48-kHz-Raumklang.</li>
+        <li><strong>Individueller 4-Slot Figuren- &amp; Zauber-Auftrag (Exklusivfertigung · ab 52,00 €):</strong> 4 kombinierbare Slots für Wunsch-Zauber, Spezialangriffe oder Einheiten-Animationszustände einer neu gestalteten Figur.</li>
+        <li><strong>Kompletter Wunsch-Schauplatz neu geschmiedet (Stufe L · 69,00 € Community / 92,00 € Exklusiv, 1 Ebene):</strong> Von <strong>16×11 Feldern</strong> bis maximal <strong>32×24 Felder (max. 768 Gesamtzellen)</strong>.</li>
+        <li><strong>Multi-Level, 3er-Szenenset oder Homebrew-/SRD-Portierung (Stufe XL · 129,00 € Community / 169,00 € Exklusiv):</strong> Bis maximal <strong>44×32 Felder bzw. 1.400 Gesamtzellen</strong>, aufgeteilt auf 2–3 Gebäude-Etagen oder bis zu 3 kompakte Szenen.</li>
+        <li><strong>Story-, Voiceline- &amp; Großaufträge (ab 49,00 € Projektumfang nach Abstimmung):</strong> Animierte 2.5D-Storysequenzen, mehrstimmige Hörspiel-Szenen (z. B. bis 1.000 Wörter / 90 s für <code>79,00 €</code>), Figuren-Voiceline-Sets oder größere Kampagnen-Pakete werden nach Vorgespräch kalkuliert.</li>
       </ul>
       <p>
-        Unentgeltlich gewährte Cashback-Prämienmünzen sind nicht in Bargeld auszahlbar, nicht entgeltlich übertragbar und innerhalb von <strong>12 Monaten ab Gutschrift</strong> auf <code>baalphemor-gaming.de</code> einlösbar (für fertige Shop-Assets, individuelle Anpassungen vorhandener Assets sowie Neu-Anfertigungen in der VTT-Schmiede).
+        Ausgeliefert werden standardmäßig modulfreie, auf nativem VTT-Core lauffähige Digitalpakete (Foundry VTT v12–v14 Core-JSON und Core-Makros ohne Abhängigkeit von fremden Drittmodulen, Fantasy Grounds Unity <code>.mod</code> inkl. <code>VP8-Alpha</code>, Owlbear Rodeo 2.0 / Universal VTT <code>.dd2vtt</code>, Roll20-Tokens sowie 48-kHz-<code>.ogg</code>-Audiodateien). Ein individueller technischer Support auf fremden Kunden-Servern oder für Konflikte mit vom Kunden installierten Fremdmodulen ist nicht geschuldet.
       </p>
       <p>
-        (3) <strong>Geschenk-Schmiedebriefe, Schmiedemünzen-Vorratspakete &amp; Bonus-Münzen-Staffel (Wunschbetrag ab 10,00 €, § 2 Abs. 1 Nr. 10 ZAG):</strong> Käufer können Geschenk-Schmiedebriefe bzw. Wertgutscheine über <strong>Schmiedemünzen</strong> als empfohlene Vorratspakete (<code>10,00 € / 25,00 € / 50,00 € / 100,00 €</code>) oder mit frei wählbarem ganzzahligem Euro-Kaufpreis ab <code>10,00 €</code> bis <code>500,00 €</code> (<code>100 Schmiedemünzen = 1,00 €</code> Anrechnungswert im Portal) als Gast oder mit Kundenkonto erwerben. Um gebündelte Käufe für kleinere Einzel-Assets zu fördern, gewährt der Anbieter beim Erwerb von Schmiedemünzen ab bestimmten Kaufpreisschwellen unentgeltliche <strong>Bonus-Schmiedemünzen</strong> zusätzlich zum Basiswert (<code>100 Münzen je 1,00 €</code>):
-      </p>
-      <ul>
-        <li><strong><code>10,00 €</code> bis <code>24,00 €</code> Kaufpreis:</strong> Regulärer Basiswert ohne Bonus (<code>0 %</code> Bonus, z. B. <code>10,00 € = 1.000 Schmiedemünzen</code>, <code>20,00 € = 2.000 Schmiedemünzen</code>).</li>
-        <li><strong><code>25,00 €</code> bis <code>49,00 €</code> Kaufpreis:</strong> <strong><code>+5 %</code> Bonus-Schmiedemünzen</strong> (z. B. <code>25,00 € = 2.625 Schmiedemünzen</code>, <code>40,00 € = 4.200 Schmiedemünzen</code>).</li>
-        <li><strong><code>50,00 €</code> bis <code>99,00 €</code> Kaufpreis:</strong> <strong><code>+10 %</code> Bonus-Schmiedemünzen</strong> (z. B. <code>50,00 € = 5.500 Schmiedemünzen</code>).</li>
-        <li><strong><code>100,00 €</code> bis <code>500,00 €</code> Kaufpreis:</strong> <strong><code>+12 %</code> Bonus-Schmiedemünzen</strong> (z. B. <code>100,00 € = 11.200 Schmiedemünzen</code>).</li>
-      </ul>
-      <p>
-        Bei frei gewählten ganzzahligen Zwischenbeträgen gilt stets ausschließlich der Bonus-Prozentsatz der jeweils erreichten niedrigeren Stufenschwelle (keine anteilige Aufrundung auf die nächsthöhere Stufe). Schmiedemünzen sind ausschließlich in einem geschlossenen Ein-Anbieter-System (§ 2 Abs. 1 Nr. 10 ZAG) für eigene digitale Auftragsarbeiten und Digitalpakete von <strong>BAALPHEMOR GAMING</strong> auf <code>baalphemor-gaming.de</code> einlösbar; ein Umtausch in Bargeld (außerhalb gesetzlicher Widerrufsrechte) sowie ein gewerblicher Weiterverkauf sind ausgeschlossen. Beim Erwerb von Schmiedemünzen bzw. Schmiedebriefen finden keine Münz-Anrechnung und kein zusätzlicher Patreon-Cashback Anwendung; ebenso löst die spätere Bezahlung einer Bestellung mittels Schmiedemünzen keinen erneuten Patreon-Cashback auf den mit Münzen beglichenen Anteil aus. Bei Einlösung gelten zuerst die entgeltlich erworbenen Basismünzen und erst nach deren vollständigem Verbrauch die unentgeltlichen Bonusmünzen als eingesetzt; im Falle eines gesetzlichen Widerrufs ist eine etwaige Rückerstattung stets auf den tatsächlich vom Käufer gezahlten Euro-Kaufpreis begrenzt (kein Auszahlungsanspruch auf unentgeltliche Bonusmünzen).
+        (2) <strong>Transparenter KI-Hybrid-Workflow (Vertragsgemäße Beschaffenheit gem. § 327e BGB):</strong> Der Anbieter arbeitet als hybride Kreativ- und Technik-Werkstatt und setzt neben eigenem 3D-CAD, manuellem Compositing, handgeschriebenen VTT-Core-Makros und mehrspurigem Sounddesign in REAPER ausdrücklich auch <strong>generative und assistive Werkzeuge der Künstlichen Intelligenz (KI)</strong> als reguläres Produktionsmittel für Bild-, Animations-, Textur- und Audio-Vorstufen ein. Die schöpferische Konzept-, Bild- und Klangregie, Auswahl, Nachbearbeitung, technische 1-Zoll-Kalibrierung, Mehrspur-Mischung und persönliche Endabnahme im Ziel-VTT liegen stets bei Michael Stahlschmidt. Der Käufer bzw. Auftraggeber erkennt diesen KI-gestützten Hybrid-Workflow ausdrücklich als vertragsgemäße Herstellungsweise und vereinbarte Produktbeschaffenheit an.
       </p>
       <p>
-        (4) <strong>Sofortige, flexible Einlösung, Zuzahlung &amp; Restguthaben:</strong> Die Freischaltung des Schmiedemünzen-Codes erfolgt nach bestätigtem Zahlungseingang. Der Beschenkte bzw. Inhaber ist an kein starres Beispielpaket gebunden, sondern kann seine Anfrage <strong>sofort ab Freischaltung jederzeit</strong> stellen und die Schmiedemünzen frei für jedes Leistungsfeld der VTT-Schmiede oder für Shop-Pakete einsetzen: Übersteigt das gewählte Projekt (oder eine gewünschte Exklusiv-Fertigung gem. § 5 Abs. 1) das Münzguthaben, wird lediglich der verbleibende Euro-Differenzbetrag manuell zugezahlt; wird ein kleinerer Dienst gewählt, bleibt das Restmünzguthaben im Kundenkonto bzw. als Restguthaben-Code erhalten. Bei der Münz-Einlösung ist die Kombination mit einem weiteren prozentualen Rabattcode ausgeschlossen. Es gilt die gesetzliche dreijährige Verjährungsfrist (§§ 195, 199 BGB zum Jahresende); wünscht der Beschenkte ein urheberrechtlich unzulässiges Motiv (§ 6), bleibt das Guthaben frei für ein rechtmäßiges Wunsch-Motiv oder Digitalpaket nutzbar.
+        (3) Jeder individuelle Festpreis-Auftrag ab <code>49,00 €</code> beinhaltet <strong>eine (1) abgestimmte Feinschliff- bzw. Korrekturschleife</strong> im Rahmen der ursprünglich vereinbarten Leistungsbeschreibung. Nachträgliche Motiv- oder Konzeptwechsel nach Produktionsbeginn werden gesondert nach Aufwand angeboten.
+      </p>
+
+      <h2>§ 3 Preise (§ 19 UStG) &amp; Zahlungsabwicklung im Direktkauf</h2>
+      <p>
+        (1) Alle auf <code>baalphemor-gaming.de</code> angegebenen Preise sind Endpreise in Euro. Als Kleinunternehmer gemäß § 19 UStG erhebt der Anbieter keine Umsatzsteuer und weist diese nicht gesondert aus.
+      </p>
+      <p>
+        (2) Sämtliche Shop-Käufe und Auftragsarbeiten werden direkt in Euro ohne Abonnement und ohne virtuelle Zwischenwährungen abgerechnet. Auf externen Drittplattformen (insb. <code>Itch.io</code> und <code>Fantasy Grounds Forge</code>) gelten die dort ausgewiesenen Plattformpreise und Zahlungsbedingungen des jeweiligen Marktplatzbetreibers (einschließlich etwaiger plattformseitiger Mindestpreisstufen).
       </p>
 
       <h2>§ 4 Urheberrecht, Leistungsschutzrechte an Sounds (§ 85 UrhG), KI-Hybrid-Schutz &amp; Nutzungsrechte</h2>
       <p>
-        (1) <strong>Urheber- und Inhaberschaft bei BAALPHEMOR GAMING (inkl. Sounds &amp; Tonträgerherstellerrecht):</strong> Sämtliche Urheber-, Bearbeitungs-, Sammelwerk- und Leistungsschutzrechte an allen vom Anbieter geschaffenen Grafiken, Karten, 3D-/2D-Renderings, WebM-Animationen, VTT-Skripten/Makros sowie <strong>insbesondere sämtliche Urheber- und Tonträgerhersteller-Leistungsschutzrechte (§§ 2, 85, 86 UrhG) an allen eigens erstellten, synthetisierten, arrangierten, geschnittenen und in REAPER gemischten/gemasterten Soundeffekten, Klangkulissen und Audiodateien (<code>.ogg</code>/<code>.wav</code>/Video-Tonspuren)</strong> entstehen und verbleiben ausschließlich bei <strong>Michael Stahlschmidt (BAALPHEMOR GAMING)</strong>. Reine Ideen, Themenwünsche oder grobe Raumbeschreibungen des Auftraggebers begründen keine Miturheberschaft (§ 8 UrhG).
+        (1) <strong>Urheber- und Inhaberschaft bei BAALPHEMOR GAMING:</strong> Sämtliche Urheber-, Bearbeitungs-, Sammelwerk- und Leistungsschutzrechte an allen vom Anbieter geschaffenen Grafiken, Karten, 3D-/2D-Renderings, WebM-Animationen, VTT-Skripten/Makros sowie sämtliche Urheber- und Tonträgerhersteller-Leistungsschutzrechte (§§ 2, 85, 86 UrhG) an allen in REAPER gemischten und gemasterten Soundeffekten und Audiodateien entstehen und verbleiben ausschließlich bei <strong>Michael Stahlschmidt (BAALPHEMOR GAMING)</strong>.
       </p>
       <p>
-        (2) <strong>Schuldrechtlicher Schutz auch bei KI-gestützten Werkbestandteilen:</strong> Unabhängig davon, in welchem Umfang einzelne visuelle oder akustische Vorstufen unter Einsatz von KI-Werkzeugen (§ 2 Abs. 2) generiert und anschließend redaktionell/technisch weiterverarbeitet wurden, unterliegt das gesamte ausgelieferte Digitalpaket einschließlich aller Einzeldateien und Tonspuren verbindlich den vertraglichen Nutzungsbeschränkungen dieser AGB. Dem Auftraggeber ist es auch schuldrechtlich untersagt, gelieferte Dateien oder Tonspuren unter Berufung auf einen KI-Werkzeugeinsatz zu extrahieren, kommerziell weiterzuverbreiten oder als eigene Werke anzubieten.
+        (2) <strong>Schuldrechtlicher Schutz:</strong> Unabhängig vom Einsatz assistiver oder generativer KI-Vorstufen (§ 2 Abs. 2) unterliegt das gesamte ausgelieferte Digitalpaket einschließlich aller Einzeldateien und Tonspuren verbindlich den vertraglichen Nutzungsbeschränkungen dieser AGB.
       </p>
       <p>
-        (3) <strong>Privates Nutzungsrecht in eigenen aktiven Spielrunden (aufschiebend bedingt durch Vollzahlung bzw. aktive Patreon-Mitgliedschaft bei LP-Treuemodellen):</strong> Erst mit vollständiger Zahlung der vereinbarten Vergütung (§ 158 Abs. 1 BGB) — bzw. bei Patreon-Treue-Freischaltungen nach Erreichen der jeweiligen Loyalitätsstufe über den verknüpften Portal-Tresor und vorbehaltlich einer laufenden aktiven Patreon-Mitgliedschaft gem. § 7 Abs. 4 — erwirbt der Käufer, Auftraggeber bzw. Unterstützer („Lizenznehmer“) ein <strong>einfaches, nicht übertragbares und nicht unterlizenzierbares Nutzungsrecht für den eigenen privaten Gebrauch</strong> in seinen persönlichen Tisch- und Online-Spielrunden. Mitspieler derselben privaten Spielrunde dürfen die Inhalte während der gemeinsamen Spielsitzung auf dem vom Lizenznehmer geführten oder aktiv bespielten VTT-Tisch sehen und bespielen, erhalten jedoch <strong>kein eigenes Recht zum Download, Export, zur Kopie oder zur eigenständigen Weiterverwendung der Rohdateien</strong> (insb. <code>.webm</code>, <code>.png</code>, <code>.webp</code>, <code>.ogg</code>, <code>.mod</code>, <code>.dd2vtt</code>, <code>.js</code>). <strong>Bindung an die aktive Teilnahme:</strong> Diese Mitbenutzungsbefugnis der Spielrunde gilt ausschließlich so lange, wie der Lizenznehmer selbst aktiver Teilnehmer der betreffenden Spielrunde ist; scheidet der Lizenznehmer aus einer Spielgruppe oder einem fremden VTT-Server aus, endet die Nutzungsbefugnis dieser Runde automatisch und die vom Lizenznehmer dort eingebrachten BAALPHEMOR-Dateien sind vom fremden Server zu entfernen. Nicht-exklusive Live-Play-Streams der eigenen Spielrunde sind zulässig, sofern die Rohdateien Dritten nicht isoliert zugänglich gemacht werden.
+        (3) <strong>Dauerhaftes privates Nutzungsrecht in eigenen aktiven Spielrunden (ohne Abo-Zwang):</strong> Mit vollständiger Zahlung der vereinbarten Vergütung (§ 158 Abs. 1 BGB) erwirbt der Käufer bzw. Auftraggeber („Lizenznehmer“) ein <strong>zeitlich unbefristetes, einfaches, nicht übertragbares und nicht unterlizenzierbares Nutzungsrecht für den eigenen privaten Gebrauch</strong> in seinen persönlichen Tisch- und Online-Spielrunden. Mitspieler derselben privaten Spielrunde dürfen die Inhalte während der gemeinsamen Spielsitzung auf dem vom Lizenznehmer geführten oder aktiv bespielten VTT-Tisch sehen und bespielen, erhalten jedoch <strong>kein eigenes Recht zum Download, Export, zur Kopie oder zur eigenständigen Weiterverwendung der Rohdateien</strong> (insb. <code>.webm</code>, <code>.png</code>, <code>.webp</code>, <code>.ogg</code>, <code>.mod</code>, <code>.dd2vtt</code>, <code>.js</code>). Scheidet der Lizenznehmer aus einer fremden Spielgruppe oder einem fremden VTT-Server aus, sind die dort eingebrachten BAALPHEMOR-Dateien vom fremden Server zu entfernen. Nicht-exklusive Live-Play-Streams der eigenen Spielrunde sind zulässig, sofern die Rohdateien Dritten nicht isoliert zugänglich gemacht werden.
       </p>
       <p>
-        (4) Jeglicher gewerblicher Weiterverkauf, jede Unterlizenzierung, Weitergabe in Tauschbörsen, Nutzung der Sounds/Grafiken in fremden Spielen, Apps oder kommerziellen Medienproduktionen sowie das Hochladen in öffentliche Asset-Bibliotheken / Marktplätze durch den Auftraggeber ist ohne gesonderte schriftliche Lizenzvereinbarung untersagt.
+        (4) Jeglicher gewerblicher Weiterverkauf, jede Unterlizenzierung, Weitergabe in Foren, Gruppen-Chats oder Tauschbörsen, Nutzung der Sounds/Grafiken in fremden Spielen, Apps oder kommerziellen Medienproduktionen sowie das Hochladen in öffentliche Asset-Bibliotheken ist ohne gesonderte schriftliche Lizenzvereinbarung untersagt.
       </p>
 
-      <h2>§ 5 Exklusiv-Tarif (100 %) vs. Community-Schmiede-Tarif (bis zu -25 %) &amp; volle Weiterverwertungsfreiheit</h2>
+      <h2>§ 5 Exklusiv-Tarif (100 %) vs. Community-Schmiede-Tarif (bis zu -25 %) bei Auftragsarbeiten</h2>
       <div class="callout is-ember">
-        <strong>Wesentliche Tarifweiche für Auftragsarbeiten:</strong> Im Einzelangebot wählt der Auftraggeber verbindlich zwischen dem <strong>Exklusiv-/Individual-Tarif (100 %)</strong> mit Veröffentlichungssperre und dem vergünstigten <strong>Community-Schmiede-Tarif (bis zu -25 % Nachlass)</strong>, bei dem BAALPHEMOR GAMING das geschmiedete Werkstück uneingeschränkt kommerziell und für die Community weiterverwerten darf.
+        <strong>Tarifweiche für Auftragsarbeiten ab 49,00 €:</strong> Im Einzelangebot wählt der Auftraggeber zwischen dem <strong>Exklusiv-/Individual-Tarif (100 %)</strong> mit Veröffentlichungssperre und dem vergünstigten <strong>Community-Schmiede-Tarif (bis zu -25 % Nachlass)</strong>, bei dem BAALPHEMOR GAMING das geschmiedete Werkstück frei weiterverwerten darf.
       </div>
       <p>
-        (1) <strong>Exklusiv- / Individual-Tarif (100 % Festpreis, inkl. Stufe M):</strong> Bucht der Auftraggeber den regulären Exklusiv- bzw. Individual-Tarif, verpflichtet sich der Anbieter vertraglich zur Exklusiv-Zurückhaltung: Das individuell für den Auftraggeber gefertigte Werkstück (bzw. das private VTT-Konfigurationspaket der Stufe M) wird vom Anbieter weder auf Patreon noch in eigenen oder fremden Online-Shops veröffentlicht, weiterverkauft oder in öffentlichen Showcases gezeigt.
+        (1) <strong>Exklusiv- / Individual-Tarif (100 % Festpreis):</strong> Das individuell für den Auftraggeber gefertigte Werkstück wird vom Anbieter weder in eigenen noch in fremden Online-Shops weiterverkauft oder in öffentlichen Showcases veröffentlicht.
       </p>
       <p>
-        (2) <strong>Community-Schmiede-Tarif (bis zu -25 % Preisnachlass):</strong> Entscheidet sich der Auftraggeber für den vergünstigten Community-Schmiede-Tarif und lässt der Anbieter das Motiv hierfür zu, entfällt im Gegenzug für den Preisnachlass jede Exklusiv- oder Veröffentlichungssperre. <strong>Michael Stahlschmidt (BAALPHEMOR GAMING) ist in diesem Fall berechtigt, das geschmiedete Werkstück insgesamt sowie in allen Einzelteilen, Phasen, Tonspuren, Makros und abgeleiteten Varianten zeitlich, räumlich und inhaltlich unbeschränkt nach freiem eigenem Ermessen kommerziell und nicht-kommerziell zu verwerten, weiterzuverkaufen, zu vervielfältigen, zu bearbeiten und zu verbreiten</strong> — insbesondere über eigene Webseiten und Shops (<code>baalphemor-gaming.de</code>), Abonnement-Plattformen (z. B. Patreon-Rüstkammer und Schmiedepass), Crowdfunding-Kampagnen (z. B. Kickstarter), Dritt-Marktplätze (z. B. Itch.io, Fantasy Grounds Forge, Owlbear Rodeo), eigene Video- und Computerspiele sowie zur plattformübergreifenden Eigenwerbung (Showcases, YouTube, Social Media, Paid Ads). Die Veröffentlichung erfolgt anonymisiert ohne Nennung des Klarnamens des Auftraggebers. Eine gesonderte Vergütungs- oder Abrechnungspflicht gegenüber dem Auftraggeber besteht darüber hinaus nicht (vollständige Abgeltung durch den gewährten Auftragspreisnachlass).
+        (2) <strong>Community-Schmiede-Tarif (bis zu -25 % Preisnachlass):</strong> Im Gegenzug für den Preisnachlass ist <strong>Michael Stahlschmidt (BAALPHEMOR GAMING)</strong> berechtigt, das geschmiedete Werkstück insgesamt sowie in Einzelteilen, Phasen, Tonspuren, Makros und abgeleiteten Varianten zeitlich, räumlich und inhaltlich unbeschränkt kommerziell und nicht-kommerziell über eigene Shops (<code>baalphemor-gaming.de</code>), Dritt-Marktplätze (z. B. Itch.io, Fantasy Grounds Forge), Crowdfunding, Spiele und Eigenwerbung anonymisiert weiterzuverwerten.
       </p>
       <p>
-        (3) <strong>Vorsorgliche Rechteeinräumung an Kundenskizzen &amp; Neutralisierungsrecht:</strong> Soweit der Auftraggeber im Community-Schmiede-Tarif eigene Handskizzen, Grundrisse, Lagepläne oder Beschreibungstexte einreicht, die ausnahmsweise eigene urheberrechtliche Schöpfungshöhe erreichen, räumt der Auftraggeber dem Anbieter daran mit Auftragsbestätigung ein <strong>unwiderrufliches, unentgeltliches, zeitlich, räumlich und inhaltlich unbeschränktes, unterlizenzierbares Recht zur Bearbeitung, Umgestaltung und kommerziellen wie nicht-kommerziellen Verwertung</strong> für alle in Abs. 2 genannten Nutzungsarten ein. Der Anbieter ist berechtigt, spezifische Namen, Wappen, Beschriftungen oder Details vor einer Weiterverwertung nach freiem Ermessen abzuwandeln und zu neutralisieren.
-      </p>
-      <p>
-        (4) <strong>Freier Zulassungsvorbehalt:</strong> Es besteht kein Rechtsanspruch auf Zulassung zum Community-Schmiede-Tarif. Der Anbieter prüft vor Angebotsabgabe nach freiem Ermessen, ob ein Wunschmotiv frei von Rechten Dritter und für das allgemeine Katalog- und Community-Archiv geeignet ist; andernfalls wird der Auftrag ausschließlich im Exklusiv-/Individual-Tarif angeboten oder abgelehnt.
+        (3) <strong>Rechteeinräumung an Kundenskizzen &amp; Zulassungsvorbehalt:</strong> Reicht der Auftraggeber im Community-Schmiede-Tarif eigene Handskizzen oder Beschreibungen ein, räumt er dem Anbieter daran ein unwiderrufliches, unentgeltliches Recht zur Bearbeitung, Neutralisierung und Verwertung gemäß Abs. 2 ein. Ein Anspruch auf Zulassung zum Community-Tarif besteht nicht.
       </p>
 
-      <h2>§ 6 Rechtegarantie des Auftraggebers, Verbot fremder Kaufbuch-Konvertierung &amp; Freistellung</h2>
+      <h2>§ 6 Rechtegarantie des Auftraggebers &amp; Verbot fremder Kaufbuch-Konvertierung</h2>
       <p>
-        (1) <strong>Keine gewerbliche Konvertierung fremder Kauf-PDFs:</strong> Der Anbieter führt keine entgeltliche Konvertierung oder Extraktion fremder urheberrechtlich geschützter Verlags-Kaufabenteuer, Regelbücher oder Kaufmodule (z. B. Wizards of the Coast, Ulisses Spiele, Paizo, Pegasus) durch — auch dann nicht, wenn der Auftraggeber ein privates Exemplar rechtmäßig erworben hat. Systemportierungen (Leistungsfeld 01) erfolgen ausschließlich für eigene Homebrew-Inhalte des Auftraggebers sowie für freie Open-License-/SRD-Inhalte (insb. <code>D&amp;D 5E SRD 5.1 CC-BY-4.0</code> und <code>Forged in the Dark CC-BY-3.0</code> ohne geschützte Fremdmarken).
+        (1) Der Anbieter führt keine entgeltliche Konvertierung oder Extraktion fremder urheberrechtlich geschützter Verlags-Kaufabenteuer, Regelbücher oder Kaufmodule durch. Systemportierungen erfolgen ausschließlich für eigene Homebrew-Inhalte des Auftraggebers sowie freie Open-License-/SRD-Inhalte (insb. <code>D&amp;D 5E SRD 5.1 CC-BY-4.0</code> und <code>Forged in the Dark CC-BY-3.0</code> ohne geschützte Fremdmarken).
       </p>
       <p>
-        (2) <strong>Privates VTT-Konfigurationspaket bei lizenzierten Karten (Stufe M):</strong> Reicht der Auftraggeber in Stufe M eine von ihm rechtmäßig für den Privatgebrauch lizenzierte Karte ein, erstellt der Anbieter ausschließlich ein privates technisches VTT-Konfigurations- und Overlay-Paket (Wand-, Licht-, Tür- und Sound-Koordinaten sowie eigene BAALPHEMOR-Effektlayer) ohne öffentliches Re-Hosting oder Weiterverkauf der fremden Kartengrafik.
-      </p>
-      <p>
-        (3) <strong>Rechtegarantie &amp; Haftungsfreistellung:</strong> Der Auftraggeber versichert, dass sämtliche von ihm eingereichten Vorlagen, Texte, Skizzen und Wunschvorgaben (insbesondere im Community-Schmiede-Tarif gem. § 5 Abs. 2) frei von Urheber-, Marken-, Kennzeichen- und Persönlichkeitsrechten Dritter sind. Der Auftraggeber stellt den Anbieter von sämtlichen berechtigten Ansprüchen Dritter einschließlich angemessener Rechtsverteidigungskosten frei, die aus einer schuldhaften Verletzung dieser Zusicherung resultieren.
+        (2) Der Auftraggeber versichert, dass sämtliche von ihm eingereichten Vorlagen, Karten (Stufe M), Texte und Skizzen frei von Rechten Dritter sind bzw. rechtmäßig für den privaten Gebrauch lizenziert wurden, und stellt den Anbieter von berechtigten Ansprüchen Dritter bei schuldhafter Verletzung frei.
       </p>
 
-      <h2>§ 7 Patreon-Staffelung (1 € / 4 € / 7 € / 12 €), Zentrale Auslieferung auf baalphemor-gaming.de, Stichtags-Schmiedepass (7 / 30 / 60 Tage) &amp; Treue-Meilensteine</h2>
+      <h2>§ 7 Digitale Bereitstellung, Abruffrist &amp; Mängelrechte</h2>
       <p>
-        (1) <strong>Zentrale Bereitstellung sämtlicher Patreon-Vorteile über den Portal-Tresor auf baalphemor-gaming.de:</strong> Abonnements auf <code>patreon.com/baalphemor</code> unterliegen den Nutzungs- und Abrechnungsbedingungen von Patreon. Die technische Auslieferung und Freischaltung sämtlicher digitaler Tabletop-, VTT- und Treue-Vorteile von <strong>BAALPHEMOR GAMING</strong> (Patreon-Rüstkammer, Schmiedepass-Downloads, LP-Treuemodelle sowie Schmiedemünzen-Cashback) erfolgt <strong>ausschließlich zentral über den integrierten Kunden- und Patreon-OAuth-Login („Mein Tresor“) auf <code>baalphemor-gaming.de</code></strong>; ein gesonderter Datei-Upload von ZIP-Paketen auf Patreon selbst ist nicht geschuldet. Auf <code>baalphemor-gaming.de</code> gelten folgende Stufen: <code>1,00 € / Monat (Weggefährte)</code> dient als Basis-Support zum Aufbau von Loyalitätspunkten (<code>1 € = 1 LP</code> exklusiv für Patreon-Unterstützungen; reguläre Direktkäufe im Shop und Werk-Aufträge vergeben keine Loyalitätspunkte); ab <code>4,00 € / Monat (Gefährte)</code>, <code>7,00 € / Monat (Bannerträger)</code> bzw. <code>12,00 € / Monat (Schirmherr)</code> greift das abgestufte Rüstkammer-, Schmiedepass- und Schmiedemünzen-Cashback-Modell (<code>+2 % / +5 % / +8 %</code> regulär bzw. <code>+4 % / +10 % / +16 %</code> Neuheiten-Cashback gem. § 3 Abs. 2).
-      </p>
-      <p>
-        (2) <strong>Dauerhafte Patreon-Rüstkammer (ohne Zeitablauf für aktive Mitglieder ab 4 €):</strong> Aktive Mitglieder ab der <code>4,00-€-Stufe</code> erhalten sofort ab Beitritt und während der gesamten Dauer ihrer aktiven Mitgliedschaft im Portal-Tresor Zugriff auf eine <strong>mitwachsende Supporter-Basisbibliothek („Patreon-Rüstkammer“)</strong> mit kleineren exklusiven Spieltisch-, Showcase- und Mini-Assets (ohne starre monatliche Mindeststückzahl-Verpflichtung). Mit Beendigung der Mitgliedschaft endet der Anspruch auf den Abruf der Rüstkammer sowie zukünftige Rüstkammer-Erweiterungen.
-      </p>
-      <p>
-        (3) <strong>Stichtagsgebundener Schmiedepass (7 Tage / 30 Tage / 60 Tage ab Asset-Release — Schutz aktiver Unterstützer, 0 Cashback bei Gratis-Abruf):</strong> Ergänzend zur Rüstkammer stellt der Anbieter ausgewählte neu veröffentlichte VTT-Pakete, Spielhilfen und Ergebnisse aus dem Community-Schmiede-Tarif (§ 5 Abs. 2; ausgenommen gesonderte Komplett-/Kampagnen-Bundles und Bücher, jeweils ohne starre monatliche Mindeststückzahl-Verpflichtung) im Rahmen des <strong>Schmiedepasses</strong> ohne Zusatzkosten (<code>0,00 €</code>) im Portal-Tresor auf <code>baalphemor-gaming.de</code> zum Download bereit. Hierfür gelten verbindlich folgende Stichtags- und Fristenregeln:
-      </p>
-      <ul>
-        <li><strong>Stichtags-Voraussetzung („Aktiv zum Release-Zeitpunkt“):</strong> Ein unentgeltlicher Abruf über den Schmiedepass setzt zwingend voraus, dass der Unterstützer <strong>bereits im Zeitpunkt der offiziellen Veröffentlichung des jeweiligen Pakets (<code>Release-Stichtag</code>) eine aktive, ununterbrochene kostenpflichtige Patreon-Mitgliedschaft mindestens auf der <code>4,00-€-Stufe</code></strong> unterhalten hat. Erfolgt der Neu-Beitritt, ein Wiederabschluss nach vorangegangener Kündigung/Pause oder der Wechsel von der <code>1,00-€-Stufe</code> auf mindestens <code>4,00 €</code> erst <strong>nach</strong> dem Release-Stichtag eines Pakets, ist dieses bereits zuvor erschienene Paket nicht nachträglich im kostenfreien Schmiedepass enthalten; fällt das Paket jedoch in das jeweilige Stufen-Zeitfenster der letzten <code>7 / 30 / 60 Kalendertage</code> (§ 3 Abs. 2), erhält das Mitglied beim regulären Shop-Erwerb automatisch das <strong>doppelte Schmiedemünzen-Cashback (+4 % / +10 % / +16 %)</strong>, und seine Mitgliedschaft gilt unmittelbar für alle zeitlich nachfolgenden Schmiedepass-Releases.</li>
-        <li><strong>Gestaffelte Abruffrist ab Release-Stichtag (<code>7 / 30 / 60 Tage</code>):</strong> War das Mitglied zum Release-Stichtag berechtigt aktiv (ab <code>4,00 €</code>), steht das Paket ab Veröffentlichung für <strong>7 Kalendertage</strong> in der <code>4,00-€-Stufe (Gefährte)</code>, für <strong>30 Kalendertage</strong> in der <code>7,00-€-Stufe (Bannerträger)</code> und für <strong>60 Kalendertage</strong> in der <code>12,00-€-Stufe (Schirmherr)</code> — zusätzlich inkl. etwaiger <code>280 px</code> Retina-UHD-Master und <code>300 DPI</code> Tisch-PDFs — im Portal-Tresor zum Abruf bereit. Wechselt ein bereits zum Release-Stichtag auf mindestens <code>4,00 €</code> aktives Mitglied ohne Unterbrechung auf eine höhere Stufe (<code>7,00 €</code> bzw. <code>12,00 €</code>), erweitert sich sein Abruffenster für das betreffende Release auf die Frist der höheren Stufe (30 bzw. 60 Tage ab Release).</li>
-        <li><strong>Kein Cashback auf 0,00-€-Schmiedepass-Abrufe &amp; Weiternutzung fristgerecht geladener Pakete:</strong> Da beim Abruf über den Schmiedepass kein Kaufpreis in Euro gezahlt wird (<code>0,00 €</code>), werden hierfür keine Schmiedemünzen und kein Cashback gutgeschrieben. Pakete, die ein berechtigtes Mitglied innerhalb seiner laufenden Abruffrist im Portal-Tresor abruft, werden seinem Konto dauerhaft für die private Spielrunden-Nutzung gemäß § 4 Abs. 3 zugeordnet. Nach Ablauf des jeweiligen Abruffensters ist das Paket regulär über den Einzelkauf-Shop erhältlich.</li>
-      </ul>
-      <p>
-        (4) <strong>Garantierte Treue-Meilensteine (ab 10 LP / 50 LP / 100 LP), Bindung an aktive Patreon-Mitgliedschaft &amp; Lizenzwert bei Rechtsverletzungen:</strong> Stammgast-Boni und exklusive VTT-Treuepakete (insb. ab <code>10 LP</code> kompakte Ambiente- und Licht-Assets wie das <em>Animierte Lagerfeuer mit Knistern &amp; VTT-Licht</em>, ab <code>50 LP</code> animierte <code>3x3</code>-Großmodelle wie der <em>Untote Riese</em>, ab <code>100 LP</code> interaktive <code>4x4</code>-Bossmodelle wie der <em>Boss-Drache</em> sowie weitere stufenweise ergänzte LP-Treuepakete) werden ausschließlich als <strong>garantierte Treue-Meilensteine nach kumuliertem Patreon-Loyalitätsstand</strong> über den persönlichen Portal-Tresor vergeben; kostenpflichtige Zufalls-Verlosungen oder Lotterien finden nicht statt (§ 3 GlüStV 2021). <strong>Voraussetzung aktiver Patreon-Unterstützung:</strong> Während die gesammelten Lifetime-LP und der Ordensrang in der Supporter-Liste dauerhaft erhalten bleiben, gelten der Download-Abruf, Updates sowie die aktive Spieltisch-Nutzungslizenz sämtlicher unentgeltlich über Loyalitätspunkte freigeschalteten LP-Treuemodelle <strong>ausschließlich für die Dauer einer aktiven kostenpflichtigen Patreon-Mitgliedschaft auf <code>patreon.com/baalphemor</code> (bereits ab der <code>1,00-€</code>-Monatsstufe aktiv)</strong>. Bei Beendigung oder Pause der Patreon-Mitgliedschaft ruht das Nutzungsrecht an den LP-Treuemodellen (im Unterschied zu regulär im Shop gekauften Paketen und fristgerecht über den Schmiedepass abgerufenen Paketen gem. Abs. 3) und lebt bei Wiederaufnahme einer aktiven Patreon-Stufe auf Basis des gespeicherten LP-Stands automatisch wieder auf. Sämtliche LP-Treuemodelle unterliegen streng dem persönlichen Spielrunden-Nutzungsrecht gemäß § 4 Abs. 3 und 4 (keine Weitergabe in Foren, Gruppen-Chats, Tauschbörsen oder an fremde Runden). Für die Bemessung des Schadensersatzes im Wege der Lizenzanalogie (§ 97 Abs. 2 Satz 3 UrhG) bei unberechtigter Vervielfältigung, Weitergabe oder Nutzung außerhalb der Lizenzbedingungen entspricht der reguläre Einzellizenz-Gegenwert eines kompakten <code>1x1</code>/<code>2x2</code>-LP-Treuepakets (ab <code>10 LP</code>) <code>9,99 €</code>, eines <code>3x3</code>-Treue-Großmodells (ab <code>50 LP</code>) dem Stufe-S-Katalogpreis von <code>39,00 €</code> und eines interaktiven <code>4x4</code>-Bossmodells (ab <code>100 LP</code>) dem Exklusiv-Katalogpreis von <code>52,00 €</code> je Einzellizenz; weitergehende Unterlassungs- und Schadensersatzansprüche bleiben unberührt.
+        Gekaufte Shop-Pakete sowie fertiggestellte Auftragsdateien werden dem Käufer bzw. Auftraggeber über das Kundenkonto bzw. einen geschützten EU-Download-Link (mindestens 30 Tage Abruffrist) zur Verfügung gestellt; der Käufer sichert die Archive innerhalb dieser Frist eigenverantwortlich lokal. Es gelten die gesetzlichen Mängelhaftungsrechte für digitale Produkte (§§ 327 ff. BGB). Technische Import-, Wand-, Alpha- oder Soundfehler bessert der Anbieter kostenfrei nach.
       </p>
 
-      <h2>§ 8 Digitale Bereitstellung, Abruffrist &amp; Mängelrechte</h2>
-      <p>
-        Fertiggestellte Auftragsdateien werden dem Auftraggeber über einen geschützten EU-Download-Link (mindestens 30 Tage Abruffrist) zur Verfügung gestellt; der Auftraggeber sichert die Dateien innerhalb dieser Frist eigenverantwortlich auf einem lokalen Speichermedium. Es gelten die gesetzlichen Mängelhaftungsrechte für digitale Produkte (§§ 327 ff. BGB). Technische Import-, Wand-, Alpha- oder Soundfehler bessert der Anbieter kostenfrei nach.
-      </p>
-
-      <h2>§ 9 Gesetzliche Widerrufsbelehrung &amp; vorzeitiges Erlöschen bei digitalen Inhalten / Spezialanfertigungen</h2>
+      <h2>§ 8 Gesetzliche Widerrufsbelehrung &amp; vorzeitiges Erlöschen bei digitalen Inhalten / Spezialanfertigungen</h2>
       <div class="callout">
-        <strong>Transparenter Verbraucherschutz-Hinweis:</strong> Für unverbindliche Voranfragen über das Webformular entsteht noch kein Vertrag. Erst bei verbindlicher Annahme eines Angebots bzw. Kauf eines digitalen Schmiedebriefs greift das gesetzliche 14-tägige Widerrufsrecht für Verbraucher — sowie dessen gesetzliches Erlöschen bei individuellen Spezialanfertigungen bzw. sofortigem Ausführungsbeginn nach ausdrücklicher Zustimmung (§ 312g Abs. 2 Nr. 1, § 356 Abs. 4 und Abs. 5 BGB).
+        <strong>Verbraucherschutz-Hinweis:</strong> Für unverbindliche Voranfragen über das Webformular entsteht noch kein Vertrag. Bei verbindlichen Bestellungen digitaler Inhalte oder Werkleistungen greift das gesetzliche 14-tägige Widerrufsrecht für Verbraucher — sowie dessen gesetzliches Erlöschen bei individuellen Spezialanfertigungen bzw. sofortigem Download-/Ausführungsbeginn nach ausdrücklicher Zustimmung (§ 312g Abs. 2 Nr. 1, § 356 Abs. 4 und Abs. 5 BGB).
       </div>
       <p>
-        <strong>1. Widerrufsrecht (§ 355 BGB):</strong> Verbraucher haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses. Um dein Widerrufsrecht auszuüben, musst du uns (<strong>Michael Stahlschmidt, BAALPHEMOR GAMING, Limbecker Straße 13, 44388 Dortmund, Tel.: +49 170 4003003, E-Mail: info@baalphemor.de</strong>) mittels einer eindeutigen Erklärung (z. B. per E-Mail oder Brief) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Zur Wahrung der Frist reicht es aus, dass du die Mitteilung vor Ablauf der Widerrufsfrist absendest.
+        <strong>1. Widerrufsrecht (§ 355 BGB):</strong> Verbraucher haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses. Um dein Widerrufsrecht auszuüben, musst du uns (<strong>Michael Stahlschmidt, BAALPHEMOR GAMING, Limbecker Straße 13, 44388 Dortmund, Tel.: +49 170 4003003, E-Mail: info@baalphemor.de</strong>) mittels einer eindeutigen Erklärung (z. B. per E-Mail oder Brief) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren.
       </p>
       <p>
-        <strong>2. Folgen des Widerrufs &amp; Wertersatz (§ 357a Abs. 2 BGB):</strong> Wenn du diesen Vertrag wirksam widerrufst, bevor das Widerrufsrecht erloschen ist, haben wir dir alle Zahlungen unverzüglich und spätestens binnen vierzehn Tagen ab Eingang deines Widerrufs über dasselbe Zahlungsmittel zurückzuzahlen. Hast du verlangt, dass unsere digitale Dienstleistung während der Widerrufsfrist beginnen soll, so hast du uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zum Widerrufszeitpunkt bereits erbrachten Leistung im Vergleich zum Gesamtumfang des Vertrags entspricht.
+        <strong>2. Folgen des Widerrufs (§ 357a BGB):</strong> Wenn du diesen Vertrag wirksam widerrufst, bevor das Widerrufsrecht erloschen ist, haben wir dir alle Zahlungen unverzüglich und spätestens binnen vierzehn Tagen ab Eingang deines Widerrufs über dasselbe Zahlungsmittel zurückzuzahlen.
       </p>
       <p>
-        <strong>3. Ausschluss &amp; vorzeitiges Erlöschen bei individuellen digitalen Werk- und Dienstleistungen (§ 312g Abs. 2 Nr. 1 &amp; § 356 Abs. 4 BGB):</strong> Soweit nicht vorgefertigte digitale Werkstücke nach individueller Auswahl oder Bestimmung des Verbrauchers eindeutig auf dessen persönliche Kampagnen-Spezifikation zugeschnitten werden, besteht kein Widerrufsrecht gem. § 312g Abs. 2 Nr. 1 BGB. Im Übrigen erlischt das Widerrufsrecht bei Verträgen zur Erbringung digitaler Dienstleistungen gem. § 356 Abs. 4 BGB vollständig, sobald wir die Leistung vollständig erbracht haben und mit der Ausführung erst begonnen haben, nachdem du ausdrücklich zugestimmt und deine Kenntnis vom Verlust des Widerrufsrechts bei vollständiger Vertragserfüllung bestätigt hast.
+        <strong>3. Ausschluss &amp; vorzeitiges Erlöschen (§ 312g Abs. 2 Nr. 1, § 356 Abs. 4 &amp; Abs. 5 BGB):</strong> Soweit digitale Werkstücke nach individueller Spezifikation des Verbrauchers angefertigt werden, besteht kein Widerrufsrecht gem. § 312g Abs. 2 Nr. 1 BGB. Bei sofort bereitgestellten digitalen Shop-Downloads erlischt das Widerrufsrecht gem. § 356 Abs. 5 BGB mit Beginn der Ausführung, nachdem du ausdrücklich zugestimmt und deine Kenntnis vom Verlust des Widerrufsrechts bestätigt hast.
       </p>
       <p>
-        <strong>4. Vorzeitiges Erlöschen bei sofort bereitgestellten digitalen Inhalten (§ 356 Abs. 5 BGB):</strong> Bei Verträgen über die Bereitstellung digitaler Inhalte, die nicht auf einem körperlichen Datenträger geliefert werden, erlischt das Widerrufsrecht sofort mit Beginn der Vertragsausführung, nachdem du (a) ausdrücklich zugestimmt hast, dass wir mit der Vertragsausführung vor Ablauf der Widerrufsfrist beginnen, (b) deine Kenntnis bestätigt hast, dass du hierdurch dein Widerrufsrecht verlierst, und (c) wir dir diese Bestätigung auf einem dauerhaften Datenträger (per E-Mail) zur Verfügung gestellt haben.
-      </p>
-      <p>
-        <strong>5. Muster-Widerrufsformular:</strong> An Michael Stahlschmidt, Limbecker Straße 13, 44388 Dortmund, E-Mail: <code>info@baalphemor.de</code> — <em>„Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden digitalen Leistung / den Kauf des folgenden Schmiedebriefs (*) — Bestellt am (*) — Name &amp; Anschrift des/der Verbraucher(s) — Datum.“</em> (*) Unzutreffendes streichen.
+        <strong>4. Muster-Widerrufsformular:</strong> An Michael Stahlschmidt, Limbecker Straße 13, 44388 Dortmund, E-Mail: <code>info@baalphemor.de</code> — <em>„Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf des folgenden digitalen Pakets / die Erbringung der folgenden digitalen Leistung (*) — Bestellt am (*) — Name &amp; Anschrift des/der Verbraucher(s) — Datum.“</em> (*) Unzutreffendes streichen.
       </p>
 
-      <h2>§ 10 Datenschutz, Markenunabhängigkeit &amp; Schlussbestimmungen</h2>
+      <h2>§ 9 Datenschutz, Markenunabhängigkeit &amp; Schlussbestimmungen</h2>
       <p>
-        (1) Personenbezogene Kontaktdaten, Kontodaten (bei freiwilliger Anlage eines Kundenkontos inkl. gehashtem Passwort bzw. freiwilliger Patreon-OAuth-Statusabfrage) und Auftragsbeschreibungen werden ausschließlich zweckgebunden zur Vertragsanbahnung, Kontoführung, Gutschein-Verwaltung und gesetzlichen Rechnungsarchivierung (Art. 6 Abs. 1 lit. b und c DSGVO) verarbeitet. Für angemeldete Sitzungen wird ausschließlich ein technisch notwendiges Sitzungs-Cookie (§ 25 Abs. 2 Nr. 2 TDDDG) gesetzt; es werden keine externen Werbe-Pixel oder Tracking-Cookies eingesetzt.
+        (1) Personenbezogene Kontaktdaten, optionale Kundenkontodaten (mit gehashtem Passwort) und Bestell-/Auftragsdaten werden ausschließlich zweckgebunden zur Vertragsabwicklung, Download-Bereitstellung und gesetzlichen Rechnungsarchivierung (Art. 6 Abs. 1 lit. b und c DSGVO) verarbeitet. Es werden keine externen Werbe-Pixel oder Tracking-Cookies eingesetzt.
       </p>
       <p>
-        (2) Kompatibilitätsangaben wie <em>„Foundry VTT“</em>, <em>„Fantasy Grounds Unity“</em>, <em>„Owlbear Rodeo“</em>, <em>„Roll20“</em> oder <em>„5E SRD 5.1“</em> dienen ausschließlich der sachlichen Beschreibung der technischen Dateiformat-Kompatibilität (§ 23 Nr. 3 MarkenG); es besteht keine gesellschaftsrechtliche Verbindung zu den jeweiligen Plattformbetreibern.
+        (2) Kompatibilitätsangaben wie <em>„Foundry VTT“</em>, <em>„Fantasy Grounds Unity“</em>, <em>„Owlbear Rodeo“</em>, <em>„Roll20“</em> oder <em>„5E SRD 5.1“</em> dienen ausschließlich der sachlichen Beschreibung der technischen Dateiformat-Kompatibilität (§ 23 Nr. 3 MarkenG).
       </p>
       <p>
-        (3) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Gegenüber Verbrauchern bleibt der Schutz durch zwingende Bestimmungen des Staates ihres gewöhnlichen Aufenthalts unberührt. Zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle sind wir nicht verpflichtet und nicht bereit (§ 36 VSBG).
+        (3) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle sind wir nicht verpflichtet und nicht bereit (§ 36 VSBG).
       </p>
     </article>
   </main>

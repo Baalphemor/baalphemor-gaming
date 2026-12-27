@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4-Slot Baukasten (39 € / 52 €) — Figur, Zauber &amp; Spezialangriff | BAALPHEMOR GAMING VTT-Schmiede</title>
-  <meta name="description" content="Stelle dir im 39-EUR-Paket (Stufe S) der BAALPHEMOR GAMING VTT-Schmiede 4 freie Schmiede-Slots aus animierter Einheit, Bewegungs-/Angriffs-Zuständen und individuellen Wunsch-Zaubern inkl. 48-kHz-Sound zusammen.">
+  <title>4-Slot Baukasten (52,00 € Exklusiv) — Figur, Zauber &amp; Spezialangriff | BAALPHEMOR GAMING VTT-Schmiede</title>
+  <meta name="description" content="Stelle dir im 52-EUR-Exklusivpaket (Stufe S) der BAALPHEMOR GAMING VTT-Schmiede 4 freie Schmiede-Slots aus animierter Einheit, Bewegungs-/Angriffs-Zuständen und individuellen Wunsch-Zaubern inkl. 48-kHz-Sound zusammen.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://baalphemor-gaming.de/vtt-schmiede/paket-einheiten-und-zauber.html">
 
@@ -750,7 +750,6 @@
         <a href="../shop/">Shop</a>
         <a href="../vtt-schmiede/" aria-current="page" class="is-nav-active">VTT-Schmiede</a>
         <a href="../hoerbuecher/">Hörspiele</a>
-        <a href="../treuebonus/">Treuebonus</a>
         <a href="../auritan/">PC-Spiel</a>
         <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="nav-balphemor-pill" title="Zur Dachmarke www.baalphemor.de">
           <span>BAALPHEMOR.DE</span>
@@ -769,7 +768,6 @@
       <a href="../shop/" class="mobile-link">Shop ➔</a>
       <a href="../vtt-schmiede/" class="mobile-link text-gold">VTT-Schmiede ➔</a>
       <a href="../hoerbuecher/" class="mobile-link">Hörspiele ➔</a>
-      <a href="../treuebonus/" class="mobile-link">Treuebonus ➔</a>
       <a href="../auritan/" class="mobile-link">PC-Spiel ➔</a>
       <a href="https://www.baalphemor.de" target="_blank" rel="noopener" class="mobile-link">BAALPHEMOR.DE ↗</a>
     </nav>
@@ -784,7 +782,7 @@
           <button type="button" class="lang-btn" id="lang-btn-en">EN · English</button>
         </div>
         <a href="./paket-karten-und-schauplaetze.html" class="btn btn-iron btn-sm" id="nav-to-maps">Karten-Pakete (49–129 €)</a>
-        <a href="./index.html#tarife-und-patreon" class="btn btn-gold btn-sm" id="nav-back-main">Zurück zur Preisübersicht</a>
+        <a href="./index.html#festpreise" class="btn btn-gold btn-sm" id="nav-back-main">Zurück zur Preisübersicht</a>
       </div>
     </div>
   </div>
@@ -909,9 +907,7 @@
             <div style="margin-bottom: 14px;">
               <label for="sub-tariff-choice" style="font-family: var(--font-oswald); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-bright); display: block;" id="lbl-sub-tariff">Gewählter Tarif für dieses 4-Slot-Paket:</label>
               <select id="sub-tariff-choice" class="tariff-select">
-                <option value="S_COMM">Community-Schmiede (-25 % Tarif): 39,00 €</option>
-                <option value="S_EXCL">100 % Exklusiv-Tarif (privat): 52,00 €</option>
-                <option value="GIFT_CUSTOM">Schmiedebrief verschenken (Wunschbetrag ab 10 €, z. B. 39 € · -10 % bis 20.12.)</option>
+                <option value="S_EXCL">100 % Exklusiv-Tarif (privat · Mindestumfang ab 49 €+): 52,00 €</option>
               </select>
             </div>
 
@@ -1236,9 +1232,11 @@
 
         const onlySpells = selected.every((it) => it.type === 'spell' || it.type === 'ritual_3p');
         const q = new URLSearchParams();
-        q.set('paket', tariffCode);
-        if (tariffCode === 'GIFT_CUSTOM') q.set('eur', '39');
-        q.set('cat', tariffCode === 'GIFT_CUSTOM' ? 'gift_scroll' : (onlySpells ? 'custom_spell' : 'unit_spell_4slot'));
+        q.set('prefill', '1');
+        q.set('pkg', 'S_EXCL');
+        q.set('paket', 'S_EXCL');
+        q.set('cat', onlySpells ? 'custom_spell' : 'unit_spell_4slot');
+        q.set('desc', summary);
         q.set('slots', summary);
         if (lang === 'en') q.set('lang', 'en');
         window.location.href = './index.html?' + q.toString() + '#wunschliste';
@@ -1253,7 +1251,7 @@
         lang = (nextLang === 'en') ? 'en' : 'de';
         document.documentElement.lang = lang;
         document.title = (lang === 'en')
-          ? '4-Slot Unit & Spell Builder (39 €) | BAALPHEMOR GAMING VTT Forge'
+          ? '4-Slot Unit & Spell Builder (52 € Exclusive) | BAALPHEMOR GAMING VTT Forge'
           : origDocTitleDE;
         Object.entries(I18N_EN).forEach(([sel, enHtml]) => {
           const el = document.querySelector(sel);
@@ -1261,16 +1259,10 @@
         });
 
         const tSel = document.getElementById('sub-tariff-choice');
-        if (tSel && tSel.options.length === 3) {
-          if (lang === 'en') {
-            tSel.options[0].textContent = 'Community Forge (-25 % Tariff): 39.00 €';
-            tSel.options[1].textContent = '100 % Exclusive Tariff (private): 52.00 €';
-            tSel.options[2].textContent = 'Gift Forge Scroll (Custom Amount from 10 €, e.g. 39 € · -10 % through Dec 20)';
-          } else {
-            tSel.options[0].textContent = 'Community-Schmiede (-25 % Tarif): 39,00 €';
-            tSel.options[1].textContent = '100 % Exklusiv-Tarif (privat): 52,00 €';
-            tSel.options[2].textContent = 'Schmiedebrief verschenken (Wunschbetrag ab 10 €, z. B. 39 € · -10 % bis 20.12.)';
-          }
+        if (tSel && tSel.options.length === 1) {
+          tSel.options[0].textContent = (lang === 'en')
+            ? '100 % Exclusive Tariff (private · from 49 €+ scope): 52.00 €'
+            : '100 % Exklusiv-Tarif (privat · Mindestumfang ab 49 €+): 52,00 €';
         }
 
         document.getElementById('lang-btn-de').classList.toggle('is-active', lang === 'de');

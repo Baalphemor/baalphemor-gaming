@@ -560,7 +560,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
     <h1>BAALPHEMOR GAMING – Tabletop-Shop, VTT-Schmiede, Hörspiele &amp; Spiele</h1>
     <p class="baal-bg-lead">
       Neben Konzert-, Festival- und Videoproduktion entsteht unter <strong>BAALPHEMOR GAMING</strong> (<strong>baalphemor-gaming.de</strong>) meine unabhängige Spiele-, Tabletop- und Hörspiel-Schmiede.
-      Hier findest du gebündelt unseren <strong>Tabletop- &amp; VTT-Shop samt VTT-Schmiede</strong>, alle drei kostenfreien <strong>Hörspiel-Welten inklusive der RSA-Chroniken</strong>, unseren <strong>Treuebonus (Patreon &amp; Supporter-Liste)</strong> sowie das <strong>PC-Spiel in Planung (Auritan)</strong>.
+      Hier findest du gebündelt unseren <strong>Tabletop- &amp; VTT-Shop samt VTT-Schmiede</strong>, alle drei kostenfreien <strong>Hörspiel-Welten inklusive der RSA-Chroniken</strong> sowie das <strong>PC-Spiel in Planung (Auritan)</strong>.
     </p>
     <div class="baal-bg-btns">
       <a class="baal-bg-btn baal-bg-btn-red" href="https://baalphemor-gaming.de" target="_blank" rel="noopener noreferrer">Zum Spiele-Portal (baalphemor-gaming.de) ➔</a>
@@ -617,7 +617,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/" target="_blank" rel="noopener noreferrer">VTT-Schmiede öffnen ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/#tarife-und-patreon" target="_blank" rel="noopener noreferrer">Festpreise &amp; Pakete ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/#festpreise" target="_blank" rel="noopener noreferrer">Festpreise &amp; Pakete ➔</a>
       </div>
     </article>
   </div>
@@ -633,19 +633,19 @@ PAGE_CONTENT = r"""<!-- wp:html -->
   <!-- Weihnachts-Highlight: Uhrwerk- & Gravit-Flugschiff »Smaragd-Pfand« -->
   <article class="baal-bg-hogrur-spotlight" id="uhrwerk-gravit-flugschiff">
     <div class="baal-bg-hogrur-copy">
-      <span class="baal-bg-card-kicker">Weihnachts-Release ab 26.12.2026 · 4 Schiffsebenen &amp; 90°-Flugmodus (32×20)</span>
+      <span class="baal-bg-card-kicker">Neu im VTT-Shop (ab 8,99 €) · 4 Schiffsebenen &amp; 90°-Flugmodus (44×28)</span>
       <h3>Uhrwerk- &amp; Gravit-Flugschiff »Smaragd-Pfand«</h3>
       <p>
-        Unser großer fliegender Gefechtsschauplatz für <strong>Foundry VTT (v12–v14 Core ohne Zusatzmodule)</strong>, <strong>Fantasy Grounds Unity</strong>, <strong>Owlbear Rodeo 2.0</strong> und <strong>Roll20</strong> – alle 14 Vorschauen und 48-kHz-Bordklänge sind im Shop bereits frei testbar:
+        Unser großer fliegender Gefechtsschauplatz für <strong>Foundry VTT (v12–v14 Core ohne Zusatzmodule)</strong>, <strong>Fantasy Grounds Unity</strong>, <strong>Owlbear Rodeo 2.0</strong> und <strong>Roll20</strong> – sofort ohne Abo als Direktkauf erhältlich (alle 14 Vorschauen und 48-kHz-Bordklänge im Shop frei testbar):
       </p>
       <ul class="baal-bg-list">
-        <li><strong>Festes 1-Zoll-Deck über ziehender 90°-Landschaft:</strong> 4 bespielbare Ebenen (<em>Kapitänskanzel, Hauptdeck mit 360°-Schwenkkran, Mannschaft/Kombüse &amp; Kiel-Frachtraum</em>) samt zu öffnender 4×2-Bodenklappe mit Live-Durchblick in die Tiefe.</li>
+        <li><strong>Festes 1-Zoll-Deck über ziehender 90°-Landschaft:</strong> 4 bespielbare Ebenen (<em>Kapitänskanzel, Hauptdeck mit 360°-Schwenkkran, Mannschaft/Kombüse &amp; Kiel-Frachtraum</em>) samt zu öffnender 4×3-Bodenklappe mit Live-Durchblick in die Tiefe.</li>
         <li><strong>Havarie, Schlagseite &amp; 1:1-Notlandung:</strong> Schaltbare rauchende Flugstein-Kapseln und nahtlose 1:1-Token-Übernahme in Waldschneise, Felsgeröll oder Küstenriff.</li>
         <li><strong>Zweisprachiges Begleitheft (DE &amp; EN):</strong> 6-seitige illustrierte Pergament-Ausgabe + 4-seitige Druckfassung mit 7 Crew-Charakteren, verdecktem Spion, 4 kompletten 5E-Werteblöcken und 3 Abenteuer-Aufhängern.</li>
       </ul>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/uhrwerk-gravit-flugschiff/" target="_blank" rel="noopener noreferrer">Alle 14 Vorschauen &amp; Sounds im Shop testen ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/treuebonus/" target="_blank" rel="noopener noreferrer">Im Patreon-Schmiedepass (ab 4 €) ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/?buy=SHOP_FLUGSCHIFF_ALLIN" target="_blank" rel="noopener noreferrer">Direkt im Shop (ab 8,99 € / All-In 10,99 €) ➔</a>
       </div>
     </div>
 
@@ -658,7 +658,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
         <source src="https://baalphemor-gaming.de/assets/shop_previews/flugschiff_v5_baked_preview.webm" type="video/webm">
       </video>
       <div class="baal-bg-art-cap">
-        <strong>»Smaragd-Pfand«:</strong> 4 Decks, offene 4×2-Kielklappe, Havarie &amp; Begleit-PDF (DE/EN)
+        <strong>»Smaragd-Pfand«:</strong> 4 Decks, offene 4×3-Kielklappe, Havarie &amp; Begleit-PDF (DE/EN)
       </div>
     </div>
   </article>
@@ -758,35 +758,35 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       <div class="baal-bg-anim-stage" aria-label="Live-Vorschau von 3 bewegten VTT-Assets">
         <div class="baal-bg-anim-card">
           <span class="baal-bg-anim-badge">Live · WebM Alpha</span>
+          <div class="baal-bg-anim-title" style="margin-bottom: 8px;">1. Dreilauf-Kanonensalve</div>
           <video class="baal-bg-anim-vid" autoplay loop muted playsinline preload="auto" poster="https://www.baalphemor.de/wp-content/uploads/2026/11/hogrur_topdown_cannoneer_bronze.png">
             <source src="https://www.baalphemor.de/wp-content/uploads/2026/11/hogrur_anim_cannoneer_cannon_bronze.webm" type="video/webm">
           </video>
-          <div class="baal-bg-anim-title">1. Dreilauf-Kanonensalve</div>
           <div class="baal-bg-anim-sub">Hogrur-Kanonier (Bronze-Schwur) · Rückstoß, Mündungsfeuer &amp; Pulverrauch</div>
         </div>
 
         <div class="baal-bg-anim-card">
           <span class="baal-bg-anim-badge">Live · WebM Alpha</span>
+          <div class="baal-bg-anim-title" style="margin-bottom: 8px;">2. Anker-Schlägel (Nahkampf)</div>
           <video class="baal-bg-anim-vid" autoplay loop muted playsinline preload="auto" poster="https://www.baalphemor.de/wp-content/uploads/2026/11/hogrur_topdown_shieldbreaker_gold.png">
             <source src="https://www.baalphemor.de/wp-content/uploads/2026/11/hogrur_anim_shieldbreaker_melee_gold.webm" type="video/webm">
           </video>
-          <div class="baal-bg-anim-title">2. Anker-Schlägel (Nahkampf)</div>
           <div class="baal-bg-anim-sub">Hogrur-Schildbrecher (Gold-Champion) · Schwerer Schwungbogen &amp; Trefferfunken</div>
         </div>
 
         <div class="baal-bg-anim-card">
           <span class="baal-bg-anim-badge">Live · WebM Alpha</span>
+          <div class="baal-bg-anim-title" style="margin-bottom: 8px;">3. Tross-Marsch (Bewegung)</div>
           <video class="baal-bg-anim-vid" autoplay loop muted playsinline preload="auto" poster="https://www.baalphemor.de/wp-content/uploads/2026/11/hogrur_topdown_cannoneer_crimson.png">
             <source src="https://www.baalphemor.de/wp-content/uploads/2026/11/hogrur_anim_cannoneer_walk_crimson.webm" type="video/webm">
           </video>
-          <div class="baal-bg-anim-title">3. Tross-Marsch (Bewegung)</div>
           <div class="baal-bg-anim-sub">Hogrur-Kanonier (Blutrot-Belagerer) · Flüssiger Schrittzyklus mit Staubwolken</div>
         </div>
       </div>
 
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/shop/" target="_blank" rel="noopener noreferrer">Direkt im BAALPHEMOR GAMING Shop öffnen ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">Patreon-Rüstkammer &amp; Münz-Cashback ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/" target="_blank" rel="noopener noreferrer">Individuelle Auftragsarbeiten (ab 49 €+) ➔</a>
       </div>
     </article>
 
@@ -828,7 +828,7 @@ PAGE_CONTENT = r"""<!-- wp:html -->
       <div>
         <span class="baal-bg-card-kicker">Externe Marktplätze · Standardpreis</span>
         <h3>Itch.io Store &amp; FG Forge</h3>
-        <p>Veröffentlichte 5E-Quellenhefte und Multi-VTT-Pakete zum regulären Standardpreis ohne Abo-Bindung (Hinweis: Schmiedemünzen &amp; Patreon-Cashback wirken exklusiv auf <code>baalphemor-gaming.de</code>).</p>
+        <p>Alle veröffentlichten VTT-Pakete und 5E-Quellenhefte ohne Abo-Bindung zum kleinen Direktpreis (im Portal &amp; auf Itch.io bereits ab 3,49 €, auf Fantasy Grounds Forge ab 5,00 USD Mindestpreis).</p>
       </div>
       <div class="baal-bg-card-actions">
         <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor.itch.io" target="_blank" rel="noopener noreferrer">baalphemor.itch.io öffnen ➔</a>
@@ -837,13 +837,12 @@ PAGE_CONTENT = r"""<!-- wp:html -->
 
     <article class="baal-bg-card">
       <div>
-        <span class="baal-bg-card-kicker">Treuebonus · Patreon &amp; Supporter-Liste</span>
-        <h3>Patreon Support &amp; Treuebonus</h3>
-        <p>Zentrale Auslieferung über den Patreon-Login auf <code>baalphemor-gaming.de</code>: Dauerhafte Patreon-Rüstkammer, gestaffelter <strong>Schmiedepass (7 / 30 / 60 Tage ab Release)</strong>, <strong>+2 % / +5 % / +8 % Schmiedemünzen-Cashback</strong> (sowie doppeltes Cashback +4 % / +10 % / +16 % auf Shop-Releases der letzten 7 / 30 / 60 Tage) und <strong>1 € = 1 LP</strong> exklusiv über Patreon für unsere <a href="https://baalphemor-gaming.de/treuebonus/#supporter-liste" target="_blank" rel="noopener noreferrer" style="color:#fca5a5; text-decoration:underline;">Supporter-Liste</a>.</p>
+        <span class="baal-bg-card-kicker">Persönliche VTT-Werkstatt · Auftragsarbeiten</span>
+        <h3>VTT-Schmiede (Projekte ab 49 €+)</h3>
+        <p>Fertige Einzelpakete erhältst du im Shop bereits unter <code>10 €</code> (ab <code>3,49 €</code> plus kostenloses 4×4-Soldaten-Testpaket). Für größere Wunsch-Schauplätze, eigene Karten-Erweckung oder 4-Slot-Figuren nehme ich gelegentlich <strong>Auftragsarbeiten ab 49,00 € Projektumfang</strong> an.</p>
       </div>
       <div class="baal-bg-card-actions">
-        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/treuebonus/" target="_blank" rel="noopener noreferrer">Treuebonus &amp; Supporter-Liste ➔</a>
-        <a class="baal-bg-btn baal-bg-btn-dark baal-bg-btn-sm" href="https://www.patreon.com/baalphemor" target="_blank" rel="noopener noreferrer">patreon.com/baalphemor ➔</a>
+        <a class="baal-bg-btn baal-bg-btn-red baal-bg-btn-sm" href="https://baalphemor-gaming.de/vtt-schmiede/" target="_blank" rel="noopener noreferrer">VTT-Schmiede öffnen (ab 49 €+) ➔</a>
       </div>
     </article>
 

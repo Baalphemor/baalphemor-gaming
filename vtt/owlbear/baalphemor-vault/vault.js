@@ -11,7 +11,7 @@ const UI_STRINGS = {
     spawnTopDown: '+ 2×2 Top-Down setzen',
     spawnRing: '+ 2×2 Ring-Token',
     details: 'Werteblock & Aktionen einblenden',
-    obrLive: '🟢 Verbunden mit Owlbear Rodeo — 1-Klick 2×2 Spawn aktiv',
+    obrLive: 'Verbunden mit Owlbear Rodeo — 1-Klick 2×2 Spawn aktiv',
     obrPreview: 'Vorschau-Modus (in Owlbear Rodeo öffnet ein Klick den 2×2-Karten-Spawn)',
     spawnedMsg: (n) => `${n} (2×2 Groß) auf die Karte gesetzt!`,
     previewMsg: (n) => `Vorschau: Im aktiven Owlbear-Rodeo-Raum wird „${n}“ direkt als 2×2-Token platziert.`
@@ -22,7 +22,7 @@ const UI_STRINGS = {
     spawnTopDown: '+ Spawn 2×2 Top-Down',
     spawnRing: '+ 2×2 Ring Token',
     details: 'Show Statblock & Actions',
-    obrLive: '🟢 Connected to Owlbear Rodeo — 1-Click 2×2 Spawn ready',
+    obrLive: 'Connected to Owlbear Rodeo — 1-Click 2×2 Spawn ready',
     obrPreview: 'Browser Preview (inside Owlbear Rodeo, click spawns 2×2 tokens onto the map)',
     spawnedMsg: (n) => `Spawned ${n} (2×2 Large) onto the scene!`,
     previewMsg: (n) => `Preview mode: Inside Owlbear Rodeo, "${n}" spawns directly at 2×2 grid size.`
@@ -33,7 +33,7 @@ const UI_STRINGS = {
     spawnTopDown: '+ Colocar 2×2 Cenital',
     spawnRing: '+ Ficha Anillo 2×2',
     details: 'Mostrar bloque de estadísticas',
-    obrLive: '🟢 Conectado a Owlbear Rodeo — Despliegue 2×2 activo',
+    obrLive: 'Conectado a Owlbear Rodeo — Despliegue 2×2 activo',
     obrPreview: 'Modo vista previa (en Owlbear Rodeo coloca la ficha 2×2 en el mapa)',
     spawnedMsg: (n) => `¡${n} (2×2 Grande) añadido al mapa!`,
     previewMsg: (n) => `Vista previa: En Owlbear Rodeo se coloca «${n}» en tamaño 2×2.`
@@ -44,7 +44,7 @@ const UI_STRINGS = {
     spawnTopDown: '+ Placer 2×2 Vue Dessus',
     spawnRing: '+ Jeton Anneau 2×2',
     details: 'Afficher profil et actions',
-    obrLive: '🟢 Connecté à Owlbear Rodeo — Placement 2×2 actif',
+    obrLive: 'Connecté à Owlbear Rodeo — Placement 2×2 actif',
     obrPreview: 'Mode aperçu (dans Owlbear Rodeo, place le jeton 2×2 sur la carte)',
     spawnedMsg: (n) => `${n} (2×2 Grande taille) placé sur la carte !`,
     previewMsg: (n) => `Aperçu : Dans Owlbear Rodeo, « ${n} » est placé directement en 2×2.`
@@ -156,8 +156,8 @@ function renderVault() {
   document.getElementById('tab-lbl-actors').textContent = t.tabActors;
   document.getElementById('tab-lbl-rules').textContent = t.tabRules;
 
-  if (activePackData.upgradeLinks?.patreon) {
-    document.getElementById('link-patreon').href = activePackData.upgradeLinks.patreon;
+  if (activePackData.upgradeLinks?.portalShop && document.getElementById('link-shop')) {
+    document.getElementById('link-shop').href = activePackData.upgradeLinks.portalShop;
   }
   if (activePackData.upgradeLinks?.itchVtt) {
     document.getElementById('link-itch').href = activePackData.upgradeLinks.itchVtt;

@@ -8,7 +8,7 @@
     "obrDpi": 256
   },
   "upgradeLinks": {
-    "patreon": "https://baalphemor-gaming.de/shop/#plattformen-und-patreon",
+    "portalShop": "https://baalphemor-gaming.de/shop/#vtt-hogrur",
     "itchVtt": "https://baalphemor-gaming.de/shop/#vtt-hogrur",
     "itchBook": "https://baalphemor-gaming.de/shop/#modul-hogrur-5e"
   },
@@ -39,7 +39,7 @@
       "rules": [
         {
           "name": "Vollversion im BAALPHEMOR GAMING Shop",
-          "desc": "Das komplette Multi-VTT-Paket (14,99 EUR), das viersprachige 5E-Quellenheft (8,99 EUR) und das Kombi-Bundle (18,99 EUR) findest du direkt unter https://baalphemor-gaming.de/shop/."
+          "desc": "Das komplette Multi-VTT-Paket (7,99 EUR), das viersprachige 5E-Quellenheft (4,99 EUR) und das Kombi-Bundle (9,99 EUR) findest du direkt unter https://baalphemor-gaming.de/shop/."
         }
       ]
     },
@@ -69,7 +69,7 @@
       "rules": [
         {
           "name": "Full Release in the BAALPHEMOR GAMING Shop",
-          "desc": "Find the complete Multi-VTT Pack (14.99 EUR), quad-lingual 5E Sourcebook (8.99 EUR), and Bundle (18.99 EUR) directly at https://baalphemor-gaming.de/shop/."
+          "desc": "Find the complete Multi-VTT Pack (7.99 EUR), quad-lingual 5E Sourcebook (4.99 EUR), and Bundle (9.99 EUR) directly at https://baalphemor-gaming.de/shop/."
         }
       ]
     },

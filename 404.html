@@ -27,8 +27,8 @@
         window.location.replace('/vtt-schmiede/' + (window.location.search || '') + (window.location.hash || ''));
         return;
       }
-      if (lower === '/schatzkammer' || lower.indexOf('/schatzkammer/') === 0) {
-        window.location.replace('/treuebonus/' + (window.location.search || '') + (window.location.hash || ''));
+      if (lower === '/schatzkammer' || lower.indexOf('/schatzkammer/') === 0 || lower === '/treuebonus' || lower.indexOf('/treuebonus/') === 0 || lower === '/supporter-liste' || lower.indexOf('/supporter-liste/') === 0) {
+        window.location.replace('/shop/');
         return;
       }
       if (p !== lower) {

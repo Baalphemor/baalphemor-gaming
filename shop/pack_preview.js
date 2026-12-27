@@ -38,7 +38,8 @@
     const vid = card.querySelector('video');
     const playBtn = card.querySelector('[data-pack-play]');
     const lbl = playBtn ? playBtn.querySelector('[data-play-label]') : null;
-    const sfxSrc = card.getAttribute('data-sfx-src') || '';
+    const sfxBtnEl = card.querySelector('[data-pack-sfx]');
+    const sfxSrc = card.getAttribute('data-sfx-src') || (sfxBtnEl && sfxBtnEl.getAttribute('data-pack-sfx')) || '';
     const isLoop = card.getAttribute('data-sfx-loop') === 'true';
     if (!vid) return;
 
@@ -114,7 +115,7 @@
       const stage = card.querySelector('.pack-demo-stage');
       const playBtn = card.querySelector('[data-pack-play]');
       const sfxBtn = card.querySelector('[data-pack-sfx]');
-      const sfxSrc = card.getAttribute('data-sfx-src') || '';
+      const sfxSrc = card.getAttribute('data-sfx-src') || (sfxBtn && sfxBtn.getAttribute('data-pack-sfx')) || '';
       const isLoop = card.getAttribute('data-sfx-loop') === 'true';
 
       function toggleCard(e) {

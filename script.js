@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const origLabel = btn.textContent;
       try {
         await navigator.clipboard.writeText(val);
-        btn.textContent = 'Kopiert ✓';
+        btn.textContent = 'Kopiert';
       } catch (e) {
         btn.textContent = 'URL markieren';
       }
@@ -462,88 +462,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ========================================================
-  // 7. RANGLISTE: LIVE PATREON-LP RECHNER (EXKLUSIV PATREON · 1 € = 1 LP)
-  // ========================================================
-  const simRoot = document.getElementById('loyalty-simulator');
-  if (simRoot) {
-    const tierSel = document.getElementById('sim-tier-select');
-    const monthsRange = document.getElementById('sim-months-range');
-    const monthsLabel = document.getElementById('sim-months-label');
-    const totalLpEl = document.getElementById('sim-total-lp');
-    const cashbackEl = document.getElementById('sim-cashback-rate');
-    const passWindowEl = document.getElementById('sim-pass-window');
-    const rankNameEl = document.getElementById('sim-rank-name');
-    const bracketEl = document.getElementById('sim-list-bracket');
-    const bonusUnlocksEl = document.getElementById('sim-bonus-unlocks');
-
-    function resolveRank(lp) {
-      if (lp <= 0)  return { name: 'Noch kein Rang (0 LP)', bracket: 'Ab 1 LP gelistet' };
-      if (lp >= 300) return { name: 'Rang 8 · Ewige Garde', bracket: 'Bereich: Ab 250 LP' };
-      if (lp >= 250) return { name: 'Rang 7 · Legende von Balurea', bracket: 'Bereich: Ab 250 LP' };
-      if (lp >= 150) return { name: 'Rang 6 · Hoher Ordensmeister', bracket: 'Bereich: Ab 100 LP' };
-      if (lp >= 100) return { name: 'Rang 5 · Ordensmeister', bracket: 'Bereich: Ab 100 LP' };
-      if (lp >= 50)  return { name: 'Rang 4 · Schildwache', bracket: 'Bereich: Ab 50 LP' };
-      if (lp >= 25)  return { name: 'Rang 3 · Veteran der Grenzmark', bracket: 'Bereich: Ab 25 LP' };
-      if (lp >= 10)  return { name: 'Rang 2 · Eingeweihter', bracket: 'Bereich: Ab 10 LP' };
-      return { name: 'Rang 1 · Gefährte des Aufbruchs', bracket: 'Bereich: Ab 1 LP' };
-    }
-
-    function resolveCashback(eurPerMonth) {
-      if (eurPerMonth >= 12) return '+8 % (Neu: +16 %)';
-      if (eurPerMonth >= 7)  return '+5 % (Neu: +10 %)';
-      if (eurPerMonth >= 4)  return '+2 % (Neu: +4 %)';
-      return '0 %';
-    }
-
-    function resolvePassWindow(eurPerMonth) {
-      if (eurPerMonth >= 12) return '60-Tage-Schmiedepass + Rüstkammer';
-      if (eurPerMonth >= 7)  return '30-Tage-Schmiedepass + Rüstkammer';
-      if (eurPerMonth >= 4)  return '7-Tage-Schmiedepass + Rüstkammer';
-      if (eurPerMonth >= 1)  return 'Hält LP-Treuemodelle im Tresor aktiv';
-      return 'Ab 4 €: Schmiedepass & Münz-Cashback';
-    }
-
-    function resolveUnlocks(lp) {
-      if (lp >= 100) {
-        const stars = Math.min(5, Math.floor(lp / 100));
-        const starLabel = stars === 1 ? '1. Ehrenstern' : `${stars} Ehrensterne`;
-        return `${starLabel}, Lagerfeuer (10 LP), Untoter Riese (3×3), 4×4 Boss-Drache + alle Würfel & Rahmen`;
-      }
-      if (lp >= 60)  return 'Lagerfeuer (10 LP), Untoter Riese (3×3), Smaragd- & Blutgold-Würfel + Rahmen';
-      if (lp >= 50)  return 'Lagerfeuer (10 LP), Untoter Riese (3×3 Großmodell mit Sound) + Würfel & Rahmen';
-      if (lp >= 30)  return 'Animiertes Lagerfeuer (10 LP), Smaragd-Würfel + Inquisitions-Charakterrahmen';
-      if (lp >= 12)  return 'Animiertes Lagerfeuer (Knistern & Licht) + Smaragd-Würfel im Hör- & Abenteuerbuch';
-      if (lp >= 10)  return 'Animiertes Lagerfeuer (3 Phasen, 48-kHz-Knistern & 1-Klick-VTT-Licht)';
-      return 'Ab 10 LP: Lagerfeuer · Ab 50 LP: Untoter Riese · Ab 100 LP: Boss-Drache';
-    }
-
-    function updateSim() {
-      const eurPerMonth = Number(tierSel ? tierSel.value : 4);
-      const months = Number(monthsRange ? monthsRange.value : 12);
-      const activeMonths = eurPerMonth > 0 ? months : 0;
-      const totalLp = eurPerMonth * activeMonths;
-      const rank = resolveRank(totalLp);
-
-      if (monthsLabel) {
-        if (eurPerMonth === 0) {
-          monthsLabel.textContent = '0 Monate (ohne Monatsstufe)';
-        } else {
-          monthsLabel.textContent = `${months} ${months === 1 ? 'Monat' : 'Monate'}`;
-        }
-      }
-      if (totalLpEl) totalLpEl.textContent = `${totalLp} LP`;
-      if (cashbackEl) cashbackEl.textContent = resolveCashback(eurPerMonth);
-      if (passWindowEl) passWindowEl.textContent = resolvePassWindow(eurPerMonth);
-      if (rankNameEl) rankNameEl.textContent = rank.name;
-      if (bracketEl) bracketEl.textContent = rank.bracket;
-      if (bonusUnlocksEl) bonusUnlocksEl.textContent = resolveUnlocks(totalLp);
-    }
-
-    if (tierSel) tierSel.addEventListener('change', updateSim);
-    if (monthsRange) monthsRange.addEventListener('input', updateSim);
-    updateSim();
-  }
 
   // ========================================================
   // 8. ZEITGESTEUERTE HÖRSPIEL-ANKÜNDIGUNG -> DIREKTLINK AB RELEASE
@@ -634,35 +552,6 @@ document.addEventListener('DOMContentLoaded', () => {
       audio.addEventListener('ended', resetActiveCardAudio);
       audio.addEventListener('error', resetActiveCardAudio);
       audio.play().catch(resetActiveCardAudio);
-    });
-  });
-
-  // ========================================================
-  // 11. SUPPORTER-LISTE -> DIREKTSPRUNG ZUM TREUE-ASSET INKL. AUTO-VORSCHAU
-  // ========================================================
-  document.querySelectorAll('[data-treue-jump]').forEach((link) => {
-    link.addEventListener('click', (ev) => {
-      const targetId = link.getAttribute('data-treue-jump');
-      const targetCard = targetId ? document.getElementById(targetId) : null;
-      if (!targetCard) return;
-      ev.preventDefault();
-      document.querySelectorAll('.treue-asset-anchor.is-treue-highlighted').forEach((el) => {
-        el.classList.remove('is-treue-highlighted');
-      });
-      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      targetCard.classList.add('is-treue-highlighted');
-      if (history.replaceState) {
-        history.replaceState(null, '', '#' + targetId);
-      }
-      // Falls die Zielkarte ein Video-Asset mit Abspielen-Button ist, Animation direkt starten
-      const vid = targetCard.querySelector('video');
-      const playBtn = targetCard.querySelector('[data-pack-play]');
-      if (vid && vid.paused && playBtn) {
-        playBtn.click();
-      }
-      window.setTimeout(() => {
-        targetCard.classList.remove('is-treue-highlighted');
-      }, 2400);
     });
   });
 });
