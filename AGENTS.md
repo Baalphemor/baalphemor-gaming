@@ -5,7 +5,7 @@
 - **Kanonische Marken & Begriffe:** Verbindlich **`BAALPHEMOR`**, **`BAALPHEMOR GAMING`**, **`VTT-Schmiede`**, **`Foundry VTT`**; das Hauptspiel heißt auf `baalphemor-gaming.de` und `auritan.de` strikt **`Auritan`** ohne Untertitel (*kein* „Grid of Fate“, „Vanguard“, „Seuchenwacht“ oder „Broadside“ auf öffentlichen Landingpages).
 - **2-Zonen-Markenrechts-Quarantäne (`data-fan-quarantine="true"`):**
   - **Zone A (`/hoerbuecher/auritan/`):** Eigene IP — Verlinkung auf `/shop/` erlaubt.
-  - **Zone B (`/hoerbuecher/rsa/`, `/hoerbuecher/warcraft/`, `/azeroth-atlas/`):** Strikter `0 %-Kommerz-Modus` (`0` Links im Inhalts- und Footer-Bereich auf `/shop/`, `/treuebonus/`, `/schatzkammer/`, `patreon`, `stripe` oder Warenkorb; offizielle Ulisses- bzw. Blizzard-Fan-Disclaimer sind Pflicht).
+  - **Zone B (`/hoerbuecher/rsa/`):** Strikter `0 %-Kommerz-Modus` (`0` Links im Inhalts- und Footer-Bereich auf `/shop/`, `/treuebonus/`, `/schatzkammer/`, `patreon`, `stripe` oder Warenkorb; offizieller Ulisses-Fan-Disclaimer ist Pflicht. Der frühere Warcraft-Bereich `/hoerbuecher/warcraft/` & `@geschichten-aus-azeroth` ist seit `31.12.2026` vollständig als eigenständiger Kanal von `BAALPHEMOR GAMING` entkoppelt und in `portal_lint.mjs` gesperrt).
 - **Marktplatz-Sperrliste & Rote Ampel:** Niemals `DriveThruRPG`, `Roll20 Marketplace`, den offiziellen `foundryvtt.com`-Katalog, `Moulinette` oder die geschlossene Domain `miniaturen-schmiede.de` verlinken. Keine Zahlungs-/Live-Worker-/DNS-Mutationen ohne explizite Freigabe Michaels; schlichter De-AI-Textstil ohne Emoji-Aufzählungen.
 
 ## 2. Verbindliches „Quality-First“ Modell-Routing (ab >= 35 % Quota + Claude-Kontrolle)

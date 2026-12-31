@@ -19,12 +19,15 @@
         '/regeln',
         '/auritan',
         '/hoerbuecher',
-        '/azeroth-atlas',
         '/datenschutz',
         '/impressum'
       ];
       if (lower === '/heldenschmiede' || lower.indexOf('/heldenschmiede/') === 0) {
         window.location.replace('/vtt-schmiede/' + (window.location.search || '') + (window.location.hash || ''));
+        return;
+      }
+      if (lower === '/azeroth-atlas' || lower.indexOf('/azeroth-atlas/') === 0 || lower === '/hoerbuecher/warcraft' || lower.indexOf('/hoerbuecher/warcraft/') === 0) {
+        window.location.replace('/hoerbuecher/');
         return;
       }
       if (lower === '/schatzkammer' || lower.indexOf('/schatzkammer/') === 0 || lower === '/treuebonus' || lower.indexOf('/treuebonus/') === 0 || lower === '/supporter-liste' || lower.indexOf('/supporter-liste/') === 0) {

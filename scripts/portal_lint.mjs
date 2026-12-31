@@ -127,6 +127,9 @@ const REDIRECT_ONLY_PAGES = new Set([
   'vtt-schmiede/rechner.html',
   'schmiede/index.html',
   'schmiede/rechner.html',
+  'hoerbuecher/warcraft/index.html',
+  'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
+  'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html',
   'azeroth-atlas/index.html'
 ]);
 
@@ -194,7 +197,7 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
     fail(`${domainLabel}/${relHtml}: Veraltetes YouTube-Handle oder Roh-Channel-ID-URL gefunden`);
   }
   if (/Azeroths(?:\s+|%20)Geschichten/i.test(html)) {
-    fail(`${domainLabel}/${relHtml}: Veralteter Reihentitel "Azeroths Geschichten" gefunden (Pflicht: Geschichten aus Azeroth)`);
+    fail(`${domainLabel}/${relHtml}: Entkoppelter Warcraft-/Azeroth-Reihentitel gefunden`);
   }
   if (/discord/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Veralteter Discord-Verweis gefunden`);
@@ -224,8 +227,16 @@ function checkHtmlIntegrity(baseDir, relHtml, domainLabel) {
       fail(`${domainLabel}/${relHtml}: Aktiver Link auf stillgelegte Seite treuebonus/schatzkammer gefunden (Pflicht: supporter-liste/)`);
     }
   }
-  if (/\b(realfinanzen|alltagswissenleichtgemacht|smashingcellos|baalphemorgaming|pixelakten|pixelakten-de|UCTzFiwz1RUY07fL1AWzrT_Q)\b/i.test(html)) {
+  if (/\b(realfinanzen|alltagswissenleichtgemacht|smashingcellos|baalphemorgaming|pixelakten|pixelakten-de|UCTzFiwz1RUY07fL1AWzrT_Q|geschichten-aus-azeroth|geschichtenausazeroth|UCxRh8rHMJ96s-iXAKYZxcWQ|Blizzard\s+Entertainment)\b/i.test(html)) {
     fail(`${domainLabel}/${relHtml}: Anonymitäts-Verletzung (isolierter Kanal gefunden)!`);
+  }
+  if (!REDIRECT_ONLY_PAGES.has(relHtml) && relHtml !== '404.html') {
+    if (/(?:hoerbuecher\/warcraft|warcraft\/|azeroth-atlas|\bWorld\s+of\s+Warcraft\b|\bWarcraft\b|\bAzeroth\b)/i.test(activeHtml)) {
+      fail(`${domainLabel}/${relHtml}: Aktiver Verweis auf entkoppeltes Warcraft-/Azeroth-Projekt gefunden!`);
+    }
+    if (/(?:\b3\s*H[öo]r(?:spiel|buch)-Welten|\b3\s*Welten\b|\bdrei\s+(?:kostenfreien?\s+)?H[öo]r(?:spiel|buch)-Welten)/i.test(activeHtml)) {
+      fail(`${domainLabel}/${relHtml}: Veralteter "3 Hörspiel-Welten"-Zähler gefunden (Pflicht: 2 Hörspiel-Welten: Auritan & RSA)!`);
+    }
   }
   return { html, activeHtml, visibleText };
 }
@@ -254,7 +265,6 @@ if (parsedPages.has('index.html')) {
     'hoerbuecher/',
     'hoerbuecher/auritan/',
     'hoerbuecher/rsa/',
-    'hoerbuecher/warcraft/',
     'auritan/'
   ]) {
     if (!idxHtml.includes(`href="${reqHref}"`)) {
@@ -457,7 +467,11 @@ for (const [redirRel, targetHref] of [
   ['regeln/index.html', '../auritan/'],
   ['vtt-schmiede/rechner.html', '#festpreise'],
   ['vtt-schmiede/schmiedebrief_gutschein_vorlage.html', '#festpreise'],
-  ['schmiede/index.html', '../vtt-schmiede/']
+  ['schmiede/index.html', '../vtt-schmiede/'],
+  ['hoerbuecher/warcraft/index.html', '../'],
+  ['hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html', '../../'],
+  ['hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html', '../../'],
+  ['azeroth-atlas/index.html', '../hoerbuecher/']
 ]) {
   if (parsedPages.has(redirRel)) {
     const { html: rHtml } = parsedPages.get(redirRel);
@@ -497,10 +511,7 @@ const PAGES_WITH_GLOBAL_NAV = [
   'hoerbuecher/rsa/die-sieben-gezeichneten/index.html',
   'hoerbuecher/rsa/einzelschicksale-und-historie/index.html',
   'hoerbuecher/rsa/dunkle-zeiten/index.html',
-  'hoerbuecher/rsa/aventurien-what-if/index.html',
-  'hoerbuecher/warcraft/index.html',
-  'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
-  'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html'
+  'hoerbuecher/rsa/aventurien-what-if/index.html'
 ];
 let navErrors = 0;
 for (const navPage of PAGES_WITH_GLOBAL_NAV) {
@@ -582,13 +593,13 @@ if (parsedPages.has('vtt-schmiede/index.html')) {
   pass('vtt-schmiede/index.html & agb.html: Entschlackte VTT-Schmiede (Aufträge ab 49,00 €+, AGB v3.0, Showcases & DE/EN-Umschalter) verifiziert');
 }
 
-// 6. Hörbücher & 2-Zonen-Markenrechts-Quarantäne
+// 6. Hörbücher & 2-Zonen-Markenrechts-Quarantäne (Auritan Zone A + RSA Zone B; Warcraft entkoppelt)
 if (parsedPages.has('hoerbuecher/index.html')) {
   const { html: hbHub } = parsedPages.get('hoerbuecher/index.html');
-  if (!hbHub.includes('Ulisses') || !hbHub.includes('Blizzard Entertainment') || !/eigene|eigenständig/i.test(hbHub)) {
-    fail('hoerbuecher/index.html: Es müssen alle 3 Marken-Disclaimer vorhanden sein');
+  if (!hbHub.includes('Ulisses') || !/eigene|eigenständig/i.test(hbHub)) {
+    fail('hoerbuecher/index.html: Es müssen die Marken-Disclaimer für Auritan (Original-IP) und Ulisses (DSA) vorhanden sein');
   } else {
-    pass('hoerbuecher/index.html: Alle 3 Hörbuch-Marken & Rechts-Disclaimer vollständig vorhanden');
+    pass('hoerbuecher/index.html: Beide Hörbuch-Marken (Auritan & RSA) & Rechts-Disclaimer vollständig vorhanden');
   }
 }
 
@@ -617,13 +628,8 @@ const RSA_FAN_PAGES = [
   'hoerbuecher/rsa/dunkle-zeiten/index.html',
   'hoerbuecher/rsa/aventurien-what-if/index.html'
 ];
-const WARCRAFT_FAN_PAGES = [
-  'hoerbuecher/warcraft/index.html',
-  'hoerbuecher/warcraft/die-fuenf-vom-handelsweg/index.html',
-  'hoerbuecher/warcraft/wendepunkte-und-einzelschicksale/index.html'
-];
 
-for (const fanRel of [...RSA_FAN_PAGES, ...WARCRAFT_FAN_PAGES, 'azeroth-atlas/index.html']) {
+for (const fanRel of RSA_FAN_PAGES) {
   if (!parsedPages.has(fanRel)) continue;
   const { activeHtml: fanHtml } = parsedPages.get(fanRel);
   if (!fanHtml.includes('data-fan-quarantine="true"')) {
@@ -684,7 +690,7 @@ if (fs.existsSync(wpSyncPath)) {
   const wpSyncSrc = fs.readFileSync(wpSyncPath, 'utf8');
   if (/\b(Vanguard|Grid of Fate|Broadside|Empires|Seuchenwacht)\b/i.test(wpSyncSrc)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Unzulässiger Spiel-Untertitel gefunden');
-  } else if (RETIRED_PATREON_COINS_RE.test(wpSyncSrc) || /treuebonus|baalphemorgaming|pixelakten|UCTzFiwz1RUY07fL1AWzrT_Q/i.test(wpSyncSrc)) {
+  } else if (RETIRED_PATREON_COINS_RE.test(wpSyncSrc) || /treuebonus|baalphemorgaming|pixelakten|UCTzFiwz1RUY07fL1AWzrT_Q|geschichten-aus-azeroth|UCxRh8rHMJ96s-iXAKYZxcWQ|\bWarcraft\b|\bAzeroth\b|drei\s+(?:kostenfreien?\s+)?Hörspiel-Welten/i.test(wpSyncSrc)) {
     fail('sync_baalphemor_de_gaming_subpage.py: Abgeschalteter Patreon-/Treuebonus- oder isolierter Kanal-Verweis noch enthalten');
   } else {
     pass('sync_baalphemor_de_gaming_subpage.py: Dachmarken-Brücke ohne Patreon/Treuebonus verifiziert');
